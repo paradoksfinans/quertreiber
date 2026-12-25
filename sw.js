@@ -1,5 +1,5 @@
 // Offline-Betrieb: erst Netz, sonst Zwischenspeicher. So kommen Updates sofort an.
-const CACHE = 'quertreiber-v2';
+const CACHE = 'quertreiber-v3';
 const FILES = ['./', 'style.css', 'manifest.webmanifest', 'lib/three.module.js', 'lib/addons/utils/BufferGeometryUtils.js', 'icons/icon-180.png', 'icons/icon-192.png',
   ...'audio carbody career carmodel cars cloud config effects garage gfx main map physics save traffic ui world'.split(' ').map(n => `js/${n}.js`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
