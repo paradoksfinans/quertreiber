@@ -1,11 +1,11 @@
 // Offline-Betrieb: erst Netz, sonst Zwischenspeicher. So kommen Updates sofort an.
-const CACHE = 'quertreiber-v1';
+const CACHE = 'quertreiber-v2';
 const FILES = ['./', 'style.css', 'manifest.webmanifest', 'lib/three.module.js', 'lib/addons/utils/BufferGeometryUtils.js', 'icons/icon-180.png', 'icons/icon-192.png',
-  ...'audio carbody career carmodel cars effects garage gfx main map physics save traffic ui world'.split(' ').map(n => `js/${n}.js`)];
+  ...'audio carbody career carmodel cars cloud config effects garage gfx main map physics save traffic ui world'.split(' ').map(n => `js/${n}.js`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('quertreiber-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  if (e.request.method !== 'GET' || !/(^|\.)(gstatic\.com|fonts\.googleapis\.com)$/.test(new URL(e.request.url).hostname) && !e.request.url.startsWith(self.registration.scope)) return;   // Anmeldung und Spielstand nie zwischenspeichern
   e.respondWith(fetch(e.request).then(r => {
     if (r.ok) { const copy = r.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put(e.request, copy))); }
     return r;

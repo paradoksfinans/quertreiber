@@ -8,4 +8,6 @@ Die Seite braucht keinen Build. Lokal starten: `python3 -m http.server` und `htt
 
 Steuerung am PC: WASD, Leertaste Handbremse, Umschalt Lachgas, C Kamera, M Karte.
 
+**Google-Anmeldung:** Zugangsdaten stehen in `js/config.js`, die Regeln für die Datenbank in `firestore.rules`. Ohne Zugangsdaten bleibt die Anmeldung ausgeblendet.
+
 Nutzt [three.js](https://threejs.org) 0.170 (MIT, siehe `lib/LICENSE`).

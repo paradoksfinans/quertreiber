@@ -13,6 +13,7 @@ import { Traffic } from './traffic.js';
 import { CHAPTERS, EVENTS, Route, ZONES, TRAPS } from './career.js';
 import { load, store, newCar } from './save.js';
 import { UI } from './ui.js';
+import { cloud } from './cloud.js';
 const $ = s => document.querySelector(s), clamp = (x, a, b) => x < a ? a : x > b ? b : x, wrap = a => { while (a > Math.PI) a -= 6.28319; while (a < -Math.PI) a += 6.28319; return a; }, V = THREE.Vector3;
 const TOUCH = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window && innerWidth < 1100;
 
@@ -26,7 +27,7 @@ class Game {
     this.map = new GameMap(); this.world = new World(this.gfx, this.map); this.snd = new Sound(); this.snd.vol = o.vol; this.snd.mus = o.mus; this.ui = new UI(this);
     await this.world.build((t, f) => this.ui.loading(t, f)); this.ui.loading('Motoren warmlaufen lassen', .94); await new Promise(r => setTimeout(r, 20));
     const S = this.gfx.scene; this.smoke = new Smoke(S); this.skids = [new Skid(S), new Skid(S, 600), new Skid(S, 600)]; this.sparks = new Sparks(S); this.rain = new Rain(S); this.garage = new Garage(this.gfx, this.world.glow); this.traffic = new Traffic(S, this.map, QUALITY[o.q].traffic); this.traffic.cold = 1; this.props(); this.gfx.setTime(this.save.tod, 0, true);
-    this.input(); addEventListener('resize', () => this.gfx.resize()); this.gfx.resize(); if (this.save.cars.length) this.setCar(this.save.cur); this.ui.map0(); this.ui.loading('', 1); this.toMenu(this.save.cars.length ? 'home' : 'start'); this.last = performance.now(); this.loop = this.loop.bind(this); requestAnimationFrame(this.loop);
+    this.input(); addEventListener('resize', () => this.gfx.resize()); this.gfx.resize(); if (this.save.cars.length) this.setCar(this.save.cur); this.ui.map0(); this.ui.loading('', 1); this.toMenu(this.save.cars.length ? 'home' : 'start'); this.ui.cloudInit(); this.last = performance.now(); this.loop = this.loop.bind(this); requestAnimationFrame(this.loop);
   }
   props() {
     const S = this.gfx.scene, gl = this.world.glow; this.spot = new THREE.SpotLight(0xfff0d6, 0, 95, .62, .75, 1.25); S.add(this.spot, this.spot.target);
@@ -48,7 +49,7 @@ class Game {
   get car() { return this.save.cars[this.save.cur]; }
   setCar(i, preview) { const c = preview || this.save.cars[i]; if (!preview) this.save.cur = i; const spec = byId[c.id]; if (this.model?.spec !== spec) { this.model?.parent?.remove(this.model); this.model?.dispose(); this.model = new CarModel(spec, c.vis, 1); } else this.model.setVis(c.vis); this.spec = spec; if (!this.sim) this.sim = new CarSim(spec, c); else this.sim.set(spec, c); this.snd.engine(this.sim.st.snd); if (this.mode === 'menu') this.garage.show(this.model); }
   refresh() { this.model.setVis(this.car.vis); this.sim.set(this.spec, this.car); this.snd.engine(this.sim.st.snd); this.persist(); }
-  persist() { store(this.save); }
+  persist() { store(this.save); cloud.changed(); }
   toMenu(page = 'home') { this.endEvent(); this.mode = 'menu'; if (this.model) this.garage.show(this.model); this.garage.spin = page === 'home' || page === 'start'; this.garage.view('all'); this.model?.pose({ steer: page === 'home' ? .35 : 0 }); document.body.dataset.mode = 'menu'; this.ui.page(page); this.persist(); }
   toWorld(x, z, yaw) {
     const S = this.gfx.scene; S.add(this.model); this.mode = 'drive'; document.body.dataset.mode = 'drive'; this.ui.close(); this.sim.help = this.save.opt.help; this.sim.auto = this.save.opt.auto;
@@ -57,7 +58,7 @@ class Game {
   // ---- Eingabe ----
   input() {
     addEventListener('keydown', e => { if (e.target.matches?.('input,textarea')) return; const k = e.code; if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(k) && this.mode !== 'menu') e.preventDefault(); if (!e.repeat) this.press(k); this.keys[k] = 1; this.snd.start(); }); addEventListener('keyup', e => this.keys[e.code] = 0); addEventListener('blur', () => { this.keys = {}; if (this.mode === 'drive' && !this.ev?.done) this.pause(); }); addEventListener('pointerdown', () => this.snd.start());
-    document.addEventListener('visibilitychange', () => { if (document.hidden) { this.snd.c?.suspend(); this.persist(); } else this.snd.c?.resume(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { this.snd.c?.suspend(); this.persist(); cloud.push(true); } else this.snd.c?.resume(); });
     const v = $('#view'); let P = new Map(), pd = 0; v.addEventListener('pointerdown', e => { P.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, st: this.touch && this.mode === 'drive' && this.save.opt.touch === 'stick' && e.clientX < innerWidth * .5 }); v.setPointerCapture(e.pointerId); const p = P.get(e.pointerId); if (p.st) this.ui.stick(e.clientX, e.clientY, 0); });
     v.addEventListener('pointermove', e => { const p = P.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; if (p.st) { const s = clamp((p.x - p.x0) / 62, -1, 1); if (Math.abs(p.x - p.x0) > 78) p.x0 = p.x - Math.sign(p.x - p.x0) * 78; this.tin.steer = -Math.sign(s) * Math.abs(s) ** 1.25; this.ui.stick(null, null, s); return; } if (P.size === 2) { const q = [...P.values()], d = Math.hypot(q[0].x - q[1].x, q[0].y - q[1].y); if (pd) this.zoom((pd - d) * .02); pd = d; return; } this.orbit(dx, dy); });
     const up = e => { const p = P.get(e.pointerId); if (p?.st) { this.tin.steer = 0; this.ui.stick(); } P.delete(e.pointerId); pd = 0; this.garage.held = false; }; v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up); v.addEventListener('wheel', e => { this.zoom(e.deltaY * .004); e.preventDefault(); }, { passive: false });
@@ -179,5 +180,8 @@ class Game {
   leaveEvent() { const S = this.sim, p = [S.x, S.z, S.yaw]; this.endEvent(); this.toWorld(...p); }
 }
 const WATER = new THREE.Color(.75, .82, .9), TILT = new THREE.Quaternion().setFromAxisAngle(new V(1, 0, 0), .07), NAMES = ['Lenny', 'Jordan', 'Kim', 'Aras', 'Toni', 'Robin', 'Yuna', 'Sascha', 'Milo', 'Devrim', 'Alexis', 'Nika'];
+// Online-Spielstand zuerst, aber höchstens 6 Sekunden darauf warten
+await Promise.race([cloud.start().catch(e => console.warn(e)), new Promise(r => setTimeout(r, 6000))]);
+cloud.live = true;
 const G = window.G = new Game();
 G.boot().catch(e => { console.error(e); $('#load p').textContent = 'Der Start ist fehlgeschlagen. Dein Browser braucht WebGL 2. (' + (e.message || e) + ')'; });
