@@ -57,7 +57,7 @@ export const cloud = {
     if (!this.on) return; await this.back(); if (this.me) await this.sync();
   },
   async sync() {
-    if (this.busy || !this.me) return; this.busy = 1; this.state = 'lädt';
+    if (this.busy || !this.me) return; this.busy = 1; this.state = 'lädt'; const open = this.timer; clearTimeout(open); this.timer = 0;
     try {
       const c = await this.read(), raw = localStorage.getItem(SAVE), l = plain(raw), have = !!l?.cars.length, mine = await sig(raw), dirty = have && mine !== this.me.syn, theirs = c && plain(c.s) ? await sig(c.s) : null;
       if (!theirs) { this.me.up = c?.up || null; if (have) await this.write(raw, this.me.up); }
@@ -67,13 +67,13 @@ export const cloud = {
       else if (have) this.clash = { here: l, there: plain(c.s), c };
       this.keep();
       this.set(this.clash ? 'konflikt' : 'ok');
-    } catch (e) { this.fail(e); } finally { this.busy = 0; }
+    } catch (e) { this.fail(e); if (open) this.changed(); } finally { this.busy = 0; }
   },
   fail(e) { console.warn('Spielstand', e.code || e.message); if (this.me) this.set(e.status === 0 ? 'offline' : 'fehler'); },
   changed() { if (this.on && this.me && !this.clash && !this.timer) this.timer = setTimeout(() => { this.timer = 0; this.push(); }, WAIT); },
   async push(leaving) {
     if (!this.on || !this.me || this.clash || this.busy) return; clearTimeout(this.timer); this.timer = 0; this.busy = 1;
-    try { const raw = localStorage.getItem(SAVE); if (!plain(raw)?.cars.length || await sig(raw) === this.me.syn) { if (this.state === 'offline') this.set('ok'); return; } await this.write(raw, this.me.up, leaving && raw.length < 5e4); this.set('ok'); }
+    try { const raw = localStorage.getItem(SAVE); if (!plain(raw)?.cars.length || await sig(raw) === this.me.syn) { this.set('ok'); return; } await this.write(raw, this.me.up, leaving && raw.length < 5e4); this.set('ok'); }
     catch (e) { if (['FAILED_PRECONDITION', 'ALREADY_EXISTS', 'NOT_FOUND', 'ABORTED'].includes(e.code)) { this.busy = 0; if (!leaving) await this.sync(); } else { this.fail(e); this.changed(); } } finally { this.busy = 0; }
   },
   async solve(online) {                       // Entscheidung des Spielers; true = Seite neu laden
