@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Quertreiber</title>
+<meta name="description" content="3D-Driftspiel mit Karriere, Tuning und offener Welt">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Saira+Extra+Condensed:ital,wght@0,600;0,700;1,800;1,900&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quertreiber">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d0c0c">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body data-mode="load">
+<canvas id="view"></canvas>
+<div id="hud">
+  <div id="ev"></div>
+  <div id="drift"><b id="dp"></b><i id="dm"></i><div id="da"><s></s></div></div>
+  <div id="flash"></div><div id="count"></div><div id="wrong">Falsche Richtung</div>
+  <canvas id="mini" width="320" height="320"></canvas>
+  <div id="tach"><svg viewBox="0 0 200 200"><path class="bg" d="M38 162A88 88 0 1 1 162 162"/><path id="rpm" d="M38 162A88 88 0 1 1 162 162" pathLength="100"/><path class="red" d="M38 162A88 88 0 1 1 162 162" pathLength="100"/><path id="nos" d="M52 148A68 68 0 1 1 148 148" pathLength="100"/></svg><b id="kmh">0</b><span id="unit">km/h</span><i id="gear">1</i></div>
+  <div id="cash"></div>
+  <button id="prompt" data-a="interact"></button>
+  <div id="top"><button data-a="cam" aria-label="Kamera wechseln"><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v12H4z M12 9.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg></button><button data-a="reset" aria-label="Zurücksetzen"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1 M7 3v4.4h4.4"/></svg></button><button data-a="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14 M16 5v14"/></svg></button></div>
+</div>
+<div id="touch">
+  <div id="stick"><i></i></div>
+  <div id="arrows"><button data-in="left" aria-label="Links"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button data-in="right" aria-label="Rechts"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div>
+  <div id="pedals"><button data-in="nos" id="bnos">N₂O</button><button data-in="hb">Hand&shy;bremse</button><button data-in="brk">Bremse</button><button data-in="thr" id="bgas">Gas</button></div>
+</div>
+<div id="page"></div>
+<div id="toast" role="status"></div>
+<div id="fade"></div>
+<div id="load"><h1>Quer<br>treiber</h1><p>Wird geladen</p><div><i></i></div></div>
+<script type="module" src="js/main.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

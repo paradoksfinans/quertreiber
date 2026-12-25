@@ -1,0 +1,16 @@
+{
+  "name": "Quertreiber",
+  "short_name": "Quertreiber",
+  "description": "3D-Driftspiel mit Karriere, Tuning und offener Welt",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#ff4a12",
+  "theme_color": "#0d0c0c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
