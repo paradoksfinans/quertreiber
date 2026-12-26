@@ -36,22 +36,43 @@ function rounded(pts, seg = 7) {
   return { pts: out, marks };
 }
 
+// Geschlossenes Polygon mit runden Ecken; nach innen versetzen (d > 0) oder aufweiten (d < 0)
+export function roundPoly(P, r = .015, seg = 4) {
+  if (!r || P.length > 12) return P; const out = [], n = P.length;
+  for (let i = 0; i < n; i++) {
+    const a = P[(i + n - 1) % n], b = P[i], c = P[(i + 1) % n], la = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, lc = Math.hypot(c[0] - b[0], c[1] - b[1]) || 1, R = b[2] ?? r;
+    const ka = Math.min(R, la * .48) / la, kc = Math.min(R, lc * .48) / lc, p = [lerp(b[0], a[0], ka), lerp(b[1], a[1], ka)], q = [lerp(b[0], c[0], kc), lerp(b[1], c[1], kc)];
+    for (let k = 0; k <= seg; k++) { const t = k / seg, u = 1 - t; out.push([u * u * p[0] + 2 * u * t * b[0] + t * t * q[0], u * u * p[1] + 2 * u * t * b[1] + t * t * q[1]]); }
+  }
+  return out;
+}
+const area = P => { let s = 0; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; s += a[0] * b[1] - b[0] * a[1]; } return s / 2; };
+export function inset(P, d) {
+  const n = P.length, sg = area(P) > 0 ? 1 : -1;
+  return P.map((b, i) => {
+    let a = P[(i + n - 1) % n], c = P[(i + 1) % n], k = 1; while (Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-6 && k < n) a = P[(i + n - ++k) % n]; k = 1; while (Math.hypot(c[0] - b[0], c[1] - b[1]) < 1e-6 && k < n) c = P[(i + ++k) % n];
+    const u = [b[0] - a[0], b[1] - a[1]], v = [c[0] - b[0], c[1] - b[1]], lu = Math.hypot(...u) || 1, lv = Math.hypot(...v) || 1;
+    const n1 = [-u[1] / lu * sg, u[0] / lu * sg], n2 = [-v[1] / lv * sg, v[0] / lv * sg], m = [n1[0] + n2[0], n1[1] + n2[1]], q = Math.max(.35, (m[0] * m[0] + m[1] * m[1]) / 2);
+    return [b[0] + m[0] / q * d, b[1] + m[1] / q * d];
+  });
+}
+const half = (P, f) => { const o = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], fa = f(a), fb = f(b); if (fa >= 0) o.push(a); if ((fa > 0 && fb < 0) || (fa < 0 && fb > 0)) { const t = fa / (fa - fb); o.push(mixV(a, b, t)); } } return o; };
+const mixV = (a, b, t) => { const o = []; for (let i = 0; i < Math.min(a.length, b.length); i++) o.push(a[i] + (b[i] - a[i]) * t); return o; };
+
 export class Mesher {
   constructor() { this.b = {}; }
-  bucket(m) { return this.b[m] ??= { p: [], uv: [], i: [] }; }
-  // Gitter aus P[u][v]; "out" gibt die gewünschte Außenrichtung vor
-  grid(mat, P, out, mirror = true, uv) {
+  bucket(m) { return this.b[m] ??= { p: [], uv: [], i: [], n: [] }; }
+  // Gitter aus P[u][v]; "out" gibt die gewünschte Außenrichtung vor, N optional fertige Normalen
+  grid(mat, P, out, mirror = true, uv, N) {
     const add = sgn => {
       const b = this.bucket(mat), base = b.p.length / 3, nu = P.length, nv = P[0].length;
       let score = 0;
       for (let u = 0; u < nu; u++) for (let v = 0; v < nv; v++) {
-        const q = P[u][v]; b.p.push(q[0] * sgn, q[1], q[2]);
-        const t = uv ? uv(u / (nu - 1), v / (nv - 1), q) : [q[2], q[1]]; b.uv.push(t[0], t[1]);
+        const q = P[u][v]; if (N) { const n = N[u][v]; b.n[b.p.length / 3] = [n[0] * sgn, n[1], n[2]]; } b.p.push(q[0] * sgn, q[1], q[2]);
+        const t = uv ? uv(u / (nu - 1), v / (nv - 1), q, sgn) : [q[2], q[1]]; b.uv.push(t[0], t[1]);
       }
       const T = [];
-      for (let u = 0; u < nu - 1; u++) for (let v = 0; v < nv - 1; v++) {
-        const a = u * nv + v, c = a + nv; T.push([a, c, a + 1], [a + 1, c, c + 1]);
-      }
+      for (let u = 0; u < nu - 1; u++) for (let v = 0; v < nv - 1; v++) { const a = u * nv + v, c = a + nv; T.push([a, c, a + 1], [a + 1, c, c + 1]); }
       const g = k => [b.p[(base + k) * 3], b.p[(base + k) * 3 + 1], b.p[(base + k) * 3 + 2]];
       const O = typeof out === 'function' ? out : () => [out[0] * sgn, out[1], out[2]];
       for (const t of T) {
@@ -62,10 +83,10 @@ export class Mesher {
     };
     add(1); if (mirror) add(-1);
   }
-  geo(mat, g, m4) {                        // fertige three-Geometrie übernehmen
-    g = g.index ? g : g.clone(); if (m4) g.applyMatrix4(m4);
-    const b = this.bucket(mat), base = b.p.length / 3, p = g.attributes.position, uv = g.attributes.uv;
-    for (let i = 0; i < p.count; i++) { b.p.push(p.getX(i), p.getY(i), p.getZ(i)); b.uv.push(uv ? uv.getX(i) : 0, uv ? uv.getY(i) : 0); }
+  geo(mat, g, m4, keepN) {                 // fertige three-Geometrie übernehmen
+    g = g.clone(); if (m4) g.applyMatrix4(m4);
+    const b = this.bucket(mat), base = b.p.length / 3, p = g.attributes.position, uv = g.attributes.uv, nn = g.attributes.normal;
+    for (let i = 0; i < p.count; i++) { b.p.push(p.getX(i), p.getY(i), p.getZ(i)); b.uv.push(uv ? uv.getX(i) : 0, uv ? uv.getY(i) : 0); if (keepN) b.n[base + i] = [nn.getX(i), nn.getY(i), nn.getZ(i)]; }
     if (g.index) for (let i = 0; i < g.index.count; i++) b.i.push(base + g.index.getX(i));
     else for (let i = 0; i < p.count; i++) b.i.push(base + i);
   }
@@ -73,78 +94,105 @@ export class Mesher {
     this.geo(mat, new THREE.BoxGeometry(w, h, d), new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(1, 1, 1)));
   }
   box2(mat, x, ...r) { this.box(mat, x, ...r); this.box(mat, -x, r[0], r[1], r[2], r[3], r[4], r[5] || 0, -(r[6] || 0), -(r[7] || 0)); }
-  build(crease = 48) { const o = {}; for (const k in this.b) if (this.b[k].i.length) o[k] = weld(this.b[k], crease); return o; }
+  soft(mat, x, y, z, w, h, d, e = .45, rx = 0, ry = 0, rz = 0, seg = 14) {   // abgerundeter Körper (Superellipsoid)
+    const g = new THREE.SphereGeometry(1, seg, Math.max(6, seg * .7 | 0)), p = g.attributes.position, k = v => Math.sign(v) * Math.abs(v) ** e;
+    for (let i = 0; i < p.count; i++) p.setXYZ(i, k(p.getX(i)), k(p.getY(i)), k(p.getZ(i)));
+    this.geo(mat, g, new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(w / 2, h / 2, d / 2)));
+  }
+  bake(mat, deg = 40) { const s = smoothed(this.b[mat], deg); this.b[mat] = s; }
+  // Öffnung exakt aus der Haut schneiden. axes: 'f','r','s','t' (Ansicht) oder 'uv'
+  cut(mats, view, poly, cond) {
+    if (area(poly) < 0) poly = [...poly].reverse();
+    const tri = THREE.ShapeUtils.triangulateShape(poly.map(p => new THREE.Vector2(p[0], p[1])), []).map(t => { const q = t.map(i => poly[i]); return area(q) < 0 ? q.reverse() : q; }).filter(q => area(q) > 1e-9);
+    const x0 = Math.min(...poly.map(p => p[0])), x1 = Math.max(...poly.map(p => p[0])), y0 = Math.min(...poly.map(p => p[1])), y1 = Math.max(...poly.map(p => p[1]));
+    const ia = view === 's' ? 2 : 0, ib = view === 't' ? 2 : 1;
+    for (const m of mats) {
+      const b = this.b[m]; if (!b) continue; const I = b.i, out = [], AB = v => view === 'uv' ? [b.uv[v * 2], b.uv[v * 2 + 1]] : [b.p[v * 3 + ia], b.p[v * 3 + ib]];
+      for (let i = 0; i < I.length; i += 3) {
+        const V = [I[i], I[i + 1], I[i + 2]], A = V.map(AB);
+        if (Math.max(A[0][0], A[1][0], A[2][0]) <= x0 || Math.min(A[0][0], A[1][0], A[2][0]) >= x1 || Math.max(A[0][1], A[1][1], A[2][1]) <= y0 || Math.min(A[0][1], A[1][1], A[2][1]) >= y1 || (cond && !cond((b.p[V[0] * 3] + b.p[V[1] * 3] + b.p[V[2] * 3]) / 3, (b.p[V[0] * 3 + 1] + b.p[V[1] * 3 + 1] + b.p[V[2] * 3 + 1]) / 3, (b.p[V[0] * 3 + 2] + b.p[V[1] * 3 + 2] + b.p[V[2] * 3 + 2]) / 3))) { out.push(V[0], V[1], V[2]); continue; }
+        let P = [V.map((v, k) => [A[k][0], A[k][1], b.p[v * 3], b.p[v * 3 + 1], b.p[v * 3 + 2], b.uv[v * 2], b.uv[v * 2 + 1], ...(b.n[v] || [0, 0, 0])])], hit = 0;
+        for (const C of tri) {
+          const next = [];
+          for (const q of P) {
+            let rem = q; const pcs = [];
+            for (let e = 0; e < 3 && rem.length > 2; e++) { const a = C[e], c = C[(e + 1) % 3], f = p => (c[0] - a[0]) * (p[1] - a[1]) - (c[1] - a[1]) * (p[0] - a[0]); const o = half(rem, p => -f(p)); if (o.length > 2) pcs.push(o); rem = half(rem, f); }
+            if (rem.length > 2 && Math.abs(area(rem)) > 1e-10) { hit = 1; next.push(...pcs); } else next.push(q);
+          }
+          P = next; if (!P.length) break;
+        }
+        if (!hit) { out.push(V[0], V[1], V[2]); continue; }
+        for (const q of P) { const base = b.p.length / 3; for (const v of q) { const l = Math.hypot(v[7], v[8], v[9]); if (l > .01) b.n[b.p.length / 3] = [v[7] / l, v[8] / l, v[9] / l]; b.p.push(v[2], v[3], v[4]); b.uv.push(v[5], v[6]); } for (let k = 1; k < q.length - 1; k++) out.push(base, base + k, base + k + 1); }
+      }
+      b.i = out;
+    }
+  }
+  build(crease = 40) { const o = {}; for (const k in this.b) if (this.b[k].i.length) o[k] = toGeo(smoothed(this.b[k], crease)); return o; }
 }
-// Normalen über Positionsgleichheit mitteln, Kanten über dem Grenzwinkel bleiben scharf
-function weld(b, deg) {
-  const cos = Math.cos(deg * Math.PI / 180), nt = b.i.length / 3, pos = new Float32Array(nt * 9), nor = new Float32Array(nt * 9), uv = new Float32Array(nt * 6);
-  const fn = new Float32Array(nt * 3), map = new Map(), key = [];
-  for (let i = 0; i < b.p.length / 3; i++) { const k = Math.round(b.p[i * 3] * 4000) + ',' + Math.round(b.p[i * 3 + 1] * 4000) + ',' + Math.round(b.p[i * 3 + 2] * 4000); let id = map.get(k); if (id === undefined) { id = map.size; map.set(k, id); } key[i] = id; }
-  const inc = Array.from({ length: map.size }, () => []), ar = new Float32Array(nt);
-  let w = 0; const keep = [];
+// Normalen über Positionsgleichheit mitteln; Kanten über dem Grenzwinkel bleiben scharf, vorgegebene Normalen bleiben erhalten
+function smoothed(b, deg) {
+  const cos = Math.cos(deg * Math.PI / 180), nt = b.i.length / 3, fn = new Float32Array(nt * 3), ar = new Float32Array(nt), map = new Map(), key = new Int32Array(b.p.length / 3), P = b.p;
+  for (let i = 0; i < key.length; i++) { const k = Math.round(P[i * 3] * 4000) + ',' + Math.round(P[i * 3 + 1] * 4000) + ',' + Math.round(P[i * 3 + 2] * 4000); let id = map.get(k); if (id === undefined) { id = map.size; map.set(k, id); } key[i] = id; }
+  const inc = Array.from({ length: map.size }, () => []), keep = [];
   for (let t = 0; t < nt; t++) {
-    const [i, j, k] = [b.i[t * 3], b.i[t * 3 + 1], b.i[t * 3 + 2]], P = b.p;
+    const [i, j, k] = [b.i[t * 3], b.i[t * 3 + 1], b.i[t * 3 + 2]];
     const ax = P[j * 3] - P[i * 3], ay = P[j * 3 + 1] - P[i * 3 + 1], az = P[j * 3 + 2] - P[i * 3 + 2], bx = P[k * 3] - P[i * 3], by = P[k * 3 + 1] - P[i * 3 + 1], bz = P[k * 3 + 2] - P[i * 3 + 2];
     const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, l = Math.hypot(nx, ny, nz);
     if (l < 1e-9) continue;
-    keep.push(t); fn[t * 3] = nx / l; fn[t * 3 + 1] = ny / l; fn[t * 3 + 2] = nz / l; ar[t] = l;
-    inc[key[i]].push(t); inc[key[j]].push(t); inc[key[k]].push(t);
+    keep.push(t); fn[t * 3] = nx / l; fn[t * 3 + 1] = ny / l; fn[t * 3 + 2] = nz / l; ar[t] = l; inc[key[i]].push(t); inc[key[j]].push(t); inc[key[k]].push(t);
   }
+  const m2 = new Map(), o = { p: [], uv: [], i: [], n: [] };
   for (const t of keep) for (let c = 0; c < 3; c++) {
-    const v = b.i[t * 3 + c]; let x = 0, y = 0, z = 0;
-    for (const o of inc[key[v]]) if (fn[o * 3] * fn[t * 3] + fn[o * 3 + 1] * fn[t * 3 + 1] + fn[o * 3 + 2] * fn[t * 3 + 2] > cos) { x += fn[o * 3] * ar[o]; y += fn[o * 3 + 1] * ar[o]; z += fn[o * 3 + 2] * ar[o]; }
-    const l = Math.hypot(x, y, z) || 1;
-    pos.set([b.p[v * 3], b.p[v * 3 + 1], b.p[v * 3 + 2]], w * 3); nor.set([x / l, y / l, z / l], w * 3); uv.set([b.uv[v * 2], b.uv[v * 2 + 1]], w * 2); w++;
+    const v = b.i[t * 3 + c]; let x = 0, y = 0, z = 0; const g = b.n[v];
+    if (g) [x, y, z] = g; else for (const q of inc[key[v]]) if (fn[q * 3] * fn[t * 3] + fn[q * 3 + 1] * fn[t * 3 + 1] + fn[q * 3 + 2] * fn[t * 3 + 2] > cos) { x += fn[q * 3] * ar[q]; y += fn[q * 3 + 1] * ar[q]; z += fn[q * 3 + 2] * ar[q]; }
+    const l = Math.hypot(x, y, z) || 1; x /= l; y /= l; z /= l;
+    const k = key[v] + ',' + Math.round(x * 60) + ',' + Math.round(y * 60) + ',' + Math.round(z * 60) + ',' + Math.round(b.uv[v * 2] * 500) + ',' + Math.round(b.uv[v * 2 + 1] * 500); let id = m2.get(k);
+    if (id === undefined) { id = o.p.length / 3; m2.set(k, id); o.p.push(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]); o.uv.push(b.uv[v * 2], b.uv[v * 2 + 1]); o.n.push([x, y, z]); }
+    o.i.push(id);
   }
-  // wieder indizieren: gleiche Ecke + gleiche Normale teilen
-  const m2 = new Map(), idx = new Uint32Array(w), op = [], on = [], ou = [];
-  for (let i = 0; i < w; i++) {
-    const k = `${(pos[i * 3] * 4000) | 0},${(pos[i * 3 + 1] * 4000) | 0},${(pos[i * 3 + 2] * 4000) | 0},${(nor[i * 3] * 60) | 0},${(nor[i * 3 + 1] * 60) | 0},${(nor[i * 3 + 2] * 60) | 0},${(uv[i * 2] * 500) | 0},${(uv[i * 2 + 1] * 500) | 0}`;
-    let id = m2.get(k);
-    if (id === undefined) { id = op.length / 3; m2.set(k, id); op.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); on.push(nor[i * 3], nor[i * 3 + 1], nor[i * 3 + 2]); ou.push(uv[i * 2], uv[i * 2 + 1]); }
-    idx[i] = id;
-  }
+  return o;
+}
+function toGeo(b) {
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(op, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(on, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(ou, 2));
-  g.setIndex(new THREE.BufferAttribute(op.length / 3 < 65536 ? new Uint16Array(idx) : idx, 1));
+  g.setAttribute('position', new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(b.n.flat(), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2));
+  g.setIndex(new THREE.BufferAttribute(b.p.length / 3 < 65536 ? new Uint16Array(b.i) : new Uint32Array(b.i), 1));
   return g;
 }
 
-// Projektion eines Punkts entlang einer Achse auf die Karosserie
+// Projektion eines Punkts entlang einer Achse auf die fertige Außenhaut, liefert auch deren Normale
 class Projector {
-  constructor(m) {
+  constructor(src) {
     this.v = {};
-    const src = [];
-    for (const k of ['paint', 'roof']) if (m.b[k]) src.push(m.b[k]);
     for (const [name, a, b, d, sg] of [['f', 0, 1, 2, 1], ['r', 0, 1, 2, -1], ['s', 2, 1, 0, 1], ['t', 0, 2, 1, 1]]) {
-      const g = new Map(), T = [];
+      const g = new Map(), T = [], c = .06;
       for (const B of src) for (let i = 0; i < B.i.length; i += 3) {
-        const p = [0, 1, 2].map(k => { const j = B.i[i + k] * 3; return [B.p[j + a], B.p[j + b], B.p[j + d] * sg]; });
-        if (p[0][2] < 0 && p[1][2] < 0 && name !== 't') continue;
-        const id = T.push(p) - 1, c = .08, mn = q => Math.floor(Math.min(p[0][q], p[1][q], p[2][q]) / c), mx = q => Math.floor(Math.max(p[0][q], p[1][q], p[2][q]) / c);
+        const p = [0, 1, 2].map(k => { const v = B.i[i + k], j = v * 3; return [B.p[j + a], B.p[j + b], B.p[j + d] * sg, B.n[v]]; });
+        if (p[0][2] < 0 && p[1][2] < 0 && name !== 't') continue; if (B.n[B.i[i]][d] * sg < -.05) continue;
+        const id = T.push(p) - 1, mn = q => Math.floor(Math.min(p[0][q], p[1][q], p[2][q]) / c), mx = q => Math.floor(Math.max(p[0][q], p[1][q], p[2][q]) / c);
         for (let x = mn(0); x <= mx(0); x++) for (let y = mn(1); y <= mx(1); y++) { const k = x * 1000 + y; (g.get(k) || g.set(k, []).get(k)).push(id); }
       }
-      this.v[name] = { g, T, sg };
+      this.v[name] = { g, T };
     }
   }
-  hit(view, a, b) {
-    const V = this.v[view]; let best = -1e9;
-    for (const id of V.g.get(Math.floor(a / .08) * 1000 + Math.floor(b / .08)) || []) {
+  raw(view, a, b) {
+    const V = this.v[view]; let best = null, bd = -1e9;
+    for (const id of V.g.get(Math.floor(a / .06) * 1000 + Math.floor(b / .06)) || []) {
       const [p, q, r] = V.T[id], D = (q[1] - r[1]) * (p[0] - r[0]) + (r[0] - q[0]) * (p[1] - r[1]);
       if (Math.abs(D) < 1e-10) continue;
       const u = ((q[1] - r[1]) * (a - r[0]) + (r[0] - q[0]) * (b - r[1])) / D, v = ((r[1] - p[1]) * (a - r[0]) + (p[0] - r[0]) * (b - r[1])) / D, w = 1 - u - v;
-      if (u > -.002 && v > -.002 && w > -.002) best = Math.max(best, u * p[2] + v * q[2] + w * r[2]);
+      if (u > -.002 && v > -.002 && w > -.002) { const d = u * p[2] + v * q[2] + w * r[2]; if (d > bd) { bd = d; best = [p, q, r, u, v, w]; } }
     }
-    return best < -1e8 || ((view === 'f' || view === 'r') && best < this.lim) ? null : best;
+    if (!best || ((view === 'f' || view === 'r') && bd < this.lim)) return null;
+    const [p, q, r, u, v, w] = best, n = [0, 1, 2].map(k => p[3][k] * u + q[3][k] * v + r[3][k] * w), l = Math.hypot(...n) || 1;
+    return { d: bd, n: n.map(x => x / l) };
   }
-  point(view, a, b, off) {
-    let d = this.hit(view, a, b);
-    if (d === null && (view === 'f' || view === 'r')) for (let k = 0; k < 16 && d === null; k++) { a -= Math.sign(a) * .009; d = this.hit(view, a, b); }   // an der Silhouette enden lassen
-    if (d === null) return null;
-    const e = .012, dx = (this.hit(view, a + e, b) ?? d) - (this.hit(view, a - e, b) ?? d), dy = (this.hit(view, a, b + e) ?? d) - (this.hit(view, a, b - e) ?? d);
-    let n = [clamp(-dx / (2 * e), -2.5, 2.5), clamp(-dy / (2 * e), -2.5, 2.5), 1]; const l = Math.hypot(...n); n = n.map(x => x / l * off);
-    const A = a + n[0], B = b + n[1], D = d + n[2];
-    return view === 'f' ? [A, B, D] : view === 'r' ? [A, B, -D] : view === 's' ? [D, B, A] : [A, D, B];
+  hit(view, a, b) { return this.raw(view, a, b)?.d ?? null; }
+  at(view, a, b, off = 0) {                 // { p, n } mit Abstand off entlang der Normalen
+    let h = this.raw(view, a, b); const e = view === 'f' || view === 'r' ? 40 : 6;
+    for (let k = 0; k < e && !h; k++) { if (e === 40) a -= Math.sign(a) * .006; else b -= .006; h = this.raw(view, a, b); }   // an der Silhouette enden lassen
+    if (!h) return null;
+    const p = view === 'f' ? [a, b, h.d] : view === 'r' ? [a, b, -h.d] : view === 's' ? [h.d, b, a] : [a, h.d, b];
+    return { p: [p[0] + h.n[0] * off, p[1] + h.n[1] * off, p[2] + h.n[2] * off], n: h.n };
   }
 }
 export const rect = (x0, y0, x1, y1, sk = 0) => [[x0, y0], [x1, y0 + sk], [x1, y1 + sk], [x0, y1]];
@@ -167,54 +215,54 @@ function columns(poly, n) {                 // Polygon in Spalten zerlegen (y-mo
   });
 }
 
-/** Baut die Karosserie. q: 1 = volle Qualität, 0 = Verkehr. mod: Tuning (kit, height ...) */
+const SEC = [[0, .05], [.18, .014], [.45, 0], [.72, .008], [1, .045]];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
+
+/** Baut die Karosserie. q: 2 = Spielerauto, 1 = Gegner, 0 = Verkehr. mod: Tuning (kit, spoiler ...) */
 export function buildBody(S, mod = {}, q = 1) {
-  const M = new Mesher(), L = S.len, W = S.wid / 2, wr = S.wr, sf = S.fo, sr = S.fo + S.wb, yb0 = S.gc ?? .17;
-  const top = pchip(S.top), sh = pchip(S.sh), plan = pchip(S.plan || [[0, .9], [.35, .97], [1, 1], [L - 1, 1], [L - .35, .97], [L, .9]]);
-  const nose = pchip(S.nose), tail = pchip(S.tail), kit = mod.kit | 0;
-  const R = wr + (S.gap ?? .05), fl = (S.fl ?? .02), flR = S.flR ?? fl, wide = kit === 1 ? .05 : 0;
-  const n = S.sq ?? 2.6, CR = S.cr ?? .075, cre = S.crease ?? .6, creD = S.creD ?? .012;
-  const S0 = Math.max(.25, sf - R - .03), S1 = Math.max(.25, L - sr - R - .03);
-  const zOf = s => L / 2 - s;
-  // Seitenprofil in absoluter Höhe
+  const M = new Mesher(), L = S.len, W = S.wid / 2, wrF = S.wr, wrR = S.wrR ?? S.wr, sf = S.fo, sr = S.fo + S.wb, yb0 = S.gc ?? .17;
+  const top0 = pchip(S.top), sh0 = pchip(S.sh), lift = s => { let y = 0; for (const [a, w] of [[S.fo, S.wr], [S.fo + S.wb, S.wrR ?? S.wr]]) y = Math.max(y, (w * 2 + (S.gap ?? .035) + .05 - sh0(a)) * Math.exp(-(((s - a) / .62) ** 2))); return Math.max(0, y); }, sh = s => sh0(s) + lift(s), top = s => top0(s) + lift(s), plan = pchip(S.plan || [[0, .93], [.35, .97], [1, 1], [L - 1, 1], [L - .35, .97], [L, .94]]);
+  const nose = pchip(S.nose), tail = pchip(S.tail), kit = mod.kit | 0, sec = pchip(S.sec || SEC);
+  const gap = S.gap ?? .035, RF = wrF + gap, RR = wrR + gap, fl = S.fl ?? .02, flR = S.flR ?? fl, wide = kit === 1 ? .05 : 0;
+  const sq = Array.isArray(S.sq) ? pchip(S.sq) : () => S.sq ?? 2.6, CR = S.cr ?? .05, bowF = S.bowF ?? .25, bowR = S.bowR ?? .18, bp = S.bp ?? 2.6, bpR = S.bpR ?? 2.8;
+  const S0 = Math.max(.25, sf - RF - .03), S1 = Math.max(.25, L - sr - RR - .03), zOf = s => L / 2 - s, AX = [[sf, RF, wrF, fl + wide, S.box?.[0]], [sr, RR, wrR, flR + wide * 1.3, S.box?.[1]]];
+  const cre = (S.cre || []).map(c => ({ y: pchip(c.p), a: c.p[0][0], b: c.p[c.p.length - 1][0], d: c.d, up: c.up ?? .1, dn: c.dn ?? .1 }));
   const lat = (s, y) => {
-    const ys = sh(s), f = (y - yb0) / (ys - yb0), w = W * plan(s);
-    let x = w * (f < .45 ? 1 - (S.tuck ?? .05) * ((.45 - f) / .45) ** 2 : 1 - (S.tum ?? .045) * ((f - .45) / .55) ** 2);
-    const cy = lerp(yb0, ys, cre) + (S.creT ?? .04) * (s / L - .5);
-    if (creD) { const e = y - cy; x -= creD * (e < 0 ? Math.exp(e / .07) : Math.exp(-e / .015) * .15); }
-    if (S.door) { const e = smooth(sf + R, sf + R + .35, s) * smooth(sr - R, sr - R - .35, s); x -= S.door * e * smooth(0, .3, f) * smooth(1, .7, f); }
-    for (const [ax, F] of [[sf, fl + wide], [sr, flR + wide * 1.3]]) {
-      const d = Math.hypot(s - ax, y - wr) - R; if (y > wr * .4) x += F * Math.exp(-((Math.max(0, d) / (.13 + wide)) ** 2)) * smooth(ys + .06, ys - .12, y);
+    const ys = sh(s), f = clamp((y - yb0) / (ys - yb0), 0, 1.2); let x = W * plan(s) - sec(f);
+    for (const c of cre) { const k = smooth(c.a - .02, c.a + .55, s) * smooth(c.b + .02, c.b - .4, s); if (k) { const e = y - c.y(s); x += c.d * k * Math.exp(-Math.abs(e) / (e > 0 ? c.up : c.dn)); } }
+    if (S.door) { const e = smooth(sf + RF, sf + RF + .4, s) * smooth(sr - RR, sr - RR - .4, s); x -= S.door * e * smooth(0, .3, f) * smooth(1, .7, f); }
+    for (const [ax, R, w, F, bw] of AX) {
+      if (y < w * .3) continue; const d = Math.max(0, Math.hypot(s - ax, y - w) - R), t = smooth(ys + .05, ys - .1, y) * smooth(w * .3, w * .8, y);
+      x += F * t * (bw ? Math.exp(-((d / (bw + .03)) ** 2.8)) : Math.exp(-((d / (.14 + wide)) ** 2)));
     }
     return x;
   };
   const off = (s, x, y) => {                // Bug- und Heckform
-    const w = W * .95; let o = 0;
-    if (s < S0) o = -Math.min(S0 * .8, nose(y) + (S.bowF ?? .12) * Math.min(1.1, Math.abs(x) / w) ** 2.6) * (1 - s / S0) ** 1.25;
-    else if (s > L - S1) o = Math.min(S1 * .8, tail(y) + (S.bowR ?? .07) * Math.min(1.1, Math.abs(x) / w) ** 3) * (1 - (L - s) / S1) ** 1.25;
-    return o;
+    const w = W * .95, u = Math.min(1.08, Math.abs(x) / w);
+    if (s < S0) return -Math.min(S0 * .92, nose(y) + bowF * u ** bp) * (1 - s / S0) ** 1.3;
+    if (s > L - S1) return Math.min(S1 * .92, tail(y) + bowR * u ** bpR) * (1 - (L - s) / S1) ** 1.3;
+    return 0;
   };
   // Stationen: Radläufe mit Kosinus-Abstand, sonst gleichmäßig
-  const st = new Set(), step = q ? .06 : .16, na = q ? 18 : 9;
-  const span = (a, b) => { const k = Math.max(2, Math.round((b - a) / step)); for (let i = 0; i <= k; i++) st.add(a + (b - a) * i / k); };
-  for (const v of q ? [0, .006, .018, .036, .06, .095, .14] : [0, .03, .1]) { st.add(v); st.add(L - v); }
-  span(.14, sf - R - .004); span(sf + R + .004, sr - R - .004); span(sr + R + .004, L - .14);
-  for (const a of [sf, sr]) for (let i = 0; i <= na; i++) st.add(a - R * Math.cos(Math.PI * i / na));
-  const SS = [...st].sort((a, b) => a - b), rows = q ? 11 : 6, crown = q ? 10 : 6;
+  const st = new Set(), step = [.17, .07, .04][q];
+  const span = (a, b, m = 1) => { if (b <= a) return; const k = Math.max(2, Math.round((b - a) / step / m)); for (let i = 0; i <= k; i++) st.add(a + (b - a) * i / k); };
+  for (const v of q ? [0, .005, .015, .03, .05, .08, .11, .14] : [0, .03, .1]) { st.add(v); st.add(L - v); }
+  { const e = .16, a = sf - RF, b = sf + RF + e, c = sr - RR - e, d = Math.min(L - .14, sr + RR + e), k = [1, .8, .66][q]; span(.14, a, k); span(a, b, k); span(b, c); span(c, d, k); span(d, L - .14); }
+  const SS = [...st].sort((a, b) => a - b), rows = [6, 13, 22][q], crown = [6, 10, 16][q], er0 = S.er ?? .025;
+  const kc = cre[0] ? clamp(Math.round(rows * (cre[0].y(L * .5) - yb0) / (sh(L * .5) - yb0)), 2, rows - 2) : 0;
   const ring = s => {
     const et = clamp(1 - Math.min(s, L - s) / .14, 0, 1), er = 1 - Math.sqrt(1 - et * et);           // Kantenrundung an Bug und Heck
-    const ys = sh(s) - er * .02, yt = Math.max(ys + .01, top(s) - er * .035);
-    let yb = yb0; for (const a of [sf, sr]) { const d = Math.abs(s - a); if (d <= R) yb = Math.max(yb, wr + Math.sqrt(Math.max(0, R * R - d * d))); }
-    yb += Math.max(0, S.rakeF ? S.rakeF * (1 - s / S0) : 0);
-    const P = [], x1 = lat(s, ys) * (1 - er * CR);
-    P.push([lat(s, yb) - .3, yb + .015]); P.push([lat(s, yb) - .018, yb]);
-    for (let i = 0; i < rows; i++) { const y = lerp(yb + .012, ys, i / rows); P.push([lat(s, y) * (1 - er * CR), y]); }
+    const ys = sh(s) - er * er0 * .7, yt = Math.max(ys + .008, top(s) - er * er0);
+    let yb = yb0 + (S.rkF || 0) * Math.max(0, 1 - s / S0) + (S.rkR || 0) * Math.max(0, 1 - (L - s) / S1);
+    const P = [], x1 = lat(s, ys) * (1 - er * CR), n = sq(s), Y = []; 
+    if (cre[0]) { const k = kc, yc = clamp(cre[0].y(s), yb + .04, ys - .04); for (let i = 0; i < rows; i++) Y.push(i < k ? lerp(yb + .01, yc, i / k) : lerp(yc, ys, (i - k) / (rows - k))); } else for (let i = 0; i < rows; i++) Y.push(lerp(yb + .01, ys, i / rows));
+    P.push([lat(s, yb) - .3, yb + .015]); P.push([lat(s, yb) - .014, yb]);
+    for (const y of Y) P.push([lat(s, y) * (1 - er * CR), y]);
     for (let i = 0; i <= crown; i++) {
-      const a = i / crown * Math.PI / 2, x = x1 * Math.cos(a) ** (2 / n); let y = ys + (yt - ys) * Math.sin(a) ** (2 / n);
-      const u = x / x1;
+      const a = i / crown * Math.PI / 2, x = i === crown ? 0 : x1 * Math.cos(a) ** (2 / n); let y = ys + (yt - ys) * Math.sin(a) ** (2 / n); const u = x / x1;
       if (S.crF) y += S.crF * Math.exp(-(((u - .8) / .17) ** 2)) * Math.exp(-(((s - sf + (S.crO || 0)) / .5) ** 2));
       if (S.crR) y += S.crR * Math.exp(-(((u - .82) / .16) ** 2)) * Math.exp(-(((s - sr) / .5) ** 2));
-      if (S.bulge) y += S.bulge * smooth(.5, .38, u) * smooth(.25, .7, s) * smooth(S.gh[0][0] + .1, S.gh[0][0] - .5, s);
+      if (S.bulge) { const [bw, bh, be] = S.bulge; y += bh * smooth(bw + be, bw, u) * smooth(.2, .7, s) * smooth(S.gh[0][0] + .15, S.gh[0][0] - .3, s); }
       if (S.bed && s > S.bed[0] && s < S.bed[1] && u < .88) y = Math.min(y, S.bed[2]);
       P.push([x, y]);
     }
@@ -223,138 +271,241 @@ export function buildBody(S, mod = {}, q = 1) {
   const G = SS.map(ring), outw = A => [A[0], (A[1] - .45) * 1.2, A[2] * .15];
   M.grid('paint', G.map(r => r.slice(1)), outw);
   M.grid('trim', G.map(r => r.slice(0, 2)), [0, -1, 0]);
-  for (const [r, s, d] of [[G[0], 0, 1], [G[G.length - 1], L, -1]]) {
-    const C = r.slice(1).map(p => Array.from({ length: 9 }, (_, k) => { const x = p[0] * (1 - k / 8); return [x, p[1], zOf(s) + off(s, x, p[1])]; }));
-    M.grid('paint', C, [0, 0, d]);
-  }
+  const nc = q ? 12 : 6; for (const [r, s, d] of [[G[0], 0, 1], [G[G.length - 1], L, -1]]) M.grid('paint', r.slice(1).map(p => Array.from({ length: nc + 1 }, (_, k) => { const x = p[0] * (1 - k / nc); return [x, p[1], zOf(s) + off(s, x, p[1])]; })), [0, 0, d]);
   // Unterboden und Radhäuser
-  M.box('trim', 0, yb0 + .05, zOf(L / 2), (W - .3) * 2, .08, L - .5);
-  for (const a of [sf, sr]) M.box('trim', 0, wr + .1, zOf(a), (W - .27) * 2, .5, R * 2.1);
+  M.box('trim', 0, yb0 + .05, zOf(L / 2), (W - .3) * 2, .08, L - .7);
+  if (!q) for (const [a, R, w] of AX) M.box('trim', 0, w + .1, zOf(a), (W - .27) * 2, .5, R * 2.1);
 
   // ---- Kabine ----
-  const gh = S.gh, C = rounded(gh, q ? 7 : 3), cp = C.pts, wB = S.ghw?.[0] ?? W * .9, wT = S.ghw?.[1] ?? W * .66, yTop = Math.max(...gh.map(p => p[1])), ghT = S.ghT ?? .04;
-  const belt = s => sh(s) + (S.belt ?? 0), mid = (gh[1][0] + gh[gh.length - 2][0]) / 2, half = (gh[gh.length - 1][0] - gh[0][0]) / 2;
-  const latG = (s, y) => { const b = belt(s), t = (y - b) / (yTop - b), e = (s - mid) / half; return lerp(wB, wT, t) + .022 * Math.sin(clamp(t, 0, 1) * Math.PI) - ghT * e * e * (e > 0 ? (S.ghR ?? 1.6) : 1); };
-  const T = (i, u, o = 0) => {                // Punkt auf der Oberseite: Kurvenindex i (gebrochen), u = -1..1
-    i = clamp(i, 0, cp.length - 1.0001); const k = i | 0, f = i - k, s = lerp(cp[k][0], cp[k + 1][0], f), y = lerp(cp[k][1], cp[k + 1][1], f);
-    const e = (s - mid) / half, x = latG(s, y) * u, dl = Math.hypot(cp[k + 1][0] - cp[k][0], cp[k + 1][1] - cp[k][1]) || 1;
-    const nx = -(cp[k + 1][1] - cp[k][1]) / dl, ny = (cp[k + 1][0] - cp[k][0]) / dl;
-    const bow = (S.wbow ?? .16) * u * u * e * Math.abs(e);
-    return [x, y - .045 * u ** 4 * (1 - .5 * Math.abs(e)) + ny * o, zOf(s) + bow - nx * o];
+  const gh = S.gh, C = rounded(gh, [3, 7, 10][q]), cp = C.pts, wB = S.ghw[0], wT = S.ghw[1], yTop = Math.max(...cp.map(p => p[1])), ghT = S.ghT ?? .05, rd = S.rd ?? .05;
+  const s0 = gh[0][0], s9 = gh[gh.length - 1][0], belt = s => sh(clamp(s, 0, L)) + (S.belt ?? 0), mid = (gh[1][0] + gh[gh.length - 2][0]) / 2, hf = (s9 - s0) / 2;
+  const latG = (s, y) => { const b = belt(s), t = (y - b) / (yTop - b), e = clamp((s - mid) / hf, -1.1, 1.1); return lerp(wB, wT, Math.max(-.3, t)) + (S.gb ?? .02) * Math.sin(clamp(t, 0, 1) * Math.PI) - ghT * e * e * (e > 0 ? (S.ghR ?? 1.6) : 1); };
+  const TT = (i, u) => {                     // Oberseite: Kurvenindex i (gebrochen), u = -1..1
+    i = clamp(i, 0, cp.length - 1.0001); const k = i | 0, f = i - k, s = lerp(cp[k][0], cp[k + 1][0], f), y = lerp(cp[k][1], cp[k + 1][1], f), e = (s - mid) / hf, a = Math.abs(u);
+    return [latG(s, y) * Math.sign(u) * (1 - (1 - a) ** 1.0), y - rd * (.35 * a * a + .65 * a ** 6) * (1 - .6 * Math.abs(e)), zOf(s) + (S.wbow ?? .16) * u * u * e * Math.abs(e)];
   };
-  const NU = q ? 10 : 5, roofMat = S.soft ? 'roof' : 'paint';
-  const topG = cp.map((_, i) => Array.from({ length: NU + 1 }, (_, k) => T(i, 1 - k / NU)));
-  M.grid(roofMat, topG, A => [A[0], 1, 0]);
-  const side = topG.map(r => { const e = r[0], s = L / 2 - e[2], b = belt(clamp(s, 0, L)) - .05; return Array.from({ length: 6 }, (_, k) => { const y = lerp(e[1], Math.min(e[1], b), k / 5); return [k ? latG(s, y) : e[0], y, e[2]]; }); });
-  M.grid(roofMat, side, [1, 0, 0]);
-  // Scheiben
-  const m = C.marks, last = m.length - 1, ny = q ? 12 : 4;
-  const pane = (i0, i1, a, mat, o, grow) => {
-    const P = []; for (let k = 0; k <= 8; k++) { const t = k / 8, ed = a - .05 * Math.abs(t * 2 - 1) ** 8; P.push(Array.from({ length: ny + 1 }, (_, j) => T(lerp(i0 - grow, i1 + grow, t), (1 - j / ny * 2) * (ed + grow * .018), o))); }
-    M.grid(mat, P, A => [0, 1, 0], false, (u, v) => [v, u]);
-  };
-  const idxAt = (a, b, f) => { let len = [0]; for (let i = a; i < b; i++) len.push(len[len.length - 1] + Math.hypot(cp[i + 1][0] - cp[i][0], cp[i + 1][1] - cp[i][1])); const t = f * len[len.length - 1]; let k = 0; while (k < len.length - 2 && len[k + 1] < t) k++; return a + k + (t - len[k]) / (len[k + 1] - len[k] || 1); };
-  const wsA = idxAt(0, m[1], .09), wsB = idxAt(0, m[1], .95), ug = S.ug ?? .9;
-  pane(wsA, wsB, ug, 'gloss', .003, .12); pane(wsA, wsB, ug - .025, 'glass', .006, 0);
-  if (!S.noRear) { const rA = idxAt(m[last - 1], m[last], S.rw?.[0] ?? .12), rB = idxAt(m[last - 1], m[last], S.rw?.[1] ?? .88), ur = S.ur ?? .84; pane(rA, rB, ur, 'gloss', .003, .1); pane(rA, rB, ur - .03, 'glass', .006, 0); }
-  if (S.sunroof) pane(idxAt(m[1], m[last - 1], .1), idxAt(m[1], m[last - 1], .9), .8, 'glass', .004, 0);
-  const curveY = s => { for (let i = 0; i < cp.length - 1; i++) if (s >= cp[i][0] && s <= cp[i + 1][0]) return lerp(cp[i][1], cp[i + 1][1], (s - cp[i][0]) / (cp[i + 1][0] - cp[i][0] || 1)); return -1; };
-  const sideWin = (w, mat, o, g) => {
-    const [b0, t0, b1, t1] = w, P = [], N = q ? 26 : 10;
-    for (let i = 0; i <= N; i++) {
-      const f = i / N, col = [];
-      for (let k = 0; k <= 5; k++) {
-        const s0 = lerp(b0 - g, b1 + g, f), hiB = curveY(s0) - (S.pil ?? .075) + g, lo = belt(s0) + .02 - g;
-        let y = lerp(lo, Math.max(lo, hiB), k / 5), rel = clamp((y - lo) / Math.max(.05, yTop - (S.pil ?? .075) - lo), 0, 1);
-        let s = lerp(b0 - g + (t0 - b0) * rel, b1 + g + (t1 - b1) * rel, f);
-        y = Math.min(y, curveY(s) - (S.pil ?? .075) + g * 1.0); y = Math.max(y, lo);
-        const x = latG(s, y); col.push([x + o, y, zOf(s) + (S.wbow ?? .16) * ((s - mid) / half) * Math.abs((s - mid) / half) * .5]);
-      }
-      P.push(col);
-    }
-    M.grid(mat, P, [1, 0, 0]);
-  };
-  const win = S.win; if (win) { const a = win[0], z = win[win.length - 1]; sideWin([a[0], a[1], z[2], z[3]], S.chromeW ? 'chrome' : 'gloss', .006, S.chromeW ? .017 : .013); if (S.chromeW) sideWin([a[0], a[1], z[2], z[3]], 'gloss', .008, .004); for (const w of win) sideWin(w, 'glass', .011, 0); }
+  const T = (i, u, o = 0) => { const p = TT(i, u); if (!o) return p; const n = Tn(i, u); return [p[0] + n[0] * o, p[1] + n[1] * o, p[2] + n[2] * o]; };
+  const Tn = (i, u) => { const a = TT(i - .06, u), b = TT(i + .06, u), c = TT(i, u - .01), d = TT(i, u + .01), n = unit(cross([b[0] - a[0], b[1] - a[1], b[2] - a[2]], [d[0] - c[0], d[1] - c[1], d[2] - c[2]])); return n[1] < 0 ? n.map(x => -x) : n; };
+  const NU = [5, 10, 14][q], roofM = S.soft ? 'roof' : 'paint', arc = [0]; for (let i = 1; i < cp.length; i++) arc.push(arc[i - 1] + Math.hypot(cp[i][0] - cp[i - 1][0], cp[i][1] - cp[i - 1][1]));
+  const arcOf = i => { i = clamp(i, 0, cp.length - 1); const k = Math.min(i | 0, cp.length - 2); return lerp(arc[k], arc[k + 1], i - k); }, iOf = a => { let k = 0; while (k < arc.length - 2 && arc[k + 1] < a) k++; return k + clamp((a - arc[k]) / (arc[k + 1] - arc[k] || 1), 0, 1); };
+  // feinere Unterteilung entlang der Kurve, damit Scheiben sauber sitzen
+  const idx = []; for (let i = 0; i < cp.length - 1; i++) { const k = Math.max(1, Math.ceil((arc[i + 1] - arc[i]) / (q ? .12 : 1))); for (let j = 0; j < k; j++) idx.push(i + j / k); } idx.push(cp.length - 1);
+  const topG = idx.map(i => Array.from({ length: NU + 1 }, (_, k) => T(i, 1 - k / NU))), uvT = (u, v, p, sg) => [(1 - v) * sg, arcOf(idx[Math.round(u * (idx.length - 1))])];
+  M.grid('cabT', topG, A => [A[0], 1, 0], true, uvT);
+  const nsd = [5, 8, 12][q], side = topG.map(r => { const e = r[0], s = L / 2 - e[2], b = belt(s) - .06; return Array.from({ length: nsd + 1 }, (_, k) => { const y = lerp(e[1], Math.min(e[1], b), k / nsd); return [k ? latG(s, y) : e[0], y, e[2]]; }); });
+  M.grid('cabS', side, [1, 0, 0]);
+  // Normalen gemeinsam glätten, dann getrennt weiterverarbeiten
+  { const j = M.bucket('J'), T0 = M.b.cabT, S0b = M.b.cabS; const n0 = T0.p.length / 3; j.p = [...T0.p, ...S0b.p]; j.uv = [...T0.uv, ...S0b.uv.map(() => -9)]; j.i = [...T0.i, ...S0b.i.map(x => x + n0)]; M.bake('J', S.cabC ?? 50); const J = M.b.J, sp = f => { const o = { p: J.p, uv: J.uv, n: J.n, i: [] }; for (let i = 0; i < J.i.length; i += 3) if (f(J.uv[J.i[i] * 2] < -8)) o.i.push(J.i[i], J.i[i + 1], J.i[i + 2]); return o; }; M.b.cabT = smoothed(sp(x => !x), 50); M.b.cabS = smoothed(sp(x => x), 50); delete M.b.J; }
+  M.bake('paint', S.edge ?? 38);
+  const pr0 = new Projector([M.b.paint]);
+  for (const [a, R, w] of AX) {                // Radläufe exakt rund ausschneiden, innen die Radhausschale
+    const n = [10, 22, 34][q], A = [[a + R * .985, yb0 - .3]]; for (let i = 0; i <= n; i++) { const t = Math.PI * i / n; A.push([a + Math.cos(t) * R, w + Math.sin(t) * R]); } A.push([a - R * .985, yb0 - .3]);
+    const E = A.slice(1, -1); E.unshift([a + R, yb0 + .01]); E.push([a - R, yb0 + .01]);
+    M.cut(['paint', 'trim'], 's', A.map(p => [zOf(p[0]), p[1]]), x => Math.abs(x) > (q ? W * .5 : W - .31));
+    if (q) { M.box2('trim', W - .43, (w + R + yb0) / 2, zOf(a), .02, w + R - yb0, R * 2); M.grid('trim', E.map(([s, y]) => { const x = lat(s, y), z = zOf(s) + off(s, x, y); return [[x - .002, y, z], [x - .02, y - .004, z], [W - .42, y, z]]; }), p => [0, w - p[1], zOf(a) - p[2]]); }
+  }
+  const pr = pr0, prA = new Projector([M.b.paint, M.b.cabT, M.b.cabS]); pr.lim = prA.lim = L / 2 - .62;
 
-  // ---- Details auf die Außenhaut projizieren ----
-  const pr = new Projector(M); pr.lim = L / 2 - .52; let layer = 0;
-  const patch = (view, mat, poly, o = {}) => {
-    if ((view === 's' || view === 't')) poly = view === 's' ? poly.map(p => [zOf(p[0]), p[1]]) : poly.map(p => [p[0], zOf(p[1])]);
-    const mir = view === 's' || Math.min(...poly.map(p => p[0])) > .001, nr = q ? 4 : 1, w = Math.max(...poly.map(p => p[0])) - Math.min(...poly.map(p => p[0]));
-    const cols = columns(poly, q ? Math.max(3, Math.round(w / .05)) : 3), P = [], lift = .004 + (layer++ % 6) * .0012 + (o.lift || 0);
-    for (const [a, lo, hi] of cols) { if (hi < lo) continue; const c = []; for (let k = 0; k <= nr; k++) { const p = pr.point(view, a, lerp(lo, hi, k / nr), lift); if (!p) break; c.push(p); } if (c.length === nr + 1) P.push(c); }
-    if (P.length > 1) M.grid(mat, P, view === 'f' ? [0, 0, 1] : view === 'r' ? [0, 0, -1] : view === 's' ? [1, 0, 0] : [0, 1, 0], mir, (u, v, p) => view === 's' ? [p[2], p[1]] : view === 't' ? [p[0], p[2]] : [p[0], p[1]]);
+  // ---- Flächen und Öffnungen auf der Haut ----
+  let layer = 0; const OUT = { f: [0, 0, 1], r: [0, 0, -1], s: [1, 0, 0], t: [0, 1, 0] };
+  const conv = (view, P) => view === 's' ? P.map(p => [zOf(p[0]), p[1], ...p.slice(2)]) : view === 't' ? P.map(p => [p[0], zOf(p[1]), ...p.slice(2)]) : P;
+  const mapV = (view, dep = 0) => (a, b, o) => { const r = pr.at(view, a, b, o); if (r && dep) { const d = OUT[view]; r.p = r.p.map((x, k) => x - d[k] * dep); } return r; };
+  const fill = (map, mat, poly, out, mir, o = 0, rowsN = q ? 5 : 3, stepA = .035, uv) => {
+    if (q === 1 && /^(glassT|clear|lamp|lens)/.test(mat)) { stepA *= 2; rowsN = Math.ceil(rowsN / 2); }
+    const w = Math.max(...poly.map(p => p[0])) - Math.min(...poly.map(p => p[0])), cols = columns(poly, q ? Math.max(4, Math.min(40, Math.round(w / stepA))) : Math.max(3, Math.round(w / .14))), P = [], N = [];
+    for (const [a, lo, hi] of cols) { if (hi < lo) continue; const c = [], d = []; for (let k = 0; k <= rowsN; k++) { const p = map(a, lerp(lo, hi, k / rowsN), typeof o === 'function' ? o(a, lerp(lo, hi, k / rowsN)) : o); if (!p) break; c.push(p.p); d.push(p.n); } if (c.length === rowsN + 1) { P.push(c); N.push(d); } }
+    if (P.length > 1) M.grid(mat, P, out, mir, uv || ((u, v, p) => out[0] ? [p[2], p[1]] : out[1] ? [p[0], p[2]] : [p[0], p[1]]), N);
   };
-  const line = (view, pts, w = .007, mat = 'seam') => {
-    if (!q) return; const P = [];
-    if (view === 's') pts = pts.map(p => [zOf(p[0]), p[1]]); if (view === 't') pts = pts.map(p => [p[0], zOf(p[1])]);
+  const ringS = (map, mat, A, B, out, mir, oa = .003, ob = oa) => {      // Rahmen zwischen zwei gleich langen Polygonen
+    const P = [], N = []; for (let i = 0; i <= A.length; i++) { const a = map(...A[i % A.length].slice(0, 2), oa), b = map(...B[i % A.length].slice(0, 2), ob); if (!a || !b) continue; P.push([a.p, b.p]); N.push([a.n, b.n]); } if (P.length > 1) M.grid(mat, P, out, mir, null, N);
+  };
+  const dens = (P, d = .03) => { const o = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], k = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / d)); for (let j = 0; j < k; j++) o.push([lerp(a[0], b[0], j / k), lerp(a[1], b[1], j / k)]); } return o; };
+  const HOLES = [], inP = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
+  const holed = p => HOLES.some(([v, P]) => (v === 'f' ? p[2] > pr.lim : v === 'r' ? p[2] < -pr.lim : v === 's') && (v === 's' ? inP(P, p[2], p[1]) : inP(P, p[0], p[1]) || inP(P, -p[0], p[1])));
+  const isMir = (view, P) => view === 's' || Math.min(...P.map(p => p[0])) > .001;
+  const patch = (view, mat, poly, o = {}) => { poly = roundPoly(conv(view, poly), o.r ?? 0); fill(mapV(view), mat, poly, OUT[view], o.one ? false : isMir(view, poly), (q ? .0025 : .01) + (layer++ % 8) * .0007 + (o.lift || 0)); };
+  const line = (view, pts, w = .0065, mat = 'seam', pj = pr) => {
+    if (!q) return; const P = [], N = []; pts = conv(view, pts); const flush = () => { if (P.length > 1) M.grid(mat, [...P], OUT[view], view === 's' || pts.every(p => p[0] > .001), null, [...N]); P.length = N.length = 0; };
     for (let i = 0; i < pts.length - 1; i++) {
-      const [a, b] = [pts[i], pts[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.ceil(l / .05), nx = -(b[1] - a[1]) / l * w / 2, ny = (b[0] - a[0]) / l * w / 2;
-      for (let j = i ? 1 : 0; j <= k; j++) { const x = lerp(a[0], b[0], j / k), y = lerp(a[1], b[1], j / k), p = pr.point(view, x + nx, y + ny, .0025), r = pr.point(view, x - nx, y - ny, .0025); if (p && r) P.push([p, r]); }
+      const [a, b] = [pts[i], pts[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.ceil(l / .035), nx = -(b[1] - a[1]) / l * w / 2, ny = (b[0] - a[0]) / l * w / 2;
+      for (let j = i ? 1 : 0; j <= k; j++) { const x = lerp(a[0], b[0], j / k), y = lerp(a[1], b[1], j / k), p = pj.at(view, x + nx, y + ny, .0015), r = pj.at(view, x - nx, y - ny, .0015); if (p && r && !(view === 's' && Math.abs(p.n[0]) < .5) && !(view === 't' && (p.n[1] < .5 || p.p[1] < top(L / 2 - p.p[2]) - .16)) && !holed(p.p)) { P.push([p.p, r.p]); N.push([p.n, r.n]); } else if (P.length > 1) { flush(); } else P.length = N.length = 0; }
     }
-    if (P.length > 1) M.grid(mat, P, view === 'f' ? [0, 0, 1] : view === 'r' ? [0, 0, -1] : view === 's' ? [1, 0, 0] : [0, 1, 0], view === 's' || pts.every(p => p[0] > .001));
+    flush();
   };
-  for (const [v, mat, poly, o] of S.det || []) patch(v, mat, poly, o);
-  // Fugen: Türen, Haube, Heck, Stoßfänger
-  for (const d of S.doors || []) { const [a, b] = d, lo = yb0 + .085, up = s => belt(s) - .012; line('s', [[a + .04, up(a)], [a, lerp(lo, up(a), .55)], [a + .02, lo + .03], [a + .07, lo], [b - .1, lo], [b - .02, lo + .06], [b, lerp(lo, up(b), .5)], [b - .01, up(b)]]);
-    patch('s', S.handle || 'paint2', rect(b - .2, sh(b) - .115, b - .05, sh(b) - .09), { lift: .012 }); }
-  if (!S.mid) { const h = S.hood || [.2, gh[0][0] - .06], hw = W * (S.hoodW ?? .74); line('t', [[hw * .92, h[0]], [hw, h[0] + .35], [hw * .97, h[1]]]); line('t', [[-hw * .92, h[0]], [0, h[0] - .03], [hw * .92, h[0]]]); }
-  const tr = S.trunk; if (tr) { const hw = W * .74; line('t', [[hw, tr[0]], [hw * .98, tr[1]]]); line('t', [[-hw, tr[0]], [hw, tr[0]]]); }
-  line('s', [[S0 + .02, sh(S0) - .02], [S0 + .025, yb0 + .3]]); line('s', [[L - S1 - .02, sh(L - S1) - .05], [L - S1 - .025, yb0 + .3]]);
-  patch('s', 'amber', rect(S0 * .55, .5, S0 * .55 + .07, .525));
-  if (q) patch('s', 'seam', circ(sr + .12, sh(sr) - .1, .001));
+  const SKIN = ['paint', 'gloss', 'trim', 'chrome', 'paint2', 'carbon', 'grille', 'tail', 'seam', 'silver'];
+  const hole = (view, P, mir) => {
+    HOLES.push([view, P]); const lim = pr.lim, c = view === 'f' ? (x, y, z) => z > lim : view === 'r' ? (x, y, z) => z < -lim : view === 's' ? x => Math.abs(x) > W * .55 : (x, y) => y > .4, A = [P]; if (mir && view !== 's') A.push(P.map(p => [-p[0], p[1]]));
+    for (const Q of A) M.cut(SKIN, view, Q, c);
+  };
+  const walls = (view, P, dep, mat, mir) => { const d = OUT[view], R = []; for (const p of [...P, P[0]]) { const a = pr.at(view, p[0], p[1], 0); if (a) R.push([a.p, a.p.map((x, k) => x - d[k] * dep)]); } if (R.length > 2) { let cx = 0, cy = 0; for (const r of R) { cx += r[0][0] / R.length; cy += r[0][1] / R.length; } M.grid(mat, R, view === 's' ? A => [0, cy - A[1], 0] : A => [cx - A[0], cy - A[1], 0], mir); } };
+  const strip = (view, P, y, h, dep, mat, mir, vert) => {   // Leiste quer durch eine Öffnung
+    const X = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], j = vert ? 0 : 1; if ((a[j] - y) * (b[j] - y) <= 0 && a[j] !== b[j]) X.push(lerp(a[1 - j], b[1 - j], (y - a[j]) / (b[j] - a[j]))); } if (X.length < 2) return;
+    const x0 = Math.min(...X), x1 = Math.max(...X); fill(mapV(view, dep), mat, vert ? [[y - h / 2, x0], [y + h / 2, x0], [y + h / 2, x1], [y - h / 2, x1]] : [[x0, y - h / 2], [x1, y - h / 2], [x1, y + h / 2], [x0, y + h / 2]], OUT[view], mir, 0, 2);
+  };
+  const disc = (view, x, y, r, dep, mat, mir, h = 0, sg = 18) => {   // Scheibe oder Linse, Blick nach vorn/hinten
+    const a = pr.at(view, x, y), b = pr.at(view, x + r * .8 * Math.sign(x || 1), y); if (!a) return; const d = view === 'f' ? 1 : -1, z = (view === 'f' ? Math.min(a.p[2], b ? b.p[2] : 9) : Math.max(a.p[2], b ? b.p[2] : -9)) - d * dep;
+    const g = h ? new THREE.SphereGeometry(r, sg, 6, 0, 6.2832, 0, 1.571).rotateX(d * Math.PI / 2).scale(1, 1, h / r) : new THREE.CircleGeometry(r, sg).rotateY(d > 0 ? 0 : Math.PI);
+    for (const e of mir ? [1, -1] : [1]) M.geo(mat, g, new THREE.Matrix4().setPosition(x * e, y, z), true);
+  };
+  const tube = (view, x, y, r0, r1, dep, len, mat, mir, sg = 22) => {
+    const a = pr.at(view, x, y), b = pr.at(view, x + r0 * .8 * Math.sign(x || 1), y); if (!a) return; const d = view === 'f' ? 1 : -1, z = (view === 'f' ? Math.min(a.p[2], b ? b.p[2] : 9) : Math.max(a.p[2], b ? b.p[2] : -9)) - d * dep;
+    const g = new THREE.LatheGeometry([[r1, -len], [r1 * .9 + r0 * .1, -len * .5], [r0, 0], [r0 + .003, -.001], [r0 + .004, -len]].map(p => new THREE.Vector2(p[0], p[1])), sg).rotateX(d * Math.PI / 2);
+    for (const e of mir ? [1, -1] : [1]) M.geo(mat, g, new THREE.Matrix4().setPosition(x * e, y, z));
+  };
+  const lamp = (view, poly, o = {}) => {
+    let P = roundPoly(conv(view, poly), o.r ?? .014); const mir = isMir(view, P), out = OUT[view];
+    if (!q) return patch(view, view === 'r' ? 'tail' : 'lens', poly);
+    P = dens(P); const dep = o.d ?? .055, c = P.reduce((a, p) => [a[0] + p[0] / P.length, a[1] + p[1] / P.length], [0, 0]), rx = Math.max(...P.map(p => Math.abs(p[0] - c[0]))), ry = Math.max(...P.map(p => Math.abs(p[1] - c[1])));
+    hole(view, P, mir); walls(view, P, dep, o.h === 'dark' ? 'lampd' : 'lampc', mir);
+    fill(mapV(view, dep), o.h === 'dark' ? 'lampd' : o.h === 'flute' ? 'lens' : 'lampc', inset(P, -.004), out, mir, 0, 6, .025);
+    for (const e of o.in || []) {
+      const [k, a, b, r, z] = e;
+      if (k === 'P') { tube(view, a, b, r, r * .72, .012 + (z || 0), .03, 'chrome', mir); disc(view, a, b, r * .74, .03 + (z || 0), 'led', mir, r * .42); }
+      else if (k === 'R') { tube(view, a, b, r, r * .25, .01 + (z || 0), .038, 'lampc', mir, 26); disc(view, a, b, r * .3, .04 + (z || 0), 'led', mir, r * .3); }
+      else if (k === 'X') { tube(view, a, b, r, r * .8, .006 + (z || 0), .02, 'chrome', mir); disc(view, a, b, r * .86, .012 + (z || 0), 'ledw', mir); }
+      else { const Q = a ? roundPoly(conv(view, a), .005) : inset(P, .006); fill(mapV(view, (b ?? .012) * (k === 'T' && !(b < .01) ? 1.6 : .7)), { L: 'led', A: 'amber', C: 'chrome', D: 'lampd', T: 'tail', W: 'ledw', B: 'paint2' }[k], Q, out, mir, 0, 3, .02); }
+    }
+    const bulge = o.bulge || 0; fill(mapV(view), 'clear', inset(P, -.001), out, mir, bulge ? (a, b) => .001 + bulge * Math.sqrt(Math.max(0, 1 - ((a - c[0]) / rx) ** 2 - ((b - c[1]) / ry) ** 2)) : .001, 6, .025);
+    if (o.bz) ringS(mapV(view), o.bm || 'chrome', inset(P, -o.bz), P, out, mir, .002, .009);
+    else ringS(mapV(view), 'seam', inset(P, -.0035), P, out, mir, .0015);
+  };
+  const grille = (view, poly, o = {}) => {
+    if (!q) return patch(view, o.m || 'grille', poly);
+    const P = dens(roundPoly(conv(view, poly), o.r ?? .012)), mir = isMir(view, P), out = OUT[view], d = o.d ?? .045; hole(view, P, mir); walls(view, P, d, o.wm || 'trim', mir); fill(mapV(view, d), o.m || 'grille', inset(P, -.004), out, mir, 0, 5);
+    const ys = P.map(p => p[1]), xs = P.map(p => p[0]), y0 = Math.min(...ys), y1 = Math.max(...ys), x0 = Math.min(...xs), x1 = Math.max(...xs), bd = o.bd ?? .01;
+    for (let i = 1; i <= (o.bars || 0); i++) strip(view, P, lerp(y0, y1, i / (o.bars + 1)), o.bh ?? .008, bd, o.bm || 'trim', mir);
+    for (let i = 1; i <= (o.vb || 0); i++) strip(view, P, lerp(x0, x1, i / (o.vb + 1)), o.bh ?? .008, bd, o.bm || 'trim', mir, 1);
+    if (o.fr) { ringS(mapV(view), o.fm || 'chrome', inset(P, -o.fr), P, out, mir, .002, .008); }
+  };
+  for (const [v, mat, poly, o] of S.det || []) mat === 'LAMP' ? lamp(v, poly, o) : mat === 'HOLE' ? grille(v, poly, o) : mat === 'LINE' ? line(v, poly, o) : patch(v, mat, poly, o);
 
-  // Anbauteile am Rand entlang
-  const rim = (front, y, o, inset = 0) => Array.from({ length: 25 }, (_, i) => { const u = 1 - i / 12, x = u * lat(front ? .02 : L - .02, y) * .985, s = front ? 0 : L; return [x * (1 + o * .25), y, zOf(s) + off(s, x, y) + (front ? o : -o) - (front ? inset : -inset)]; });
+  // ---- Scheiben ----
+  const mapS = (a, b, o) => { const f = (z, y) => latG(L / 2 - z, y), x = f(a, b), n = unit([1, -(f(a, b + .01) - f(a, b - .01)) / .02, -(f(a + .01, b) - f(a - .01, b)) / .02]); return { p: [x + n[0] * o, b + n[1] * o, a + n[2] * o], n }; };
+  const mapT = (a, b, o) => { const i = iOf(b); return { p: T(i, a, o), n: Tn(i, a) }; };      // a = u, b = Bogenlänge
+  const gl = q ? 'glassT' : 'glass';
+  const winT = (a0, a1, ub, ut, fr, r = .05) => {   // Front- und Heckscheibe in (u, Bogenlänge)
+    const k = wT * 1.12, m = P => P.map(p => [p[0] / k, p[1]]), O = dens(roundPoly([[-ub * k, a0], [ub * k, a0], [ut * k, a1], [-ut * k, a1]], r), .05), I = inset(O, fr);
+    if (q) M.cut(['cabT'], 'uv', m(inset(O, fr * .5))); const up = [0, 1, 0]; ringS(mapT, 'gloss', m(O), m(I), up, false, .002, .002); fill(mapT, gl, m(inset(I, -.004)), up, false, .0015, 6, .05, (u, v) => [v, u]);
+  };
+  const mk = C.marks, aW = arc[mk[1]], last = mk.length - 1, aR0 = arc[mk[last - 1]], aR1 = arc[arc.length - 1], ws = S.ws || {}, rw = S.rw || {};
+  winT(aW * (ws.a ?? .07), aW * (ws.b ?? .97), ws.u ?? .93, ws.v ?? .91, ws.f ?? .022);
+  if (!S.noRear) winT(lerp(aR0, aR1, rw.a ?? .08), lerp(aR0, aR1, rw.b ?? .9), rw.v ?? .84, rw.u ?? .86, rw.f ?? .025);
+  const dlo = S.dlo && (Array.isArray(S.dlo[0][0]) ? S.dlo : [S.dlo]);
+  // Höhen <= 0 zählen ab Dachlinie, kleine positive ab Gürtellinie
+  const roofY = s => { for (let i = 0; i < cp.length - 1; i++) if (s >= cp[i][0] && s <= cp[i + 1][0]) return lerp(cp[i][1], cp[i + 1][1], (s - cp[i][0]) / (cp[i + 1][0] - cp[i][0] || 1)); return belt(s); };
+  const rel = P => P.map(([s, y, r]) => { const v = y <= 0 ? roofY(s) + y : y < .3 ? belt(s) + y : y; return r === undefined ? [s, v] : [s, v, r]; });
+  if (dlo) dlo.map(rel).forEach((D, di) => {
+    const O = dens(roundPoly(conv('s', D), S.dr ?? .03), .05), fr = S.df ?? .014, I = inset(O, fr), sd = [1, 0, 0], ch = S.chromeW;
+    if (ch) ringS(mapS, 'chrome', inset(O, -.012), O, sd, true, .003, .005); ringS(mapS, 'gloss', O, I, sd, true, .002, .003);
+    let panes = [I]; const B = (di ? [] : S.bpil) || [];      // [s unten, s oben, Breite, Material]
+    for (const [b0, b1, w, mt] of B) {
+      const y0 = Math.min(...I.map(p => p[1])), y1 = Math.max(...I.map(p => p[1])), ln = (o, sg) => p => sg * (p[0] - (zOf(lerp(b0, b1, (p[1] - y0) / (y1 - y0))) + o)), nx = [];
+      for (const p of panes) { const a = half(p, ln(w / 2, 1)), c = half(p, ln(-w / 2, -1)), m = half(half(p, ln(w / 2, -1)), ln(-w / 2, 1)); if (a.length > 2) nx.push(a); if (c.length > 2) nx.push(c); if (m.length > 2) fill(mapS, mt || 'gloss', m, sd, true, .0035, 6, .03); }
+      panes = nx;
+    }
+    for (const p of panes) { if (q) M.cut(['cabS'], 's', inset(p, .004), (x, y) => y > .4); fill(mapS, gl, p, sd, true, .0015, 6, .06, (u, v) => [u, v]); }
+  });
+  if (S.sunroof) { const P = roundPoly([[-.6, lerp(aW, aR0, .2)], [.6, lerp(aW, aR0, .2)], [.6, lerp(aW, aR0, .85)], [-.6, lerp(aW, aR0, .85)]], .06); fill(mapT, 'gloss', P, [0, 1, 0], false, .002, 6); }
+  for (const c of S.cabd || []) fill(c[0] === 't' ? mapT : mapS, c[1], roundPoly(c[0] === 't' ? c[2].map(p => [p[0], lerp(0, aR1, p[1])]) : conv('s', rel(c[2])), c[3] ?? .01), c[0] === 't' ? [0, 1, 0] : [1, 0, 0], c[0] === 's', .0045 + (layer++ % 5) * .0006, 6);
+
+  // ---- Innenraum ----
+  const seatS = S.seat ?? lerp(gh[1][0], gh[2][0], .5) + .32;
+  if (q) {
+    const roofAt = s => { for (let i = 1; i < cp.length; i++) if (cp[i][0] >= s) return lerp(cp[i - 1][1], cp[i][1], (s - cp[i - 1][0]) / (cp[i][0] - cp[i - 1][0])); return belt(s); };
+    const fp = [], bk = [], sE = Math.min(s9 - .03, L - .32), prC = new Projector([M.b.cabT, M.b.cabS]), FX = [];      // Innenraumöffnung nur dort, wo die Kabine sie wirklich überdeckt
+    for (let i = 0; i <= 26; i++) { const s = lerp(s0 + .03, sE, i / 26), z = zOf(s); let x = Math.max(.2, latG(s, belt(s)) - .035); while (x > .02) { const c = prC.hit('t', x, z), b = pr0.hit('t', x, z); if (c !== null && (b === null || c > b + .03)) break; x -= .02; } if (x > .03) { FX.push([s, x]); fp.push([x, z]); bk.unshift([-x, z]); } }
+    M.cut(['paint', 'trim'], 't', [...fp, ...bk], (x, y, z) => y > sh(L / 2 - z) - .05 && L / 2 - z > s0 && L / 2 - z < s9);
+    const yB = belt(seatS), yF = yb0 + .12, ie = (() => { let e = Math.min(sE - .02, seatS + (S.two2 ? .55 : 1.25)); if (!S.two2) while (e > seatS + .75 && roofAt(e) - rd < yF + .86) e -= .03; return e; })(), rk = Math.min(1, (roofAt(ie) - rd - yF - .05) / .78), da = s0 + (S.dash ?? .38);
+    M.box('inner', 0, yF, zOf((da + ie) / 2), wB * 2 - .1, .04, ie - da + .5); M.box2('inner', wB - .015, (yF + yB) / 2, zOf((s0 + ie) / 2 + .05), .03, yB - yF - .03, ie - s0 - .1);
+    M.soft('inner', 0, belt(da) - .09, zOf(da - .02), wB * 1.96, .24, .5, .4); M.box('inner', 0, belt(da) - .2, zOf(s0 + .15), wB * 1.9, .1, .5); M.box('inner', 0, (yF + yB) / 2 - .02, zOf(ie), wB * 1.9, yB - yF - .04, .04); { const F = FX.filter(f => f[0] > ie - .1); if (F.length > 1) M.grid('inner', F.map(([s, x]) => [[x + .01, belt(s) - .035, zOf(s)], [0, belt(s) - .03, zOf(s)]]), [0, 1, 0]); }
+    M.soft('inner', 0, yF + .16, zOf(seatS - .25), .2, .3, 1.0, .35);
+    const seat = (x, s, wd = .5) => { const y = yF + .1 + (S.sy || 0), k = clamp((Math.min(roofAt(s + .1), roofAt(s + .34)) - rd - .06 - y) / .87, .55, 1); M.soft('seat', x, y + .1, zOf(s - .2), wd, .19, .52, .5, -.12); M.soft('seat', x, y + .43 * k, zOf(s + .14), wd * .96, .62 * k, .17, .5, -.3); M.soft('seat', x, y + .77 * k, zOf(s + .24), wd * .5, .17, .1, .55, -.2); };
+    seat(.37, seatS); seat(-.37, seatS); if (!S.two2) { M.soft('seat', 0, yF + .22, zOf(ie - .33), wB * 1.6, .18, .46, .4, -.1); M.soft('seat', 0, yF + .5 * rk, zOf(ie - .08), wB * 1.6, .5 * rk, .16, .4, -.3); }
+    { const t = new THREE.TorusGeometry(.18, .014, 6, 22), m = new THREE.Matrix4().compose(new THREE.Vector3(.37, belt(da) - .03, zOf(da + .3)), new THREE.Quaternion().setFromEuler(new THREE.Euler(.42, 0, 0)), new THREE.Vector3(1, 1, 1)); M.geo('inner', t, m); M.geo('inner', new THREE.BoxGeometry(.34, .035, .02), m); M.geo('inner', new THREE.BoxGeometry(.05, .18, .02).translate(0, -.08, 0), m); }
+    const i0 = idx.findIndex(i => i >= mk[1] - 1), i1 = idx.findIndex(i => i >= mk[last - 1]); if (i1 > i0) M.grid('inner', idx.slice(i0, i1 + 1).map(i => [1, .5, 0].map(u => { const p = T(i, u * .97); return [p[0], p[1] - .022, p[2]]; })), [0, -1, 0]);
+    M.soft('inner', 0, gh[1][1] - .11, zOf(gh[1][0] + .02), .22, .06, .03, .5);
+  }
+
+  // ---- Fugen: Türen, Haube, Heck, Stoßfänger, Tankdeckel ----
+  for (const d of S.doors || []) { const [a, b, a1, b1] = d, lo = yb0 + (S.dl ?? .1), up = s => belt(s) - .005; line('s', [[a + .02, up(a)], [a1 ?? a, lerp(lo, up(a), .5)], [(a1 ?? a) + .015, lo + .04], [(a1 ?? a) + .06, lo], [b - .12, lo], [(b1 ?? b) - .03, lo + .05], [b1 ?? b, lerp(lo, up(b), .45)], [b, up(b)]].map(p => p)); }
+  const hd0 = S.handle || {}; if (hd0 !== 'none') for (const d of (S.doors || [])) {
+    const [ho, hy] = hd0.p || [.17, .1], s = d[1] - ho, y = belt(s) - hy, r = pr.at('s', zOf(s), y); if (!r || !q) continue;
+    if (hd0.t !== 'bar') patch('s', 'seam', rect(s - .075, y - .025, s + .075, y + .022), { r: .02 }); const ry = Math.atan2(r.n[2], r.n[0]);
+    for (const e of [1, -1]) M.soft(hd0.m || 'paint2', (r.p[0] + (hd0.t === 'bar' ? .022 : .004)) * e, y + .004, r.p[2], hd0.t === 'bar' ? .018 : .02, .026, .17, .5, 0, -ry * e * .9, 0, 10);
+  }
+  if (!S.mid || S.hood) { const h = S.hood || [.2, gh[0][0] - .06], hw = W * (S.hoodW ?? .8), h1 = W * (S.hoodN ?? (S.hoodW ?? .8) - .06); line('t', [[h1 * .9, h[0] + .02], [h1, h[0] + .07], [hw, h[0] + .45], [hw * (S.hoodB ?? .98), h[1]]]); const f = [-1, -.5, 0, .5, 1].map(u => [u * h1 * .9, h[0] - .03 * (1 - u * u) + .02]); line('t', f); }
+  const tr = S.trunk; if (tr) { const hw = W * (S.trW ?? .72); line('t', [[hw, tr[0]], [hw * .99, tr[1]]]); line('t', [[-hw, tr[0]], [hw, tr[0]]]); if (tr[2]) { line('r', [[hw * .99, top(tr[1]) - .03], [hw * .97, tr[2]], [hw * .9, tr[2]]]); line('r', [[-hw * .9, tr[2]], [hw * .9, tr[2]]]); } }
+  const bl = [...(S.bl || [.42, .42])]; for (const e of S.det || []) if (e[1] === 'LINE' && (e[0] === 'f' || e[0] === 'r')) { const y = e[2].map(p => p[1]), k = e[0] === 'f' ? 0 : 1; if (bl[k] && Math.max(...y) - Math.min(...y) < .01 && Math.max(...e[2].map(p => p[0])) > W * .7) bl[k] = y[0]; } if (bl[0]) { const d = Math.sqrt(Math.max(.02, RF * RF - (bl[0] - wrF) ** 2)); line('s', [[.15, bl[0]], [sf - d - .012, bl[0]]]); } if (bl[1]) { const d = Math.sqrt(Math.max(.02, RR * RR - (bl[1] - wrR) ** 2)); line('s', [[sr + d + .012, bl[1]], [L - .15, bl[1]]]); }
+  if (S.fuel) line('s', Array.from({ length: 17 }, (_, i) => [S.fuel[0] + Math.cos(i / 8 * Math.PI) ** 1 * .075, S.fuel[1] + Math.sin(i / 8 * Math.PI) * .07]), .005);
+  if (S.ind) patch('s', S.ind[3] || 'amber', rect(S.ind[0], S.ind[1], S.ind[0] + (S.ind[2] || .06), S.ind[1] + .024), { r: .008, lift: .004 });
+
+  // ---- Anbauteile am Rand entlang (Tuning) ----
+  const rim = (front, y, o) => Array.from({ length: 25 }, (_, i) => { const u = 1 - i / 12, x = u * lat(front ? .02 : L - .02, y) * .985, s = front ? 0 : L; return [x * (1 + o * .25), y, zOf(s) + off(s, x, y) + (front ? o : -o)]; });
   const blade = (front, y, o, t, mat) => { const a = rim(front, y, o), b = rim(front, y, -.12); M.grid(mat, [b.map(p => [p[0], y + t, p[2]]), a.map(p => [p[0], y + t, p[2]]), a.map(p => [p[0], y, p[2]]), b], (A) => [0, A[1] > y + t / 2 ? 1 : -1, 0], false); };
-  const lip = Math.max(mod.lip | 0, S.lip | 0), sk = Math.max(mod.skirt | 0, S.skirt | 0), df = Math.max(mod.diff | 0, S.diff | 0);
-  if (lip) { blade(1, yb0 - .025, .03 + lip * .03, .022, 'carbon'); if (lip > 1) M.box2('carbon', W * .84, yb0 + .11, zOf(.12) - (S.bowF ?? .12) * .8, .012, .12, .2, 0, -.3); if (lip > 2) M.box2('carbon', W * .9, yb0 + .24, zOf(.17) - (S.bowF ?? .12), .16, .012, .16, .2, -.35); }
-  if (sk) M.box2('carbon', W * .955 + (kit ? .04 : 0), yb0 + .005, zOf((sf + sr) / 2), .1 + sk * .02, .028, S.wb - R * 2 - .02);
-  if (sk > 1) M.box2('carbon', W + .02 + (kit ? .05 : 0), yb0 + .06, zOf(sr - R - .12), .014, .11, .2);
-  if (df) { M.box('carbon', 0, yb0 + .03, zOf(L - .14), W * 1.3, .02, .32, .22); for (let i = -2; i <= 2; i++) M.box('carbon', i * W * .24, yb0 + .03, zOf(L - .1), .012, .1 + df * .02, .3); }
+  const lip = Math.max(mod.lip | 0, S.lip | 0), sk = Math.max(mod.skirt | 0, S.skirt | 0), df = Math.max(mod.diff | 0, S.diff | 0), lm = mod.lip ? 'carbon' : S.lipM || 'trim';
+  if (lip) { blade(1, yb0 + (S.rkF || 0) - .022, .02 + lip * .025, .02, lm); if (lip > 1 && mod.lip) M.box2('carbon', W * .84, yb0 + .11, zOf(.12) - bowF * .7, .012, .12, .2, 0, -.3); if (lip > 2) M.box2('carbon', W * .9, yb0 + .24, zOf(.17) - bowF * .8, .16, .012, .16, .2, -.35); }
+  const RM = Math.max(RF, RR); if (sk) M.box2(mod.skirt ? 'carbon' : S.lipM || 'trim', W * .955 + (kit ? .04 : 0), yb0 + .005, zOf((sf + sr) / 2), .1 + sk * .02, .028, S.wb - RM * 2 - .02);
+  if (sk > 1) M.box2('carbon', W + .02 + (kit ? .05 : 0), yb0 + .06, zOf(sr - RR - .12), .014, .11, .2);
+  if (df) { const yd = yb0 + (S.rkR || 0) * .6; M.box('carbon', 0, yd + .02, zOf(L - .16), W * 1.25, .02, .32, .22); for (let i = -2; i <= 2; i++) M.box('carbon', i * W * .22, yd + .02, zOf(L - .14), .012, .09 + df * .02, .28); }
   // Verschraubte Verbreiterungen
-  if (kit === 2) for (const [a, w] of [[sf, .06], [sr, .08]]) {
+  if (kit === 2) for (const [a, w, R, wr] of [[sf, .06, RF, wrF], [sr, .08, RR, wrR]]) {
     const P = []; for (let i = 0; i <= 22; i++) { const t = -.16 + (Math.PI + .32) * i / 22, c = Math.cos(t), n = Math.sin(t), pf = [[R + .115, 0], [R + .1, .3], [R + .06, .85], [R + .015, 1], [R - .012, .92], [R - .012, -.6]]; P.push(pf.map(([r, k]) => { const s = a - c * r, y = wr + n * r, e = pr.hit('s', zOf(s), Math.min(y, sh(s) - .03)) ?? W; return [Math.max(W * .9, Math.min(e, W * 1.04)) + (k > 0 ? k * w : k < 0 ? -.05 : .002), y, zOf(s)]; })); }
     M.grid('paint', P, [1, .3, 0]);
     if (q) for (let i = 1; i < 8; i++) { const t = Math.PI * i / 8, s = a - Math.cos(t) * (R + .09), y = wr + Math.sin(t) * (R + .09), g = new THREE.CylinderGeometry(.008, .008, .012, 6); const x = (pr.hit('s', zOf(s), Math.min(y, sh(s) - .03)) ?? W) + .035; for (const e of [1, -1]) M.geo('chrome', g, new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(x * e, y, zOf(s))); }
   }
   // Spiegel
-  const ms = gh[0][0] + (S.mirS ?? .42), my = belt(ms) + .075, mx = latG(ms, my);
-  for (const e of [1, -1]) { const g = new THREE.SphereGeometry(1, q ? 14 : 6, q ? 10 : 4), at = new THREE.Matrix4().compose(new THREE.Vector3((mx + .13) * e, my, zOf(ms)), new THREE.Quaternion(), new THREE.Vector3(.105, .062, .06)); M.geo(S.soft ? 'paint' : 'paint', g, at); M.box('chrome', (mx + .13) * e, my, zOf(ms) - .052, .15, .075, .008); M.box('trim', (mx + .03) * e, my - .035, zOf(ms) + .01, .1, .018, .04); }
-  if (q) for (const e of [1, -1]) { const p = T(wsA + .05, .25 * e + .15, .012), r = T(wsA + .9, .62 * e + .1, .012); M.grid('trim', [[p, [p[0], p[1] + .01, p[2] - .016]], [r, [r[0], r[1] + .008, r[2] - .012]]], [0, 1, 0], false); }
+  { const mi = S.mir || {}, ms = s0 + (mi.s ?? .42), my = belt(ms) + (mi.y ?? .07), mx = latG(ms, my), w = mi.w ?? .2, h = mi.h ?? .115, x = mx + (mi.o ?? .035) + w / 2, sg = q ? 14 : 6, m = mi.m || 'paint';
+    M.soft(m, x, my, zOf(ms), w, h, mi.d ?? .12, mi.e ?? .55, 0, .14, 0, sg); M.soft(m, -x, my, zOf(ms), w, h, mi.d ?? .12, mi.e ?? .55, 0, -.14, 0, sg); M.box2('chrome', x + .002, my, zOf(ms) - (mi.d ?? .12) * .47, w * .72, h * .66, .006, 0, .14); M.box2('trim', mx + .02, my - h * .38, zOf(ms) + .012, .11, .022, .045); }
+  if (q) for (const e of S.wip === 1 ? [0] : [1, -1]) { const p = T(iOf(aW * .1), .3 * e + .12), r = T(iOf(aW * .42), .62 * e + .1), g = new THREE.CylinderGeometry(.006, .008, 1, 5), a = new THREE.Vector3(p[0], p[1] + .012, p[2] + .008), b = new THREE.Vector3(r[0], r[1] + .012, r[2] + .012), d = b.clone().sub(a); M.geo('trim', g, new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()), new THREE.Vector3(1, d.length(), 1))); }
 
   // ---- Heckflügel ----
   const dk = S.deck || [L - .12, top(L - .12)], sp = mod.spoiler ?? S.sp ?? 0, zd = zOf(dk[0]), yd = dk[1], sw = S.spW ?? W * .8;
-  const foil = (y, z, w, c, a, mat, curve = 0) => { const P = [], pf = [[-.5, 0], [-.3, .055], [.1, .06], [.5, .005], [.1, -.035], [-.3, -.03], [-.5, 0]]; for (let i = 0; i <= 14; i++) { const u = i / 7 - 1; P.push(pf.map(([p, h]) => [u * w, y + curve * (1 - u * u) + h * c * 1.6 + Math.sin(a) * -p * c, z + -p * c * Math.cos(a)])); } M.grid(mat, P, A => [0, A[1] - y, 0], false); };
-  if (sp === 1 || sp === 6) { const h = sp === 6 ? .1 : .05, P = []; for (let i = 0; i <= 16; i++) { const u = i / 8 - 1, x = u * sw * 1.03, dz = -(.05 * Math.abs(u) ** 3) * -1; const base = yd - .012; P.push([[x, base - .01, zd + .2 + dz], [x, base + h * .35 * (1 - u ** 8), zd + .06 + dz], [x, base + h * (1 - .5 * u ** 8), zd - .06 + dz], [x, base - .04, zd - .05 + dz]]); } M.grid('paint', P, [0, 1, -.2], false); }
-  if (sp === 2) { foil(yd + .16, zd, sw * 1.04, .2, .12, 'paint', .02); M.box2('paint', sw * .86, yd + .075, zd, .05, .18, .15, -.15); M.box('tail', 0, yd + .165, zd - .1, .3, .012, .012); }
-  if (sp === 3) { foil(yd + .27, zd - .02, sw * 1.08, .26, .16, 'carbon'); M.box2('trim', sw * .5, yd + .12, zd + .02, .014, .28, .12, -.12); M.box2('carbon', sw * 1.08, yd + .25, zd - .02, .01, .15, .3); }
-  if (sp === 4) { foil(yd + .4, zd - .12, sw * 1.18, .3, .2, 'carbon', .03); foil(yd + .47, zd - .3, sw * 1.18, .12, .5, 'carbon', .03); M.box2('chrome', sw * .45, yd + .19, zd - .03, .012, .42, .1, -.3); M.box2('paint', sw * 1.18, yd + .4, zd - .17, .012, .24, .42); }
-  if (sp === 5) { foil(yd + .3, zd + .02, sw * 1.05, .3, .06, 'paint', .0); M.box2('paint', sw * 1.0, yd + .13, zd + .03, .045, .34, .28, -.1); }
-  // Dachspoiler (Fließheck/Kombi)
-  if (S.rsp) { const a = T(m[last - 1] + .3, 0, 0); foil(a[1] + .005, a[2] - .1, latG(L / 2 - a[2], a[1]) * .92, .22, .02, 'paint', .012); }
+  const PF = [[-.5, 0], [-.36, .045], [-.05, .06], [.3, .035], [.5, .004], [.2, -.012], [-.2, -.03], [-.42, -.025], [-.5, 0]];
+  // Profil entlang einer Linie im Heckbild: pts [[x,y,rundung]] halbseitig, von der Mitte nach außen
+  const hoop = (pts, s, c, a, mat, o = {}) => {
+    const R = rounded(pts, 6).pts, P = []; for (let i = 0; i < R.length; i++) {
+      const p = R[i], n0 = R[Math.max(0, i - 1)], n1 = R[Math.min(R.length - 1, i + 1)], l = Math.hypot(n1[0] - n0[0], n1[1] - n0[1]) || 1, nx = i ? -(n1[1] - n0[1]) / l : 0, ny = i ? (n1[0] - n0[0]) / l : 1, k = p[0] / R[R.length - 1][0], ch = lerp(c, o.c1 ?? c, k ** 2), sx = s + (o.sw || 0) * k * k;
+      P.push(PF.map(([u, h]) => { const th = h * ch * (o.t ?? 1.5) + Math.sin(a) * u * ch; return [p[0] + nx * th, p[1] + ny * th, zOf(sx + u * ch * Math.cos(a))]; }));
+    }
+    M.grid(mat, P, A => { let b = 0, bd = 9; for (let i = 0; i < R.length; i++) { const d = Math.abs(R[i][0] - A[0]) + Math.abs(R[i][1] - A[1]); if (d < bd) { bd = d; b = i; } } return [A[0] - R[b][0], A[1] - R[b][1], 0]; });
+    const e = P[P.length - 1]; M.grid(mat, [e, e.map(() => e[0])], [1, 0, 0]);
+  };
+  const foil = (y, s, w, c, a, mat, cu = 0) => hoop([[0, y + cu, 0], [w * .5, y + cu * .8, .2], [w, y]], s, c, a, mat);
+  const wg = S.wing; if (wg && (sp === 2 || sp === S.sp && sp > 1)) {
+    for (const h of wg.h || []) hoop(h.p, h.s, h.c, h.a ?? .1, h.m || 'paint', h);
+    for (const [x, y0, y1, s, t, c, r = 0, m = 'paint', ds = 0] of wg.post || []) { const g = new THREE.BoxGeometry(t, y1 - y0, c), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 0) p.setZ(i, p.getZ(i) - ds); for (const e of x ? [1, -1] : [1]) M.geo(m, g, new THREE.Matrix4().makeRotationZ(r * e).setPosition(x * e, (y0 + y1) / 2, zOf(s))); }
+    for (const [x, y, s, w, h, d, m = 'paint'] of wg.box || []) x ? M.box2(m, x, y, zOf(s), w, h, d) : M.box(m, 0, y, zOf(s), w, h, d);
+  } else {
+    if (sp === 1 || sp === 6) { const h = sp === 6 ? .1 : .035, P = [], B = prA; for (let i = 0; i <= 20; i++) { const u = i / 10 - 1, x = u * sw * 1.03, dz = -bowR * .7 * Math.abs(u) ** 2.6, y = s => Math.max(yd - .045, B.hit('t', x, zOf(s)) ?? yd), b0 = dk[0] - .16, b1 = dk[0] + .055, e = 1 - .55 * u ** 6; P.push([[x, y(b0) - .004, zOf(b0) - dz], [x, y(dk[0]) + h * .45 * e, zd - dz], [x, y(dk[0]) + h * e, zOf(b1 - .012) - dz], [x, y(dk[0]) + h * e - .006, zOf(b1) - dz], [x, y(dk[0]) - .05, zOf(b1 - .03) - dz]]); } M.grid('paint', P, [0, 1, -.2], false); }
+    if (sp === 2) { foil(yd + .16, dk[0], sw * 1.02, .2, .12, 'paint', .02); M.box2('paint', sw * .84, yd + .075, zd, .035, .18, .13, -.15); }
+    if (sp === 3) { foil(yd + .27, dk[0] + .02, sw * 1.08, .26, .16, 'carbon'); M.box2('trim', sw * .5, yd + .12, zd + .02, .014, .28, .12, -.12); M.box2('carbon', sw * 1.08, yd + .25, zd - .02, .01, .15, .3); }
+    if (sp === 4) { foil(yd + .4, dk[0] + .12, sw * 1.18, .3, .2, 'carbon', .03); foil(yd + .47, dk[0] + .3, sw * 1.18, .12, .5, 'carbon', .03); M.box2('chrome', sw * .45, yd + .19, zd - .03, .012, .42, .1, -.3); M.box2('paint', sw * 1.18, yd + .4, zd - .17, .012, .24, .42); }
+    if (sp === 5) { foil(yd + .3, dk[0] - .02, sw * 1.05, .3, .06, 'paint', 0); M.box2('paint', sw * 1.0, yd + .13, zd + .03, .045, .34, .28, -.1); }
+  }
+  if (S.rsp) { const a = T(mk[last - 1], 0); hoop([[0, a[1] - .005, 0], [wT * .7, a[1] - .02, .2], [wT * .98, a[1] - rd - .01]], L / 2 - a[2] + (S.rsp[0] ?? .06), S.rsp[1] ?? .24, .16, 'paint', { t: 1 }); }
   // Lufthutze
-  const hd = mod.hood ?? S.hd ?? 0, hs = lerp(S.hood?.[0] ?? .25, gh[0][0], .62), hy = top(hs);
+  const hd = mod.hood ?? S.hd ?? 0, hs = lerp(S.hood?.[0] ?? .25, s0, .62), hy = top(hs);
   if (!S.mid && hd) {
-    if (hd === 1) for (const x of [.24, .36]) for (let i = 0; i < 3; i++) patch('t', 'seam', rect(x - .05, hs - .15 + i * .12, x + .05, hs - .11 + i * .12));
-    if (hd === 2) { const P = []; for (let i = 0; i <= 10; i++) { const u = i / 5 - 1, e = 1 - u ** 6; P.push([[u * .27, top(hs - .25) - .01, zOf(hs - .24)], [u * .25, hy + .085 * e, zOf(hs - .18)], [u * .24, hy + .08 * e, zOf(hs + .1)], [u * .22, top(hs + .4) - .01, zOf(hs + .4)]]); } M.grid('paint', P, [0, 1, 0], false); M.box('seam', 0, top(hs - .2) + .042, zOf(hs - .225), .42, .055, .02); }
-    if (hd === 3) { patch('t', 'carbon', [[-W * .7, .32], [W * .7, .32], [W * .7, gh[0][0] - .1], [-W * .7, gh[0][0] - .1]]); for (const e of [-1, 1]) patch('t', 'seam', e > 0 ? [[.12, hs - .1], [.4, hs - .02], [.4, hs + .1], [.12, hs + .02]] : [[-.4, hs - .02], [-.12, hs - .1], [-.12, hs + .02], [-.4, hs + .1]]); }
+    if (hd === 1) { if (S.hv && !mod.hoodForce) for (const [v, m, p, o] of S.hv) m === 'HOLE' ? grille(v, p, o) : patch(v, m, p, o); else for (const x of [.24, .36]) for (let i = 0; i < 3; i++) patch('t', 'seam', rect(x - .05, hs - .15 + i * .12, x + .05, hs - .11 + i * .12)); }
+    if (hd === 2) { const [w, h, a, b] = S.scoop || [.27, .08, hs - .24, hs + .4], P = []; for (let i = 0; i <= 14; i++) { const u = i / 7 - 1, e = 1 - Math.abs(u) ** 5; P.push([[u * w, top(a) - .02, zOf(a)], [u * w * .97, top(a + .03) + h * e, zOf(a + .03)], [u * w * .95, top(a + .12) + h * 1.05 * e, zOf(a + .12)], [u * w * .9, top((a + b) / 2) + h * .7 * e, zOf((a + b) / 2)], [u * w * .8, top(b) - .008, zOf(b)]]); } M.grid('paint', P, [0, 1, 0], false); M.box('seam', 0, top(a + .02) + h * .45, zOf(a - .002), w * 1.7, h * .62, .015); }
+    if (hd === 3) { patch('t', 'carbon', [[-W * .72, .32], [W * .72, .32], [W * .74, s0 - .08], [-W * .74, s0 - .08]]); patch('t', 'seam', [[.12, hs - .1], [.4, hs - .02], [.4, hs + .1], [.12, hs + .02]]); }
     if (hd === 4) { M.box('trim', 0, hy + .12, zOf(hs), .3, .22, .42); M.box('chrome', 0, hy + .26, zOf(hs - .02), .42, .1, .34); for (let i = 0; i < 3; i++) M.box('seam', -.12 + i * .12, hy + .27, zOf(hs - .195), .09, .06, .02); }
   }
   // Auspuff
-  const ex = mod.exhaust ?? 0, tips = [], ey = S.exY ?? yb0 + .075;
-  const pipes = S.ex || [[.5]], z0 = zOf(L) + tail(ey) + (S.bowR ?? .07) * .4;
-  const put = (x, r, y = ey) => { for (const e of x === 0 ? [1] : [1, -1]) { const g = new THREE.CylinderGeometry(r, r, .16, 18, 1, true); M.geo('chrome', g, new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition(x * e, y, z0 + .03)); const c = new THREE.CircleGeometry(r * .96, 16); M.geo('seam', c, new THREE.Matrix4().makeRotationY(Math.PI).setPosition(x * e, y, z0 + .0)); tips.push([x * e, y, z0 - .06]); } };
-  if (ex === 0) for (const [x, r = .038, y] of pipes) put(x, r, y); else if (ex === 1) put(W * .6, .055); else if (ex === 2) { put(W * .52, .04); put(W * .66, .04); } else if (ex === 3) { put(.055, .045); } else { put(W * .62, .05, ey + .02); put(W * .62, .05, ey + .14); }
+  const ex = mod.exhaust ?? 0, tips = [], ey = S.exY ?? yb0 + (S.rkR || 0) * .8 + .04;
+  const put = (x, r, y = ey, rx = r, one) => { const h = pr.hit('r', Math.max(Math.abs(x), .001), y), z0 = h === null ? zOf(L) + tail(y) + bowR * (Math.abs(x) / W) ** bpR : -Math.max(h, ...[r, -r].map(o => pr.hit('r', Math.max(Math.abs(x), .001), y + o) ?? -9)); for (const e of x === 0 || one ? [1] : [1, -1]) { const g = new THREE.LatheGeometry([[r * .86, .16], [r * .86, .004], [r * .93, 0], [r, .006], [r, .18]].map(p => new THREE.Vector2(...p)), q ? 20 : 8).rotateX(Math.PI / 2).scale(rx / r, 1, 1); M.geo('chrome', g, new THREE.Matrix4().setPosition(x * e, y, z0 - .025)); M.geo('seam', new THREE.CircleGeometry(r * .87, 16).scale(rx / r, 1, 1), new THREE.Matrix4().makeRotationY(Math.PI).setPosition(x * e, y, z0 + .03)); tips.push([x * e, y, z0 - .06]); } };
+  if (ex === 0) for (const [x, r = .038, y, rx] of S.ex || [[.5]]) put(x, r, y ?? ey, rx, x < 0); else if (ex === 1) put(W * .6, .055); else if (ex === 2) { put(W * .52, .04); put(W * .66, .04); } else if (ex === 3) { put(.055, .045); } else { put(W * .62, .05, ey + .02); put(W * .62, .05, ey + .14); }
   // Kennzeichen
-  const py = S.plate ?? .5, pz = pr.hit('r', 0, py) ?? L / 2;
-  M.geo('plate', new THREE.PlaneGeometry(.46, .105), new THREE.Matrix4().makeRotationY(Math.PI).setPosition(0, py, -pz - .012));
-  const fy = S.plateF ?? yb0 + .14, fz = pr.hit('f', 0, fy) ?? L / 2; M.geo('plate', new THREE.PlaneGeometry(.46, .105), new THREE.Matrix4().setPosition(0, fy, fz + .03));
+  const py = S.plate ?? .5, ph = pr.raw('r', 0, py), pz = ph?.d ?? L / 2, pn = ph ? Math.atan2(ph.n[1], -ph.n[2]) : 0;
+  M.geo('plate', new THREE.PlaneGeometry(.46, .105), new THREE.Matrix4().makeRotationY(Math.PI).multiply(new THREE.Matrix4().makeRotationX(-clamp(pn, -.4, .4))).setPosition(0, py, -pz - .014));
+  if (!S.noPF) { const fy = S.plateF ?? yb0 + .14, fz = pr.hit('f', 0, fy) ?? L / 2; M.geo('plate', new THREE.PlaneGeometry(.46, .105), new THREE.Matrix4().setPosition(0, fy, fz + .02)); M.box('trim', 0, fy, fz + .008, .47, .112, .02); }
 
+  // Kabinenteile dem Lack bzw. Verdeck zuschlagen
+  for (const k of ['cabT', 'cabS']) { const b = M.b[k], t = M.bucket(S.cabM?.[k] || roofM), n = t.p.length / 3; if (!b) continue; for (const v of b.p) t.p.push(v); for (const v of b.uv) t.uv.push(v); b.n.forEach((v, i) => { t.n[n + i] = v; }); for (const v of b.i) t.i.push(v + n); delete M.b[k]; }
   const hlp = S.hl || [.6, .62];
   return {
-    geos: M.build(), tips, sf: zOf(sf), sr: zOf(sr), wr, W, L, H: yTop,
-    trackF: W * plan(sf) + fl + (kit === 1 ? .05 : kit === 2 ? .058 : 0) - .012, trackR: W * plan(sr) + flR + (kit === 1 ? .065 : kit === 2 ? .078 : 0) - .012,
+    geos: M.build(), tips, sf: zOf(sf), sr: zOf(sr), wr: wrF, wrR, W, L, H: yTop,
+    trackF: lat(sf - RF - .01, wrF) + (S.pkF ?? 0) + (kit === 1 ? .05 : kit === 2 ? .058 : 0) - .012, trackR: lat(sr + RR + .01, wrR) + (S.pkR ?? 0) + (kit === 1 ? .065 : kit === 2 ? .078 : 0) - .012,
     head: [hlp[0], hlp[1], zOf(0) + off(0, hlp[0], hlp[1])], tailP: [S.tl?.[0] ?? W * .75, S.tl?.[1] ?? .7, zOf(L) + off(L, W * .75, .7)],
   };
 }

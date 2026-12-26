@@ -98,7 +98,7 @@ export class CarSim {
     this.ax = (this.ax || 0) + (fu / m - (this.ax || 0)) * Math.min(1, h * 9); this.ay = (this.ay || 0) + (fv / m - (this.ay || 0)) * Math.min(1, h * 9);
     const st = 90 * S.stiff; this.rv += ((this.ay * .0062 / S.stiff - this.roll) * st - this.rv * 11) * h; this.roll += this.rv * h; this.pv += ((-this.ax * .0045 / S.stiff - this.pitch) * st - this.pv * 11) * h; this.pitch += this.pv * h;
     this.hv = (this.hv || 0) + (-this.heave * 160 - (this.hv || 0) * 13) * h; this.heave = clamp(this.heave + this.hv * h, -.09, .06);
-    this.spinR += this.ws / this.spec.wr * h; this.spinF += u / this.spec.wr * h;
+    this.spinR += this.ws / (this.spec.wrR ?? this.spec.wr) * h; this.spinF += u / this.spec.wr * h;
     this.slipR = this.air ? 0 : Math.hypot(this.ws - u, vr) * (sp > 2 || w > 3 ? 1 : 0); this.slipF = this.air ? 0 : Math.abs(af) > .16 ? Math.abs(vf) : 0;
     if (S.nos && ab > .25 && sp > 8) this.nosAmt = Math.min(1, this.nosAmt + h * (.05 + S.nos * .012)); else this.nosAmt = Math.min(1, this.nosAmt + h * .008);
   }

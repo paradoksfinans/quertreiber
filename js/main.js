@@ -47,7 +47,7 @@ class Game {
   }
   // ---- Auto des Spielers ----
   get car() { return this.save.cars[this.save.cur]; }
-  setCar(i, preview) { const c = preview || this.save.cars[i]; if (!preview) this.save.cur = i; const spec = byId[c.id]; if (this.model?.spec !== spec) { this.model?.parent?.remove(this.model); this.model?.dispose(); this.model = new CarModel(spec, c.vis, 1); } else this.model.setVis(c.vis); this.spec = spec; if (!this.sim) this.sim = new CarSim(spec, c); else this.sim.set(spec, c); this.snd.engine(this.sim.st.snd); if (this.mode === 'menu') this.garage.show(this.model); }
+  setCar(i, preview) { const c = preview || this.save.cars[i]; if (!preview) this.save.cur = i; const spec = byId[c.id]; if (this.model?.spec !== spec) { this.model?.parent?.remove(this.model); this.model?.dispose(); this.model = new CarModel(spec, c.vis, 2); } else this.model.setVis(c.vis); this.spec = spec; if (!this.sim) this.sim = new CarSim(spec, c); else this.sim.set(spec, c); this.snd.engine(this.sim.st.snd); if (this.mode === 'menu') this.garage.show(this.model); }
   refresh() { this.model.setVis(this.car.vis); this.sim.set(this.spec, this.car); this.snd.engine(this.sim.st.snd); this.persist(); }
   persist() { store(this.save); cloud.changed(); }
   toMenu(page = 'home') { this.endEvent(); this.mode = 'menu'; if (this.model) this.garage.show(this.model); this.garage.spin = page === 'home' || page === 'start'; this.garage.view('all'); this.model?.pose({ steer: page === 'home' ? .35 : 0 }); document.body.dataset.mode = 'menu'; this.ui.page(page); this.persist(); }
