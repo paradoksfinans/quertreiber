@@ -11,6 +11,8 @@ export const UPG = [
 export const upgCost = (car, k, lvl) => { const u = UPG.find(x => x[0] === k); return Math.round(u[3] * (1 + lvl * .85) * (1 + car.price / 90000) / 50) * 50; };
 // Lachgas: volle Flasche reicht sec + perLvl je Stufe (Sekunden). Leer = gesperrt, bis min wieder drin und der Knopf losgelassen ist
 export const NOS = { sec: 2.6, perLvl: .5, min: .25, wait: 1.2, idle: .015 };
+// Abheben: Bordsteine, Straßenränder und Böschungen dürfen das Auto nicht hochschleudern. max 4,5 m/s sind höchstens rund 80 cm Flughöhe
+export const JUMP = { tau: .1, max: 4.5 };
 export const SWAPS = [
   { id: 0, n: 'Serienmotor', hp: 0, price: 0 }, { id: 1, n: 'R6 Biturbo „Kettensäge“', hp: 420, snd: 6, kg: 40, price: 26000 },
   { id: 2, n: 'V8 Sauger „Donnerkeil“', hp: 480, snd: 8, kg: 30, price: 32000 }, { id: 3, n: 'Dreischeiben-Wankel „Kreisel“', hp: 540, snd: 'r', kg: -20, price: 45000 }, { id: 4, n: 'V12 „Oper“', hp: 680, snd: 12, kg: 70, price: 85000 },
@@ -95,8 +97,10 @@ export class CarSim {
     this.r = clamp(this.r, -3.6, 3.6); this.yaw += this.r * h; this.x += this.vx * h; this.z += this.vz * h;
     // Höhe
     const gn = ground(this.x, this.z); this.g = gn; const gv = (gn.h - g.h) / h;
-    if (this.air || this.y > gn.h + .03 || this.vy > gv + 3.5) { this.vy -= G * h * 1.25; this.y += this.vy * h; this.air = this.y > gn.h + .02; if (!this.air) { this.land = Math.max(this.land || 0, gv - this.vy); this.hv = clamp((this.vy - gv) * .3, -1.6, 0); this.y = gn.h; this.vy = clamp(gv, -14, 14); } }
-    else { this.y = gn.h; this.vy = clamp(gv, -14, 14); }
+    // Räder und Federn schlucken kurze Stufen: Der Aufbau übernimmt nur, was über JUMP.tau Sekunden anhält, und höchstens JUMP.max nach oben
+    const follow = () => { const up = this.vy + (clamp(gv, -14, 14) - this.vy) * Math.min(1, h / JUMP.tau); this.heave = clamp(this.heave - clamp((gv - up) * h, -.04, .04) * .5, -.09, .06); this.vy = Math.min(up, JUMP.max); };
+    if (this.air || this.y > gn.h + .03 || this.vy > gv + 3.5) { this.vy -= G * h * 1.25; this.y += this.vy * h; this.air = this.y > gn.h + .02; if (!this.air) { this.land = Math.max(this.land || 0, gv - this.vy); this.hv = clamp((this.vy - gv) * .3, -1.6, 0); this.y = gn.h; follow(); } }
+    else { this.y = gn.h; follow(); }
     // Anzeige: Wanken, Nicken
     this.ax = (this.ax || 0) + (fu / m - (this.ax || 0)) * Math.min(1, h * 9); this.ay = (this.ay || 0) + (fv / m - (this.ay || 0)) * Math.min(1, h * 9);
     const st = 90 * S.stiff; this.rv += ((this.ay * .0062 / S.stiff - this.roll) * st - this.rv * 11) * h; this.roll += this.rv * h; this.pv += ((-this.ax * .0045 / S.stiff - this.pitch) * st - this.pv * 11) * h; this.pitch += this.pv * h;

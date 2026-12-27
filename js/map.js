@@ -28,14 +28,14 @@ const DEF = [
   ['Nordtor', 14, [[60, 240], [60, 170], [60, 110]], { lamp: 1, flat: 1 }], ['Strandallee', 14, [[-60, 960], [-60, 1030], [-60, 1090]], { lamp: 1, flat: 1 }],
   ['Drachenpass', 10.5, [[60, 100], [70, 30], [40, -50], [-60, -95], [-190, -110], [-262, -160], [-235, -225], [-120, -240], [20, -238], [130, -262], [168, -322], [110, -378], [-20, -380], [-150, -392], [-232, -440], [-215, -510], [-110, -535], [30, -540], [120, -590], [110, -660], [10, -690], [-110, -700], [-190, -760], [-160, -835], [-50, -870], [50, -925], [40, -1010], [-40, -1060]], { type: 2, rail: 1, touge: 1 }],
   ['Westabfahrt', 11, [[-40, -1060], [-150, -1090], [-290, -1060], [-400, -980], [-470, -870], [-560, -790], [-690, -740], [-790, -640], [-800, -510], [-720, -400], [-640, -290], [-650, -160], [-720, -40], [-700, 80], [-620, 150], [-540, 200]], { type: 2, rail: 1 }],
-  ['Kiefernweg', 9.5, [[-40, -1060], [90, -1110], [250, -1090], [380, -1000], [470, -880], [600, -820], [760, -800], [890, -710], [960, -570], [1080, -460], [1190, -330], [1220, -160], [1160, 0], [1060, 90], [1000, 200], [1010, 330], [960, 450], [870, 540], [820, 645]], { type: 2, rail: 1 }],
+  ['Kiefernweg', 9.5, [[-40, -1060], [90, -1110], [250, -1090], [380, -1000], [470, -880], [600, -820], [760, -800], [890, -710], [960, -570], [1080, -460], [1190, -330], [1220, -160], [1160, 0], [1060, 90], [1000, 200], [1010, 330], [960, 450], [870, 540], [820, 645]], { type: 2, rail: 1, end: BASE }],
   ['Hafenstraße', 14, [[570, 830], [605, 838], [645, 840]], { lamp: 1, flat: 1 }],
   ['Oststraße', 12, [[560, 210], [680, 160], [800, 120], [930, 110], [1060, 90]], { type: 0, lamp: 1 }],
-  ['Arenaweg', 12, [[-572, 760], [-630, 765], [-700, 760], [-735, 745]], { lamp: 1, flat: 1 }],
+  ['Arenaweg', 12, [[-572, 760], [-630, 765], [-700, 757], [-748.4, 745.2]], { lamp: 1, flat: 1 }],
   ['Autodrom Kurve 9', 15, [[-760, 640], [-750, 780], [-790, 900], [-900, 950], [-1010, 910], [-1020, 810], [-940, 760], [-900, 690], [-960, 620], [-1080, 640], [-1130, 740], [-1190, 790], [-1240, 700], [-1220, 540], [-1110, 460], [-960, 470], [-840, 490], [-780, 550]], { closed: 1, type: 3, lamp: 1, flat: 1 }],
   ['Nordwesttal', 9.5, [[-790, -640], [-930, -690], [-1080, -650], [-1200, -530], [-1250, -370], [-1200, -210], [-1090, -90], [-1080, 40], [-1160, 160], [-1140, 290], [-1000, 350], [-850, 340], [-720, 330], [-620, 380], [-572, 420]], { type: 2, rail: 1 }],
   // Autobahn auf einem Damm durchs Meer: getrennte Fahrbahnen, min = Mindesthöhe
-  ['Küstenautobahn', 26, [[-1140, 262], [-1255, 352], [-1342, 480], [-1384, 640], [-1390, 806], [-1361, 951], [-1279, 1075], [-1155, 1157], [-1010, 1186], [-600, 1186], [0, 1186], [500, 1186], [960, 1186], [1105, 1157], [1229, 1075], [1311, 951], [1340, 806], [1344, 610], [1324, 410], [1272, 210], [1186, 6]], { type: 4, rail: 1, lamp: 1, median: 1, min: BASE }],
+  ['Küstenautobahn', 26, [[-1157.8, 252.2], [-1196.4, 262.8], [-1262, 352], [-1342, 480], [-1384, 640], [-1390, 806], [-1361, 951], [-1279, 1075], [-1155, 1157], [-1010, 1186], [-600, 1186], [0, 1186], [500, 1186], [960, 1186], [1105, 1157], [1229, 1075], [1311, 951], [1340, 806], [1344, 610], [1324, 410], [1272, 210], [1178.3, 41], [1148.8, 13.9]], { type: 4, rail: 1, lamp: 1, median: 1, min: BASE }],
   ['Auffahrt Strand', 11, [[150, 1096], [235, 1116], [330, 1160], [430, 1182]], { rail: 1, lamp: 1, min: BASE }],
 ];
 export function spline(P, closed, step = 4) {        // zentripetale Catmull-Rom, gleichmäßig abgetastet
@@ -70,32 +70,60 @@ export class GameMap {
     for (const r of this.roads) if (!r.closed && !r.flat) for (const [e, dir] of [[0, 1], [r.S.length - 1, -1]]) {
       const p = r.S[e]; let best = null, bd = 30;
       for (const q of this.roads) if (q !== r) for (const s of q.S) { const d = Math.hypot(s.x - p.x, s.z - p.z); if (d < bd) { bd = d; best = s; } }
-      if (best) { const dy = (best.end ?? best.y) - p.y; p.end = best.y; const K = Math.min(150, r.S.length - 1); for (let k = 0; k < K; k++) r.S[e + dir * k].y += dy * ss(K, 0, k); }
+      if (e && r.end !== undefined) best = { y: r.end };
+      if (best) { const dy = (best.end ?? best.y) - p.y; p.end = best.y; const K = Math.min(150, r.S.length - 1); for (let k = 0; k < K; k++) r.S[e + dir * k].y += dy * ss(K, 0, k); if (e && r.end !== undefined) for (let k = 0; k < 30; k++) { const p = r.S[e - k]; p.y = lerp(r.end, p.y, ss(3, 30, k)); } }
     }
     this.hash = new Map();
     for (const r of this.roads) for (let i = 0; i < r.S.length - 1; i++) { const a = r.S[i], b = r.S[i + 1], R = r.hw + 34; const ks = new Set(); for (let x = -R; x <= R + 1; x += HC * .9) for (let z = -R; z <= R + 1; z += HC * .9) ks.add(hk((a.x + b.x) / 2 + x, (a.z + b.z) / 2 + z)); for (const k of ks) (this.hash.get(k) || this.hash.set(k, []).get(k)).push(r.id * 4096 + i); }
-    this.obs = new Map(); this.boxes = []; this.circles = []; this.junction();
+    this.obs = new Map(); this.boxes = []; this.circles = []; for (const r of this.roads) r.over = []; this.mouths(); this.junction();
   }
   junction() {                                  // Leitplanken dort öffnen, wo Straßen zusammentreffen
     for (const r of this.roads) for (const s of r.S) { s.open = 0; for (const q of this.roads) if (q !== r) { const n = this.near(s.x, s.z, q.id); if (n && n.d < q.hw + r.hw + 9) s.open = 1; } }
     this.bays = BAYS.map(([n, f, sd]) => { const r = this.road(n), s = f * r.len, p = this.at(r, s, sd * (r.hw + 8)); for (const q of r.S) if (Math.abs(q.s - s) < 13) q.gap = sd; return { r, s, sd, x: p.x, z: p.z }; });
   }
-  near(x, z, only = -1) {
-    const L = this.hash.get(hk(x, z)); if (!L) return null; let best = null, bd = 1e9;
+  // Nächste Straße. only = nur diese, all = Feld, das je Straße im Umkreis von 4 m den nächsten Punkt aufnimmt
+  near(x, z, only = -1, all = null) {
+    const key = hk(x, z), L = this.hash.get(key); if (!L) return null; const D = this.nD ??= new Float64Array(this.roads.length), I = this.nI ??= new Int32Array(this.roads.length); D.fill(1e9); let best = null, bd = 1e9;
     for (const c of L) {
-      const rid = c >> 12; if (only >= 0 && rid !== only) continue; const r = this.roads[rid], i = c & 4095, a = r.S[i], b = r.S[i + 1], dx = b.x - a.x, dz = b.z - a.z, t = clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz), 0, 1), d = Math.hypot(x - a.x - dx * t, z - a.z - dz * t);
-      if (d - r.hw < bd) { bd = d - r.hw; best = { r, i, t, d, a, b, y: a.y + (b.y - a.y) * t, lat: (x - a.x) * -a.tz + (z - a.z) * a.tx, s: a.s + r.ds * t }; }
+      const rid = c >> 12; if (only >= 0 && rid !== only) continue; const S = this.roads[rid].S, i = c & 4095, a = S[i], b = S[i + 1], dx = b.x - a.x, dz = b.z - a.z, px = x - a.x, pz = z - a.z, t = clamp((px * dx + pz * dz) / (dx * dx + dz * dz), 0, 1), ex = px - dx * t, ez = pz - dz * t, d = ex * ex + ez * ez;
+      if (d < D[rid]) { D[rid] = d; I[rid] = i; }
     }
+    for (let k = only < 0 ? 0 : only, e = only < 0 ? D.length : only + 1; k < e; k++) {
+      if (D[k] === 1e9) continue; const r = this.roads[k], o0 = Math.sqrt(D[k]) - r.hw; if (o0 >= bd && !(all && o0 < 4)) continue;
+      const i = I[k], a = r.S[i], b = r.S[i + 1], dx = b.x - a.x, dz = b.z - a.z, t = clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz), 0, 1), lat = (x - a.x) * -a.tz + (z - a.z) * a.tx; let d = o0 + r.hw;
+      if (!r.closed && (!i && !t || i === r.S.length - 2 && t === 1)) d = r.hw + Math.hypot(Math.max(0, Math.abs(lat) - r.hw), t ? (x - b.x) * b.tx + (z - b.z) * b.tz : (a.x - x) * a.tx + (a.z - z) * a.tz);   // Straßen enden gerade, nicht als Halbkreis
+      const n = { r, i, t, d, a, b, y: a.y + (b.y - a.y) * t, lat, s: a.s + r.ds * t }, o = d - r.hw; if (all && o < 4) all.push(n); if (o < bd) { bd = o; best = n; }
+    }
+    if (only < 0 && best && bd > 0 && this.mouthHash) for (const m of this.mouthHash.get(key) || []) { const e = this.fillet(m, x, z); if (e && e.e < bd) { bd = e.e; best = { ...e.n, d: e.n.r.hw + e.e, corner: m }; } }
     return best;
+  }
+  // Einmündungen: r endet auf q.  L = wie weit die Ecken reichen, spitze Auffahrten brauchen mehr. Die Ecken sind ausgerundet, dort liegt ebenfalls Asphalt. e = Abstand zum Rand der Rundung, negativ = darauf
+  mouths() {
+    this.mouth = []; this.mouthHash = new Map();
+    for (const r of this.roads) if (!r.closed) for (const [e, s] of [[0, 0], [r.S.length - 1, r.len]]) for (const q of this.roads) {
+      if (q === r) continue; const p = r.S[e], n = this.near(p.x, p.z, q.id); if (!n || n.d > q.hw) continue;
+      if (q.over.some(o => o.m.q === r && Math.hypot(o.m.x - p.x, o.m.z - p.z) < 30)) continue;      // Enden treffen aufeinander: die erste Straße gibt die Höhe vor
+      const flat = Math.abs(p.tx * n.a.tx + p.tz * n.a.tz) > .85, m = { r, q, s, x: p.x, z: p.z, R: r.median ? 14 : 9, L: flat ? 150 : 75 }; const f = this.at(r, s ? s - 45 : 45), v = this.near(f.x, f.z, q.id); m.side = v ? Math.sign(v.lat) : 0; this.mouth.push(m); r.over.push({ m, D: r.hw + 14 });
+      const ks = new Set(), W = m.L + 15; for (let x = -W; x <= W; x += HC * .9) for (let z = -W; z <= W; z += HC * .9) ks.add(hk(p.x + x, p.z + z)); for (const k of ks) (this.mouthHash.get(k) || this.mouthHash.set(k, []).get(k)).push(m);
+    }
+  }
+  fillet(m, x, z) {
+    if ((x - m.x) ** 2 + (z - m.z) ** 2 > (m.L + 15) ** 2) return null; const n = this.near(x, z, m.r.id); if (!n || Math.abs(n.s - m.s) > m.L) return null; const b = n.d - m.r.hw, R = m.L > 100 ? m.R * ss(0, 70, Math.abs(n.s - m.s)) : m.R; if (b > R) return null; const q = this.near(x, z, m.q.id); if (!q) return null; const a = q.d - m.q.hw;
+    if (a > R || a < 0 || b < 0 || q.lat * m.side < 0) return null; return { n, e: R - Math.hypot(R - a, R - b) };
+  }
+  // Höhe der Fahrbahn von n.r an einem Punkt: gleitet an Einmündungen in die Fläche der durchgehenden Straße, damit keine Stufe bleibt
+  surf(n, x, z) {
+    let y = n.y; for (const { m, D } of n.r.over) { if (Math.abs(n.s - m.s) > m.L + 15) continue; const q = this.near(x, z, m.q.id); if (q && q.d - m.q.hw < D) y = lerp(y, this.surf(q, x, z), ss(D, 0, q.d - m.q.hw)); } return y;
   }
   build(prog) {                                 // Höhenraster
     const n = this.n = Math.floor(2 * EXT / CELL) + 1, H = this.H = new Float32Array(n * n), D = this.D = new Uint8Array(n * n);
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
       const x = -EXT + i * CELL, z = -EXT + j * CELL, N = natural(x, z), L = this.hash.get(hk(x, z)); let h = N, road = 255;
       if (L) {
-        let W = 0, Y = 0, mn = 1e9, my = 0; const seen = {};
-        for (const c of L) { const r = this.roads[c >> 12], a = r.S[c & 4095], b = r.S[(c & 4095) + 1], dx = b.x - a.x, dz = b.z - a.z, t = clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz), 0, 1), d = Math.max(0, Math.hypot(x - a.x - dx * t, z - a.z - dz * t) - r.hw), w = 1 / (d * d * d + 2), y = a.y + (b.y - a.y) * t; W += w; Y += w * y; if (d < mn) { mn = d; my = y; } }
-        const f = ss(33, 5, mn), avg = mn < 5 ? my : lerp(my, Y / W, ss(5, 12, mn)); h = lerp(N, avg - .22 - .3 * ss(4, 0, mn), f); for (const b of this.bays) { const e = Math.hypot(x - b.x, z - b.z); if (e < 27 && mn > .5) h = lerp(h, my - .12, ss(26, 14, e)); } road = Math.min(255, mn * 6);
+        let W = 0, Y = 0, mn = 1e9, my = 0, low = 1e9;
+        for (const c of L) { const r = this.roads[c >> 12], a = r.S[c & 4095], b = r.S[(c & 4095) + 1], dx = b.x - a.x, dz = b.z - a.z, t = clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz), 0, 1), d = Math.max(0, Math.hypot(x - a.x - dx * t, z - a.z - dz * t) - r.hw), w = 1 / (d * d * d + 2), y0 = a.y + (b.y - a.y) * t, y = r.over.length ? this.surf({ r, y: y0, s: a.s + r.ds * t }, x, z) : y0; W += w; Y += w * y; if (r.over.length && d < 6) low = Math.min(low, y); if (d < mn) { mn = d; my = y; } }
+        for (const m of this.mouthHash.get(hk(x, z)) || []) { const e = this.fillet(m, x, z); if (e && e.e < mn) { mn = Math.max(0, e.e); my = this.surf(e.n, x, z); } }
+        const f = ss(33, 5, mn), avg = mn < 5 ? my : lerp(my, Y / W, ss(5, 12, mn)); h = lerp(N, avg - .22 - .3 * ss(4, 0, mn), f); for (const b of this.bays) { const e = Math.hypot(x - b.x, z - b.z); if (e < 27 && mn > .5) h = lerp(h, my - .12, ss(26, 14, e)); } h = Math.min(h, low - .1); road = Math.min(255, mn * 6);
       }
       if (x > CITY.x0 - 8 && x < CITY.x1 + 8 && z > CITY.z0 - 8 && z < CITY.z1 + 8) { h = BASE - .4; road = 0; }
       if (x > HARBOR.x0 - 6 && x < HARBOR.x1 + 6 && z > HARBOR.z0 - 6 && z < HARBOR.z1 + 6) { h = BASE - .4; road = 0; }
@@ -109,9 +137,13 @@ export class GameMap {
       const e = Math.min(ax, az) - CITY.hw; return BASE + .14 * ss(-.05, .25, e) * (x > CITY.x0 - 8 && x < CITY.x1 + 8 ? 1 : 0);
     }
     if (x > HARBOR.x0 && x < HARBOR.x1 && z > HARBOR.z0 && z < HARBOR.z1) { if (out) { out.off = 0; out.road = null; out.city = 2; } return BASE; }
-    const q = this.near(x, z), t = this.terr(x, z); if (out) { out.city = 0; out.road = q; }
+    const all = [], q = this.near(x, z, -1, all), t = this.terr(x, z); if (out) { out.city = 0; out.road = q; }
     if (!q || q.d > q.r.hw + 4) { if (out) out.off = 1; return t; }
-    if (out) out.off = q.d > q.r.hw + .6 ? 1 : 0; return lerp(q.y, t, ss(q.r.hw + .8, q.r.hw + 4, q.d));
+    if (out) out.off = q.d > q.r.hw + .6 ? 1 : 0;
+    // Liegen mehrere Straßen nebeneinander, zählt jede nach ihrer Nähe. So springt die Höhe nirgends von einer zur anderen
+    let W = 0, Y = 0, top = 0; const add = (n, o) => { const w = 1 - ss(.8, 4, o); if (w > 0) { W += w; Y += w * this.surf(n, x, z); if (w > top) top = w; } };
+    if (all.length === 1 && !q.corner && q.d <= q.r.hw + .8) return this.surf(q, x, z);
+    for (const n of all) add(n, n.d - n.r.hw); if (q.corner) add(q, q.d - q.r.hw); return W ? lerp(t, Y / W, top) : t;
   }
   ground(x, z) {
     const o = {}, h = this.height(x, z, o), e = 1.2; o.h = h; o.gx = (this.height(x + e, z) - this.height(x - e, z)) / (2 * e); o.gz = (this.height(x, z + e) - this.height(x, z - e)) / (2 * e);
