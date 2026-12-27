@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { buildBody, Mesher } from './carbody.js';
 import { ownBody, loadOwn, ownReady, RIM_ORIG } from './ownbody.js';
 
-export const RIMS = ['Fünfstern', 'Kreuzspeiche', 'Sechsspeiche TE', 'Tiefbett', 'Doppelspeiche', 'Achtstern', 'Y-Speiche', 'Lochscheibe', 'Zehnspeiche', 'Turbofan', 'Cup-Fünfstern', 'Stahlfelge', 'Classic-Fünfspeiche', 'Sechsarm', 'Original'];
+export const RIMS = ['Fünfstern', 'Kreuzspeiche', 'Sechsspeiche TE', 'Tiefbett', 'Doppelspeiche', 'Achtstern', 'Y-Speiche', 'Lochscheibe', 'Zehnspeiche', 'Turbofan', 'Cup-Fünfstern', 'Stahlfelge', 'Classic-Fünfspeiche', 'Sechsarm', 'Original', 'Sternspeiche', 'Dreifachspeiche'];
 export const FINISH = ['Uni-Glanz', 'Metallic', 'Perleffekt', 'Matt', 'Chrom', 'Candy'];
 export const VINYL = ['Keine', 'Rennstreifen', 'Seitenstreifen', 'Zweifarbig', 'Splitter-Camo', 'Pinselstrich', 'Verlauf', 'Halbton', 'Blitz', 'Startnummer', 'Haubenstreifen'];
 
@@ -121,7 +121,13 @@ function rimGeo(type, q, r = .735) {
   lathe('tyre', [[r - .01, -.31], [lerp(r, 1, .45), -.35], [.955, -.33], [.99, -.27], [1, -.15], [1, 0], [1, .15], [.99, .27], [.955, .33], [lerp(r, 1, .45), .35], [r - .01, .31]]);
   if (q) for (const x of [-.14, 0, .14]) lathe('seam', [[1.0015, x - .012], [1.0015, x + .012]]);
   const deep = type === 3 ? .02 : type === 1 ? .12 : .2;
-  lathe('rim', [[r - .02, -.31], [r - .06, -.28], [r - .09, 0], [r - .085, deep], [r - .04, .29], [r + .012, .315], [r + .012, .3], [r - .025, .27]]);
+  const two = type > 14;                          // zweifarbig: poliertes Gesicht, dunkles Bett und dunkle Flanken
+  if (two) { lathe('satin', [[r - .02, -.31], [r - .06, -.28], [r - .09, 0], [r - .085, deep], [r - .03, .29]]); lathe('rim', [[r - .05, .27], [r - .045, .3], [r - .01, .335], [r + .02, .345], [r + .024, .32]]); }
+  else lathe('rim', [[r - .02, -.31], [r - .06, -.28], [r - .09, 0], [r - .085, deep], [r - .04, .29], [r + .012, .315], [r + .012, .3], [r - .025, .27]]);
+  // Strebe von (Winkel, Radius, Höhe) nach (Winkel, Radius, Höhe)
+  const bar = (a0, R0, z0, a1, R1, z1, w0, w1, t = .07) => { const A = [Math.sin(a0) * R0, Math.cos(a0) * R0], B = [Math.sin(a1) * R1, Math.cos(a1) * R1], l = Math.hypot(B[0] - A[0], B[1] - A[1]), n = [-(B[1] - A[1]) / l, (B[0] - A[0]) / l], F = [], S = [[], []]; for (let j = 0; j <= 2; j++) { const f = j / 2, x = lerp(A[0], B[0], f), y = lerp(A[1], B[1], f), w = lerp(w0, w1, f) / 2, z = lerp(z0, z1, f), P = (k, zz) => [zz, x + n[0] * w * k, y + n[1] * w * k]; F.push([P(-.8, z), P(.8, z)]); S[0].push([P(-1.25, z - t), P(-.8, z)]); S[1].push([P(.8, z), P(1.25, z - t)]); } M.grid('rim', F, [1, 0, 0], false); if (q) for (const e of [0, 1]) M.grid('titan', S[e], () => [0, n[0] * (e ? 1 : -1), n[1] * (e ? 1 : -1)], false); };
+  if (type === 15) { const h = deep + .07, z = .3, k = Math.PI / 10, m = r * .52; for (let i = 0; i < 10; i++) { const a = i * 2 * k, e = i % 2 ? -1 : 1; bar(a, m, h, a + k * .93, r - .015, z, .034, .02); bar(a, m, h, a - k * .93, r - .015, z, .034, .02); bar(a + e * k * .55, .13, h + .01, a, m + .012, h, .062, .046); if (e > 0) bar(a - k, .12, h + .008, a - k * .12, m - .03, h - .002, .05, .036); else bar(a + k, .12, h + .008, a + k * .12, m - .03, h - .002, .05, .036); } }
+  if (type === 16) { const h = deep + .075, z = .295; for (let i = 0; i < 5; i++) { const a = i / 5 * 6.28318; for (const u of [-1, 0, 1]) bar(a + u * .42, .15, h, a + u * .24, r - .02, z - (u ? 0 : .02), u ? .085 : .06, u ? .1 : .07, .09); } }
   const spoke = (n, w0, w1, t, cv = .1, o = {}) => { const ns = q ? 6 : 2; for (let i = 0; i < n; i++) for (const tw of o.twin ? [-1, 1] : [0]) { const a = i / n * 6.28318, P = [], h = deep - .01; for (let j = 0; j <= ns; j++) { const f = j / ns, R = .1 + (r - .175) * f, w = (w0 + (w1 - w0) * f) / 2, cx = tw * ((o.twin || 0) * f ** .7) + (o.lean || 0) * f, z = h + .06 + cv * (f * f) - (o.dish || 0) * Math.sin(f * 3.14); const c = (y, zz) => { const A = Math.atan2(y, R), q = Math.hypot(y, R); return [zz, Math.sin(a + A) * q, Math.cos(a + A) * q]; }; P.push([c(cx - w, z - t), c(cx - w * .8, z), c(cx + w * .8, z), c(cx + w, z - t)]); } M.grid('rim', P, [1, 0, 0], false); } };
   if (type === 0) spoke(5, .2, .17, .1, .06); if (type === 1) { spoke(16, .028, .022, .05, .03, { lean: .13 }); spoke(16, .028, .022, .05, .03, { lean: -.13 }); }
   if (type === 2) spoke(6, .13, .11, .1, .05, { dish: .05 }); if (type === 3) spoke(5, .16, .12, .06, -.02); if (type === 4) spoke(5, .07, .055, .08, .08, { twin: .1 });
@@ -149,7 +155,7 @@ export function plateTex(txt) {
 let tailT; const tailTex = () => { if (!tailT) { tailT = tex(64, 64, g => { g.fillStyle = '#7d7d7d'; g.fillRect(0, 0, 64, 64); const r = g.createLinearGradient(0, 0, 0, 64); r.addColorStop(0, '#fff'); r.addColorStop(.5, '#bbb'); r.addColorStop(1, '#777'); g.fillStyle = r; g.fillRect(3, 5, 58, 54); }, 1); tailT.repeat.set(16, 22); tailT.colorSpace = THREE.SRGBColorSpace; } return tailT; };
 let shadowT; const blobTex = () => shadowT ??= tex(128, 128, g => { const i = g.createImageData(128, 128); for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const u = Math.max(0, Math.abs(x - 63.5) / 63.5 - .55) / .45, v = Math.max(0, Math.abs(y - 63.5) / 63.5 - .72) / .28, d = Math.min(1, Math.hypot(u, v)); i.data[(y * 128 + x) * 4 + 3] = 255 * (1 - d) ** 1.6 * .82; } g.putImageData(i, 0, 0); });
 
-export const stockVis = c => ({ color: c.col, color2: c.col2 ?? (c.stripe ? 0xf2f2f2 : 0x111215), finish: 1, vinyl: c.stripe ? 1 : c.two ? 3 : 0, rim: c.rim, rimCol: c.rimCol ?? 0xb9bdc4, rimSize: 0, caliper: 0xc01818, kit: 0, spoiler: c.sp ?? 0, lip: 0, skirt: 0, diff: 0, hood: c.hd ?? 0, exhaust: 0, neon: 0, tint: .5, plate: 'DRIFT', headCol: 0xfff1d8, roof2: c.roof2 ? 1 : 0, drop: 0, camber: 0, offset: 0, smoke: 0xffffff });
+export const stockVis = c => ({ color: c.col, color2: c.col2 ?? (c.stripe ? 0xf2f2f2 : 0x111215), finish: 1, vinyl: c.stripe ? 1 : c.two ? 3 : 0, rim: c.rim, rimCol: c.rimCol ?? 0xb9bdc4, rimSize: 0, caliper: c.cal ?? 0xc01818, kit: 0, spoiler: c.sp ?? 0, lip: 0, skirt: 0, diff: 0, hood: c.hd ?? 0, exhaust: 0, neon: 0, tint: .5, plate: 'DRIFT', headCol: 0xfff1d8, roof2: c.roof2 ? 1 : 0, drop: 0, camber: 0, offset: 0, smoke: 0xffffff });
 
 export class CarModel extends THREE.Group {
   constructor(spec, vis = stockVis(spec), q = 1) {

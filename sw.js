@@ -1,5 +1,5 @@
 // Offline-Betrieb: erst Netz, sonst Zwischenspeicher. So kommen Updates sofort an.
-const CACHE = 'quertreiber-v7';
+const CACHE = 'quertreiber-v8';
 const FILES = ['./', 'style.css', 'manifest.webmanifest', 'lib/three.module.js', 'lib/addons/utils/BufferGeometryUtils.js', 'icons/icon-180.png', 'icons/icon-192.png', 'own/tiger.bin',
   ...'audio carbody career carmodel cars cloud config effects garage gfx main map missions ownbody physics save shapes story traffic ui world'.split(' ').map(n => `js/${n}.js`),
   ...'emre mertkaan metehan tarik samed kerim serdar selcuk gokhan selim'.split(' ').flatMap(n => [`img/${n}.webp`, `img/${n}_g.webp`])];
