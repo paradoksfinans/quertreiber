@@ -77,7 +77,7 @@ export class Missions {
   // ---- Anzeige ----
   hud() {
     const q = this.q, st = this.step; if (!q || this.g.ev) return null; const s = this.st(q.id), g = this.g; let a = st.t, b = '', hot = 0;
-    if (st.k === 'find') { b = `${s.got.length} von ${st.pts.length} · ${this.near < 60 ? 'ganz nah' : this.near < 200 ? 'heiß' : this.near < 500 ? 'warm' : 'kalt'}, ${this.near < 60 ? '' : nf(Math.round(this.near / 20) * 20) + ' m'}`.replace(/, $/, ''); hot = this.blink > 0; }
+    if (st.k === 'find') { b = this.near > 9e8 ? `${s.got.length} von ${st.pts.length}` : `${s.got.length} von ${st.pts.length} · ${this.near < 60 ? 'ganz nah' : this.near < 200 ? 'heiß' : this.near < 500 ? 'warm' : 'kalt'}, ${this.near < 60 ? '' : nf(Math.round(this.near / 20) * 20) + ' m'}`.replace(/, $/, ''); hot = this.blink > 0; }
     if (st.k === 'riddle') { a = `Rätsel ${s.got.length + 1} von 3`; b = st.q[s.got.length] + (this.rt > 150 ? ` (Selçuk flüstert: ${nf(Math.round(this.near / 50) * 50)} m entfernt)` : ''); }
     if (st.k === 'stop') b = `${s.got.length + 1} von ${st.pts.length}: ${st.n[s.got.length]}${this.near < 1e8 ? `, ${nf(this.near)} m` : ''}`;
     if (st.k === 'hold') b = this.ho > .2 ? `Halten! Noch ${Math.max(0, st.sec - this.ho).toFixed(1).replace('.', ',')} s über ${st.kmh} km/h` : `${st.sec} Sekunden über ${st.kmh} km/h auf der ${st.road}`;
