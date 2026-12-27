@@ -122,7 +122,8 @@ export class Mesher {
           P = next; if (!P.length) break;
         }
         if (!hit) { out.push(V[0], V[1], V[2]); continue; }
-        for (const q of P) { const base = b.p.length / 3; for (const v of q) { const l = Math.hypot(v[7], v[8], v[9]); if (l > .01) b.n[b.p.length / 3] = [v[7] / l, v[8] / l, v[9] / l]; b.p.push(v[2], v[3], v[4]); b.uv.push(v[5], v[6]); } for (let k = 1; k < q.length - 1; k++) out.push(base, base + k, base + k + 1); }
+        for (const q of P) { { let e = 0; for (let k = 0; k < q.length; k++) { const a = q[k], c = q[(k + 1) % q.length]; e = Math.max(e, Math.hypot(a[0] - c[0], a[1] - c[1])); } if (Math.abs(area(q)) < e * 5e-5) continue; }      // Splitter würden als helle Punkte blitzen
+          const base = b.p.length / 3; for (const v of q) { const l = Math.hypot(v[7], v[8], v[9]); if (l > .01) b.n[b.p.length / 3] = [v[7] / l, v[8] / l, v[9] / l]; b.p.push(v[2], v[3], v[4]); b.uv.push(v[5], v[6]); } for (let k = 1; k < q.length - 1; k++) out.push(base, base + k, base + k + 1); }
       }
       b.i = out;
     }
@@ -267,7 +268,7 @@ export function buildBody(S, mod = {}, q = 1) {
   const span = (a, b, m = 1) => { if (b <= a) return; const k = Math.max(2, Math.round((b - a) / step / m)); for (let i = 0; i <= k; i++) st.add(a + (b - a) * i / k); };
   for (const v of q ? [0, .005, .015, .03, .05, .08, .11, .14] : [0, .03, .1]) { st.add(v); st.add(L - v); }
   { const e = .16, a = sf - RF, b = sf + RF + e, c = sr - RR - e, d = Math.min(L - .14, sr + RR + e), k = [1, .8, .66][q]; span(.14, a, k); span(a, b, k); span(b, c); span(c, d, k); span(d, L - .14); }
-  const SS = [...st].sort((a, b) => a - b), rows = [6, 13, 22][q], crown = [6, 10, 16][q], er0 = S.er ?? .025;
+  const SS = [...st].sort((a, b) => a - b), rows = [6, 13, 24][q], crown = [6, 10, 18][q], er0 = S.er ?? .025;
   const kc = cre[0] ? clamp(Math.round(rows * (cre[0].y(L * .5) - yb0) / (sh(L * .5) - yb0)), 2, rows - 2) : 0;
   const ring = s => {
     const et = clamp(1 - Math.min(s, L - s) / .14, 0, 1), er = 1 - Math.sqrt(1 - et * et);           // Kantenrundung an Bug und Heck
@@ -275,6 +276,7 @@ export function buildBody(S, mod = {}, q = 1) {
     let yb = yb0 + (S.rkF || 0) * Math.max(0, 1 - s / S0) + (S.rkR || 0) * Math.max(0, 1 - (L - s) / S1);
     const P = [], x1 = lat(s, ys) * (1 - er * CR), n = sq(s), Y = []; 
     if (cre[0]) { const k = kc, yc = clamp(cre[0].y(s), yb + .04, ys - .04); for (let i = 0; i < rows; i++) Y.push(i < k ? lerp(yb + .01, yc, i / k) : lerp(yc, ys, (i - k) / (rows - k))); } else for (let i = 0; i < rows; i++) Y.push(lerp(yb + .01, ys, i / rows));
+    if (cre[0] && q > 1) { const k = kc, yc = Y[k], d = Math.min(.011, (Y[k + 1] - yc) * .4, (yc - Y[k - 1]) * .4); Y.splice(k, 1, yc - d, yc, yc + d); }      // Sicke bekommt eine klare Kante
     P.push([lat(s, yb) - .3, yb + .015]); P.push([lat(s, yb) - .014, yb]);
     for (const y of Y) P.push([lat(s, y) * (1 - er * CR), y]);
     for (let i = 0; i <= crown; i++) {
@@ -319,9 +321,21 @@ export function buildBody(S, mod = {}, q = 1) {
   const corner = M.corner = (S.det || []).some(d => d[0] === 'c') ? new Corner(L) : null, pr0 = new Projector([M.b.paint], corner);
   for (const [a, R, w] of AX) {                // Radläufe exakt rund ausschneiden, innen die Radhausschale
     const n = [10, 22, 34][q], A = [[a + R * .985, yb0 - .3]]; for (let i = 0; i <= n; i++) { const t = Math.PI * i / n; A.push([a + Math.cos(t) * R, w + Math.sin(t) * R]); } A.push([a - R * .985, yb0 - .3]);
-    const E = A.slice(1, -1); E.unshift([a + R, yb0 + .01]); E.push([a - R, yb0 + .01]);
+    const E = A.slice(1, -1), un = q ? 5 : 1; for (let i = 1; i <= un; i++) { const y = lerp(w, yb0 + .012, i / un); if (y > w) break; E.unshift([a + R, y]); E.push([a - R, y]); }
     M.cut(['paint', 'trim'], 's', A.map(p => [zOf(p[0]), p[1]]), x => Math.abs(x) > (q ? W * .5 : W - .31));
     if (q) { M.box2('trim', W - .43, (w + R + yb0) / 2, zOf(a), .02, w + R - yb0, R * 2); M.grid('trim', E.map(([s, y]) => { const x = lat(s, y), z = zOf(s) + off(s, x, y); return [[x - .002, y, z], [x - .02, y - .004, z], [W - .42, y, z]]; }), p => [0, w - p[1], zOf(a) - p[2]]); }
+    if (q > 1 && !(kit > 1) && S.lauf !== 0) {      // umgebördelte Blechkante
+      const H = S.lauf ?? .007, G = [], N = [], wm = S.laufM || 'fase', b = S.laufB ?? .024;
+      const W0 = []; for (let i = 5; i > 0; i--) W0.push([1, 0, lerp(w, yb0 + .014, i / 5)]); for (let i = 0; i <= 40; i++) { const t = Math.PI * i / 40; W0.push([Math.cos(t), Math.sin(t), w]); } for (let i = 1; i < 6; i++) W0.push([-1, 0, lerp(w, yb0 + .014, i / 5)]);
+      for (const [c, n, yc] of W0) {
+        const g = [], m = [], e = smooth(yb0 - .02, yb0 + .16, yc + n * R);
+        for (const [r, o, k, l] of [[R + b, .0006, 0, 1], [R + b * .72, H * .3 * e, .75, 1], [R + b * .45, H * .92 * e, .35, 1], [R + b * .2, H * e, -.15, 1], [R - .001, H * .55 * e, -1.1, .6], [R - .002, -.014, -1, 0]]) {
+          const s = a + c * r, y = yc + n * r, x = lat(s, y), z = zOf(s) + off(s, x, y), nn = pr0.raw('s', z, Math.min(y, sh(s) - .02))?.n || [1, 0, 0]; g.push([x + o, y, z]); m.push(unit([nn[0] * l, nn[1] * l + n * k, nn[2] * l - c * k]));
+        }
+        G.push(g); N.push(m);
+      }
+      M.grid(wm, G, [1, .2, 0], true, null, N);
+    }
   }
   const pr = pr0, prA = new Projector([M.b.paint, M.b.cabT, M.b.cabS]); pr.lim = prA.lim = L / 2 - .62;
 
@@ -342,14 +356,53 @@ export function buildBody(S, mod = {}, q = 1) {
   };
   const dens = (P, d = .03) => { const o = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], k = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / d)); for (let j = 0; j < k; j++) o.push([lerp(a[0], b[0], j / k), lerp(a[1], b[1], j / k)]); } return o; };
   const HOLES = [], inP = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
-  const holed = p => HOLES.some(([v, P]) => v === 'c' ? p[2] < -pr.lim && inP(P, corner.a(p[0], p[2]), p[1]) : (v === 'f' ? p[2] > pr.lim : v === 'r' ? p[2] < -pr.lim : v === 's') && (v === 's' ? inP(P, p[2], p[1]) : inP(P, p[0], p[1]) || inP(P, -p[0], p[1])));
+  const holed = p => HOLES.some(([v, P]) => v === 'c' ? p[2] < -pr.lim && inP(P, corner.a(p[0], p[2]), p[1]) : (v === 'f' ? p[2] > pr.lim : v === 'r' ? p[2] < -pr.lim : v === 's' ? Math.abs(p[0]) > W * .55 : p[1] > .4) && (v === 's' ? inP(P, p[2], p[1]) : v === 't' ? inP(P, p[0], p[2]) || inP(P, -p[0], p[2]) : inP(P, p[0], p[1]) || inP(P, -p[0], p[1])));
   const isMir = (view, P) => view === 's' || view === 'c' || Math.min(...P.map(p => p[0])) > .001;
-  const patch = (view, mat, poly, o = {}) => { poly = roundPoly(conv(view, poly), o.r ?? 0); fill(mapV(view), mat, poly, OUT[view], o.one ? false : isMir(view, poly), (q ? .0025 : .01) + (layer++ % 8) * .0007 + (o.lift || 0)); };
+  // Flächen an Bug und Heck enden spätestens an der Unterkante der Karosserie
+  const unten = view => yb0 + ((view === 'r' ? S.rkR : S.rkF) || 0) + .006, heben = (view, P) => view === 'f' || view === 'r' ? P.map(p => p[1] < unten(view) ? [p[0], unten(view), ...p.slice(2)] : p) : P;
+  const patch = (view, mat, poly, o = {}) => { poly = roundPoly(conv(view, heben(view, poly)), o.r ?? 0); if (/^(gloss|trim|carbon|satin|chrome|silver|piano)$/.test(mat)) FLAECHE.push([view, mat, poly]); fill(mapV(view), mat, poly, OUT[view], o.one ? false : isMir(view, poly), (q ? .0025 : .01) + (layer++ % 8) * .0007 + (o.lift || 0)); };
+  // Fase: schmaler Lackstreifen, dessen Normale sich in den Spalt neigt. Dadurch fängt jede Fuge Licht wie ein echter Blechspalt
+  const kipp = (n, a, b, k) => { const d = unit([b[0] - a[0], b[1] - a[1], b[2] - a[2]]); return unit([n[0] + d[0] * k, n[1] + d[1] * k, n[2] + d[2] * k]); };
+  const FLAECHE = [], unter = (view, P) => { const c = P.reduce((a, p) => [a[0] + p[0] / P.length, a[1] + p[1] / P.length], [0, 0]); for (let i = FLAECHE.length - 1; i >= 0; i--) if (FLAECHE[i][0] === view && (inP(FLAECHE[i][2], c[0], c[1]) || inP(FLAECHE[i][2], -c[0], c[1]))) return FLAECHE[i][1]; return 'fase'; };
+  const fasRing = (view, P, mir, w = .007, d0 = 0, k = .95) => {
+    if (q < 2) return; const m = mapV(view), A = inset(P, -w - d0), B = d0 ? inset(P, -d0) : P, G = [], N = [];
+    for (let i = 0; i <= P.length; i++) { const a = m(...A[i % P.length].slice(0, 2), .0012), b = m(...B[i % P.length].slice(0, 2), .0008); if (!a || !b) continue; G.push([a.p, b.p]); N.push([a.n, kipp(b.n, a.p, b.p, k)]); }
+    if (G.length > 2) M.grid(unter(view, P), G, OUT[view], mir, null, N);
+  };
+  const spalt = (R, out, mir, mat = 'seam') => {      // R = Reihen aus vier Punkten quer zur Fuge: Lack, Kante, Kante, Lack
+    M.grid(mat, R.map(r => [r[1].p, r[2].p]), out, mir, null, R.map(r => [r[1].n, r[2].n]));
+    M.grid('fase', R.map(r => [r[0].p, r[1].p]), out, mir, null, R.map(r => [r[0].n, kipp(r[1].n, r[0].p, r[1].p, .9)])); M.grid('fase', R.map(r => [r[2].p, r[3].p]), out, mir, null, R.map(r => [kipp(r[2].n, r[3].p, r[2].p, .9), r[3].n]));
+  };
+  // Knick: gepresste Lichtkante im Blech. Die Form bleibt, nur die Normalen kippen zu beiden Seiten weg. k > 0 = obere Seite schaut nach oben
+  const knick = (view, pts, { w = .035, k = .3, k2 = k, m = 'fase' } = {}) => {
+    if (q < 2) return; pts = conv(view, rounded(pts.map(p => [p[0], p[1], p[2] ?? .12]), 6).pts); const mir = view === 's' || pts.every(p => p[0] > .001); let A = [], B = [], NA = [], NB = []; const lg = pts.length - 1;
+    const flush = () => { if (A.length > 1) { M.grid(m, A, OUT[view], mir, null, NA); M.grid(m, B, OUT[view], mir, null, NB); } A = []; B = []; NA = []; NB = []; };
+    let ges = 0; const L0 = [0]; for (let i = 0; i < lg; i++) L0.push(ges += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]));
+    for (let i = 0; i < lg; i++) {
+      const [a, c] = [pts[i], pts[i + 1]], l = L0[i + 1] - L0[i] || 1, n = Math.ceil(l / .035); let nx = -(c[1] - a[1]) / l, ny = (c[0] - a[0]) / l; if (ny < 0 || (Math.abs(ny) < 1e-6 && nx < 0)) { nx = -nx; ny = -ny; }
+      for (let j = i ? 1 : 0; j <= n; j++) {
+        const x = lerp(a[0], c[0], j / n), y = lerp(a[1], c[1], j / n), t = (L0[i] + l * j / n) / ges, e = smooth(0, .16, t) * smooth(1, .84, t), P = [w, w * .45, 0, -w * .45, -w].map(o => pj0(view, x + nx * o, y + ny * o));
+        if (!P.every(Boolean) || imRad(view, x, y) || P.some(v => holed(v.p) || v.n[view === 's' ? 0 : view === 't' ? 1 : 2] * (view === 'r' ? -1 : 1) < .35)) { flush(); continue; }
+        const N = (v, f) => kipp(v.n, P[4].p, P[0].p, f * e); A.push(P.slice(0, 3).map(v => v.p)); NA.push([P[0].n, N(P[1], k * .4), N(P[2], k)]); B.push(P.slice(2).map(v => v.p)); NB.push([N(P[2], -k2), N(P[3], -k2 * .4), P[4].n]);
+      }
+    }
+    flush();
+  };
+  const pj0 = (view, x, y) => pr.at(view, x, y, .0006);
+  const imRad = (view, z, y) => view === 's' && AX.some(([a, R, wr]) => (y < wr ? Math.abs(L / 2 - z - a) : Math.hypot(L / 2 - z - a, y - wr)) < R + .006);      // im Radausschnitt ist kein Blech
   const line = (view, pts, w = .0065, mat = 'seam', pj = pr) => {
+    if (q > 1 && mat === 'seam') {
+      pts = conv(view, pts); const mir = view === 's' || pts.every(p => p[0] > .001), h = w * .42, b = h + .0055; let R = []; const flush = () => { if (R.length > 1) spalt(R, OUT[view], mir); R = []; };
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [a, c] = [pts[i], pts[i + 1]], l = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1, k = Math.ceil(l / .03), nx = -(c[1] - a[1]) / l, ny = (c[0] - a[0]) / l;
+        for (let j = i ? 1 : 0; j <= k; j++) { const x = lerp(a[0], c[0], j / k), y = lerp(a[1], c[1], j / k), r = [b, h, -h, -b].map((o, z) => pj.at(view, x + nx * o, y + ny * o, z % 3 ? .0014 : .0009)), p = r[1]; r.every(Boolean) && !imRad(view, x, y) && !(view === 's' && Math.abs(p.n[0]) < .5) && !(view === 't' && (p.n[1] < .5 || p.p[1] < top(L / 2 - p.p[2]) - .16)) && !r.some(v => holed(v.p)) ? R.push(r) : flush(); }
+      }
+      return flush();
+    }
     if (!q) return; const P = [], N = []; pts = conv(view, pts); const flush = () => { if (P.length > 1) M.grid(mat, [...P], OUT[view], view === 's' || pts.every(p => p[0] > .001), null, [...N]); P.length = N.length = 0; };
     for (let i = 0; i < pts.length - 1; i++) {
       const [a, b] = [pts[i], pts[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.ceil(l / .035), nx = -(b[1] - a[1]) / l * w / 2, ny = (b[0] - a[0]) / l * w / 2;
-      for (let j = i ? 1 : 0; j <= k; j++) { const x = lerp(a[0], b[0], j / k), y = lerp(a[1], b[1], j / k), p = pj.at(view, x + nx, y + ny, .0015), r = pj.at(view, x - nx, y - ny, .0015); if (p && r && !(view === 's' && Math.abs(p.n[0]) < .5) && !(view === 't' && (p.n[1] < .5 || p.p[1] < top(L / 2 - p.p[2]) - .16)) && !holed(p.p)) { P.push([p.p, r.p]); N.push([p.n, r.n]); } else if (P.length > 1) { flush(); } else P.length = N.length = 0; }
+      for (let j = i ? 1 : 0; j <= k; j++) { const x = lerp(a[0], b[0], j / k), y = lerp(a[1], b[1], j / k), p = pj.at(view, x + nx, y + ny, .0015), r = pj.at(view, x - nx, y - ny, .0015); if (p && r && !imRad(view, x, y) && !(view === 's' && Math.abs(p.n[0]) < .5) && !(view === 't' && (p.n[1] < .5 || p.p[1] < top(L / 2 - p.p[2]) - .16)) && !holed(p.p)) { P.push([p.p, r.p]); N.push([p.n, r.n]); } else if (P.length > 1) { flush(); } else P.length = N.length = 0; }
     }
     flush();
   };
@@ -390,18 +443,42 @@ export function buildBody(S, mod = {}, q = 1) {
     }
     const bulge = o.bulge || 0; fill(mapV(view), 'clear', inset(P, -.001), out, mir, bulge ? (a, b) => .001 + bulge * Math.sqrt(Math.max(0, 1 - ((a - c[0]) / rx) ** 2 - ((b - c[1]) / ry) ** 2)) : .001, 6, .025);
     if (o.bz) ringS(mapV(view), o.bm || 'chrome', inset(P, -o.bz), P, out, mir, .002, .009);
-    else ringS(mapV(view), 'seam', inset(P, -.0035), P, out, mir, .0015);
+    else { ringS(mapV(view), 'seam', inset(P, -.0035), P, out, mir, .0015); fasRing(view, P, mir, .006, .0035); }
     if (mod.brow && view === 'f' && ry > .035) { const y1 = Math.max(...P.map(p => p[1])), y0 = Math.min(...P.map(p => p[1])), cx = Math.abs(c[0]), cut = p => p[1] - (y1 - (y1 - y0) * .34 + (cx > .1 ? .35 * clamp(Math.abs(p[0]) - cx, -.12, .12) * (y1 - y0) / .16 : 0)); const Q = half(inset(P, -.004), cut); if (Q.length > 2) fill(mapV(view), 'paint', Q, out, mir, .009, 4, .025); }
   };
   const grille = (view, poly, o = {}) => {
     if (!q) return patch(view, o.m || 'grille', poly);
-    const P = dens(roundPoly(conv(view, poly), o.r ?? .012)), mir = isMir(view, P), out = OUT[view], d = o.d ?? .045; hole(view, P, mir); walls(view, P, d, o.wm || 'trim', mir); fill(mapV(view, d), o.m || 'grille', inset(P, -.004), out, mir, 0, 5);
+    const P = dens(roundPoly(conv(view, heben(view, poly)), o.r ?? .012)), mir = isMir(view, P), out = OUT[view], d = o.d ?? .045; hole(view, P, mir); walls(view, P, d, o.wm || 'trim', mir); fill(mapV(view, d), o.m || 'grille', inset(P, -.004), out, mir, 0, 5);
     const ys = P.map(p => p[1]), xs = P.map(p => p[0]), y0 = Math.min(...ys), y1 = Math.max(...ys), x0 = Math.min(...xs), x1 = Math.max(...xs), bd = o.bd ?? .01;
     for (let i = 1; i <= (o.bars || 0); i++) strip(view, P, lerp(y0, y1, i / (o.bars + 1)), o.bh ?? .008, bd, o.bm || 'trim', mir);
     for (let i = 1; i <= (o.vb || 0); i++) strip(view, P, lerp(x0, x1, i / (o.vb + 1)), o.bh ?? .008, bd, o.bm || 'trim', mir, 1);
-    if (o.fr) { ringS(mapV(view), o.fm || 'chrome', inset(P, -o.fr), P, out, mir, .002, .008); }
+    if (o.fr) { ringS(mapV(view), o.fm || 'chrome', inset(P, -o.fr), P, out, mir, .002, .008); } else fasRing(view, P, mir, .009);
   };
-  for (const [v, mat, poly, o] of S.det || []) mat === 'LAMP' ? lamp(v, poly, o) : mat === 'HOLE' ? grille(v, poly, o) : mat === 'LINE' ? line(v, poly, o) : patch(v, mat, poly, o);
+  // Nebelleuchte: Topf mit Reflektor, Birne und gewölbtem Glas statt weißer Fläche
+  const nebel = (view, poly) => {
+    const P = conv(view, poly), xs = P.map(p => p[0]), ys = P.map(p => p[1]), rx = (Math.max(...xs) - Math.min(...xs)) / 2, ry = (Math.max(...ys) - Math.min(...ys)) / 2, x = Math.min(...xs) + rx, y = Math.min(...ys) + ry, mir = isMir(view, P);
+    if (rx / ry < 1.35 && ry / rx < 1.35) { const r = Math.min(rx, ry); tube(view, x, y, r * 1.22, r * 1.05, -.002, .03, 'trim', mir); tube(view, x, y, r * 1.04, r * .35, .002, .03, 'lampc', mir, 26); disc(view, x, y, r * .34, .026, 'ledw', mir, r * .3); disc(view, x, y, r * 1.02, .004, 'clear', mir, r * .22, 24); }
+    else lamp(view, poly, { d: .028, r: .008, in: ry < .02 ? [['W', 0, .012]] : [['X', x, y, Math.min(rx, ry) * .8, .006], ...(rx > ry * 2 ? [['X', x - rx * .5, y, ry * .7, .008], ['X', x + rx * .5, y, ry * .7, .008]] : [])] });
+  };
+  for (const [v, mat, poly, o] of S.det || []) mat === 'LAMP' ? lamp(v, poly, o) : mat === 'HOLE' ? grille(v, poly, o) : mat === 'LINE' ? line(v, poly, o) : mat === 'KNICK' ? knick(v, poly, o) : mat === 'ledw' && v === 'f' && q ? nebel(v, poly) : patch(v, mat, poly, o);
+
+  // ---- Gepresste Kanten, Schweller und Diffusor, je nach Baujahr ----
+  if (q > 1 && !mod.only) {
+    const y0 = S.y ?? 2000, neu = y0 >= 1992, K = S.kanten ?? {}, sa = sf + RF, sb = sr - RR, dl = yb0 + (S.dl ?? .1);
+    if (K.s !== 0 && neu) { const [a, b, k] = K.s || [dl + .075, dl + .12, .3], frei = (S.det || []).every(d => { if (d[0] !== 's' || d[1] === 'LINE' || d[1] === 'HOLE') return true; const X = d[2].map(p => p[0]), Y = d[2].map(p => p[1]); return Math.max(...X) - Math.min(...X) < .5 || Math.min(...Y) > b + .06 || Math.max(...Y) < a - .06; }); if (K.s || frei) knick('s', [[sa + .09, a], [lerp(sa, sb, .55), lerp(a, b, .45)], [sb - .05, b]], { w: .045, k, k2: k * .7 }); }
+    if (K.r !== 0 && neu) { const o = S.bl?.[1] || .5; let y = K.r?.[0] ?? lerp(yb0 + (S.rkR || 0), o, .52); if (!K.r) for (const d of S.det || []) if (d[0] === 'r' && d[1] !== 'LINE' && Math.max(...d[2].map(p => Math.abs(p[0]))) > .35) { const Y = d[2].map(p => p[1]); if (Math.min(...Y) < y + .06 && Math.max(...Y) > y - .05) y = Math.max(...Y) + .055; } if (y < o - .03) knick('r', [[-W * .84, y + .03], [-W * .5, y], [W * .5, y], [W * .84, y + .03]], { w: .035, k: K.r?.[1] ?? .28 }); }
+    if (K.f !== 0 && neu) knick('f', [[W * (K.f?.[0] ?? .93), .2], [W * (K.f?.[1] ?? .9), .34], [W * (K.f?.[2] ?? .82), (S.bl?.[0] || .44) - .03]], { w: .03, k: .3 });
+    if (S.schw !== 0 && neu && !(kit > 1)) {      // Schweller mit eigener Kante, tritt unten leicht heraus
+      const [o, h] = S.schw || [.02, .075], n = 18, P = [], N = [], a = sa + .012, b = sb - .012;
+      for (let i = 0; i <= n; i++) { const t = i / n, s = lerp(a, b, t), e = .35 + .65 * smooth(0, .12, t) * smooth(1, .88, t) + .25 * t, x0 = lat(s, yb0 + h), x1 = lat(s, yb0 + .02), z = zOf(s); P.push([[x0 + .001, yb0 + h + .006, z], [x0 + o * .75 * e, yb0 + h - .008, z], [x1 + o * e + .004, yb0 + .02, z], [x1 + o * e - .006, yb0 - .008, z], [x1 - .06, yb0 - .008, z]]); N.push([unit([.35, .94, 0]), unit([.93, .36, 0]), unit([.99, -.1, 0]), unit([.7, -.7, 0]), [0, -1, 0]]); }
+      M.grid(S.schwM || 'paint', P, [1, 0, 0], true, null, N); for (const p of [P[0], P[n]]) M.grid(S.schwM || 'paint', [p, p.map(v => [W - .1, v[1], v[2]])], [0, 0, p === P[0] ? 1 : -1]);
+    }
+    if (S.diffu !== 0 && y0 >= 1998 && !mod.diff) {      // Diffusor mit Finnen; vorhandene dunkle Fläche nutzen, sonst eine anlegen
+      const yd = yb0 + (S.rkR || 0); let D = (S.det || []).filter(d => d[0] === 'r' && /^(trim|carbon|gloss|HOLE)$/.test(d[1])).map(d => { const X = d[2].map(p => Math.abs(p[0])), Y = d[2].map(p => p[1]); return [Math.min(...d[2].map(p => p[0])), Math.max(...X), Math.min(...Y), Math.max(...Y)]; }).find(d => d[0] < -.4 && d[2] < yb0 + .2 && d[3] < .5);
+      if (!D) { const w = W * (S.diffu?.[0] ?? .62), h = S.diffu?.[1] ?? .1; patch('r', S.diffu?.[2] || 'trim', [[-w * 1.06, yd - .02], [w * 1.06, yd - .02], [w, yd + h * .7], [w * .9, yd + h], [-w * .9, yd + h], [-w, yd + h * .7]], { r: .02 }); D = [-w, w, yd, yd + h]; }
+      const ph = D[3] - D[2], fr = [.11, .3].filter(f => !(S.ex || []).some(e => Math.abs(Math.abs(e[0]) - f) < (e[3] ?? e[1] ?? .04) + .02)); for (const x of fr) for (const e of [1, -1]) { const y = D[2] + ph * .42, h = pr.hit('r', x, y); if (h !== null) M.box('satin', x * e, y - .012, -h + .012, .012, ph * .8, .06, -.12); }
+    }
+  }
 
   // ---- Scheiben ----
   const mapS = (a, b, o) => { const f = (z, y) => latG(L / 2 - z, y), x = f(a, b), n = unit([1, -(f(a, b + .01) - f(a, b - .01)) / .02, -(f(a + .01, b) - f(a - .01, b)) / .02]); return { p: [x + n[0] * o, b + n[1] * o, a + n[2] * o], n }; };
@@ -413,6 +490,13 @@ export function buildBody(S, mod = {}, q = 1) {
   };
   const mk = C.marks, aW = arc[mk[1]], last = mk.length - 1, aR0 = arc[mk[last - 1]], aR1 = arc[arc.length - 1], ws = S.ws || {}, rw = S.rw || {};
   winT(aW * (ws.a ?? .07), aW * (ws.b ?? .97), ws.u ?? .93, ws.v ?? .91, ws.f ?? .022);
+  if (q > 1) {
+    const a0 = arc[mk[0]] + .004, a1 = aW * (ws.a ?? .07) + .004, u = (ws.u ?? .93) * .97; if (!S.noCowl && !mod.only) fill(mapT, 'trim', [[-u, a0], [u, a0], [u, a1], [-u, a1]], [0, 1, 0], false, .005, 3, .06);
+    const lineT = (pts, w = .006) => { const h = w * .42, b = h + .0055, k = wT, R = []; for (let i = 0; i < pts.length - 1; i++) { const [a, c] = [pts[i], pts[i + 1]], l = Math.hypot((c[0] - a[0]) * k, c[1] - a[1]) || 1, m = Math.ceil(l / .04), nx = -(c[1] - a[1]) / l / k, ny = (c[0] - a[0]) * k / l; for (let j = i ? 1 : 0; j <= m; j++) { const x = lerp(a[0], c[0], j / m), y = lerp(a[1], c[1], j / m); R.push([b, h, -h, -b].map((o, z) => mapT(x + nx * o, y + ny * o, z % 3 ? .0014 : .0009))); } } spalt(R, [0, 1, 0], pts[0][0] === pts[pts.length - 1][0]); };
+    if (!S.soft && S.dachF !== 0) lineT([[S.dachF ?? .88, aW + .02], [S.dachF ?? .88, aR0 - .02]], .008);
+    if (S.klappe) lineT([[-.8, aR0 + .012], [.8, aR0 + .012]]);
+    if ((S.y ?? 2000) >= 1992 && !S.noRear && S.brems !== 0 && !S.rsp?.[4]) fill(mapT, 'tail', [[-.13, lerp(aR0, aR1, rw.a ?? .08) + .035], [.13, lerp(aR0, aR1, rw.a ?? .08) + .035], [.13, lerp(aR0, aR1, rw.a ?? .08) + .05], [-.13, lerp(aR0, aR1, rw.a ?? .08) + .05]], [0, 1, 0], false, .0006, 2, .05);
+  }
   if (!S.noRear) winT(lerp(aR0, aR1, rw.a ?? .08), lerp(aR0, aR1, rw.b ?? .9), rw.v ?? .84, rw.u ?? .86, rw.f ?? .025);
   const dlo = S.dlo && (Array.isArray(S.dlo[0][0]) ? S.dlo : [S.dlo]);
   // Höhen <= 0 zählen ab Dachlinie, kleine positive ab Gürtellinie
@@ -429,6 +513,7 @@ export function buildBody(S, mod = {}, q = 1) {
     }
     for (const p of panes) { if (q) M.cut(['cabS'], 's', inset(p, .004), (x, y) => y > .4); fill(mapS, gl, p, sd, true, .0015, 6, .06, (u, v) => [u, v]); }
   });
+  if (q > 1 && !S.mid && !mod.only) for (const x of [.28, -.28]) { const z = zOf(s0 - .1), y = pr0.hit('t', x, z); if (y) M.soft('trim', x, y + .004, z, .03, .014, .022, .7, 0, 0, 0, 8); }
   if (S.sunroof) { const P = roundPoly([[-.6, lerp(aW, aR0, .2)], [.6, lerp(aW, aR0, .2)], [.6, lerp(aW, aR0, .85)], [-.6, lerp(aW, aR0, .85)]], .06); fill(mapT, 'gloss', P, [0, 1, 0], false, .002, 6); }
   for (const c of S.cabd || []) fill(c[0] === 't' ? mapT : mapS, c[1], roundPoly(c[0] === 't' ? c[2].map(p => [p[0], lerp(0, aR1, p[1])]) : conv('s', rel(c[2])), c[3] ?? .01), c[0] === 't' ? [0, 1, 0] : [1, 0, 0], c[0] === 's', .0045 + (layer++ % 5) * .0006, 6);
 
@@ -444,6 +529,8 @@ export function buildBody(S, mod = {}, q = 1) {
     M.soft('inner', 0, belt(da) - .09, zOf(da - .02), wB * 1.96, .24, .5, .4); M.box('inner', 0, belt(da) - .2, zOf(s0 + .15), wB * 1.9, .1, .5); M.box('inner', 0, (yF + yB) / 2 - .02, zOf(ie), wB * 1.9, yB - yF - .04, .04); { const F = FX.filter(f => f[0] > ie - .1); if (F.length > 1) M.grid('inner', F.map(([s, x]) => [[x + .01, belt(s) - .035, zOf(s)], [0, belt(s) - .03, zOf(s)]]), [0, 1, 0]); }
     M.soft('inner', 0, yF + .16, zOf(seatS - .25), .2, .3, 1.0, .35);
     const seat = (x, s, wd = .5) => { const y = yF + .1 + (S.sy || 0), k = clamp((Math.min(roofAt(s + .1), roofAt(s + .34)) - rd - .06 - y) / .87, .55, 1); M.soft('seat', x, y + .1, zOf(s - .2), wd, .19, .52, .5, -.12); M.soft('seat', x, y + .43 * k, zOf(s + .14), wd * .96, .62 * k, .17, .5, -.3); M.soft('seat', x, y + .77 * k, zOf(s + .24), wd * .5, .17, .1, .55, -.2); };
+    if (q > 1) for (const x of [.37, -.37]) for (const e of [1, -1]) { M.soft('seat', x + e * .21, yF + .27, zOf(seatS - .16), .09, .13, .46, .6, -.12); M.soft('seat', x + e * .2, yF + .52, zOf(seatS + .11), .1, .44, .16, .6, -.3); }
+    if (q > 1) { const z = zOf(da + .17), y = belt(da); M.soft('inner', .37, y + .005, zOf(da + .12), .4, .12, .22, .5); for (const e of [-.075, .075]) M.geo('anzeige', new THREE.CircleGeometry(.05, 18), new THREE.Matrix4().makeRotationY(Math.PI).multiply(new THREE.Matrix4().makeRotationX(.25)).setPosition(.37 + e, y + .012, z - .062)); if ((S.y ?? 0) >= 2008) M.box('schirm', 0, y - .0, z - .03, .26, .13, .012, .15); else M.box('trim', 0, y - .12, z - .03, .2, .1, .012, .15); }
     seat(.37, seatS); seat(-.37, seatS); if (!S.two2) { M.soft('seat', 0, yF + .22, zOf(ie - .33), wB * 1.6, .18, .46, .4, -.1); M.soft('seat', 0, yF + .5 * rk, zOf(ie - .08), wB * 1.6, .5 * rk, .16, .4, -.3); }
     { const t = new THREE.TorusGeometry(.18, .014, 6, 22), m = new THREE.Matrix4().compose(new THREE.Vector3(.37, belt(da) - .03, zOf(da + .3)), new THREE.Quaternion().setFromEuler(new THREE.Euler(.42, 0, 0)), new THREE.Vector3(1, 1, 1)); M.geo('inner', t, m); M.geo('inner', new THREE.BoxGeometry(.34, .035, .02), m); M.geo('inner', new THREE.BoxGeometry(.05, .18, .02).translate(0, -.08, 0), m); }
     const i0 = idx.findIndex(i => i >= mk[1] - 1), i1 = idx.findIndex(i => i >= mk[last - 1]); if (i1 > i0) M.grid('inner', idx.slice(i0, i1 + 1).map(i => [1, .5, 0].map(u => { const p = T(i, u * .97); return [p[0], p[1] - .022, p[2]]; })), [0, -1, 0]);
@@ -451,13 +538,14 @@ export function buildBody(S, mod = {}, q = 1) {
   }
 
   // ---- Fugen: Türen, Haube, Heck, Stoßfänger, Tankdeckel ----
-  for (const d of S.doors || []) { const [a, b, a1, b1] = d, lo = yb0 + (S.dl ?? .1), up = s => belt(s) - .005; line('s', [[a + .02, up(a)], [a1 ?? a, lerp(lo, up(a), .5)], [(a1 ?? a) + .015, lo + .04], [(a1 ?? a) + .06, lo], [b - .12, lo], [(b1 ?? b) - .03, lo + .05], [b1 ?? b, lerp(lo, up(b), .45)], [b, up(b)]].map(p => p)); }
+  const weich = P => rounded(P, 5).pts;
+  for (const d of S.doors || []) { const [a, b, a1, b1] = d, lo = yb0 + (S.dl ?? .1), up = s => belt(s) - .005; line('s', weich([[a + .02, up(a)], [a1 ?? a, lerp(lo, up(a), .5)], [(a1 ?? a) + .015, lo + .04], [(a1 ?? a) + .06, lo], [b - .12, lo], [(b1 ?? b) - .03, lo + .05], [b1 ?? b, lerp(lo, up(b), .45)], [b, up(b)]].map(p => [...p, .07]))); }
   const hd0 = S.handle || {}; if (hd0 !== 'none') for (const d of (S.doors || [])) {
     const [ho, hy] = hd0.p || [.17, .1], s = d[1] - ho, y = belt(s) - hy, r = pr.at('s', zOf(s), y); if (!r || !q) continue;
     if (hd0.t !== 'bar') patch('s', 'seam', rect(s - .075, y - .025, s + .075, y + .022), { r: .02 }); const ry = Math.atan2(r.n[2], r.n[0]);
     for (const e of [1, -1]) M.soft(hd0.m || 'paint2', (r.p[0] + (hd0.t === 'bar' ? .022 : .004)) * e, y + .004, r.p[2], hd0.t === 'bar' ? .018 : .02, .026, .17, .5, 0, -ry * e * .9, 0, 10);
   }
-  if (!S.mid || S.hood) { const h = S.hood || [.2, gh[0][0] - .06], hw = W * (S.hoodW ?? .8), h1 = W * (S.hoodN ?? (S.hoodW ?? .8) - .06); line('t', [[h1 * .9, h[0] + .02], [h1, h[0] + .07], [hw, h[0] + .45], [hw * (S.hoodB ?? .98), h[1]]]); const f = [-1, -.5, 0, .5, 1].map(u => [u * h1 * .9, h[0] - .03 * (1 - u * u) + .02]); line('t', f); }
+  if (!S.mid || S.hood) { const h = S.hood || [.2, gh[0][0] - .06], hw = W * (S.hoodW ?? .8), h1 = W * (S.hoodN ?? (S.hoodW ?? .8) - .06); line('t', weich([[h1 * .9, h[0] + .02], [h1, h[0] + .07, .04], [hw, h[0] + .45, .3], [hw * (S.hoodB ?? .98), h[1] + .05]])); const f = [-1, -.5, 0, .5, 1].map(u => [u * h1 * .9, h[0] - .03 * (1 - u * u) + .02]); line('t', f); }
   const tr = S.trunk; if (tr) { const hw = W * (S.trW ?? .72); line('t', [[hw, tr[0]], [hw * .99, tr[1]]]); line('t', [[-hw, tr[0]], [hw, tr[0]]]); if (tr[2]) { line('r', [[hw * .99, top(tr[1]) - .03], [hw * .97, tr[2]], [hw * .9, tr[2]]]); line('r', [[-hw * .9, tr[2]], [hw * .9, tr[2]]]); } }
   const bl = [...(S.bl || [.42, .42])]; for (const e of S.det || []) if (e[1] === 'LINE' && (e[0] === 'f' || e[0] === 'r')) { const y = e[2].map(p => p[1]), k = e[0] === 'f' ? 0 : 1; if (bl[k] && Math.max(...y) - Math.min(...y) < .01 && Math.max(...e[2].map(p => p[0])) > W * .7) bl[k] = y[0]; } if (bl[0]) { const d = Math.sqrt(Math.max(.02, RF * RF - (bl[0] - wrF) ** 2)); line('s', [[.15, bl[0]], [sf - d - .012, bl[0]]]); } if (bl[1]) { const d = Math.sqrt(Math.max(.02, RR * RR - (bl[1] - wrR) ** 2)); line('s', [[sr + d + .012, bl[1]], [L - .15, bl[1]]]); }
   if (S.fuel) line('s', Array.from({ length: 17 }, (_, i) => [S.fuel[0] + Math.cos(i / 8 * Math.PI) ** 1 * .075, S.fuel[1] + Math.sin(i / 8 * Math.PI) * .07]), .005);
@@ -471,6 +559,11 @@ export function buildBody(S, mod = {}, q = 1) {
   const blade = (front, y, o, t, mat) => { const a = rim(front, y, o), b = rim(front, y, -.12); M.grid(mat, [b.map(p => [p[0], y + t, p[2]]), a.map(p => [p[0], y + t, p[2]]), a.map(p => [p[0], y, p[2]]), b], (A) => [0, A[1] > y + t / 2 ? 1 : -1, 0], false); };
   const lip = Math.max(mod.lip | 0, S.lip | 0), sk = Math.max(mod.skirt | 0, S.skirt | 0), df = Math.max(mod.diff | 0, S.diff | 0), lm = mod.lip ? 'carbon' : S.lipM || 'trim';
   if (lip) { blade(1, yb0 + (S.rkF || 0) - .022, .02 + lip * .025, .02, lm); if (lip > 1 && mod.lip) M.box2('carbon', W * .84, yb0 + .11, zOf(.12) - bowF * .7, .012, .12, .2, 0, -.3); if (lip > 2) M.box2('carbon', W * .9, yb0 + .24, zOf(.17) - bowF * .8, .16, .012, .16, .2, -.35); }
+  if (q > 1 && !mod.only) {
+    if (!lip && S.kante !== 0) blade(1, yb0 + (S.rkF || 0) - .012, .004, .018, 'trim'); if (!df && S.kante !== 0) blade(0, yb0 + (S.rkR || 0) - .012, .002, .018, 'trim');
+    if (!S.mid && !S.heckmotor && (S.ex?.[0]?.[2] ?? 0) < yb0 + .15 && (S.ex?.[0]?.[1] ?? 1) > .02) { const ty = yb0 + .055, tz = L - Math.min(.42, S1 * .75), ex0 = (S.ex || [[.5]])[0][0]; M.soft('satin', 0, ty, zOf(tz), W * 1.05, .15, .24, .45, 0, 0, 0, 18); for (const e of ex0 < 0 ? [-1] : [1, -1]) { const g = new THREE.CylinderGeometry(.026, .026, tz > L - .1 ? .1 : L - tz - .08, 10).rotateX(Math.PI / 2); M.geo('satin', g, new THREE.Matrix4().setPosition(Math.abs(ex0) * e, S.exY ?? yb0 + (S.rkR || 0) * .8 + .04, zOf((tz + L - .08) / 2))); } }
+    for (const e of [1, -1]) M.box('trim', e * W * .6, yb0 + .02, zOf(sr), .06, .06, .5);
+  }
   const RM = Math.max(RF, RR); if (sk) M.box2(mod.skirt ? 'carbon' : S.lipM || 'trim', W * .955 + (kit ? .04 : 0), yb0 + .005, zOf((sf + sr) / 2), .1 + sk * .02, .028, S.wb - RM * 2 - .02);
   if (sk > 1) M.box2('carbon', W + .02 + (kit ? .05 : 0), yb0 + .06, zOf(sr - RR - .12), .014, .11, .2);
   if (df) { const yd = yb0 + (S.rkR || 0) * .6; M.box('carbon', 0, yd + .02, zOf(L - .16), W * 1.25, .02, .32, .22); for (let i = -2; i <= 2; i++) M.box('carbon', i * W * .22, yd + .02, zOf(L - .14), .012, .09 + df * .02, .28); }
@@ -492,8 +585,13 @@ export function buildBody(S, mod = {}, q = 1) {
   if (mod.only) keep(mk0);
   // Spiegel
   { const mi = S.mir || {}, ms = s0 + (mi.s ?? .42), my = belt(ms) + (mi.y ?? .07), mx = latG(ms, my), w = mi.w ?? .2, h = mi.h ?? .115, x = mx + (mi.o ?? .035) + w / 2, sg = q ? 14 : 6, m = [mi.m || 'paint', 'carbon', 'chrom2', 'akzent3', 'gloss'][mod.mirror | 0];
-    M.soft(m, x, my, zOf(ms), w, h, mi.d ?? .12, mi.e ?? .55, 0, .14, 0, sg); M.soft(m, -x, my, zOf(ms), w, h, mi.d ?? .12, mi.e ?? .55, 0, -.14, 0, sg); M.box2(q ? 'lampc' : 'chrome', x + .002, my, zOf(ms) - (mi.d ?? .12) * .47, w * .72, h * .66, .006, 0, .14); M.box2('trim', mx + .02, my - h * .38, zOf(ms) + .012, .11, .022, .045); }
-  if (q) for (const e of S.wip === 1 ? [0] : [1, -1]) { const p = T(iOf(aW * .1), .3 * e + .12), r = T(iOf(aW * .42), .62 * e + .1), g = new THREE.CylinderGeometry(.006, .008, 1, 5), a = new THREE.Vector3(p[0], p[1] + .012, p[2] + .008), b = new THREE.Vector3(r[0], r[1] + .012, r[2] + .012), d = b.clone().sub(a); M.geo('trim', g, new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()), new THREE.Vector3(1, d.length(), 1))); }
+    M.soft(m, x, my, zOf(ms), w, h, mi.d ?? .12, mi.e ?? .55, 0, .14, 0, sg); M.soft(m, -x, my, zOf(ms), w, h, mi.d ?? .12, mi.e ?? .55, 0, -.14, 0, sg); M.box2(q ? 'lampc' : 'chrome', x + .002, my, zOf(ms) - (mi.d ?? .12) * .47, w * .78, h * .72, .006, 0, .14); M.box2('trim', mx + .02, my - h * .38, zOf(ms) + .012, .11, .022, .045);
+    if (q > 1) { const d = mi.d ?? .12; for (const e of [1, -1]) { M.soft('trim', (mx + .035) * e, my - h * .44, zOf(ms) + .005, .15, .035, .07, .6, 0, 0, -.12 * e, 10); M.soft('trim', x * e, my - h * .36, zOf(ms) - .002, w * .9, h * .42, d * .9, mi.e ?? .55, 0, .14 * e, 0, 14); if ((S.y ?? 0) >= 2003) M.soft('amber', (x + w * .2) * e, my + h * .02, zOf(ms) + d * .4, w * .56, .012, d * .26, .6, 0, .26 * e, 0, 10); } } }
+  if (q && !mod.only) for (const [u0, u1] of S.wip === 1 ? [[.08, -.8]] : [[.66, -.02], [.0, -.7]]) {      // Wischer liegen flach am unteren Scheibenrand
+    const a0 = aW * .045, a1 = aW * ((ws.a ?? .07) + .06), at = (u, a, o) => mapT(u, a, o).p, rohr = (A, B, r, m) => { const a = new THREE.Vector3(...A), b = new THREE.Vector3(...B), d = b.clone().sub(a); M.geo(m, new THREE.CylinderGeometry(r, r, 1, 5), new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()), new THREE.Vector3(1, d.length(), 1))); };
+    const um = lerp(u0, u1, .56), am = a1 + aW * .018; rohr(at(u0, a0, .014), at(um, am, .024), .0055, 'trim'); M.soft('trim', ...at(u0, a0, .012), .034, .024, .034, .8, 0, 0, 0, 8);
+    for (let i = 0; i < 6; i++) { const f = i / 6, g = (i + 1) / 6, w = x => at(lerp(u0 - .1, u1, x), lerp(a1, a1 + aW * .03, x), .011); rohr(w(f), w(g), .006, 'trim'); }
+  }
 
   mk0 = mark();
   // ---- Heckflügel ----
@@ -532,6 +630,7 @@ export function buildBody(S, mod = {}, q = 1) {
     if (hd === 3) { patch('t', 'carbon', [[-W * .72, .32], [W * .72, .32], [W * .74, s0 - .08], [-W * .74, s0 - .08]]); patch('t', 'seam', [[.12, hs - .1], [.4, hs - .02], [.4, hs + .1], [.12, hs + .02]]); }
     if (hd === 4) { M.box('trim', 0, hy + .12, zOf(hs), .3, .22, .42); M.box('chrome', 0, hy + .26, zOf(hs - .02), .42, .1, .34); for (let i = 0; i < 3; i++) M.box('seam', -.12 + i * .12, hy + .27, zOf(hs - .195), .09, .06, .02); }
   }
+  if (q > 1 && !mod.only && !S.mid && S.kanten?.h !== 0 && (S.y ?? 2000) >= 1992 && hd !== 3) { const [a, b, k] = S.kanten?.h || [.3, .5, .16], h0 = S.hood?.[0] ?? .2; knick('t', [[a, h0 + .12], [lerp(a, b, .5), lerp(h0, s0, .55)], [b, s0 - .1]], { w: .05, k }); }
   if (mod.only) { keep(mk0); M.b = extra; return { geos: M.build() }; }
   // Auspuff
   const ex = Math.max(0, mod.exhaust ?? 0), tips = [], ey = S.exY ?? yb0 + (S.rkR || 0) * .8 + .04;
@@ -540,6 +639,7 @@ export function buildBody(S, mod = {}, q = 1) {
   // Kennzeichen
   const py = S.plate ?? .5, ph = pr.raw('r', 0, py), pz = ph?.d ?? L / 2, pn = ph ? Math.atan2(ph.n[1], -ph.n[2]) : 0;
   M.geo('plate', new THREE.PlaneGeometry(.46, .105), new THREE.Matrix4().makeRotationY(Math.PI).multiply(new THREE.Matrix4().makeRotationX(-clamp(pn, -.4, .4))).setPosition(0, py, -pz - .014));
+  if (q > 1) { const m = new THREE.Matrix4().makeRotationX(clamp(pn, -.4, .4)).setPosition(0, py, -pz - .003); M.geo('trim', new THREE.BoxGeometry(.478, .122, .016), m); for (const e of [1, -1]) M.soft('ledw', e * .13, py + .072, -pz - .006, .05, .01, .016, .5, 0, 0, 0, 8); }
   if (!S.noPF) { const fy = S.plateF ?? yb0 + .14, fz = pr.hit('f', 0, fy) ?? L / 2; M.geo('plate', new THREE.PlaneGeometry(.46, .105), new THREE.Matrix4().setPosition(0, fy, fz + .02)); M.box('trim', 0, fy, fz + .008, .47, .112, .02); }
 
   // Kabinenteile dem Lack bzw. Verdeck zuschlagen
@@ -547,7 +647,7 @@ export function buildBody(S, mod = {}, q = 1) {
   const hlp = S.hl || [.6, .62];
   return {
     geos: M.build(), tips, sf: zOf(sf), sr: zOf(sr), wr: wrF, wrR, W, L, H: yTop,
-    trackF: lat(sf - RF - .01, wrF) + (S.pkF ?? 0) + KW[0] - .012, trackR: lat(sr + RR + .01, wrR) + (S.pkR ?? 0) + KW[1] - .012,
+    trackF: lat(sf - RF - .01, wrF) + (S.pkF ?? 0) + KW[0] - .004, trackR: lat(sr + RR + .01, wrR) + (S.pkR ?? 0) + KW[1] - .004,
     head: [hlp[0], hlp[1], zOf(0) + off(0, hlp[0], hlp[1])], tailP: [S.tl?.[0] ?? W * .75, S.tl?.[1] ?? .7, zOf(L) + off(L, W * .75, .7)],
   };
 }
