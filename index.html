@@ -40,6 +40,14 @@
 <div id="fade"></div>
 <div id="load"><h1>Quer<br>lenker</h1><p>Wird geladen</p><div><i></i></div></div>
 <script type="module" src="js/main.js"></script>
-<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+<script>
+// Neue Fassungen auch dann holen, wenn die App auf dem Handy nur im Hintergrund lag. Neu geladen wird nur im Hauptmenü, nie beim Fahren
+if ('serviceWorker' in navigator) {
+  const sw = navigator.serviceWorker; let alt = !!sw.controller, neu = false;
+  sw.register('sw.js', { updateViaCache: 'none' }).then(r => { const f = () => r.update().catch(() => { }); document.addEventListener('visibilitychange', () => { if (!document.hidden) f(); }); setInterval(f, 600000); }).catch(() => { });
+  sw.addEventListener('controllerchange', () => { neu = alt; alt = true; });
+  setInterval(() => { const g = window.G; if (neu && g && g.mode === 'menu' && g.ui.cur === 'home') { neu = false; g.persist(); location.reload(); } }, 1500);
+}
+</script>
 </body>
 </html>

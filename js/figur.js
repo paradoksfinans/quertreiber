@@ -33,10 +33,9 @@ void main(){
   float cx=(E.x+E.z+Q.x+Q.z)*.25,sy=chin+34.;
   // Atmen und Schultern
   p.y+=br*smoothstep(S.y*.55,sy,p.y);
-  float sh=smoothstep(12.,46.,abs(p.x-cx))*smoothstep(chin-34.,chin+14.,p.y)*(1.-smoothstep(chin+40.,S.y*.42,p.y));p.y-=slump*9.*sh;
-  // Kopf: Neigung um den Hals, Drehung als Verschiebung des Gesichts
-  float hw=1.-smoothstep(chin-14.,chin+30.,p.y);vec2 n=vec2(cx,chin+8.);p=n+rot(p-n,-headA*hw);p.y-=(nod*5.+max(slump,0.)*4.)*hw;p.x-=turn*3.*hw;
-  vec2 fc=vec2(cx,(E.y+E.w+Q.y+Q.w)*.25);vec2 e=(p-fc)/vec2(56.,74.);float in1=max(0.,1.-dot(e,e));in1*=in1;p-=vec2(turn*8.,nod*5.)*in1;
+  float sh=smoothstep(12.,46.,abs(p.x-cx))*smoothstep(chin-2.,chin+24.,p.y)*(1.-smoothstep(chin+40.,S.y*.42,p.y));p.y-=slump*9.*sh;
+  // Kopf bewegt sich als starres Stück, nur der Hals darunter gibt nach: Das Gesicht wird nie verzerrt
+  float hw=1.-smoothstep(chin,chin+36.,p.y);vec2 n=vec2(cx,chin+8.);p=n+rot(p-n,-headA*hw);p.y-=(nod*5.+max(slump,0.)*4.)*hw;p.x-=turn*5.*hw;
   vec4 col=texture(t,p/S);
   if(p.x<0.||p.y<0.||p.x>S.x||p.y>S.y)col=vec4(0.);
   vec2 sd=(q0-vec2(S.x*.5,S.y-16.))/vec2(S.x*.52,24.);float sa=.5*pow(max(0.,1.-dot(sd,sd)),1.2);o=col+vec4(0.,0.,0.,sa)*(1.-col.a);
