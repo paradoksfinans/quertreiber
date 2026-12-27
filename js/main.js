@@ -5,6 +5,7 @@ import { GameMap, HARBOR, rng } from './map.js';
 import { World, GLOWB } from './world.js';
 import { CARS, byId } from './cars.js';
 import { CarModel, carU, stockVis } from './carmodel.js';
+import { OWN, loadOwn } from './ownbody.js';
 import { CarSim, carStats } from './physics.js';
 import { Smoke, Skid, Sparks, Rain, glowMat } from './effects.js';
 import { Sound } from './audio.js';
@@ -29,7 +30,7 @@ class Game {
     this.map = new GameMap(); this.world = new World(this.gfx, this.map); this.snd = new Sound(); this.snd.vol = o.vol; this.snd.mus = o.mus; this.ui = new UI(this);
     await this.world.build((t, f) => this.ui.loading(t, f)); this.ui.loading('Motoren warmlaufen lassen', .94); await new Promise(r => setTimeout(r, 20));
     const S = this.gfx.scene; this.smoke = new Smoke(S); this.skids = [new Skid(S), new Skid(S, 600), new Skid(S, 600)]; this.sparks = new Sparks(S); this.rain = new Rain(S); this.garage = new Garage(this.gfx, this.world.glow); this.traffic = new Traffic(S, this.map, QUALITY[o.q].traffic); this.traffic.cold = 1; this.props(); this.gfx.setTime(this.save.tod, 0, true);
-    this.input(); addEventListener('resize', () => this.gfx.resize()); this.gfx.resize(); if (this.save.cars.length) this.setCar(this.save.cur); this.ui.map0(); this.ui.loading('', 1); this.toMenu(this.save.cars.length ? 'home' : 'start'); this.ui.cloudInit(); this.last = performance.now(); this.loop = this.loop.bind(this); requestAnimationFrame(this.loop);
+    this.input(); addEventListener('resize', () => this.gfx.resize()); this.gfx.resize(); const my = this.save.cars[this.save.cur]?.id; if (OWN[my]) await Promise.race([loadOwn(my), new Promise(r => setTimeout(r, 6000))]); else setTimeout(() => Object.keys(OWN).forEach(loadOwn), 5000); if (this.save.cars.length) this.setCar(this.save.cur); this.ui.map0(); this.ui.loading('', 1); this.toMenu(this.save.cars.length ? 'home' : 'start'); this.ui.cloudInit(); this.last = performance.now(); this.loop = this.loop.bind(this); requestAnimationFrame(this.loop);
   }
   props() {
     const S = this.gfx.scene, gl = this.world.glow; this.spot = new THREE.SpotLight(0xfff0d6, 0, 95, .62, .75, 1.25); S.add(this.spot, this.spot.target);

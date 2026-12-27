@@ -1,8 +1,9 @@
 // Materialien, Felgen und fertig zusammengesetzte Autos
 import * as THREE from 'three';
 import { buildBody, Mesher } from './carbody.js';
+import { ownBody, loadOwn, ownReady, RIM_ORIG } from './ownbody.js';
 
-export const RIMS = ['Fünfstern', 'Kreuzspeiche', 'Sechsspeiche TE', 'Tiefbett', 'Doppelspeiche', 'Achtstern', 'Y-Speiche', 'Lochscheibe', 'Zehnspeiche', 'Turbofan', 'Cup-Fünfstern', 'Stahlfelge', 'Classic-Fünfspeiche', 'Sechsarm'];
+export const RIMS = ['Fünfstern', 'Kreuzspeiche', 'Sechsspeiche TE', 'Tiefbett', 'Doppelspeiche', 'Achtstern', 'Y-Speiche', 'Lochscheibe', 'Zehnspeiche', 'Turbofan', 'Cup-Fünfstern', 'Stahlfelge', 'Classic-Fünfspeiche', 'Sechsarm', 'Original'];
 export const FINISH = ['Uni-Glanz', 'Metallic', 'Perleffekt', 'Matt', 'Chrom', 'Candy'];
 export const VINYL = ['Keine', 'Rennstreifen', 'Seitenstreifen', 'Zweifarbig', 'Splitter-Camo', 'Pinselstrich', 'Verlauf', 'Halbton', 'Blitz', 'Startnummer', 'Haubenstreifen'];
 
@@ -52,6 +53,9 @@ export function sharedMats() {
     lens: S({ map: lens, roughness: .12, metalness: .75, ...off }), lensd: S({ color: 0x15181c, roughness: .08, metalness: .5, ...off }),
     amber: S({ color: 0xc65a08, roughness: .2, emissive: 0x7a2c00, emissiveIntensity: .35, ...off }), roof: S({ color: 0x101012, roughness: .95 }),
     tyre: S({ color: 0x0e0e0f, roughness: .88 }), disc: S({ color: 0x8d9096, roughness: .35, metalness: .9 }),
+    // zusätzliche Materialien der fertig modellierten Autos
+    piano: glowPatch(S({ color: 0x141618, roughness: .2, metalness: .3 }), '1.'), satin: S({ color: 0x1a1c1f, roughness: .42, metalness: .25 }), titan: glowPatch(S({ color: 0x555a60, roughness: .24, metalness: .85 }), '1.'), alu: glowPatch(S({ color: 0xc6cbd0, roughness: .22, metalness: .92 }), '1.'),
+    garnet: S({ color: 0x4a0716, roughness: .22, metalness: .3 }), refl: S({ color: 0xb50516, roughness: .2, metalness: .25 }), ruby: seeThrough(glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x5c0208, roughness: .12, clearcoat: 1, clearcoatRoughness: .05, opacity: .34 }), '1.')), cover: seeThrough(glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x1a2028, roughness: .06, clearcoat: .7, clearcoatRoughness: .05, opacity: .16 }), '1.')),
   };
   shared.trim.side = THREE.DoubleSide; shared.carbon.side = THREE.DoubleSide; shared.chrome.side = THREE.DoubleSide;
   return shared;
@@ -157,35 +161,42 @@ export class CarModel extends THREE.Group {
     this.mTail = new THREE.MeshStandardMaterial({ color: 0xc0080c, map: tailTex(), emissiveMap: tailTex(), roughness: .14, emissive: 0xff0a0a, emissiveIntensity: .25, polygonOffset: true, polygonOffsetFactor: -2 });
     this.mPlate = new THREE.MeshStandardMaterial({ roughness: .5 }); this.mGlass = s.glass;
     this.blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex(), color: 0, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); this.blob.renderOrder = 1; this.blob.position.y = .025; this.add(this.blob);
+    if (spec.own) {
+      this.mTail.map = this.mTail.emissiveMap = null; this.mEdge = new THREE.MeshStandardMaterial({ roughness: .37, metalness: .32 }); this.mStripe = new THREE.MeshStandardMaterial({ roughness: .4, metalness: .3, polygonOffset: true, polygonOffsetFactor: -1 });
+      if (!ownReady(spec.id)) loadOwn(spec.id).then(() => { if (!this.gone && ownReady(spec.id)) { this.setVis(this.vis); this.pose(this.last); } });
+    }
     this.setVis(vis);
   }
   setVis(vis) {
-    this.vis = vis; const s = sharedMats(), B = this.data = bodyFor(this.spec, { vis }, this.q);
+    this.vis = vis; const s = sharedMats(), own = this.spec.own ? ownBody(this.spec, vis, this.q) : null, B = this.data = own || bodyFor(this.spec, { vis }, this.q);
     this.body.clear(); for (const w of this.wheels) this.remove(w); this.wheels = [];
-    applyPaint(this.mPaint, { ...vis, roof2: vis.roof2 ? this.spec.gh[1][1] - .13 : 0 }); this.mRim.color.set(vis.rimCol); this.mCal.color.set(vis.caliper); this.mPlate.map = plateTex(vis.plate || 'DRIFT'); this.mPlate.needsUpdate = true;
+    applyPaint(this.mPaint, { ...vis, vinyl: own && vis.vinyl === 10 ? 0 : vis.vinyl, roof2: vis.roof2 ? this.spec.gh[1][1] - .13 : 0 }); this.mRim.color.set(vis.rimCol); this.mCal.color.set(vis.caliper); this.mPlate.map = plateTex(vis.plate || 'DRIFT'); this.mPlate.needsUpdate = true;
     this.mLed.emissive.set(vis.headCol ?? 0xfff1d8);
     const mat = { ...s, paint: this.mPaint, paint2: this.mPaint, led: this.mLed, ledw: this.mLedw, tail: this.mTail, plate: this.mPlate };
     if (vis.hood === 3) mat.carbon = s.carbon;
-    for (const k in B.geos) { const m = new THREE.Mesh(B.geos[k], mat[k] || s.trim); m.castShadow = k === 'paint' || k === 'roof' || k === 'carbon'; m.receiveShadow = this.q > 0 && k !== 'glassT' && k !== 'clear'; if (k === 'glassT' || k === 'clear') m.renderOrder = k === 'clear' ? 2 : 1; this.body.add(m); }
+    if (own) { Object.assign(mat, { edge: this.mEdge, stripe: this.mStripe }); this.mEdge.color.set(vis.color).multiplyScalar(.25); this.mStripe.color.set(vis.color2 ?? 0x0c0c0e); }
+    const parts = Object.entries(B.geos); if (own) parts.push(...Object.entries(own.add), ...own.plates.map(g => ['plate', g]));
+    for (const [k, g] of parts) { const m = new THREE.Mesh(g, mat[k] || s.trim); m.castShadow = k === 'paint' || k === 'roof' || k === 'carbon'; const see = k === 'glassT' || k === 'clear' || k === 'cover' || k === 'ruby'; m.receiveShadow = this.q > 0 && !see; if (see) m.renderOrder = k === 'glassT' ? 1 : 2; this.body.add(m); }
     // Klappscheinwerfer
     if (this.spec.pop) { const [x, z, w] = this.spec.pop, y = this.spec.hl[1]; for (const e of [1, -1]) { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(w * .92, .125, .2), this.mPaint), l = new THREE.Mesh(new THREE.BoxGeometry(w * .82, .1, .01), s.lens), d = new THREE.Mesh(new THREE.BoxGeometry(w * .6, .07, .01), this.mLed); l.position.z = .1; d.position.z = .104; g.add(b, l, d); g.position.set(x * e, y, this.spec.len / 2 - z + .06); g.name = 'pop'; this.body.add(g); } }
-    const sp = this.spec, rq = this.q ? 1 : 0, RG = [rimGeo(vis.rim, rq, sp.rr ?? .68), rimGeo(vis.rim, rq, sp.rrR ?? sp.rr ?? .68)];
+    const sp = this.spec, rq = this.q ? 1 : 0, orig = own && vis.rim === RIM_ORIG, rt = vis.rim === RIM_ORIG ? 12 : vis.rim, RG = orig ? own.rad : [rimGeo(rt, rq, sp.rr ?? .68), rimGeo(rt, rq, sp.rrR ?? sp.rr ?? .68)];
     this.blob.scale.set(B.W * 2 + .75, 1, B.L + .55);
     for (let i = 0; i < 4; i++) {
       const f = i < 2, sd = i % 2 ? -1 : 1, W = new THREE.Group(), spin = new THREE.Group(), hub = new THREE.Group();
       const R = RG[f ? 0 : 1], wr = f ? B.wr : B.wrR, wd = ((sp.tw || [.225, .245])[f ? 0 : 1] + .012) + (vis.kit ? .03 : 0), sc = wd / .7;
       for (const k in R) { const m = new THREE.Mesh(R[k], k === 'rim' ? this.mRim : s[k] || s.trim); m.castShadow = k === 'tyre'; spin.add(m); }
-      spin.scale.set(sc, wr, wr); spin.rotation.order = 'YXZ'; if (sd < 0) hub.rotation.y = Math.PI;
-      hub.add(spin); if (this.q) { const c = new THREE.Mesh(caliper(), this.mCal); c.scale.setScalar(wr * (sp.rr ?? .68) / .735); c.scale.x = wr * .7; c.position.x = 0; if (f) c.rotation.x = Math.PI; hub.add(c); }
+      if (!orig) spin.scale.set(sc, wr, wr); spin.rotation.order = 'YXZ'; if (sd < 0) hub.rotation.y = Math.PI;
+      hub.add(spin); if (orig) { const c = new THREE.Mesh(own.cal[f ? 0 : 1], this.mCal); c.scale.z = sd; hub.add(c); } else if (this.q) { const c = new THREE.Mesh(caliper(), this.mCal); c.scale.setScalar(wr * (sp.rr ?? .68) / .735); c.scale.x = wr * .7; c.position.x = 0; if (f) c.rotation.x = Math.PI; hub.add(c); }
       W.add(hub); W.position.set(sd * ((f ? B.trackF : B.trackR) - wd / 2 + (vis.offset || 0) * .05 - .002), wr, f ? B.sf : B.sr); W.userData = { f, sd, spin, hub, x: W.position.x }; this.wheels.push(W); this.add(W);
     }
     this.pose({});
   }
   // Fahrwerk: roll/pitch in rad, steer, spin je Achse, comp = Einfederung je Rad
-  pose({ steer = 0, spinF = 0, spinR = 0, roll = 0, pitch = 0, heave = 0, comp }) {
+  pose({ steer = 0, spinF = 0, spinR = 0, roll = 0, pitch = 0, heave = 0, comp } = {}) {
+    this.last = arguments[0];
     const v = this.vis, d = -(v.drop || 0) * .07; this.body.position.y = d + heave; this.body.rotation.set(pitch, 0, roll);
     this.wheels.forEach((W, i) => { const u = W.userData; W.rotation.y = u.f ? steer : 0; W.position.y = (u.f ? this.data.wr : this.data.wrR) + (comp ? comp[i] : 0); u.spin.rotation.x = (u.f ? spinF : spinR) * u.sd; u.hub.rotation.z = -(v.camber || 0) * (u.f ? .14 : .09) * u.sd * (u.sd < 0 ? -1 : 1) * (u.sd > 0 ? -1 : -1); });
   }
   lights(on, brake) { this.mLed.emissiveIntensity = on ? 7 : .35; this.mLedw.emissiveIntensity = on ? 3 : .08; this.mTail.emissiveIntensity = brake ? 6 : on ? 1.6 : .22; for (const c of this.body.children) if (c.name === 'pop') c.visible = on; }
-  dispose() { for (const m of [this.mPaint, this.mRim, this.mCal, this.mLed, this.mLedw, this.mTail, this.mPlate]) m.dispose(); }
+  dispose() { this.gone = 1; this.mEdge?.dispose(); this.mStripe?.dispose(); for (const m of [this.mPaint, this.mRim, this.mCal, this.mLed, this.mLedw, this.mTail, this.mPlate]) m.dispose(); }
 }
