@@ -237,8 +237,21 @@ function columns(poly, n) {                 // Polygon in Spalten zerlegen (y-mo
 const SEC = [[0, .05], [.18, .014], [.45, 0], [.72, .008], [1, .045]];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
 
+/** Unterkante der Schürzen: vorn etwas, hinten deutlich höher als der Schweller. Alles, was tief an Bug und Heck sitzt, rückt mit. */
+function schuerzen(S) {
+  const yb = S.gc ?? .17, H = .55, f0 = yb + (S.rkF || 0), r0 = yb + (S.rkR || 0), f1 = Math.max(f0, yb + (S.hubF ?? .035)), r1 = Math.max(r0, yb + (S.hubR ?? .12));
+  const F = y => y < H ? H - (H - y) * (H - f1) / (H - f0) : y, R = y => y < H ? H - (H - y) * (H - r1) / (H - r0) : y;
+  const a = S.fo - S.wr, b = S.fo + S.wb + (S.wrR ?? S.wr), pt = (P, g) => Array.isArray(P) && Array.isArray(P[0]) ? P.map(p => [p[0], g(p[1]), ...p.slice(2)]) : P;
+  const teil = d => {
+    let g = d[0] === 'f' ? F : d[0] === 'r' ? R : null; if (d[0] === 's') { const X = d[2].map(p => p[0]); g = Math.max(...X) < a ? F : Math.min(...X) > b ? R : null; }
+    if (!g) return d; const o = d[3] && d[3].in ? { ...d[3], in: d[3].in.map(t => Array.isArray(t[1]) ? [t[0], pt(t[1], g), ...t.slice(2)] : typeof t[2] === 'number' && t.length > 3 && t[1] > .15 ? [t[0], t[1], g(t[2]), ...t.slice(3)] : t) } : d[3];
+    return [d[0], d[1], pt(d[2], g), o];
+  };
+  return { ...S, rkF: f1 - yb, rkR: r1 - yb, nose: S.nose.map(p => [F(p[0]), p[1]]), tail: S.tail.map(p => [R(p[0]), p[1]]), det: (S.det || []).map(teil) };
+}
 /** Baut die Karosserie. q: 2 = Spielerauto, 1 = Gegner, 0 = Verkehr. mod: Tuning (kit, spoiler ...) */
 export function buildBody(S, mod = {}, q = 1) {
+  S = schuerzen(S);
   const M = new Mesher(), L = S.len, W = S.wid / 2, wrF = S.wr, wrR = S.wrR ?? S.wr, sf = S.fo, sr = S.fo + S.wb, yb0 = S.gc ?? .17;
   const top0 = pchip(S.top), sh0 = pchip(S.sh), lift = s => { let y = 0; for (const [a, w] of [[S.fo, S.wr], [S.fo + S.wb, S.wrR ?? S.wr]]) y = Math.max(y, (w * 2 + (S.gap ?? .035) + .05 - sh0(a)) * Math.exp(-(((s - a) / .62) ** 2))); return Math.max(0, y); }, sh = s => sh0(s) + lift(s), top = s => top0(s) + lift(s), plan = pchip(S.plan || [[0, .93], [.35, .97], [1, 1], [L - 1, 1], [L - .35, .97], [L, .94]]);
   const nose = pchip(S.nose), tail = pchip(S.tail), kit = mod.kit | 0, sec = pchip(S.sec || SEC);
@@ -247,8 +260,10 @@ export function buildBody(S, mod = {}, q = 1) {
   const S0 = Math.max(.25, sf - RF - .03), S1 = Math.max(.25, L - sr - RR - .03), zOf = s => L / 2 - s, AX = [[sf, RF, wrF, fl + wide, S.box?.[0]], [sr, RR, wrR, flR + wide * 1.3, S.box?.[1]]];
   const cre = (S.cre || []).map(c => ({ y: pchip(c.p), a: c.p[0][0], b: c.p[c.p.length - 1][0], d: c.d, up: c.up ?? .1, dn: c.dn ?? .1 }));
   const KW = [[0, 0], [.05, .065], [.058, .078], [.068, .09], [.052, .064]][kit];      // wie weit die Räder mit dem Kit nach außen rücken
+  const EK = S.ecke ?? .07, ecke = s => { const t = clamp(1 - Math.min(s, L - s) / .17, 0, 1); return EK * (1 - Math.sqrt(1 - t * t)); };      // Ecken der Stoßfänger von oben gesehen rund
+  const boden = s => yb0 + (S.rkF || 0) * Math.max(0, 1 - s / sf) ** .55 + (S.rkR || 0) * Math.max(0, 1 - (L - s) / (L - sr)) ** .55;      // Unterkante, steigt ab den Achsen an
   const lat = (s, y) => {
-    const ys = sh(s), f = clamp((y - yb0) / (ys - yb0), 0, 1.2); let x = W * plan(s) - sec(f);
+    const ys = sh(s), f = clamp((y - yb0) / (ys - yb0), 0, 1.2); let x = W * plan(s) - sec(f) - ecke(s);
     for (const c of cre) { const k = smooth(c.a - .02, c.a + .55, s) * smooth(c.b + .02, c.b - .4, s); if (k) { const e = y - c.y(s); x += c.d * k * Math.exp(-Math.abs(e) / (e > 0 ? c.up : c.dn)); } }
     if (S.door) { const e = smooth(sf + RF, sf + RF + .4, s) * smooth(sr - RR, sr - RR - .4, s); x -= S.door * e * smooth(0, .3, f) * smooth(1, .7, f); }
     for (const [ax, R, w, F, bw] of AX) {
@@ -273,7 +288,7 @@ export function buildBody(S, mod = {}, q = 1) {
   const ring = s => {
     const et = clamp(1 - Math.min(s, L - s) / .14, 0, 1), er = 1 - Math.sqrt(1 - et * et);           // Kantenrundung an Bug und Heck
     const ys = sh(s) - er * er0 * .7, yt = Math.max(ys + .008, top(s) - er * er0);
-    let yb = yb0 + (S.rkF || 0) * Math.max(0, 1 - s / S0) + (S.rkR || 0) * Math.max(0, 1 - (L - s) / S1);
+    let yb = boden(s);
     const P = [], x1 = lat(s, ys) * (1 - er * CR), n = sq(s), Y = []; 
     if (cre[0]) { const k = kc, yc = clamp(cre[0].y(s), yb + .04, ys - .04); for (let i = 0; i < rows; i++) Y.push(i < k ? lerp(yb + .01, yc, i / k) : lerp(yc, ys, (i - k) / (rows - k))); } else for (let i = 0; i < rows; i++) Y.push(lerp(yb + .01, ys, i / rows));
     if (cre[0] && q > 1) { const k = kc, yc = Y[k], d = Math.min(.011, (Y[k + 1] - yc) * .4, (yc - Y[k - 1]) * .4); Y.splice(k, 1, yc - d, yc, yc + d); }      // Sicke bekommt eine klare Kante
@@ -321,12 +336,12 @@ export function buildBody(S, mod = {}, q = 1) {
   const corner = M.corner = (S.det || []).some(d => d[0] === 'c') ? new Corner(L) : null, pr0 = new Projector([M.b.paint], corner);
   for (const [a, R, w] of AX) {                // Radläufe exakt rund ausschneiden, innen die Radhausschale
     const n = [10, 22, 34][q], A = [[a + R * .985, yb0 - .3]]; for (let i = 0; i <= n; i++) { const t = Math.PI * i / n; A.push([a + Math.cos(t) * R, w + Math.sin(t) * R]); } A.push([a - R * .985, yb0 - .3]);
-    const E = A.slice(1, -1), un = q ? 5 : 1; for (let i = 1; i <= un; i++) { const y = lerp(w, yb0 + .012, i / un); if (y > w) break; E.unshift([a + R, y]); E.push([a - R, y]); }
+    const E = A.slice(1, -1), un = q ? 5 : 1; for (let i = 1; i <= un; i++) { E.unshift([a + R, lerp(w, boden(a + R) + .012, i / un)]); E.push([a - R, lerp(w, boden(a - R) + .012, i / un)]); }
     M.cut(['paint', 'trim'], 's', A.map(p => [zOf(p[0]), p[1]]), x => Math.abs(x) > (q ? W * .5 : W - .31));
     if (q) { M.box2('trim', W - .43, (w + R + yb0) / 2, zOf(a), .02, w + R - yb0, R * 2); M.grid('trim', E.map(([s, y]) => { const x = lat(s, y), z = zOf(s) + off(s, x, y); return [[x - .002, y, z], [x - .02, y - .004, z], [W - .42, y, z]]; }), p => [0, w - p[1], zOf(a) - p[2]]); }
     if (q > 1 && !(kit > 1) && S.lauf !== 0) {      // umgebördelte Blechkante
       const H = S.lauf ?? .007, G = [], N = [], wm = S.laufM || 'fase', b = S.laufB ?? .024;
-      const W0 = []; for (let i = 5; i > 0; i--) W0.push([1, 0, lerp(w, yb0 + .014, i / 5)]); for (let i = 0; i <= 40; i++) { const t = Math.PI * i / 40; W0.push([Math.cos(t), Math.sin(t), w]); } for (let i = 1; i < 6; i++) W0.push([-1, 0, lerp(w, yb0 + .014, i / 5)]);
+      const W0 = []; for (let i = 5; i > 0; i--) W0.push([1, 0, lerp(w, boden(a + R) + .014, i / 5)]); for (let i = 0; i <= 40; i++) { const t = Math.PI * i / 40; W0.push([Math.cos(t), Math.sin(t), w]); } for (let i = 1; i < 6; i++) W0.push([-1, 0, lerp(w, boden(a - R) + .014, i / 5)]);
       for (const [c, n, yc] of W0) {
         const g = [], m = [], e = smooth(yb0 - .02, yb0 + .16, yc + n * R);
         for (const [r, o, k, l] of [[R + b, .0006, 0, 1], [R + b * .72, H * .3 * e, .75, 1], [R + b * .45, H * .92 * e, .35, 1], [R + b * .2, H * e, -.15, 1], [R - .001, H * .55 * e, -1.1, .6], [R - .002, -.014, -1, 0]]) {
@@ -566,7 +581,7 @@ export function buildBody(S, mod = {}, q = 1) {
   }
   const RM = Math.max(RF, RR); if (sk) M.box2(mod.skirt ? 'carbon' : S.lipM || 'trim', W * .955 + (kit ? .04 : 0), yb0 + .005, zOf((sf + sr) / 2), .1 + sk * .02, .028, S.wb - RM * 2 - .02);
   if (sk > 1) M.box2('carbon', W + .02 + (kit ? .05 : 0), yb0 + .06, zOf(sr - RR - .12), .014, .11, .2);
-  if (df) { const yd = yb0 + (S.rkR || 0) * .6; M.box('carbon', 0, yd + .02, zOf(L - .16), W * 1.25, .02, .32, .22); for (let i = -2; i <= 2; i++) M.box('carbon', i * W * .22, yd + .02, zOf(L - .14), .012, .09 + df * .02, .28); }
+  if (df) { const yd = boden(L - .2) - .035; M.box('carbon', 0, yd + .02, zOf(L - .16), W * 1.25, .02, .32, .22); for (let i = -2; i <= 2; i++) M.box('carbon', i * W * .22, yd + .02, zOf(L - .14), .012, .09 + df * .02, .28); }
   // Verschraubte Verbreiterungen
   if (kit === 2) for (const [a, w, R, wr] of [[sf, .06, RF, wrF], [sr, .08, RR, wrR]]) {
     const P = []; for (let i = 0; i <= 22; i++) { const t = -.16 + (Math.PI + .32) * i / 22, c = Math.cos(t), n = Math.sin(t), pf = [[R + .115, 0], [R + .1, .3], [R + .06, .85], [R + .015, 1], [R - .012, .92], [R - .012, -.6]]; P.push(pf.map(([r, k]) => { const s = a - c * r, y = wr + n * r, e = pr.hit('s', zOf(s), Math.min(y, sh(s) - .03)) ?? W; return [Math.max(W * .9, Math.min(e, W * 1.04)) + (k > 0 ? k * w : k < 0 ? -.05 : .002), y, zOf(s)]; })); }
