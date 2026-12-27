@@ -9,17 +9,22 @@ const SHAPE = {
   kiste: [[0, .4, 0, .95, .8, .95, 0xb0793f, .15], [0, .4, 0, 1, .12, 1, 0x5a3a1c, .1], [0, .81, 0, .2, .03, .97, 0xffc227, .8]],
   lampe: [[0, .12, 0, .5, .24, .5, 0x2a2d31, .1], [0, .5, 0, .34, .5, .34, 0xffb038, 3], [0, .82, 0, .5, .12, .5, 0x2a2d31, .1]],
   seite: [[0, .75, 0, .62, .86, .02, 0xf6ecd2, .75], [-.02, .95, .015, .42, .03, .01, 0x3a2f28, 0], [-.05, .84, .015, .36, .03, .01, 0x3a2f28, 0], [0, .73, .015, .46, .03, .01, 0x3a2f28, 0], [.05, .5, .015, .3, .03, .01, 0xc0301c, .5]],
+  kegel: [[0, .03, 0, .6, .06, .6, 0xff5a12, .4], [0, .3, 0, .36, .5, .36, 0xff5a12, .6], [0, .42, 0, .38, .14, .38, 0xffffff, .5], [0, .68, 0, .22, .3, .22, 0xff5a12, .6]],
+  mikro: [[0, .45, 0, .06, .9, .06, 0x3a3f45, .1], [0, 1, 0, .2, .34, .2, 0x6b7178, .2], [0, .78, 0, .24, .06, .24, 0x7dffb0, 2]],
+  karte: [[0, .75, 0, .74, .5, .02, 0xf6ecd2, .75], [-.17, .75, .015, .34, .42, .01, 0x4bb9ff, .7], [.22, .84, .015, .2, .03, .01, 0x3a2f28, 0], [.22, .75, .015, .2, .03, .01, 0x3a2f28, 0], [.22, .66, .015, .2, .03, .01, 0x3a2f28, 0]],
+  farbe: [[0, .3, 0, .5, .6, .5, 0xd9dde2, .2], [0, .61, 0, .44, .03, .44, 0xff4a12, 1.2], [0, .3, 0, .52, .24, .52, 0xffc227, .5]],
   teil: [[0, .45, 0, .8, .5, .5, 0x9ba0a6, .15], [-.22, .8, 0, .2, .26, .36, 0xdfe3e8, .2], [.02, .8, 0, .2, .26, .36, 0xdfe3e8, .2], [.26, .8, 0, .2, .26, .36, 0xdfe3e8, .2], [0, .45, .27, .6, .1, .04, 0xff4a12, 1.6]],
 };
 export class Missions {
   constructor(g) {
     this.g = g; this.items = []; this.t = 0; this.beep = 0; this.chat = 150; const S = g.gfx.scene;
+    for (const q of QUESTS) for (const s of q.steps) if (s.k === 'deliver') { const f = p => { if (Array.isArray(p)) return p; const a = this.pos(p); return [a.x, a.z]; }; s.from = f(s.from); s.to = s.to.map(f); }
     this.beacon = g.pil(0xffc227); this.beacon.visible = false; this.beacon.renderOrder = 6; S.add(this.beacon); this.root = new THREE.Group(); S.add(this.root);
   }
   // ---- Stand ----
   st(id) { return this.g.save.quests[id] ??= { s: 0, got: [], ok: 0 }; }
   done(id) { return !!this.g.save.quests[id]?.ok; }
-  open(q) { return q.ch < LEVELS ? q.ch <= this.g.chapter() : this.g.finals(); }
+  open(q) { if (q.who) return this.g.meet.open(q); return q.ch < LEVELS ? q.ch <= this.g.chapter() : this.g.finals(); }
   get q() { const q = QUESTS.find(x => x.id === this.g.save.track); return q && this.open(q) && !this.done(q.id) ? q : null; }
   get step() { const q = this.q; return q && q.steps[this.st(q.id).s]; }
   pos(p) { if (p.road) { const r = this.g.map.road(p.road), k = this.g.map.at(r, p.f * r.len, p.lat); return { x: k.x, z: k.z, yaw: k.yaw, r: p.r }; } return { yaw: 0, ...p }; }
@@ -40,22 +45,33 @@ export class Missions {
       if (n && b < 4.2) { s.got.push(n.i); this.root.remove(n.o); this.items = this.items.filter(x => x !== n); g.snd.win(); g.ui.call(q.by, st.say[s.got.length - 1]); g.persist(); if (!this.items.length) this.advance(); }
     } else if (st.k === 'riddle') { const p = this.pos(st.pts[s.got.length]); this.near = Math.hypot(p.x - S.x, p.z - S.z); this.rt = (this.rt || 0) + dt; if (this.near < p.r) { g.ui.call(q.by, st.say[s.got.length], 9); s.got.push(1); this.rt = 0; g.snd.win(); g.persist(); if (s.got.length === st.pts.length) this.advance(); } }
     else if (st.k === 'deliver') this.deliver(dt, q, st);
+    else if (st.k === 'stop') this.halt(dt, q, st, s); else if (st.k === 'hold') this.hold(dt, q, st);
   }
   deliver(dt, q, st) {
     const g = this.g, S = g.sim, R = this.run, d = p => Math.hypot(p[0] - S.x, p[1] - S.z);
-    if (!R) { this.aim(...st.from); if (d(st.from) < 9 && !this.wait) { this.run = { i: 0, t: st.sec, hits: 0 }; g.snd.count(1); g.ui.call(q.by, `Los! ${st.sec} Sekunden, höchstens ${st.hits - 1} Rempler. Nächster Punkt: ${st.n[0]}.`); } else if (d(st.from) > 26) this.wait = 0; return; }
+    if (!R) { this.aim(...st.from); if (d(st.from) < 9 && !this.wait) { this.run = { i: 0, t: st.sec, hits: 0 }; g.snd.count(1); g.ui.call(q.by, `Los! ${st.sec} Sekunden, ${st.hits > 1 ? `höchstens ${st.hits - 1} Rempler` : 'kein einziger Rempler'}. Nächster Punkt: ${st.n[0]}.`); } else if (d(st.from) > 26) this.wait = 0; return; }
     R.t -= dt; this.aim(...st.to[R.i]); if (d(st.to[R.i]) < 11) { R.i++; g.snd.cash(); if (R.i === st.to.length) { this.run = null; this.advance(); return; } g.ui.toast(`Weiter: ${st.n[R.i]}`); }
-    if (R.t <= 0 || R.hits >= st.hits) { this.run = null; this.wait = 1; g.snd.tone(180, .5, .14, 'square'); g.ui.call(q.by, R.t <= 0 ? 'Zu spät, die Zeit ist um. Zurück zum Start, das kriegst du hin. Bremsen vor der Kreuzung, nicht in der Kreuzung!' : 'Kaputt. Hörst du, wie es klirrt? Zurück zum Start, ich hab noch eins. Weniger Kontakt, bitte.'); }
+    if (R.t <= 0 || R.hits >= st.hits) { this.run = null; this.wait = 1; g.snd.tone(180, .5, .14, 'square'); g.ui.call(q.by, R.t <= 0 && st.late || R.t > 0 && st.broke || (R.t <= 0 ? 'Zu spät, die Zeit ist um. Zurück zum Start, das kriegst du hin. Bremsen vor der Kreuzung, nicht in der Kreuzung!' : 'Kaputt. Hörst du, wie es klirrt? Zurück zum Start, ich hab noch eins. Weniger Kontakt, bitte.')); }
+  }
+  // Nacheinander anhalten, wahlweise direkt aus dem Drift heraus (quer)
+  halt(dt, q, st, s) {
+    const g = this.g, S = g.sim, i = s.got.length, p = this.pos(st.pts[i]), d = Math.hypot(p.x - S.x, p.z - S.z); this.near = d; this.aim(p.x, p.z); if (Math.abs(S.beta) > .3 && S.speed > 6) this.qt = this.t;
+    if (d > 7.5 || S.speed > 1.2) { this.still = 0; if (d > 14) this.told = 0; return; } if ((this.still = (this.still || 0) + dt) < .35) return;
+    if (st.quer && this.t - (this.qt ?? -9) > 3.5) { if (!this.told) { this.told = 1; g.ui.toast('Schräg reinrutschen! Fahr noch mal an'); } return; }
+    this.still = 0; this.qt = -9; if (st.blitz) g.ui.shutter(); g.ui.call(q.by, st.say[i]); s.got.push(i); g.snd.win(); g.persist(); if (s.got.length === st.pts.length) { this.beacon.visible = false; this.advance(); }
+  }
+  hold(dt, q, st) {
+    const S = this.g.sim, on = S.g?.road?.r.name === st.road && S.g.road.d < S.g.road.r.hw + 1; this.beacon.visible = false; const h = this.ho || 0; this.ho = on && S.speed * 3.6 >= st.kmh ? h + dt : Math.max(0, h - dt * 3); if (this.ho >= st.sec) { this.ho = 0; this.advance(); }
   }
   hit(v) { if (this.run && v > 2 && this.t - (this.lh || 0) > 1) { this.lh = this.t; this.run.hits++; const n = this.step.hits - this.run.hits; if (n > 0) this.g.ui.toast(n === 1 ? 'Vorsicht, noch ein Rempler und es ist kaputt' : `Rempler! Noch ${n} erlaubt`); } }
   bank(v) { const st = this.step; if (st?.k === 'chain' && v >= st.pts) this.advance(); }
-  zone(id, stars) { this.tick('zone', id, stars > this.step?.star, 'Unterschrift gesetzt'); }
-  trap(id, v, goal) { this.tick('trap', id, v >= goal, 'Foto im Kasten'); }
+  zone(id, stars) { this.tick('zone', id, stars > this.step?.star, this.step?.ok || 'Unterschrift gesetzt'); }
+  trap(id, v, goal) { this.tick('trap', id, v >= goal, this.step?.ok || 'Foto im Kasten'); }
   tick(k, id, ok, t) { const st = this.step, q = this.q; if (st?.k !== k || !st.ids.includes(id) || !ok) return; const got = this.st(q.id).got; if (got.includes(id)) return; got.push(id); this.g.snd.win(); if (got.length < st.ids.length) this.g.ui.call(q.by, `${t}! Noch ${st.ids.length - got.length}.`); this.g.persist(); if (got.length === st.ids.length) this.advance(); }
   advance() {
     const g = this.g, q = this.q, s = this.st(q.id); s.s++; s.got = []; this.run = null; this.rt = 0;
     if (s.s < q.steps.length) { this.build(); g.persist(); return; }
-    s.ok = 1; const m = Math.round(PAY[q.ch] * (q.ch < LEVELS ? 1.1 : .5) / 100) * 100, r = q.ch < LEVELS ? (q.ch + 1) * 170 : 500; g.save.money += m; g.save.rep += r; g.save.track = ''; g.snd.win(); this.build(); this.beacon.visible = false; g.persist();
+    s.ok = 1; if (q.who) { this.beacon.visible = false; g.meet.won(q); return; } const m = Math.round(PAY[q.ch] * (q.ch < LEVELS ? 1.1 : .5) / 100) * 100, r = q.ch < LEVELS ? (q.ch + 1) * 170 : 500; g.save.money += m; g.save.rep += r; g.save.track = ''; g.snd.win(); this.build(); this.beacon.visible = false; g.persist();
     g.ui.toast(`Auftrag geschafft: ${q.n} · +${nf(m)} €, +${r} Ruf`); if (!q.end) g.ui.call(q.by, q.done);
   }
   // ---- Anzeige ----
@@ -63,6 +79,9 @@ export class Missions {
     const q = this.q, st = this.step; if (!q || this.g.ev) return null; const s = this.st(q.id), g = this.g; let a = st.t, b = '', hot = 0;
     if (st.k === 'find') { b = `${s.got.length} von ${st.pts.length} · ${this.near < 60 ? 'ganz nah' : this.near < 200 ? 'heiß' : this.near < 500 ? 'warm' : 'kalt'}, ${this.near < 60 ? '' : nf(Math.round(this.near / 20) * 20) + ' m'}`.replace(/, $/, ''); hot = this.blink > 0; }
     if (st.k === 'riddle') { a = `Rätsel ${s.got.length + 1} von 3`; b = st.q[s.got.length] + (this.rt > 150 ? ` (Selçuk flüstert: ${nf(Math.round(this.near / 50) * 50)} m entfernt)` : ''); }
+    if (st.k === 'stop') b = `${s.got.length + 1} von ${st.pts.length}: ${st.n[s.got.length]}${this.near < 1e8 ? `, ${nf(this.near)} m` : ''}`;
+    if (st.k === 'hold') b = this.ho > .2 ? `Halten! Noch ${Math.max(0, st.sec - this.ho).toFixed(1).replace('.', ',')} s über ${st.kmh} km/h` : `${st.sec} Sekunden über ${st.kmh} km/h auf der ${st.road}`;
+    if (st.k === 'ev') b = `Start bei der Figur: ${g.meet.at(q.who).P.ort}`;
     if (st.k === 'chain') b = `Beste Kette bisher: ${nf(g.car.best)}`;
     if (st.k === 'zone') b = st.ids.filter(i => !s.got.includes(i)).map(i => { const z = g.zones.find(z => z.id === i); return `${z.n}: ${nf(z.goal[st.star])}`; }).join(', ');
     if (st.k === 'trap') b = st.ids.filter(i => !s.got.includes(i)).map(i => { const z = g.traps.find(z => z.id === i); return `${z.n}: ${z.goal} km/h`; }).join(', ');
@@ -73,6 +92,9 @@ export class Missions {
     const st = this.step, g = this.g; if (!st) return []; const got = this.st(this.q.id).got;
     if (st.k === 'zone') return st.ids.filter(i => !got.includes(i)).map(i => { const z = g.zones.find(z => z.id === i), p = g.map.at(z.r, z.a - 20); return { x: p.x, z: p.z, n: z.n, s: z.r, at: z.a - 60 }; });
     if (st.k === 'trap') return st.ids.filter(i => !got.includes(i)).map(i => { const z = g.traps.find(z => z.id === i); return { x: z.x, z: z.z, n: z.n, s: z.r, at: Math.max(40, z.s - 900) }; });
+    if (st.k === 'ev') { const p = g.meet.at(this.q.who); return [{ x: p.x, z: p.z, n: p.P.ort }]; }
+    if (st.k === 'stop') { const i = this.st(this.q.id).got.length, p = this.pos(st.pts[i]); return [{ x: p.x, z: p.z, n: st.n[i] }]; }
+    if (st.k === 'hold') { const r = g.map.road(st.road), p = g.map.at(r, r.len * .12); return [{ x: p.x, z: p.z, n: st.road, s: r, at: r.len * .12 }]; }
     if (st.k === 'deliver') return [{ x: st.from[0], z: st.from[1], n: 'Start der Lieferung' }]; return [];
   }
   // Wohin die Minikarte zeigt: laufende Lieferung, Zone, Blitzer oder der wartende Boss

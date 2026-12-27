@@ -68,7 +68,7 @@ export const EVENTS = [
   E(8, 'xg', 'duel', 'Drei Runden Ladedruck', { city: [[0, 1], [3, 1], [3, 3], [6, 3], [6, 5], [2, 5], [2, 4], [0, 4]], loop: 1, laps: 3, ai: 1, boss: 1, traffic: 1, tod: 23.5, wet: 1 }),
   E(9, 'xl', 'duel', 'Probefahrt mit Selim', { road: 'Küstenautobahn', f: [.03, .97], lat: 6.5, ai: 1, boss: 1, traffic: 1, tod: 5.8 }),
 ];
-export const TYPES = { drift: 'Driftwertung', free: 'Freestyle', time: 'Zeitfahren', race: 'Rennen', duel: 'Duell', battle: 'Drift-Duell' };
+export const TYPES = { drift: 'Driftwertung', free: 'Freestyle', time: 'Zeitfahren', race: 'Rennen', duel: 'Duell', battle: 'Drift-Duell', folge: 'Kolonne' };
 export class Route {
   constructor(map, e) {
     this.map = map; this.loop = !!e.loop; this.laps = e.laps || 1; let S;

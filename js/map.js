@@ -6,6 +6,8 @@ const hsh = (x, y) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263
 export function noise(x, y) { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return lerp(lerp(hsh(i, j), hsh(i + 1, j), u), lerp(hsh(i, j + 1), hsh(i + 1, j + 1), u), v); }
 export const fbm = (x, y, o = 4) => { let a = .5, s = 0, n = 0; for (let i = 0; i < o; i++) { s += a * noise(x, y); n += a; x = x * 2.03 + 17.1; y = y * 2.03 + 9.2; a *= .5; } return s / n; };
 
+// Haltebuchten neben der Straße: [Straße, Anteil der Länge, Seite]. Leitplanke dort offen, Gelände auf Straßenhöhe
+export const BAYS = [['Arenaweg', .7, -1], ['Drachenpass', .46, -1], ['Nordwesttal', .45, -1], ['Küstenautobahn', .3, -1], ['Drachenpass', .92, 1], ['Drachenpass', .045, -1], ['Ringallee', .62, -1]];
 export const EXT = 1720, CELL = 7, BASE = 4;
 export const CITY = { x0: -420, z0: 240, nx: 7, nz: 6, p: 120, hw: 8, x1: 420, z1: 960 };
 export const HARBOR = { x0: 640, z0: 640, x1: 1080, z1: 1130 };
@@ -76,6 +78,7 @@ export class GameMap {
   }
   junction() {                                  // Leitplanken dort öffnen, wo Straßen zusammentreffen
     for (const r of this.roads) for (const s of r.S) { s.open = 0; for (const q of this.roads) if (q !== r) { const n = this.near(s.x, s.z, q.id); if (n && n.d < q.hw + r.hw + 9) s.open = 1; } }
+    this.bays = BAYS.map(([n, f, sd]) => { const r = this.road(n), s = f * r.len, p = this.at(r, s, sd * (r.hw + 8)); for (const q of r.S) if (Math.abs(q.s - s) < 13) q.gap = sd; return { r, s, sd, x: p.x, z: p.z }; });
   }
   near(x, z, only = -1) {
     const L = this.hash.get(hk(x, z)); if (!L) return null; let best = null, bd = 1e9;
@@ -92,7 +95,7 @@ export class GameMap {
       if (L) {
         let W = 0, Y = 0, mn = 1e9, my = 0; const seen = {};
         for (const c of L) { const r = this.roads[c >> 12], a = r.S[c & 4095], b = r.S[(c & 4095) + 1], dx = b.x - a.x, dz = b.z - a.z, t = clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz), 0, 1), d = Math.max(0, Math.hypot(x - a.x - dx * t, z - a.z - dz * t) - r.hw), w = 1 / (d * d * d + 2), y = a.y + (b.y - a.y) * t; W += w; Y += w * y; if (d < mn) { mn = d; my = y; } }
-        const f = ss(33, 5, mn), avg = mn < 5 ? my : lerp(my, Y / W, ss(5, 12, mn)); h = lerp(N, avg - .22 - .3 * ss(4, 0, mn), f); road = Math.min(255, mn * 6);
+        const f = ss(33, 5, mn), avg = mn < 5 ? my : lerp(my, Y / W, ss(5, 12, mn)); h = lerp(N, avg - .22 - .3 * ss(4, 0, mn), f); for (const b of this.bays) { const e = Math.hypot(x - b.x, z - b.z); if (e < 27 && mn > .5) h = lerp(h, my - .12, ss(26, 14, e)); } road = Math.min(255, mn * 6);
       }
       if (x > CITY.x0 - 8 && x < CITY.x1 + 8 && z > CITY.z0 - 8 && z < CITY.z1 + 8) { h = BASE - .4; road = 0; }
       if (x > HARBOR.x0 - 6 && x < HARBOR.x1 + 6 && z > HARBOR.z0 - 6 && z < HARBOR.z1 + 6) { h = BASE - .4; road = 0; }
@@ -130,7 +133,7 @@ export class GameMap {
         if (d < 0) { if (b.soft) { b.down = 1; cb?.(0, x, z, b); car.vx *= .97; car.vz *= .97; } else { const v = car.collide(nx, nz, -d, px - nx * r, pz - nz * r); imp = Math.max(imp, v); if (v > .5) cb?.(v, x - nx * r, z - nz * r); } } else if (!b.soft) wall = Math.min(wall, d);
       }
       const q = this.near(x, z);
-      if (q && q.r.rail && !q.a.open && Math.abs(car.y - q.y) < 3) { const lim = q.r.hw + 1.15 - r, al = Math.abs(q.lat), over = al - lim; if (over > 0 && over < 2.6) { const g = -Math.sign(q.lat), nx = -q.a.tz * g, nz = q.a.tx * g, v = car.collide(nx, nz, over, px - nx * r, pz - nz * r, .15); imp = Math.max(imp, v); if (v > .5) cb?.(v, x - nx * r, z - nz * r); } wall = Math.min(wall, Math.max(0, -over)); }
+      if (q && q.r.rail && !q.a.open && !(q.a.gap && q.a.gap === Math.sign(q.lat)) && Math.abs(car.y - q.y) < 3) { const lim = q.r.hw + 1.15 - r, al = Math.abs(q.lat), over = al - lim; if (over > 0 && over < 2.6) { const g = -Math.sign(q.lat), nx = -q.a.tz * g, nz = q.a.tx * g, v = car.collide(nx, nz, over, px - nx * r, pz - nz * r, .15); imp = Math.max(imp, v); if (v > .5) cb?.(v, x - nx * r, z - nz * r); } wall = Math.min(wall, Math.max(0, -over)); }
       if (q && q.r.median && !q.a.open && Math.abs(car.y - q.y) < 3) { const over = r + .35 - Math.abs(q.lat); if (over > 0) { const g = Math.sign(q.lat) || 1, nx = -q.a.tz * g, nz = q.a.tx * g, v = car.collide(nx, nz, over, px - nx * r, pz - nz * r, .1); imp = Math.max(imp, v); if (v > .5) cb?.(v, x - nx * r, z - nz * r); } }
     }
     const E = 1600; if (Math.abs(car.x) > E) { car.x = Math.sign(car.x) * E; car.vx *= -.3; } if (car.z < -E) { car.z = -E; car.vz *= -.3; } if (car.z > 1215) { car.z = 1215; car.vz = -Math.abs(car.vz) * .4; }
