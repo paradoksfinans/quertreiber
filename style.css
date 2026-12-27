@@ -182,3 +182,14 @@ div.pt{overflow:hidden}.pt .fg{height:430px;margin-left:auto}
 .fam{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:16px 0}.fam div{display:flex;gap:10px;align-items:center;background:#fff1;border-left:4px solid var(--c);padding:6px 10px;min-width:0}.fam .fc,.einlauf .fc{width:38px;height:38px;flex:none}.fam span{min-width:0}.fam b{display:block;font:italic 800 21px/1 var(--d)}.fam small{display:block;color:var(--m);font-size:13px;line-height:1.25;margin-top:2px}
 .einlauf{clear:both;list-style:none;margin:14px 0;padding:0;display:grid;grid-template-rows:repeat(6,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}.einlauf li{display:flex;gap:9px;align-items:center;background:#fff1;padding:3px 9px;min-width:0}.einlauf i{font:italic 800 20px/1 var(--d);width:22px;text-align:right;color:var(--m)}.einlauf b{font:italic 800 21px/1 var(--d);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.einlauf .fc{width:30px;height:30px}.einlauf .du{background:var(--y);color:var(--k)}.einlauf .du i{color:inherit}
 @media(max-height:460px){.fam{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.fam .fc{width:30px;height:30px}}
+
+/* Karte: Gesichter liegen immer oben */
+.mp button.hf{z-index:5}.mp button.on{z-index:6}.mp button.kl{width:22px;height:22px;margin:-11px;border-width:2px;font-size:12px}.mp button.kl::after{content:'';position:absolute;inset:-7px;border-radius:50%}
+/* Kurvenansage im Rennen */
+#kurve{position:absolute;left:50%;top:calc(88px + var(--st));transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:54px;padding:0 16px 0 8px;background:#0d0c0cb8;border-radius:10px;opacity:0;transition:opacity .15s;white-space:nowrap}#kurve.on{opacity:1}
+#kurve svg{width:46px;height:46px;stroke-width:5.5;stroke:var(--y);fill:none;stroke-linecap:round;stroke-linejoin:round}#kurve b{font-size:32px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;min-width:66px}#kurve i{display:none;font-size:26px;font-weight:800}
+#kurve.rot{background:#d8122be6}#kurve.rot svg{stroke:#fff}#kurve.rot:not(.dr) i{display:block}
+body.race #flash{top:calc(150px + var(--st))}.mp .me{z-index:4}
+body.touch.race #mini{width:134px;height:134px}body.touch.race #ev{left:calc(162px + var(--sl))}
+@media(min-aspect-ratio:1/1){body.touch.race #call{top:calc(160px + var(--st))}body.touch #kurve{left:calc(62% + var(--sl)*.2)}body.touch.race #toast{top:calc(150px + var(--st))}}
+@media(max-aspect-ratio:1/1){#kurve{top:calc(262px + var(--st))}body.race #flash,body.race #toast{top:calc(324px + var(--st))}body.touch.race #ev{max-width:calc(100vw - 176px)}}
