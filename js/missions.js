@@ -97,6 +97,20 @@ export class Missions {
     if (st.k === 'hold') { const r = g.map.road(st.road), p = g.map.at(r, r.len * .12); return [{ x: p.x, z: p.z, n: st.road, s: r, at: r.len * .12 }]; }
     if (st.k === 'deliver') return [{ x: st.from[0], z: st.from[1], n: 'Start der Lieferung' }]; return [];
   }
+  // Fahrziele für die Navigation (eines davon reicht). Rätsel verraten nichts, beim Suchen übernimmt in der Nähe die Peilung
+  goals() {
+    const g = this.g, st = this.step, S = g.sim; if (this.run) { const p = st.to[this.run.i]; return [{ x: p[0], z: p[1] }]; }
+    if (!st) { const a = this.aimAt(); return a && [{ x: a[0], z: a[1] }]; }
+    if (st.k === 'find') { const f = this.area(); return f && Math.hypot(f.x - S.x, f.z - S.z) > f.r ? [{ x: this.seek.x, z: this.seek.z, area: f }] : null; }
+    if (st.k === 'hold') return [{ road: st.road }];
+    if (st.k === 'zone' || st.k === 'trap') { const got = this.st(this.q.id).got, L = st.ids.filter(i => !got.includes(i)); if (st.k === 'trap') return L.map(i => { const t = g.traps.find(t => t.id === i), p = g.map.at(t.r, t.s); return { x: p.x, z: p.z, again: 220 }; }); return g.zone && L.includes(g.zone.z.id) ? null : L.flatMap(i => { const z = g.zones.find(z => z.id === i); return [z.a, z.b].map(s => { const p = g.map.at(z.r, s); return { x: p.x, z: p.z, again: 90 }; }); }); }
+    const P = this.mapPoints(); return P.length ? P.map(p => ({ x: p.x, z: p.z })) : null;
+  }
+  // Suchgebiet um das nächste Fundstück, absichtlich nicht genau in der Mitte. Bleibt, bis das Teil gefunden ist
+  area() {
+    if (this.step?.k !== 'find' || !this.items.length) return null; const S = this.g.sim, d = i => Math.hypot(i.x - S.x, i.z - S.z); if (!this.items.includes(this.seek)) this.seek = this.items.reduce((a, b) => d(b) < d(a) ? b : a);
+    const i = this.seek, a = i.i * 2.4 + 1; return { x: i.x + Math.sin(a) * 60, z: i.z + Math.cos(a) * 60, r: 150 };
+  }
   // Wohin die Minikarte zeigt: laufende Lieferung, Zone, Blitzer oder der wartende Boss
   aimAt() { const g = this.g, st = this.step, P = this.mapPoints(); if (this.run) return this.step.to[this.run.i]; if (P.length) { const S = g.sim, d = p => Math.hypot(p.x - S.x, p.z - S.z), b = P.reduce((a, p) => d(p) < d(a) ? p : a); return [b.x, b.z]; } if (st) return null; const m = g.marks.find(m => m.kind === 'event' && m.e.boss && g.unlocked(m.e) && !g.save.done[m.e.id]); return m && [m.x, m.z]; }
   // ---- Funksprüche und Hinweise ----
