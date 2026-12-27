@@ -127,7 +127,7 @@ export const SCENES = {
     ['gokhan', 'Jetzt wissen wir es. Keiner von uns.'],
     ['selcuk', 'Am ersten Abend hast du gefragt, was passiert, wenn du alle schlägst. Hier ist die Antwort.'],
     ['–', 'Selçuk drückt dir den Pinsel in die Hand. Ganz oben auf der Wand, über allen zehn Namen, ist noch Platz.'],
-    ['selcuk', 'Schreib groß, {name}. Du bist der Quertreiber. Und morgen Abend um neun stehst du wieder auf dem Parkplatz. Da kommt bestimmt jemand Neues mit einem schlechten Auto.'],
+    ['selcuk', 'Schreib groß, {name}. Du bist der Querlenker. Und morgen Abend um neun stehst du wieder auf dem Parkplatz. Da kommt bestimmt jemand Neues mit einem schlechten Auto.'],
   ],
 };
 // Aufträge in der offenen Welt. Schritte: find (suchen), zone, trap, chain (eine Kette), deliver (Lieferung), rätsel

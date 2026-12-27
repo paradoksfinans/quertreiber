@@ -27,6 +27,10 @@ export function werkrat(g, tab, b) {
   if (tab === 'Räder' && v.camber > .7) return regler('camber', v.camber);
   return ['ruhig', { Abstimmung: 'Kostet nichts, also probier rum. Immer nur einen Regler, dann eine Runde fahren.', Karosserie: 'Optik macht nicht schneller. Aber wer gut aussieht, wird beim Verlieren wenigstens fotografiert.', 'Räder': 'Felgen sind wie Schuhe. Schau erst auf den Rest, dann auf die Farbe.', Lack: 'Such dir eine Farbe aus, die du auch in zwei Jahren noch erträgst.', Licht: 'Unterbodenlicht. Hab ich früher drüber gelacht. Dann hab ich eins eingebaut.' }[tab] || 'Was machen wir heute?'];
 }
+export function vorstufe(k, a, b) {            // Vorschau einer Stufe, noch nicht gekauft
+  const dp = nf(b.hp - a.hp), T = { eng: `Bringt dir ${dp} PS. Sag Ja, dann mach ich den Motor auf.`, tur: `Größerer Lader, ${dp} PS mehr. Das Pfeifen gibt es gratis dazu.`, gea: 'Schaltet kürzer. Merkst du bei jedem Gangwechsel.', dif: 'Damit kommen beide Hinterräder gleichzeitig quer. Zum Driften Gold wert.', tyr: 'Mehr Grip vorn. Dann geht er dahin, wo du hinguckst.', sus: 'Weniger Wanken, direkter beim Einlenken.', ang: 'Schau auf die Vorderräder, so weit schlagen sie dann ein.', brk: 'Wer später bremst, war länger schnell.', wgt: `${nf(a.kg - b.kg)} Kilo raus. Rückbank und Radio brauchst du nicht.`, nos: 'Schub auf Knopfdruck. Die Flasche füllt sich beim Driften.' };
+  return ['ruhig', T[k]];
+}
 export function stufe(k, l, a, b) {           // eine Tuning-Stufe wurde eingebaut
   const dp = b.hp - a.hp, dk = a.kg - b.kg, T = { eng: `Der atmet jetzt richtig. ${nf(dp)} PS mehr.`, tur: `Hörst du das Pfeifen? ${nf(dp)} PS mehr.`, gea: 'Schaltet jetzt, bevor du dran denkst.', dif: 'Sauber. Jetzt kommen beide Hinterräder zusammen quer.', tyr: 'Klebt. Die Vorderachse beißt jetzt richtig rein.', sus: 'Kein Boot mehr. Lenkt ein, wenn du es sagst.', ang: 'Mehr Einschlag. Jetzt darfst du übertreiben.', brk: 'Die packen zu. Such dir einen neuen Bremspunkt, und zwar später.', wgt: `${nf(dk)} Kilo weniger. Das Radio liegt bei mir im Regal.`, nos: 'Flasche ist drin. Erst driften, dann drücken.' };
   const voll = l >= ({ gea: 4, dif: 3, tyr: 4, sus: 4, ang: 4, brk: 3, wgt: 4, nos: 4 }[k] || 5); return [voll ? 'wow' : 'gut', T[k] + (voll ? ' Und das ist die letzte Stufe, mehr geht nicht!' : '')];
@@ -50,6 +54,8 @@ const EIGEN = {
   neon0: ['ruhig', 'Licht aus. Erwachsen.'], finish4: ['wow', 'Schau dir den Lack an! Den fass ich nur noch mit Handschuhen an!'], vinyl0: ['ruhig', 'Folie runter. Klare Linie.'],
 };
 const ALLG = [['gut', 'Passt. Steht ihm besser, als ich dachte.'], ['gut', 'Schön. Hätte ich auch genommen.'], ['ruhig', 'Sitzt. Spaltmaße wie vom Werk. Vom guten Werk.'], ['gut', 'Jetzt hat das Auto ein Gesicht.']];
+const DRAN = [['gut', 'Ist dran. Schau es dir in Ruhe an.'], ['gut', 'Gekauft und verschraubt. Sitzt.'], ['wow', 'Fertig! Fahr raus damit, das müssen die anderen sehen!']];
+export const eingebaut = (k, i) => wahl(DRAN, k + i);   // Teil gekauft
 export function teil(k, i) { return EIGEN[k + i] || (k === 'neon' ? ['gut', 'Leuchtet bis in den dritten Stock. So gehört das.'] : k === 'smoke' ? ['wow', 'Bunter Rauch! Die Umweltplakette kratze ich dann mal ab!'] : ['color', 'color2', 'rimCol', 'caliper', 'headCol'].includes(k) ? wahl([['gut', 'Gute Farbe. Die sieht man auch durch den Rauch.'], ['ruhig', 'Mutig. Aber es ist dein Auto.'], ['gut', 'Die steht ihm.']], i) : wahl(ALLG, k + i)); }
 export function regler(k, x) {
   if (k === 'stock') return ['ruhig', 'Alles wieder auf Werk. Nullpunkt, von da aus neu.']; if (k === 'preset') return ['gut', 'Das ist mein eigenes Setup. Verrat es keinem.'];

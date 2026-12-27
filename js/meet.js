@@ -57,10 +57,10 @@ export class Meet {
     const t = tex(1024, 468, (c, W, H) => {
       c.fillStyle = neu ? '#ded8cb' : '#a49d92'; c.fillRect(0, 0, W, H); for (let i = 0; i < 1500; i++) { c.fillStyle = `rgba(${Math.random() < .5 ? '40,36,30' : '255,250,240'},${neu ? .05 : .12})`; c.fillRect(Math.random() * W, Math.random() * H, 2 + Math.random() * 26, 1 + Math.random() * 5); } if (!neu) { c.strokeStyle = '#3c372f88'; c.lineWidth = 2; for (let i = 0; i < 7; i++) { let x = Math.random() * W, y = Math.random() * H; c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 7; k++) c.lineTo(x += (Math.random() - .5) * 60, y += Math.random() * 34); c.stroke(); } }
       c.textAlign = 'center'; c.textBaseline = 'middle'; const w = (n, x, y, z, col, r = 0) => { c.save(); c.translate(x, y); c.rotate(r); c.font = `italic 900 ${z}px ${FONT}`; c.fillStyle = col; c.globalAlpha = neu ? 1 : .78; c.fillText(n, 0, 0, 420); c.restore(); }, up = n => n.toLocaleUpperCase('tr');
-      if (end) w(up(s.name || 'Quertreiber'), 512, 62, 92, '#d8330c', -.02);
+      if (end) w(up(s.name || 'Querlenker'), 512, 62, 92, '#d8330c', -.02);
       ['selcuk', 'gokhan', 'selim'].forEach((q, i) => { const x = 190 + i * 322, y = 164; if (fin) w(up(WHO[q].n), x, y, 68, neu ? WHO[q].c === '#57e08a' ? '#1d8a47' : WHO[q].c === '#4bb9ff' ? '#1668a8' : '#c93206' : '#2a2520', .02 - i * .02); else { c.fillStyle = '#6d675e'; c.save(); c.translate(x, y); c.rotate(.02 - i * .02); for (let k = 0; k < 6; k++) c.fillRect(-140 + Math.random() * 14, -36 + k * 12, 270 + Math.random() * 16, 13); c.restore(); } });
       const O = [['serdar', 512, 252], ['kerim', 230, 322], ['samed', 512, 322], ['tarik', 794, 322], ['metehan', 230, 398], ['mertkaan', 512, 398], ['emre', 794, 398]]; for (const [q, x, y] of O) { w(up(WHO[q].n), x, y, q === 'serdar' ? 66 : 54, '#241f1a', (x - 512) * .00006); if (this.beaten(q)) { c.strokeStyle = '#d8330c'; c.lineWidth = 7; c.beginPath(); c.moveTo(x - 118, y + 8); c.quadraticCurveTo(x, y - 10, x + 122, y + 4); c.stroke(); } }
-      if (neu) { c.font = `600 25px ${FONT}`; c.fillStyle = '#4a4238'; c.textAlign = 'right'; c.fillText(`Mit Farbe und Geduld: ${s.name || 'Quertreiber'}`, W - 22, H - 18); }
+      if (neu) { c.font = `600 25px ${FONT}`; c.fillStyle = '#4a4238'; c.textAlign = 'right'; c.fillText(`Mit Farbe und Geduld: ${s.name || 'Querlenker'}`, W - 22, H - 18); }
     }); this.wm.map?.dispose(); this.wm.map = this.wm.emissiveMap = t; this.wm.needsUpdate = true;
   }
   // Bild und Auto erst laden, wenn man in die Nähe kommt

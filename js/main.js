@@ -57,7 +57,7 @@ class Game {
   // ---- Auto des Spielers ----
   get car() { return this.save.cars[this.save.cur]; }
   setCar(i, preview) { const c = preview || this.save.cars[i]; if (!preview) this.save.cur = i; const spec = byId[c.id]; if (this.model?.spec !== spec) { this.model?.parent?.remove(this.model); this.model?.dispose(); this.model = new CarModel(spec, c.vis, 2); } else this.model.setVis(c.vis); this.spec = spec; if (!this.sim) this.sim = new CarSim(spec, c); else this.sim.set(spec, c); this.snd.engine(this.sim.st.snd); if (this.mode === 'menu') this.garage.show(this.model); }
-  refresh() { this.model.setVis(this.car.vis); this.sim.set(this.spec, this.car); this.snd.engine(this.sim.st.snd); this.persist(); }
+  refresh() { this.model.setVis(this.ui.sicht()); this.sim.set(this.spec, this.car); this.snd.engine(this.sim.st.snd); this.persist(); }
   persist() { settle(this.save).forEach(m => this.ui.rolled(m)); store(this.save); cloud.changed(); }
   toMenu(page = 'home') { this.endEvent(); this.mode = 'menu'; if (this.model) this.garage.show(this.model); this.garage.spin = page === 'home' || page === 'start'; this.garage.view('all'); this.model?.pose({ steer: page === 'home' ? .35 : 0 }); document.body.dataset.mode = 'menu'; this.ui.page(page); this.persist(); }
   toWorld(x, z, yaw) {
@@ -86,7 +86,7 @@ class Game {
     const r = an ? 16 : st === 0 ? 9 : Math.sign(st) !== Math.sign(i.steer) ? 9 : 4.6; i.steer += clamp(st - i.steer, -dt * r, dt * r); i.thr += clamp(th - i.thr, -dt * 9, dt * 7); i.brk += clamp(br - i.brk, -dt * 12, dt * 8); i.hb = hb; i.nos = no; return i;
   }
   // ---- Hauptschleife ----
-  loop(now) { requestAnimationFrame(this.loop); const dt = Math.min(.05, (now - this.last) / 1000 || .016); this.last = now; if (this.halt) return; this.frame(dt); this.perf(now); }
+  loop(now) { requestAnimationFrame(this.loop); const dt = Math.max(0, Math.min(.05, (now - this.last) / 1000 || .016)); this.last = now; if (this.halt) return; this.frame(dt); this.perf(now); }
   perf(now) { const f = this.fps; f.n++; if (now - f.t > 1000) { const v = f.n * 1000 / (now - f.t); f.v = v; f.t = now; f.n = 0; if (document.hidden) return; const g = this.gfx; if (v < 42) { f.bad++; f.good = 0; } else if (v > 56) { f.good++; f.bad = 0; } else f.bad = f.good = 0; if (f.bad >= 3 && g.dyn > .56) { g.dyn = Math.max(.55, g.dyn - .12); g.resize(); f.bad = 0; f.dn = now; } else if (f.good > 12 && g.dyn < 1 && now - (f.dn || 0) > 45000) { g.dyn = Math.min(1, g.dyn + .1); g.resize(); f.good = 0; } } }
   frame(dt) {
     if (this.mode === 'menu') { const a = innerWidth / innerHeight; if (this.model) { const n = this.car?.vis.neon; this.garage.neon.material.uniforms.c.value.set(this.model.vis.neon || 0); this.garage.neon.material.uniforms.k.value = this.model.vis.neon ? 1.6 : 0; this.model.lights(true, false); } const fi = !!document.querySelector('.ps.bu'); /* Platz für die Figur rechts */ (this.ui.cur === 'garage' ? this.hall : this.garage).render(dt, this.ui.cur === 'home' || this.ui.cur === 'start' ? (a > 1.2 ? [fi ? -.13 : -.3, .1] : [0, fi ? -.5 : -.42]) : a > 1.2 ? [fi ? -.24 : -.36, .02] : [fi ? .3 : 0, -.52], fi ? 1.14 : 1); carU.uNight.value = 0; this.snd.update({ on: false }); return; }
