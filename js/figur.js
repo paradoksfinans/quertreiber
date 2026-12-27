@@ -1,4 +1,4 @@
-// Lebendige Figuren: ein Standbild je Person wird im Shader verformt (Kopf, Brauen, Lider, Mund, Schultern).
+// Lebendige Figuren: ein Standbild je Person wird im Shader verformt (Kopfhaltung, Schultern, Atmen). Das Gesicht selbst bleibt unverändert, Mimik wollte Selcuk nicht.
 // Einbau: fig(wer, stimmung) liefert ein <canvas>, blase(wer, stimmung, text) Figur mit Sprechblase. Der Rest läuft von allein.
 // Stimmungen: ruhig, gut, wow, naja, schlecht
 const D = {   // Breite, Höhe, Augen, Brauen, Mundwinkel (je links x,y, rechts x,y), Kinn; alles in Bildpixeln von img/<wer>.webp
@@ -14,26 +14,18 @@ const D = {   // Breite, Höhe, Augen, Brauen, Mundwinkel (je links x,y, rechts 
   serdar: [365,1030,120.0,78.0,157.2,76.0,118.8,70.0,157.2,66.8,128.0,117.2,154.0,116.4,152],
 };
 const PX = 64, PT = 72, PB = 8;               // Rand um das Bild, damit Bewegungen nicht abgeschnitten werden
-// smile, brow (hoch), tilt (Brauen innen runter), one (nur eine Braue), lid, wide, turn, nod, head (Neigung), lean, slump
-const K = ['smile', 'brow', 'tilt', 'one', 'lid', 'wide', 'turn', 'nod', 'head', 'lean', 'slump'], M = {
-  ruhig: {}, gut: { smile: 1, brow: .35, tilt: -.55, wide: .12, head: -.03, lean: .01 }, wow: { smile: .8, brow: 1.15, tilt: -.5, wide: .75, nod: -.5, lean: -.03, slump: -.7 },
-  naja: { smile: -.35, one: 1, lid: .18, head: .09, turn: .35, lean: .012 }, schlecht: { smile: -1, tilt: 1, brow: -.35, lid: .3, nod: .55, head: .04, lean: -.02, slump: 1 },
+// turn (Kopf drehen), nod (nicken), head (Neigung), lean (Körper), slump (Schultern)
+const K = ['turn', 'nod', 'head', 'lean', 'slump'], M = {
+  ruhig: {}, gut: { head: -.03, lean: .01 }, wow: { nod: -.5, lean: -.03, slump: -.7 }, naja: { head: .09, turn: .35, lean: .012 }, schlecht: { nod: .55, head: .04, lean: -.02, slump: 1 },
 };
 const VS = `#version 300 es
 in vec2 a;out vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0,1);}`, FS = `#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform sampler2D t;uniform vec2 S;uniform vec4 E,B,Q;uniform float chin,talk,blink,hop,br;uniform float k[11];
-#define smile k[0]
-#define brow k[1]
-#define tilt k[2]
-#define one k[3]
-#define lid k[4]
-#define wide k[5]
-#define turn k[6]
-#define nod k[7]
-#define headA k[8]
-#define lean k[9]
-#define slump k[10]
-float g(vec2 d,vec2 r){d/=r;return exp(-dot(d,d));}
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D t;uniform vec2 S;uniform vec4 E,Q;uniform float chin,hop,br;uniform float k[5];
+#define turn k[0]
+#define nod k[1]
+#define headA k[2]
+#define lean k[3]
+#define slump k[4]
 vec2 rot(vec2 p,float a){float c=cos(a),s=sin(a);return vec2(c*p.x-s*p.y,s*p.x+c*p.y);}
 void main(){
   vec2 p=vec2(v.x*(S.x+${PX * 2}.)-${PX}.,(1.-v.y)*(S.y+${PT + PB}.)-${PT}.);vec2 q0=p;
@@ -45,24 +37,7 @@ void main(){
   // Kopf: Neigung um den Hals, Drehung als Verschiebung des Gesichts
   float hw=1.-smoothstep(chin-14.,chin+30.,p.y);vec2 n=vec2(cx,chin+8.);p=n+rot(p-n,-headA*hw);p.y-=(nod*5.+max(slump,0.)*4.)*hw;p.x-=turn*3.*hw;
   vec2 fc=vec2(cx,(E.y+E.w+Q.y+Q.w)*.25);vec2 e=(p-fc)/vec2(56.,74.);float in1=max(0.,1.-dot(e,e));in1*=in1;p-=vec2(turn*8.,nod*5.)*in1;
-  vec2 ax=normalize(Q.zw-Q.xy),ay=vec2(-ax.y,ax.x),c=(Q.xy+Q.zw)*.5;float hwid=length(Q.zw-Q.xy)*.5;
-  // Mund: Spalt öffnen, Kinn mitnehmen
-  vec2 m=vec2(dot(p-c,ax),dot(p-c,ay));float x=m.x/(hwid*.86),l=max(0.,1.-x*x),op=talk*6.5*l,dark=0.,teeth=0.;
-  float my=m.y-(smile>0.?-1.:1.)*abs(smile)*2.2*x*x;
-  if(op>.3&&abs(x)<1.){float up=op*.28,dn=op*.72;dark=smoothstep(-up-.6,-up+.6,my)*(1.-smoothstep(dn-.6,dn+.6,my));teeth=dark*(1.-smoothstep(-up+op*.28,-up+op*.42,my))*step(1.5,op);}
-  float jaw=smoothstep(0.,2.,m.y)*g(vec2(m.x,max(0.,m.y-8.)),vec2(hwid*1.9,26.));p-=ay*talk*4.6*jaw;p+=ay*talk*1.6*(1.-smoothstep(-2.,0.,m.y))*g(m,vec2(hwid,7.));
-  // Mundwinkel
-  vec2 r=vec2(11.,12.);float cl=g(p-Q.xy,r),cr=g(p-Q.zw,r);p+=(ay*6.*smile)*(cl+cr)+ax*2.2*max(smile,0.)*(cl-cr);p-=ay*2.2*smile*g(p-c,vec2(9.,9.));
-  // Augen
-  for(int i=0;i<2;i++){vec2 ec=i==0?E.xy:E.zw,bc=i==0?B.xy:B.zw;float s=i==0?1.:-1.;vec2 d=p-bc;
-    float wx=exp(-d.x*d.x/560.),amt=(brow*4.6+(i==1?one*5.5:-one*1.2)-tilt*(2.2+s*d.x*.16))*wx;
-    float yb=bc.y+3.2+d.x*(E.w-E.y)/(E.z-E.x),ye=max(yb+1.6,ec.y-4.6+d.x*(E.w-E.y)/(E.z-E.x)),gp=ye-yb;amt=max(amt,-gp*.75);float yo=yb-amt;   // Haut zwischen Braue und Lid dehnen, das Auge bleibt heil
-    if(p.y<yo){float up=exp(-(yo-p.y)*(yo-p.y)/170.);p.y+=amt*up;}else if(p.y<ye)p.y=yb+(p.y-yo)*gp/(ye-yo);float w;
-    d=p-ec;w=g(d,vec2(13.,7.));p.y=mix(p.y,ec.y+d.y/(1.+wide*.3),w);}
   vec4 col=texture(t,p/S);
-  for(int i=0;i<2;i++){vec2 ec=i==0?E.xy:E.zw;vec2 d=p-ec;vec2 ed=normalize(E.zw-E.xy);d=vec2(dot(d,ed),dot(d,vec2(-ed.y,ed.x)));float ez=1.-d.x*d.x/132.;if(ez<=0.)continue;ez=sqrt(ez);
-    float b=clamp(max(blink,lid),0.,1.),top=-5.2*ez,low=3.6*ez,L=mix(top,low,b);if(b>.02&&d.y>top&&d.y<L+.9){vec4 sk=texture(t,(ec+ed*d.x*.8+vec2(0.,-6.2))/S,1.);sk.rgb=mix(sk.rgb,texture(t,(ec+vec2(0.,10.))/S,2.5).rgb,.75);col.rgb=mix(col.rgb,mix(sk.rgb*.93,vec3(.07,.05,.05),smoothstep(L-1.5,L-.2,d.y)),smoothstep(top,top+1.2,d.y)*(1.-smoothstep(L+.2,L+.9,d.y)));}}
-  col.rgb=mix(col.rgb,mix(vec3(.16,.04,.04),vec3(.93,.9,.86),teeth),dark*col.a);
   if(p.x<0.||p.y<0.||p.x>S.x||p.y>S.y)col=vec4(0.);
   vec2 sd=(q0-vec2(S.x*.5,S.y-16.))/vec2(S.x*.52,24.);float sa=.5*pow(max(0.,1.-dot(sd,sd)),1.2);o=col+vec4(0.,0.,0.,sa)*(1.-col.a);
 }`;
@@ -73,7 +48,7 @@ function init() {
 }
 function prog() {
   const s = (t, c) => { const x = gl.createShader(t); gl.shaderSource(x, c); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) console.warn(gl.getShaderInfoLog(x)); return x; }, P = gl.createProgram(); gl.attachShader(P, s(gl.VERTEX_SHADER, VS)); gl.attachShader(P, s(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) { lost = 1; return; } gl.useProgram(P);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const a = gl.getAttribLocation(P, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); U = {}; for (const n of ['S', 'E', 'B', 'Q', 'chin', 'talk', 'blink', 'hop', 'br', 'k']) U[n] = gl.getUniformLocation(P, n);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const a = gl.getAttribLocation(P, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); U = {}; for (const n of ['S', 'E', 'Q', 'chin', 'hop', 'br', 'k']) U[n] = gl.getUniformLocation(P, n);
 }
 const pic = w => { let t = T[w]; if (!t) { t = T[w] = { im: new Image() }; t.im.src = `img/${w}.webp`; } return t.im.complete && t.im.naturalWidth ? t : null; };
 function tex(t) { gl.activeTexture(gl.TEXTURE0); if (t.tx) return gl.bindTexture(gl.TEXTURE_2D, t.tx); t.tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t.tx); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, t.im); gl.generateMipmap(gl.TEXTURE_2D); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); }
@@ -89,14 +64,13 @@ function mark(c, m, a, u, x, y) {
 }
 function draw(cv, now) {
   const w = cv.dataset.fig, d = D[w], t = d && pic(w); if (!t) return; const H = cv.clientHeight, dp = Math.min(devicePixelRatio || 1, 2), h = Math.min(1160, Math.round(H * dp)), W = Math.round(h * (d[0] + PX * 2) / (d[1] + PT + PB)); if (!h) return; if (cv.width !== W || cv.height !== h) { cv.width = W; cv.height = h; }
-  const c = cv.getContext('2d'), u = h / (d[1] + PT + PB); c.clearRect(0, 0, W, h); const key = cv.dataset.key || w, s = st[key] ??= { k: K.map(() => 0), t: now, nb: now + 1.5, id: '', a: 9, ta: 0 }, dt = Math.min(.1, now - s.t), quiet = still.matches; s.t = now;
+  const c = cv.getContext('2d'), u = h / (d[1] + PT + PB); c.clearRect(0, 0, W, h); const key = cv.dataset.key || w, s = st[key] ??= { k: K.map(() => 0), t: now, id: '', a: 9, ta: 0 }, dt = Math.min(.1, now - s.t), quiet = still.matches; s.t = now;
   if (gl === undefined) init(); if (lost) return c.drawImage(t.im, PX * u, PT * u, d[0] * u, d[1] * u);
-  const mood = cv.dataset.mood in M ? cv.dataset.mood : 'ruhig', say = cv.dataset.say | 0; if (s.id !== cv.dataset.id) { s.id = cv.dataset.id; s.a = 0; s.ta = Math.min(7, say * .05); s.m = mood; } s.a += dt; const a = s.a, m = M[mood], q = 1 - Math.exp(-dt * 11); K.forEach((n, i) => s.k[i] += ((m[n] || 0) - s.k[i]) * q); const k = s.k.slice(), add = (n, v) => k[K.indexOf(n)] += v; let hop = 0, talk = 0;
+  const mood = cv.dataset.mood in M ? cv.dataset.mood : 'ruhig', say = cv.dataset.say | 0; if (s.id !== cv.dataset.id) { s.id = cv.dataset.id; s.a = 0; s.ta = Math.min(7, say * .05); s.m = mood; } s.a += dt; const a = s.a, m = M[mood], q = 1 - Math.exp(-dt * 11); K.forEach((n, i) => s.k[i] += ((m[n] || 0) - s.k[i]) * q); const k = s.k.slice(), add = (n, v) => k[K.indexOf(n)] += v; let hop = 0;
   if (!quiet) { const e = Math.exp(-a * 1.7); add('head', Math.sin(now * .9) * .012); add('turn', Math.sin(now * .53) * .1); add('lean', Math.sin(now * .61) * .003);
     if (mood === 'schlecht') add('turn', Math.sin(a * 8.5) * 1.25 * Math.exp(-a * 1.1)); if (mood === 'gut') { add('nod', Math.sin(a * 10) * .9 * e); hop = 14 * Math.max(0, Math.sin(a * 9)) * Math.exp(-a * 3); } if (mood === 'wow') { hop = 34 * Math.max(0, Math.sin(a * 8)) * Math.exp(-a * 2.4); add('lean', -.03 * e); } if (mood === 'naja') add('slump', -1.3 * Math.max(0, Math.sin(Math.min(a * 3.2, Math.PI))));
-    if (a < s.ta) { talk = Math.max(0, .5 + .5 * Math.sin(a * 17) + .35 * Math.sin(a * 10.3)) * .8 * Math.min(1, (s.ta - a) * 5); add('nod', Math.sin(a * 5.1) * .22); } else if (mood === 'wow') talk = .7 * Math.exp(-(a - s.ta) * .4); }
-  if (now > s.nb + .2) s.nb = now + 1.6 + Math.random() * 3.6; const bl = now > s.nb ? Math.sin((now - s.nb) / .2 * Math.PI) : 0;
-  if (off.width < W || off.height < h) { off.width = Math.max(off.width, W); off.height = Math.max(off.height, h); } gl.viewport(0, 0, W, h); gl.disable(gl.BLEND); tex(t); gl.uniform2f(U.S, d[0], d[1]); gl.uniform4f(U.E, ...d.slice(2, 6)); gl.uniform4f(U.B, ...d.slice(6, 10)); gl.uniform4f(U.Q, ...d.slice(10, 14)); gl.uniform1f(U.chin, d[14]); gl.uniform1f(U.talk, talk); gl.uniform1f(U.blink, quiet ? 0 : bl); gl.uniform1f(U.hop, hop); gl.uniform1f(U.br, quiet ? 0 : 1.6 * Math.sin(now * 1.7)); gl.uniform1fv(U.k, k); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (a < s.ta) add('nod', Math.sin(a * 5.1) * .22); }
+  if (off.width < W || off.height < h) { off.width = Math.max(off.width, W); off.height = Math.max(off.height, h); } gl.viewport(0, 0, W, h); gl.disable(gl.BLEND); tex(t); gl.uniform2f(U.S, d[0], d[1]); gl.uniform4f(U.E, ...d.slice(2, 6)); gl.uniform4f(U.Q, ...d.slice(10, 14)); gl.uniform1f(U.chin, d[14]); gl.uniform1f(U.hop, hop); gl.uniform1f(U.br, quiet ? 0 : 1.6 * Math.sin(now * 1.7)); gl.uniform1fv(U.k, k); gl.drawArrays(gl.TRIANGLES, 0, 3);
   c.drawImage(off, 0, off.height - h, W, h, 0, 0, W, h); if (cv.classList.contains('om')) return; const hx = (d[2] + d[4]) / 2; mark(c, mood, a, u * Math.min(1.7, Math.max(1, 560 / H)), (mood === 'schlecht' ? hx + 74 : mood === 'gut' ? hx - 62 : hx + 84) * u + PX * u, (mood === 'schlecht' ? 40 : 28) * u + PT * u);
 }
 let run = 0, last = 0; export function figuren() { if (run) return; run = 1; const f = n => { const L = document.querySelectorAll('canvas[data-fig]'); if (!L.length) { run = 0; return; } const due = n - last > 24; if (due) last = n; for (const c of L) if (due || !c.neu) { c.neu = 1; draw(c, n / 1000); }   /* etwa 30 Bilder je Sekunde reichen, neue Figuren sofort */ requestAnimationFrame(f); }; requestAnimationFrame(f); }
