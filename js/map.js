@@ -141,5 +141,7 @@ export class GameMap {
   }
   // Punkt auf Straße bei Bogenlänge s, seitlicher Versatz lat (links +)
   at(r, s, lat = 0) { const n = r.S.length - 1; if (r.closed) s = (s % r.len + r.len) % r.len; const f = clamp(s / r.ds, 0, n - .001), i = f | 0, t = f - i, a = r.S[i], b = r.S[i + 1]; const tx = lerp(a.tx, b.tx, t), tz = lerp(a.tz, b.tz, t); return { x: lerp(a.x, b.x, t) - tz * lat, z: lerp(a.z, b.z, t) + tx * lat, y: lerp(a.y, b.y, t), tx, tz, yaw: Math.atan2(tx, tz), k: a.k }; }
+  // Punkt, der mindestens gap Meter neben jeder Fahrbahn liegt: derselbe, wenn dort frei ist, sonst an den Rand gerückt; null, wenn auch da eine Straße ist
+  beside(x, z, gap) { for (let k = 0; k < 2; k++) { const q = this.near(x, z); if (!q || q.d >= q.r.hw + gap - .01) return { x, z }; if (!k) ({ x, z } = this.at(q.r, q.s, (q.lat < 0 ? -1 : 1) * (q.r.hw + gap + .3))); } return null; }
   road(name) { return this.roads.find(r => r.name === name); }
 }
