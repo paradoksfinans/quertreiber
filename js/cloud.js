@@ -13,7 +13,7 @@ async function call(url, opt = {}) {
 const post = (url, body) => call(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 const plain = s => { try { const j = JSON.parse(s); return j && Array.isArray(j.cars) ? j : null; } catch { return null; } };
 // Prüfsumme über den echten Fortschritt; Position, Uhrzeit und Kilometer zählen nicht als Änderung
-const sig = raw => { const j = plain(raw) || {}; return sha(JSON.stringify([j.money, j.rep, (j.cars || []).map(({ km, best, ...c }) => c), j.done, j.coins, j.zones, j.traps, ...(Object.keys(j.quests || {}).length ? [j.quests] : [])])); };
+const sig = raw => { const j = plain(raw) || {}; return sha(JSON.stringify([j.money, j.rep, (j.cars || []).map(({ km, best, ...c }) => c), j.done, j.coins, j.zones, j.traps, ...(Object.keys(j.quests || {}).length ? [j.quests] : []), ...(j.est ? [j.est] : [])])); };
 
 export const cloud = {
   on: !!(FIREBASE.apiKey && FIREBASE.projectId && FIREBASE.clientId), me: ls.get(META), state: '', clash: null, note: '', tok: null, listen: () => { },

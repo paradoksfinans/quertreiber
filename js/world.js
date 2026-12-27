@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { EXT, CELL, BASE, CITY, HARBOR, ARENA, rng, noise, fbm } from './map.js';
 import { gu } from './gfx.js';
+import { PLACES } from './estate.js';
+const lotAt = (x, z) => PLACES.some(p => p.lot && Math.hypot(p.lot[0] - x, p.lot[1] - z) < 9);
 // Lichthöfe addieren nur Farbe und lassen die Spiegelmaske im Alphakanal unberührt
 export const GLOWB = { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor };
 const V3 = THREE.Vector3, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), M4 = THREE.Matrix4;
@@ -118,9 +120,10 @@ export class World {
     const g = new THREE.PlaneGeometry(W, D, 14, 12).rotateX(-Math.PI / 2); g.translate(cx, BASE, cz); const gmesh = new THREE.Mesh(g, gm); gmesh.receiveShadow = true; this.add(gmesh);
     const wm = patch(std({ color: 0xffffff }), { fs: ASPH + CITYL, col: `vec3 c; float r; asphalt(vWp.xz*1.3,c,r); vec2 q=abs(fract(vWp.xz/1.5)-.5); float j=smoothstep(.47,.49,max(q.x,q.y)); c=vec3(.13,.128,.122)*(.72+.5*nz(vWp.xz*.23).r+.12*h21(floor(vWp.xz/1.5)))*(1.-.45*j)*(1.-.4*wet); rgh=mix(.88,.2,wet*.85); msk=wet*.6; diffuseColor.rgb=c; emi+=c*cityLamps(vWp.xz)*2.4;`, norm: 'normal=normalize(normal+(viewMatrix*vec4(wn*.5,0.)).xyz);', mask: 'msk' }, 'walk');
     const walks = [], B = [], signs = [], roofs = [], parks = [], neonC = [0xff2a6d, 0x05d9e8, 0xffb000, 0x9d4edd, 0x39ff88, 0xff5d2a]; this.plaza = null;
-    const bld = (x, z, w, d, h, st, y = BASE + .14, solid = 1) => { B.push({ x, z, w, d, h, y, st, s: R() * 100 }); if (solid) M.addBox(x, z, w / 2, d / 2, h); };
-    const tower = (x, z, w, d, h, st) => { bld(x, z, w, d, h > 45 ? h * .72 : h, st); if (h > 45) { bld(x, z, w * .72, d * .72, h * .28, st, BASE + .14 + h * .72, 0); h > 85 && roofs.push([TM(x, BASE + h + 9, z, 0, .35, 18, .35)]); } for (let k = 0; k < 3; k++) roofs.push([TM(x + (R() - .5) * w * .5, BASE + h + 1, z + (R() - .5) * d * .5, 0, 2 + R() * 3, 2 + R() * 1.5, 2 + R() * 3)]); };
-    const sign = (x, y, z, ry, w, h, c) => signs.push({ m: TM(x, y, z, ry, w, h, 1), c, col: neonC[R() * 6 | 0] });
+    let gap = false;                             // Grundstücke der Garagen bleiben frei, der Rest der Stadt steht wie immer
+    const bld = (x, z, w, d, h, st, y = BASE + .14, solid = 1) => { B.push({ x, z, w, d, h, y, st, s: R() * 100 }); if (solid && !gap) M.addBox(x, z, w / 2, d / 2, h); };
+    const tower = (x, z, w, d, h, st) => { gap = lotAt(x, z); const n = [B.length, roofs.length]; bld(x, z, w, d, h > 45 ? h * .72 : h, st); if (h > 45) { bld(x, z, w * .72, d * .72, h * .28, st, BASE + .14 + h * .72, 0); h > 85 && roofs.push([TM(x, BASE + h + 9, z, 0, .35, 18, .35)]); } for (let k = 0; k < 3; k++) roofs.push([TM(x + (R() - .5) * w * .5, BASE + h + 1, z + (R() - .5) * d * .5, 0, 2 + R() * 3, 2 + R() * 1.5, 2 + R() * 3)]); if (gap) { B.length = n[0]; roofs.length = n[1]; } };
+    const sign = (x, y, z, ry, w, h, c) => { const q = { m: TM(x, y, z, ry, w, h, 1), c, col: neonC[R() * 6 | 0] }; if (!gap) signs.push(q); };
     for (let j = 0; j < CITY.nz; j++) for (let i = 0; i < CITY.nx; i++) {
       const bx = CITY.x0 + 60 + i * 120, bz = CITY.z0 + 60 + j * 120; walks.push([TM(bx, BASE - .1, bz, 0, 104, .48, 104)]);
       const cd = Math.hypot(i - 3, (j - 2.5) * 1.1);
@@ -182,7 +185,7 @@ export class World {
     for (let gx = 0; gx < 5; gx++) for (let gz = 0; gz < 4; gz++) { if ((gx + gz) % 3 === 1 || gx === 2 && gz === 1) continue; const x = h.x0 + 70 + gx * 76, z = h.z0 + 100 + gz * 98, n = 2 + (R() * 2 | 0); for (let k = 0; k < n; k++) { const st = 1 + (R() * 4 | 0); for (let s = 0; s < st; s++) L.push([TM(x + (R() - .5) * .3, BASE + 1.3 + s * 2.6, z + k * 2.6, R() < .05 ? .04 : 0, 12.2, 2.6, 2.44), new THREE.Color(cols[R() * 8 | 0])]); } M.addBox(x, z + (n - 1) * 1.3, 6.2, n * 1.3, 8); }
     this.add(inst(box, cm, L));
     // Hallen und Kräne
-    const W = []; for (let i = 0; i < 4; i++) W.push({ x: h.x0 + 75 + i * 95, z: h.z0 + 24, w: 78, d: 30, h: 13, y: BASE, st: 2, s: i }); W.forEach(b => M.addBox(b.x, b.z, b.w / 2, b.d / 2, 13)); this.bldAdd(W);
+    const W = []; for (let i = 0; i < 4; i++) W.push({ x: h.x0 + 75 + i * 95, z: h.z0 + 24, w: 78, d: 30, h: 13, y: BASE, st: 2, s: i }); const V = W.filter(b => !lotAt(b.x, b.z)); V.forEach(b => M.addBox(b.x, b.z, b.w / 2, b.d / 2, 13)); this.bldAdd(V);
     const cr = [], cm2 = std({ color: 0xd9a514, roughness: .5, metalness: .3 }), red = []; for (const z of [820, 960, 1070]) { const X = h.x1 - 16, a = (x, y, dz, sx, sy, sz) => cr.push([TM(x, y, z + dz, 0, sx, sy, sz)]); for (const dx of [-9, 9]) for (const dz of [-9, 9]) { a(X + dx, BASE + 19, dz, 1.4, 38, 1.4); M.addBox(X + dx, z + dz, .8, .8, 38); } for (const dz of [-9, 9]) { a(X, BASE + 37, dz, 20, 1.6, 1.6); a(X, BASE + 14, dz, 20, 1.1, 1.1); } a(X + 14, BASE + 39, -2, 78, 2, 1.4); a(X + 14, BASE + 39, 2, 78, 2, 1.4); a(X, BASE + 50, 0, 1.6, 22, 1.6); a(X + 6, BASE + 41, 0, 8, 5, 7); red.push([X, BASE + 62, z], [X + 52, BASE + 41, z]); }
     this.add(inst(box, cm2, cr)); this.red = red; M.addBox(h.x1 + 4, cz, 4, (h.z1 - h.z0) / 2 + 8, 3); M.addBox(cx, h.z1 + 4, (h.x1 - h.x0) / 2 + 8, 4, 3);
     // Schiff
