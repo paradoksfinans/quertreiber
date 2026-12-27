@@ -363,7 +363,7 @@ export function buildBody(S, mod = {}, q = 1) {
       if (k === 'P') { tube(view, a, b, r, r * .72, .012 + (z || 0), .03, 'chrome', mir); disc(view, a, b, r * .74, .03 + (z || 0), 'led', mir, r * .42); }
       else if (k === 'R') { tube(view, a, b, r, r * .25, .01 + (z || 0), .038, 'lampc', mir, 26); disc(view, a, b, r * .3, .04 + (z || 0), 'led', mir, r * .3); }
       else if (k === 'X') { tube(view, a, b, r, r * .8, .006 + (z || 0), .02, 'chrome', mir); disc(view, a, b, r * .86, .012 + (z || 0), 'ledw', mir); }
-      else { const Q = a ? roundPoly(conv(view, a), .005) : inset(P, .006); fill(mapV(view, (b ?? .012) * (k === 'T' && !(b < .01) ? 1.6 : .7)), { L: 'led', A: 'amber', C: 'chrome', D: 'lampd', T: 'tail', W: 'ledw', B: 'paint2' }[k], Q, out, mir, 0, 3, .02); }
+      else { const Q = a ? roundPoly(conv(view, a), .005) : inset(P, .006); fill(mapV(view, (b ?? .012) * (k === 'T' && !(b < .01) ? 1.6 : .7)), { L: 'led', A: 'amber', C: 'chrome', D: 'lampd', T: 'tail', W: 'ledw', B: 'paint2', K: 'lens' }[k], Q, out, mir, 0, 3, .02); }
     }
     const bulge = o.bulge || 0; fill(mapV(view), 'clear', inset(P, -.001), out, mir, bulge ? (a, b) => .001 + bulge * Math.sqrt(Math.max(0, 1 - ((a - c[0]) / rx) ** 2 - ((b - c[1]) / ry) ** 2)) : .001, 6, .025);
     if (o.bz) ringS(mapV(view), o.bm || 'chrome', inset(P, -o.bz), P, out, mir, .002, .009);
