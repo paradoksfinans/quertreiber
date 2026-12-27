@@ -41,7 +41,7 @@ export class UI {
   a_later() { this.skipC = 1; this.page(this.g.mode === 'pause' ? 'pause' : 'home'); } x_home() { if (cloud.clash && !this.skipC) setTimeout(() => { if (this.cur === 'home') this.page('clash'); }); }
   async a_solve(v) { if (this.solving) return; this.solving = 1; try { this.g.persist(); if (await cloud.solve(+v)) { this.g.persist = () => { }; location.reload(); return; } } catch { this.toast('Das hat nicht geklappt'); } this.solving = 0; if (cloud.clash) this.page('clash'); else { this.toast(cloud.state === 'ok' ? 'Dieser Stand ist jetzt online' : 'Keine Verbindung'); this.page(this.g.mode === 'pause' ? 'pause' : 'home'); } }
   touchMode() { document.body.classList.toggle('arrows', this.g.save.opt.touch === 'pfeile'); }
-  loading(t, f) { if (t) $('#load p').textContent = t; $('#load i').style.width = f * 100 + '%'; if (f >= 1) setTimeout(() => $('#load').classList.add('off'), 350); }
+  loading(t, f) { if (t) $('#load p').textContent = t; $('#load i').style.width = f * 100 + '%'; if (f >= 1) setTimeout(() => $('#load').classList.add('off'), Math.max(350, 2500 - (performance.now() - ($('#load img').t ?? -1e9)))); }   // Das Bild bleibt mindestens 2,5 s stehen, auch wenn das Laden schneller geht
   toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(this.tt); this.tt = setTimeout(() => e.classList.remove('on'), 2900); }
   flash(t, k) { const e = $('#flash'); e.textContent = t; e.className = ''; void e.offsetWidth; e.className = 'on' + (k === 1 ? ' g' : k === 2 ? ' b' : ''); }
   count(t) { if (t === '') return; const e = $('#count'); e.textContent = t; e.style.fontSize = String(t).length > 2 ? 'min(30vh,26vw)' : ''; e.className = ''; void e.offsetWidth; e.className = 'on'; }
