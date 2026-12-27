@@ -32,6 +32,9 @@ const DEF = [
   ['Arenaweg', 12, [[-572, 760], [-630, 765], [-700, 760], [-735, 745]], { lamp: 1, flat: 1 }],
   ['Autodrom Kurve 9', 15, [[-760, 640], [-750, 780], [-790, 900], [-900, 950], [-1010, 910], [-1020, 810], [-940, 760], [-900, 690], [-960, 620], [-1080, 640], [-1130, 740], [-1190, 790], [-1240, 700], [-1220, 540], [-1110, 460], [-960, 470], [-840, 490], [-780, 550]], { closed: 1, type: 3, lamp: 1, flat: 1 }],
   ['Nordwesttal', 9.5, [[-790, -640], [-930, -690], [-1080, -650], [-1200, -530], [-1250, -370], [-1200, -210], [-1090, -90], [-1080, 40], [-1160, 160], [-1140, 290], [-1000, 350], [-850, 340], [-720, 330], [-620, 380], [-572, 420]], { type: 2, rail: 1 }],
+  // Autobahn auf einem Damm durchs Meer: getrennte Fahrbahnen, min = Mindesthöhe
+  ['Küstenautobahn', 26, [[-1140, 262], [-1255, 352], [-1342, 480], [-1384, 640], [-1390, 806], [-1361, 951], [-1279, 1075], [-1155, 1157], [-1010, 1186], [-600, 1186], [0, 1186], [500, 1186], [960, 1186], [1105, 1157], [1229, 1075], [1311, 951], [1340, 806], [1344, 610], [1324, 410], [1272, 210], [1186, 6]], { type: 4, rail: 1, lamp: 1, median: 1, min: BASE }],
+  ['Auffahrt Strand', 11, [[150, 1096], [235, 1116], [330, 1160], [430, 1182]], { rail: 1, lamp: 1, min: BASE }],
 ];
 export function spline(P, closed, step = 4) {        // zentripetale Catmull-Rom, gleichmäßig abgetastet
   const n = P.length, raw = [], at = i => closed ? P[(i + n) % n] : i < 0 ? [2 * P[0][0] - P[1][0], 2 * P[0][1] - P[1][1]] : i >= n ? [2 * P[n - 1][0] - P[n - 2][0], 2 * P[n - 1][1] - P[n - 2][1]] : P[i];
@@ -52,7 +55,7 @@ const HC = 28, hk = (x, z) => (Math.floor(x / HC) + 500) * 1000 + Math.floor(z /
 export class GameMap {
   constructor() {
     this.roads = DEF.map(([name, w, P, o], id) => {
-      const { pts, T, ds } = spline(P, o.closed), n = pts.length, h = pts.map(p => o.flat ? BASE : natural(p[0], p[1]));
+      const { pts, T, ds } = spline(P, o.closed), n = pts.length, h = pts.map(p => o.flat ? BASE : Math.max(o.min ?? -99, natural(p[0], p[1])));
       let H = h; if (!o.flat) for (let pass = 0; pass < 3; pass++) { const r = 30; H = H.map((_, i) => { let s = 0, c = 0; for (let k = -r; k <= r; k++) { const j = i + k; s += j < 0 ? H[0] : j >= n ? H[n - 1] : H[j]; c++; } return s / c; }); }
       if (!o.flat) for (let k = 0; k < 60; k++) {        // Steigung begrenzen
         const g = .125 * ds, F = H.slice(), B = H.slice(); for (let i = 1; i < n; i++) F[i] = clamp(F[i], F[i - 1] - g, F[i - 1] + g); for (let i = n - 2; i >= 0; i--) B[i] = clamp(B[i], B[i + 1] - g, B[i + 1] + g); H = F.map((f, i) => (f + B[i]) / 2);
@@ -128,8 +131,9 @@ export class GameMap {
       }
       const q = this.near(x, z);
       if (q && q.r.rail && !q.a.open && Math.abs(car.y - q.y) < 3) { const lim = q.r.hw + 1.15 - r, al = Math.abs(q.lat), over = al - lim; if (over > 0 && over < 2.6) { const g = -Math.sign(q.lat), nx = -q.a.tz * g, nz = q.a.tx * g, v = car.collide(nx, nz, over, px - nx * r, pz - nz * r, .15); imp = Math.max(imp, v); if (v > .5) cb?.(v, x - nx * r, z - nz * r); } wall = Math.min(wall, Math.max(0, -over)); }
+      if (q && q.r.median && !q.a.open && Math.abs(car.y - q.y) < 3) { const over = r + .35 - Math.abs(q.lat); if (over > 0) { const g = Math.sign(q.lat) || 1, nx = -q.a.tz * g, nz = q.a.tx * g, v = car.collide(nx, nz, over, px - nx * r, pz - nz * r, .1); imp = Math.max(imp, v); if (v > .5) cb?.(v, x - nx * r, z - nz * r); } }
     }
-    const E = 1600; if (Math.abs(car.x) > E) { car.x = Math.sign(car.x) * E; car.vx *= -.3; } if (car.z < -E) { car.z = -E; car.vz *= -.3; } if (car.z > 1205) { car.z = 1205; car.vz = -Math.abs(car.vz) * .4; }
+    const E = 1600; if (Math.abs(car.x) > E) { car.x = Math.sign(car.x) * E; car.vx *= -.3; } if (car.z < -E) { car.z = -E; car.vz *= -.3; } if (car.z > 1215) { car.z = 1215; car.vz = -Math.abs(car.vz) * .4; }
     this.wall = wall; return imp;
   }
   // Punkt auf Straße bei Bogenlänge s, seitlicher Versatz lat (links +)

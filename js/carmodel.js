@@ -4,7 +4,7 @@ import { buildBody, Mesher } from './carbody.js';
 
 export const RIMS = ['Fünfstern', 'Kreuzspeiche', 'Sechsspeiche TE', 'Tiefbett', 'Doppelspeiche', 'Achtstern', 'Y-Speiche', 'Lochscheibe', 'Zehnspeiche', 'Turbofan', 'Cup-Fünfstern', 'Stahlfelge', 'Classic-Fünfspeiche', 'Sechsarm'];
 export const FINISH = ['Uni-Glanz', 'Metallic', 'Perleffekt', 'Matt', 'Chrom', 'Candy'];
-export const VINYL = ['Keine', 'Rennstreifen', 'Seitenstreifen', 'Zweifarbig', 'Splitter-Camo', 'Pinselstrich', 'Verlauf', 'Halbton', 'Blitz', 'Startnummer'];
+export const VINYL = ['Keine', 'Rennstreifen', 'Seitenstreifen', 'Zweifarbig', 'Splitter-Camo', 'Pinselstrich', 'Verlauf', 'Halbton', 'Blitz', 'Startnummer', 'Haubenstreifen'];
 
 function tex(w, h, draw, rep) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
@@ -79,6 +79,7 @@ export function paintMat() {
   if(uVin==7){ vec2 q=mat2(.8,.6,-.6,.8)*vec2(p.z+p.x*.3,p.y+p.x*.5)*15.; vec2 f=fract(q)-.5; float r=.72*smoothstep(1.3,-2.,p.z); return aa((length(f)-r)*.07);}
   if(uVin==8){ vec2 q=vec2(p.z,p.y); float d=min(min(seg(q,vec2(1.5,.62),vec2(.35,.36)),seg(q,vec2(.35,.36),vec2(.15,.66))),seg(q,vec2(.15,.66),vec2(-1.6,.4))); return sd*aa(d-.055*(1.-.35*abs(p.z)*.6));}
   if(uVin==9){ vec2 q=vec2(p.z+.1,p.y-.55); float c=aa(length(q)-.24); float n=max(aa(max(abs(q.x-.075)-.03,abs(q.y)-.13)),max(aa(max(abs(q.x+.07)-.08,abs(q.y)-.13))-aa(max(abs(q.x+.07)-.035,abs(q.y)-.085)),0.)); return sd*max(c-n,0.)+aa(abs(p.x)-.12)*up;}
+  if(uVin==10) return aa(abs(p.x)-.17)*step(1.12,p.z)*step(.7,p.y);
   return 0.; }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
  float vm=clamp(vinyl(),0.,1.); vec3 base=mix(cA,cB,vm); if(uRoof>.5&&vO.y>uRoof&&vm<.5) base=cB;
