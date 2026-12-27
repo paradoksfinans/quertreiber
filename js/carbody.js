@@ -245,6 +245,7 @@ export function buildBody(S, mod = {}, q = 1) {
   const sq = Array.isArray(S.sq) ? pchip(S.sq) : () => S.sq ?? 2.6, CR = S.cr ?? .05, bowF = S.bowF ?? .25, bowR = S.bowR ?? .18, bp = S.bp ?? 2.6, bpR = S.bpR ?? 2.8;
   const S0 = Math.max(.25, sf - RF - .03), S1 = Math.max(.25, L - sr - RR - .03), zOf = s => L / 2 - s, AX = [[sf, RF, wrF, fl + wide, S.box?.[0]], [sr, RR, wrR, flR + wide * 1.3, S.box?.[1]]];
   const cre = (S.cre || []).map(c => ({ y: pchip(c.p), a: c.p[0][0], b: c.p[c.p.length - 1][0], d: c.d, up: c.up ?? .1, dn: c.dn ?? .1 }));
+  const KW = [[0, 0], [.05, .065], [.058, .078], [.068, .09], [.052, .064]][kit];      // wie weit die Räder mit dem Kit nach außen rücken
   const lat = (s, y) => {
     const ys = sh(s), f = clamp((y - yb0) / (ys - yb0), 0, 1.2); let x = W * plan(s) - sec(f);
     for (const c of cre) { const k = smooth(c.a - .02, c.a + .55, s) * smooth(c.b + .02, c.b - .4, s); if (k) { const e = y - c.y(s); x += c.d * k * Math.exp(-Math.abs(e) / (e > 0 ? c.up : c.dn)); } }
@@ -390,6 +391,7 @@ export function buildBody(S, mod = {}, q = 1) {
     const bulge = o.bulge || 0; fill(mapV(view), 'clear', inset(P, -.001), out, mir, bulge ? (a, b) => .001 + bulge * Math.sqrt(Math.max(0, 1 - ((a - c[0]) / rx) ** 2 - ((b - c[1]) / ry) ** 2)) : .001, 6, .025);
     if (o.bz) ringS(mapV(view), o.bm || 'chrome', inset(P, -o.bz), P, out, mir, .002, .009);
     else ringS(mapV(view), 'seam', inset(P, -.0035), P, out, mir, .0015);
+    if (mod.brow && view === 'f' && ry > .035) { const y1 = Math.max(...P.map(p => p[1])), y0 = Math.min(...P.map(p => p[1])), cx = Math.abs(c[0]), cut = p => p[1] - (y1 - (y1 - y0) * .34 + (cx > .1 ? .35 * clamp(Math.abs(p[0]) - cx, -.12, .12) * (y1 - y0) / .16 : 0)); const Q = half(inset(P, -.004), cut); if (Q.length > 2) fill(mapV(view), 'paint', Q, out, mir, .009, 4, .025); }
   };
   const grille = (view, poly, o = {}) => {
     if (!q) return patch(view, o.m || 'grille', poly);
@@ -478,10 +480,19 @@ export function buildBody(S, mod = {}, q = 1) {
     M.grid('paint', P, [1, .3, 0]);
     if (q) for (let i = 1; i < 8; i++) { const t = Math.PI * i / 8, s = a - Math.cos(t) * (R + .09), y = wr + Math.sin(t) * (R + .09), g = new THREE.CylinderGeometry(.008, .008, .012, 6); const x = (pr.hit('s', zOf(s), Math.min(y, sh(s) - .03)) ?? W) + .035; for (const e of [1, -1]) M.geo('chrome', g, new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(x * e, y, zOf(s))); }
   }
+  if (kit === 3) for (const [a, w, R, wr] of [[sf, .07, RF, wrF], [sr, .092, RR, wrR]]) {      // kantige Kastenbacken
+    const P = [], c = R + .085, hq = [[a - c - .02, yb0 + .02], [a - c, wr + R * .28], [a - c * .62, wr + R + .075], [a + c * .62, wr + R + .075], [a + c, wr + R * .28], [a + c + .02, yb0 + .02]], O = []; for (let i = 0; i < 5; i++) for (let k = i ? 1 : 0; k <= 5; k++) O.push([lerp(hq[i][0], hq[i + 1][0], k / 5), lerp(hq[i][1], hq[i + 1][1], k / 5)]);
+    for (const [s, y] of O) { const t = clamp(Math.atan2(y - wr, a - s), -.2, Math.PI + .2), t1 = y < wr && s > a ? Math.PI + .2 : t, si = a - Math.cos(t1) * (R - .008), yi = wr + Math.sin(t1) * (R - .008), e = pr.hit('s', zOf(s), Math.min(y, sh(s) - .03)) ?? W, x = Math.max(W * .9, Math.min(e, W * 1.04)), mx = lerp(s, si, .3), my = lerp(y, yi, .3); P.push([[x - .02, y, zOf(s)], [x + w * .82, lerp(y, yi, .1), zOf(lerp(s, si, .1))], [W * .985 + w, my, zOf(mx)], [W * .985 + w, yi, zOf(si)], [W * .985 + w - .012, yi, zOf(si)], [W - .06, yi, zOf(si)]]); }
+    M.grid('paint', P, [1, .3, 0]); for (const p of [P[0], P[P.length - 1]]) M.grid('paint', [p.slice(0, 3), p.slice(0, 3).map(v => [W - .06, v[1], v[2]])], [0, -1, 0]);
+  }
+  if (kit === 4) for (const [a, w, R, wr] of [[sf, .05, RF, wrF], [sr, .062, RR, wrR]]) {      // schwarze Rallye-Verbreiterung aus Kunststoff
+    const P = []; for (let i = 0; i <= 22; i++) { const t = -.18 + (Math.PI + .36) * i / 22, c = Math.cos(t), n = Math.sin(t); P.push([[R + .062, 0], [R + .055, .55], [R + .03, .95], [R + .004, 1], [R - .012, .9], [R - .012, -.6]].map(([r, k]) => { const s = a - c * r, y = wr + n * r, e = pr.hit('s', zOf(s), Math.min(y, sh(s) - .03)) ?? W; return [Math.max(W * .9, Math.min(e, W * 1.04)) + (k > 0 ? k * w : k < 0 ? -.05 : .002), y, zOf(s)]; })); }
+    M.grid('trim', P, [1, .3, 0]);
+  }
   if (mod.only) keep(mk0);
   // Spiegel
-  { const mi = S.mir || {}, ms = s0 + (mi.s ?? .42), my = belt(ms) + (mi.y ?? .07), mx = latG(ms, my), w = mi.w ?? .2, h = mi.h ?? .115, x = mx + (mi.o ?? .035) + w / 2, sg = q ? 14 : 6, m = mi.m || 'paint';
-    M.soft(m, x, my, zOf(ms), w, h, mi.d ?? .12, mi.e ?? .55, 0, .14, 0, sg); M.soft(m, -x, my, zOf(ms), w, h, mi.d ?? .12, mi.e ?? .55, 0, -.14, 0, sg); M.box2('chrome', x + .002, my, zOf(ms) - (mi.d ?? .12) * .47, w * .72, h * .66, .006, 0, .14); M.box2('trim', mx + .02, my - h * .38, zOf(ms) + .012, .11, .022, .045); }
+  { const mi = S.mir || {}, ms = s0 + (mi.s ?? .42), my = belt(ms) + (mi.y ?? .07), mx = latG(ms, my), w = mi.w ?? .2, h = mi.h ?? .115, x = mx + (mi.o ?? .035) + w / 2, sg = q ? 14 : 6, m = [mi.m || 'paint', 'carbon', 'chrom2', 'akzent3', 'gloss'][mod.mirror | 0];
+    M.soft(m, x, my, zOf(ms), w, h, mi.d ?? .12, mi.e ?? .55, 0, .14, 0, sg); M.soft(m, -x, my, zOf(ms), w, h, mi.d ?? .12, mi.e ?? .55, 0, -.14, 0, sg); M.box2(q ? 'lampc' : 'chrome', x + .002, my, zOf(ms) - (mi.d ?? .12) * .47, w * .72, h * .66, .006, 0, .14); M.box2('trim', mx + .02, my - h * .38, zOf(ms) + .012, .11, .022, .045); }
   if (q) for (const e of S.wip === 1 ? [0] : [1, -1]) { const p = T(iOf(aW * .1), .3 * e + .12), r = T(iOf(aW * .42), .62 * e + .1), g = new THREE.CylinderGeometry(.006, .008, 1, 5), a = new THREE.Vector3(p[0], p[1] + .012, p[2] + .008), b = new THREE.Vector3(r[0], r[1] + .012, r[2] + .012), d = b.clone().sub(a); M.geo('trim', g, new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()), new THREE.Vector3(1, d.length(), 1))); }
 
   mk0 = mark();
@@ -511,7 +522,7 @@ export function buildBody(S, mod = {}, q = 1) {
   }
   if (S.rsp) { const a = T(mk[last - 1], 0); hoop([[0, a[1] - .005, 0], [wT * .7, a[1] - .02, .2], [wT * .98, a[1] - rd - .01]], L / 2 - a[2] + (S.rsp[0] ?? .06), S.rsp[1] ?? .24, S.rsp[2] ?? .16, 'paint', { t: S.rsp[3] ?? 1 }); if (S.rsp[4]) M.box('tail', 0, a[1] + .002, a[2] - S.rsp[0] - S.rsp[1] * .5 + .004, .3, .018, .012); }
   // Antenne auf dem Dach ('rod' = Stab, 'fin' = Finne) und Heckwischer
-  if (S.ant && q && !mod.only) { const [k, s, l] = S.ant, y = prA.hit('t', .001, zOf(s)); if (y !== null) { if (k === 'fin') { const g = new THREE.BoxGeometry(.035, .075, .15, 1, 1, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 0) { p.setX(i, p.getX(i) * .25); p.setZ(i, p.getZ(i) > 0 ? -.03 : -.085); } M.geo('gloss', g, new THREE.Matrix4().setPosition(0, y + .03, zOf(s))); } else { const a = -.5; M.geo('trim', new THREE.CylinderGeometry(.003, .005, l, 6).translate(0, l / 2, 0), new THREE.Matrix4().makeRotationX(a).setPosition(0, y, zOf(s))); M.geo('trim', new THREE.CylinderGeometry(.007, .02, .06, 8).translate(0, .022, 0), new THREE.Matrix4().makeRotationX(a).setPosition(0, y, zOf(s))); } } }
+  if (S.ant && q && !mod.only && !mod.ohneAnt) { const [k, s, l] = S.ant, y = prA.hit('t', .001, zOf(s)); if (y !== null) { if (k === 'fin') { const g = new THREE.BoxGeometry(.035, .075, .15, 1, 1, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 0) { p.setX(i, p.getX(i) * .25); p.setZ(i, p.getZ(i) > 0 ? -.03 : -.085); } M.geo('gloss', g, new THREE.Matrix4().setPosition(0, y + .03, zOf(s))); } else { const a = -.5; M.geo('trim', new THREE.CylinderGeometry(.003, .005, l, 6).translate(0, l / 2, 0), new THREE.Matrix4().makeRotationX(a).setPosition(0, y, zOf(s))); M.geo('trim', new THREE.CylinderGeometry(.007, .02, .06, 8).translate(0, .022, 0), new THREE.Matrix4().makeRotationX(a).setPosition(0, y, zOf(s))); } } }
   if (S.rwip && q && !mod.only) { const at = (t, u) => { const i = iOf(lerp(aR0, aR1, t)), p = T(i, u, .018); return new THREE.Vector3(...p); }, a = at(.86, 0), b = at(.8, .58), d = b.clone().sub(a), l = d.length(); M.geo('trim', new THREE.CylinderGeometry(.007, .011, l, 6), new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()), new THREE.Vector3(1, 1, 1))); M.soft('trim', a.x, a.y, a.z, .06, .05, .05, .7); }
   // Lufthutze
   const hd = mod.hood ?? S.hd ?? 0, hs = lerp(S.hood?.[0] ?? .25, s0, .62), hy = top(hs);
@@ -523,9 +534,9 @@ export function buildBody(S, mod = {}, q = 1) {
   }
   if (mod.only) { keep(mk0); M.b = extra; return { geos: M.build() }; }
   // Auspuff
-  const ex = mod.exhaust ?? 0, tips = [], ey = S.exY ?? yb0 + (S.rkR || 0) * .8 + .04;
+  const ex = Math.max(0, mod.exhaust ?? 0), tips = [], ey = S.exY ?? yb0 + (S.rkR || 0) * .8 + .04;
   const put = (x, r, y = ey, rx = r, one) => { const h = pr.hit('r', Math.max(Math.abs(x), .001), y), z0 = h === null ? zOf(L) + tail(y) + bowR * (Math.abs(x) / W) ** bpR : -Math.max(h, ...[r, -r].map(o => pr.hit('r', Math.max(Math.abs(x), .001), y + o) ?? -9)); for (const e of x === 0 || one ? [1] : [1, -1]) { const g = new THREE.LatheGeometry([[r * .86, .16], [r * .86, .004], [r * .93, 0], [r, .006], [r, .18]].map(p => new THREE.Vector2(...p)), q ? 20 : 8).rotateX(Math.PI / 2).scale(rx / r, 1, 1); M.geo(ex ? 'chrome' : S.exM || 'chrome', g, new THREE.Matrix4().setPosition(x * e, y, z0 - .025)); M.geo('seam', new THREE.CircleGeometry(r * .87, 16).scale(rx / r, 1, 1), new THREE.Matrix4().makeRotationY(Math.PI).setPosition(x * e, y, z0 + .03)); tips.push([x * e, y, z0 - .06]); } };
-  if (ex === 0) for (const [x, r = .038, y, rx] of S.ex || [[.5]]) put(x, r, y ?? ey, rx, x < 0); else if (ex === 1) put(W * .6, .055); else if (ex === 2) { put(W * .52, .04); put(W * .66, .04); } else if (ex === 3) { put(.055, .045); } else { put(W * .62, .05, ey + .02); put(W * .62, .05, ey + .14); }
+  if (mod.exhaust < 0) tips.push([0, ey, zOf(L)]); else if (ex === 0) for (const [x, r = .038, y, rx] of S.ex || [[.5]]) put(x, r, y ?? ey, rx, x < 0); else if (ex === 1) put(W * .6, .055); else if (ex === 2) { put(W * .52, .04); put(W * .66, .04); } else if (ex === 3) { put(.055, .045); } else { put(W * .62, .05, ey + .02); put(W * .62, .05, ey + .14); }
   // Kennzeichen
   const py = S.plate ?? .5, ph = pr.raw('r', 0, py), pz = ph?.d ?? L / 2, pn = ph ? Math.atan2(ph.n[1], -ph.n[2]) : 0;
   M.geo('plate', new THREE.PlaneGeometry(.46, .105), new THREE.Matrix4().makeRotationY(Math.PI).multiply(new THREE.Matrix4().makeRotationX(-clamp(pn, -.4, .4))).setPosition(0, py, -pz - .014));
@@ -536,7 +547,7 @@ export function buildBody(S, mod = {}, q = 1) {
   const hlp = S.hl || [.6, .62];
   return {
     geos: M.build(), tips, sf: zOf(sf), sr: zOf(sr), wr: wrF, wrR, W, L, H: yTop,
-    trackF: lat(sf - RF - .01, wrF) + (S.pkF ?? 0) + (kit === 1 ? .05 : kit === 2 ? .058 : 0) - .012, trackR: lat(sr + RR + .01, wrR) + (S.pkR ?? 0) + (kit === 1 ? .065 : kit === 2 ? .078 : 0) - .012,
+    trackF: lat(sf - RF - .01, wrF) + (S.pkF ?? 0) + KW[0] - .012, trackR: lat(sr + RR + .01, wrR) + (S.pkR ?? 0) + KW[1] - .012,
     head: [hlp[0], hlp[1], zOf(0) + off(0, hlp[0], hlp[1])], tailP: [S.tl?.[0] ?? W * .75, S.tl?.[1] ?? .7, zOf(L) + off(L, W * .75, .7)],
   };
 }

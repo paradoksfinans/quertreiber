@@ -5,7 +5,7 @@ import { buildBody } from './carbody.js';
 export const RIM_ORIG = 14;                            // Felge "Original": die Räder aus dem Modell
 // Anbauteile, die auf diese Karosserien passen, und wo sie sitzen
 export const OWN = {
-  tiger: { parts: { kit: [0, 2], spoiler: [0, 3, 4, 5, 6], lip: [0, 1, 2, 3], skirt: [0, 1, 2], diff: [0], hood: [0, 2, 4], exhaust: [0] }, anker: { rsp: null, deck: [4.5, 1.155], top: [[0, .74], [.1, .85], [.5, .96], [1.15, 1.055], [3.6, 1.18], [4.4, 1.165], [4.55, 1.145], [4.699, 1.07]] } },
+  tiger: { parts: { kit: [0, 2, 3, 4], spoiler: [0, 3, 4, 5, 6, 7, 8, 9], lip: [0, 1, 2, 3, 4, 5], skirt: [0, 1, 2, 3, 4], diff: [0, 3], hood: [0, 2, 4, 5, 6, 7], exhaust: [0, 8], rfl: [0, 3] }, anker: { rsp: null, deck: [4.5, 1.155], top: [[0, .74], [.1, .85], [.5, .96], [1.15, 1.055], [3.6, 1.18], [4.4, 1.165], [4.55, 1.145], [4.699, 1.07]] } },
 };
 const files = {}, wait = {}, built = new Map();
 export const ownReady = id => !!files[id];
@@ -22,7 +22,7 @@ function unpack(buf) {
 export function ownBody(spec, v, q) {
   const F = files[spec.id], O = OWN[spec.id]; if (!F) return null; const l = q > 1 ? 2 : 1, m = { only: 1 }; for (const k in O.parts) m[k] = O.parts[k].includes(v[k] | 0) ? v[k] | 0 : 0;
   const any = Object.keys(O.parts).some(k => m[k]), key = [spec.id, l, ...Object.keys(O.parts).map(k => m[k])].join(); if (built.has(key)) return built.get(key);
-  const wide = m.kit === 2 ? 1 : 0, B = { ...F, geos: F.G['body' + l], plates: F.G.plates, add: any ? buildBody({ ...spec, ...O.anker, lip: 0, skirt: 0, diff: 0 }, m, 1).geos : {}, trackF: F.trackF + wide * .055, trackR: F.trackR + wide * .07, rad: [F.G['radF' + l], F.G['radR' + l]], cal: [F.G.cal2.cal, F.G.calR2.cal] };
+  const wide = [0, 0, 1, 1.17, .85][m.kit], B = { ...F, geos: F.G['body' + l], plates: F.G.plates, add: any ? buildBody({ ...spec, ...O.anker, lip: 0, skirt: 0, diff: 0 }, m, 1).geos : {}, trackF: F.trackF + wide * .055, trackR: F.trackR + wide * .07, rad: [F.G['radF' + l], F.G['radR' + l]], cal: [F.G.cal2.cal, F.G.calR2.cal] };
   if (built.size > 24) { const [k, b] = built.entries().next().value; for (const g of Object.values(b.add)) g.dispose(); built.delete(k); }
   built.set(key, B); return B;
 }
