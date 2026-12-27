@@ -6,9 +6,11 @@ export const UPG = [
   ['gea', 'Getriebe', 'Kürzere Schaltzeiten, engere Stufen', 1500, 4], ['dif', 'Sperrdifferenzial', 'Hält beide Hinterräder am Rutschen', 1400, 3],
   ['tyr', 'Reifen', 'Mehr Grip an der Vorderachse', 1200, 4], ['sus', 'Fahrwerk', 'Weniger Wanken, direkteres Einlenken', 1500, 4],
   ['ang', 'Lenkwinkel-Kit', 'Mehr Einschlag, größere Driftwinkel', 1800, 4], ['brk', 'Bremsen', 'Kürzerer Bremsweg, bissige Handbremse', 1000, 3],
-  ['wgt', 'Leichtbau', 'Weniger Masse, agileres Auto', 2400, 4], ['nos', 'Lachgas', 'Schub auf Knopfdruck, lädt beim Driften', 2600, 4],
+  ['wgt', 'Leichtbau', 'Weniger Masse, agileres Auto', 2400, 4], ['nos', 'Lachgas', 'Kurzer Schub auf Knopfdruck, lädt beim Driften', 2600, 4],
 ];
 export const upgCost = (car, k, lvl) => { const u = UPG.find(x => x[0] === k); return Math.round(u[3] * (1 + lvl * .85) * (1 + car.price / 90000) / 50) * 50; };
+// Lachgas: volle Flasche reicht sec + perLvl je Stufe (Sekunden). Leer = gesperrt, bis min wieder drin und der Knopf losgelassen ist
+export const NOS = { sec: 2.6, perLvl: .5, min: .25, wait: 1.2, idle: .015 };
 export const SWAPS = [
   { id: 0, n: 'Serienmotor', hp: 0, price: 0 }, { id: 1, n: 'R6 Biturbo „Kettensäge“', hp: 420, snd: 6, kg: 40, price: 26000 },
   { id: 2, n: 'V8 Sauger „Donnerkeil“', hp: 480, snd: 8, kg: 30, price: 32000 }, { id: 3, n: 'Dreischeiben-Wankel „Kreisel“', hp: 540, snd: 'r', kg: -20, price: 45000 }, { id: 4, n: 'V12 „Oper“', hp: 680, snd: 12, kg: 70, price: 85000 },
@@ -55,7 +57,8 @@ export class CarSim {
     if (this.auto && this.shiftT <= 0 && !rev) { const real = Math.max(Math.abs(u), sp * .85); if (w > gt * .97 && (real > gt * .74 || this.gear > 4) && this.gear < 6) { this.gear++; this.shiftT = S.shift; this.shifted = 1; } else if (this.gear > 1 && real < this.gearTop(this.gear - 1) * .66) { this.gear--; this.shiftT = S.shift * .5; } }
     const cut = this.shiftT > 0 ? .1 : 1, r01 = clamp(w / gt, 0, 1.05), pc = r01 > 1.01 ? 0 : (.62 + 1.05 * r01 - .67 * r01 * r01 * r01);
     const S_split = S.fwd ? 1 : S.split * (1 - .75 * (this.dr || 0));
-    let nos = 0; if (inp.nos && S.nos && this.nosAmt > 0 && thr > .1) { nos = .16 + S.nos * .07; this.nosAmt = Math.max(0, this.nosAmt - h * (.3 - S.nos * .03)); } this.nosOn = nos > 0;
+    let nos = 0; if (this.nosLock && !inp.nos && this.nosAmt >= NOS.min) this.nosLock = false;
+    if (inp.nos && S.nos && !this.nosLock && this.nosAmt > 0 && thr > .1) { nos = .16 + S.nos * .07; this.nosAmt = Math.max(0, this.nosAmt - h / (NOS.sec + S.nos * NOS.perLvl)); this.nosWait = NOS.wait; if (!this.nosAmt) this.nosLock = true; } this.nosOn = nos > 0;
     const Fmax = m * G * (.85 + S.hp / 1100); let Fe = rev ? -brk * m * 3.2 : thr * cut * Math.min(S.P * pc * (1 + nos) / Math.max(w, 5), Fmax);
     if (this.help && !rev && !inp.hb && Math.abs(inp.steer) < .35 && (this.dr || 0) < .3 && this.kappa > .13) Fe *= Math.max(.12, 1 - (this.kappa - .13) * 7);   // Anfahrhilfe
     if (rev && u < -9) Fe = 0; if (rev) brk = 0; this.rev = rev; this.thr = thr;
@@ -100,7 +103,7 @@ export class CarSim {
     this.hv = (this.hv || 0) + (-this.heave * 160 - (this.hv || 0) * 13) * h; this.heave = clamp(this.heave + this.hv * h, -.09, .06);
     this.spinR += this.ws / (this.spec.wrR ?? this.spec.wr) * h; this.spinF += u / this.spec.wr * h;
     this.slipR = this.air ? 0 : Math.hypot(this.ws - u, vr) * (sp > 2 || w > 3 ? 1 : 0); this.slipF = this.air ? 0 : Math.abs(af) > .16 ? Math.abs(vf) : 0;
-    if (S.nos && ab > .25 && sp > 8) this.nosAmt = Math.min(1, this.nosAmt + h * (.05 + S.nos * .012)); else this.nosAmt = Math.min(1, this.nosAmt + h * .008);
+    if (this.nosWait > 0) this.nosWait -= h; else this.nosAmt = Math.min(1, this.nosAmt + h * (S.nos && ab > .25 && sp > 8 ? .05 + S.nos * .012 : NOS.idle));
   }
   // Stoß entlang der Normalen (nx,nz), Eindringtiefe pen, Hebel (px,pz) relativ zum Schwerpunkt
   collide(nx, nz, pen, px, pz, rest = .25, ovx = 0, ovz = 0, share = 1) {
