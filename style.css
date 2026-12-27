@@ -193,3 +193,4 @@ body.race #flash{top:calc(150px + var(--st))}.mp .me{z-index:4}
 body.touch.race #mini{width:134px;height:134px}body.touch.race #ev{left:calc(162px + var(--sl))}
 @media(min-aspect-ratio:1/1){body.touch.race #call{top:calc(160px + var(--st))}body.touch #kurve{left:calc(62% + var(--sl)*.2)}body.touch.race #toast{top:calc(150px + var(--st))}}
 @media(max-aspect-ratio:1/1){#kurve{top:calc(262px + var(--st))}body.race #flash,body.race #toast{top:calc(324px + var(--st))}body.touch.race #ev{max-width:calc(100vw - 176px)}}
+#dn{display:block;margin-top:9px;font:600 17px/1 Saira,system-ui,sans-serif;color:var(--y);min-height:17px}

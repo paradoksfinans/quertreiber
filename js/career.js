@@ -14,6 +14,7 @@ export const CHAPTERS = [
   { n: 'Der Verkäufer', final: 'sli', rep: 0, t: 'Selim hat dir Autos verkauft und dabei gelächelt. Das schnellste hat er nie ins Schaufenster gestellt.', boss: { who: 'selim', n: 'Selim', car: 'falke4', col: 0xf3f3f1, col2: 0x0c0c0e, vin: 0, up: 5, say: ['Ich verkaufe schnelle Autos. Das schnellste behalte ich natürlich selbst.', 'Einmal die ganze Küstenautobahn. Der Verkehr ist für uns beide gleich, nur ich kenne ihn beim Vornamen.'], win: 'Respekt. Ich sage das selten, weil es den Preis drückt: Du bist besser als jedes Auto, das ich je verkauft habe.' } },
 ];
 export const COUS = 10;                         // Kapitelnummer von Cousengs Rennen, kommt nach allen zehn Bossen
+export const INSEL = 11;                        // Seite der Südinsel in der Karriere, ihre Events gehören zu den Leveln 1 bis 7
 export const LEVELS = 7;                         // normale Level, alles danach sind Endbosse
 const DIF = [0, 1, 2, 3, 3.4, 3.8, 4.2, 5, 5, 5, 5];  // Schwierigkeit je Kapitel
 export const dif = e => DIF[e.ch];
@@ -68,9 +69,24 @@ export const EVENTS = [
   E(7, 'xs', 'battle', 'Meister und Schüler', { road: 'Drachenpass', f: [.95, .04], ai: 1, boss: 1, tod: 18.7 }),
   E(8, 'xg', 'duel', 'Drei Runden Ladedruck', { city: [[0, 1], [3, 1], [3, 3], [6, 3], [6, 5], [2, 5], [2, 4], [0, 4]], loop: 1, laps: 3, ai: 1, boss: 1, traffic: 1, tod: 23.5, wet: 1 }),
   E(9, 'xl', 'duel', 'Probefahrt mit Selim', { road: 'Küstenautobahn', f: [.03, .97], lat: 6.5, ai: 1, boss: 1, traffic: 1, tod: 5.8 }),
+  // Südinsel: gehört zum jeweiligen Level, steht in der Karriere aber auf eigener Seite. jagd = Punkte fürs knappe Vorbeifahren
+  E(0, 'j1', 'jagd', 'Erste Lücke', { insel: 1, road: 'Inselring', f: [.01, .3], lat: 6.5, traffic: 1, goal: [4000, 9000, 18000], tod: 15, d: 'Vier Kilometer Inselring. Je knapper du vorbeifährst, desto mehr Punkte. Berührung kostet die Serie.' }),
+  E(0, 'j2', 'drift', 'Tag der offenen Tür', { insel: 1, road: 'Driftpark', f: [.01, .5], tod: 14, d: 'Die erste Hälfte des Driftparks. Hier fährt niemand außer dir.' }),
+  E(1, 'j3', 'free', 'Rauchzeichen', { insel: 1, area: [-1500, 4350, 44], sec: 65, goal: [8000, 18000, 33000], tod: 19, d: 'Eine leere Fläche, sechs Flutlichter, keine Ausreden.' }),
+  E(1, 'j4', 'time', 'Feierabendverkehr', { insel: 1, road: 'Inselring', f: [.3, .72], lat: 6.5, traffic: 1, tod: 17.4, d: 'Sechs Kilometer Südküste gegen die Uhr, und alle wollen an den Strand.' }),
+  E(2, 'j5', 'drift', 'Feuerberg hinauf', { insel: 1, road: 'Feuerberg', f: [.05, .55], tod: 18.2, d: 'Kehre um Kehre nach oben. Unten glänzt das Meer.' }),
+  E(2, 'j6', 'race', 'Ringschluss', { insel: 1, road: 'Inselring', f: [.01, 1.003], lat: 6.5, traffic: 1, ai: 4, tod: 16, d: 'Einmal um die ganze Insel, fünf Autos, dichter Verkehr. Fast vierzehn Kilometer.' }),
+  E(3, 'j7', 'jagd', 'Eine Runde Mut', { insel: 1, road: 'Inselring', f: [.01, 1.003], lat: 6.5, traffic: 1, goal: [18000, 45000, 90000], tod: 18.6, d: 'Die ganze Insel in einer Serie, wenn du dich traust.' }),
+  E(3, 'j8', 'drift', 'Schlangentanz', { insel: 1, road: 'Schlangental', f: [.05, .9], tod: 7.6, d: 'Weite Bögen vom Gipfel bis fast ans Wasser.' }),
+  E(4, 'j9', 'drift', 'Moorlichter', { insel: 1, road: 'Moorweg', f: [.05, .93], tod: 23, wet: .6, d: 'Eine schmale Straße durchs Hochmoor, bei Nacht.' }),
+  E(4, 'j10', 'jagd', 'Ohne Ende', { insel: 1, road: 'Inselring', f: [0, 1], laps: 40, lat: 6.5, traffic: 1, endlos: 1, sec: 40, goal: [15000, 40000, 90000], tod: 12, d: 'Die Uhr läuft ab. Jede knappe Lücke bringt Sekunden zurück, jede Berührung kostet welche. Wie weit kommst du?' }),
+  E(5, 'j11', 'time', 'Nachtflug', { insel: 1, road: 'Inselring', f: [1, .01], lat: 6.5, traffic: 1, tod: 1.5, wet: 1, over: .6, d: 'Die volle Runde andersherum, im Regen, durch die Laternen.' }),
+  E(5, 'j12', 'drift', 'Feuerberg hinab', { insel: 1, road: 'Feuerberg', f: [.95, .06], tod: 19.3, d: 'Vier Kilometer bergab. Wer hier bremst, hat vorher etwas falsch gemacht.' }),
+  E(6, 'j13', 'race', 'Langstrecke Südinsel', { insel: 1, road: 'Inselring', f: [0, 1], laps: 2, lat: 6.5, traffic: 1, ai: 4, tod: 18.4, d: 'Zwei Runden, siebenundzwanzig Kilometer. Das längste Rennen im Spiel.' }),
+  E(6, 'j14', 'drift', 'Parkmeister', { insel: 1, road: 'Driftpark', f: [.01, .985], tod: 21, wet: .8, d: 'Der ganze Driftpark unter Flutlicht, auf nassem Asphalt.' }),
   E(10, 'cr', 'race', 'Cousengs Rennen', { road: 'Autodrom Kurve 9', f: [0, 1], laps: 3, ai: 10, alle: 1, tod: 18.3, d: 'Alle zehn Cousins, drei Runden Autodrom. Du startest ganz hinten.' }),
 ];
-export const TYPES = { drift: 'Driftwertung', free: 'Freestyle', time: 'Zeitfahren', race: 'Rennen', duel: 'Duell', battle: 'Drift-Duell', folge: 'Kolonne' };
+export const TYPES = { drift: 'Driftwertung', free: 'Freestyle', time: 'Zeitfahren', race: 'Rennen', duel: 'Duell', battle: 'Drift-Duell', folge: 'Kolonne', jagd: 'Autobahnjagd' };
 export class Route {
   constructor(map, e) {
     this.map = map; this.loop = !!e.loop; this.laps = e.laps || 1; let S;
@@ -93,5 +109,5 @@ export function goalsFor(map, e, r) {
   if (e.type === 'time') { const T = r.time(e.traffic ? 62 : 27 + D * 3.4, 7.6 + D * .7); return [1.35, 1.15, 1].map(k => Math.round(T * k * (e.traffic ? 1.06 : 1) * 10) / 10); }
   return [3, 2, 1];
 }
-export const ZONES = [['Promenadenbogen', 'Ringallee', .4, .54], ['Nordkurve', 'Ringallee', .06, .155], ['Blütenkehren', 'Drachenpass', .1, .32], ['Drachenrücken', 'Drachenpass', .5, .75], ['Westschwünge', 'Westabfahrt', .3, .6], ['Kiefernslalom', 'Kiefernweg', .3, .52], ['Talachter', 'Nordwesttal', .25, .55], ['Kurve 9', 'Autodrom Kurve 9', .3, .6]];
-export const TRAPS = [['Hafenblitzer', 'Ringallee', .25, 150], ['Oststraße', 'Oststraße', .5, 160], ['Strandblitzer', 'Ringallee', .66, 175], ['Talsohle', 'Nordwesttal', .66, 150], ['Waldgerade', 'Kiefernweg', .72, 155], ['Westgerade', 'Ringallee', .87, 185], ['Passausfahrt', 'Drachenpass', .015, 120], ['Rutsche', 'Westabfahrt', .42, 165], ['Dammblitzer West', 'Küstenautobahn', .37, 215], ['Dammblitzer Mitte', 'Küstenautobahn', .51, 230], ['Dammblitzer Ost', 'Küstenautobahn', .67, 245]];
+export const ZONES = [['Promenadenbogen', 'Ringallee', .4, .54], ['Nordkurve', 'Ringallee', .06, .155], ['Blütenkehren', 'Drachenpass', .1, .32], ['Drachenrücken', 'Drachenpass', .5, .75], ['Westschwünge', 'Westabfahrt', .3, .6], ['Kiefernslalom', 'Kiefernweg', .3, .52], ['Talachter', 'Nordwesttal', .25, .55], ['Kurve 9', 'Autodrom Kurve 9', .3, .6], ['Feuerkehren', 'Feuerberg', .14, .46], ['Gipfelkehren', 'Feuerberg', .54, .86], ['Schlangenbiss', 'Schlangental', .22, .7], ['Kraterrand', 'Kraterweg', .25, .8], ['Moorbögen', 'Moorweg', .2, .7], ['Parkrunde', 'Driftpark', .15, .55]];
+export const TRAPS = [['Hafenblitzer', 'Ringallee', .25, 150], ['Oststraße', 'Oststraße', .5, 160], ['Strandblitzer', 'Ringallee', .66, 175], ['Talsohle', 'Nordwesttal', .66, 150], ['Waldgerade', 'Kiefernweg', .72, 155], ['Westgerade', 'Ringallee', .87, 185], ['Passausfahrt', 'Drachenpass', .015, 120], ['Rutsche', 'Westabfahrt', .42, 165], ['Dammblitzer West', 'Küstenautobahn', .37, 215], ['Dammblitzer Mitte', 'Küstenautobahn', .51, 230], ['Dammblitzer Ost', 'Küstenautobahn', .67, 245], ['Brückenblitzer', 'Südbrücke', .5, 235], ['Ringblitzer Ost', 'Inselring', .2, 255], ['Ringblitzer Süd', 'Inselring', .5, 265], ['Ringblitzer West', 'Inselring', .74, 260]];

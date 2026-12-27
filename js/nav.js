@@ -1,6 +1,6 @@
 // Navigation: Wegenetz aus Straßen, Stadtraster und Hafen, kürzester Weg zum Ziel, dezente Pfeile auf der Fahrbahn
 import * as THREE from 'three';
-import { CITY, HARBOR, BASE, EXT } from './map.js';
+import { CITY, HARBOR, BASE } from './map.js';
 import { gu } from './gfx.js';
 const STEP = 4, WIN = 40, FAR = 118, LANE = 2.3;   // Abtastung der Route, Länge des Pfeilbands in Schritten, Sichtweite, Versatz auf die rechte Spur
 // Deckende Farbe statt Leuchten, damit das Orange auch vor hellem Himmel stimmt. Alpha im Bild bleibt unberührt
@@ -28,7 +28,7 @@ export class Nav {
     for (const r of M.roads) {
       const L = r.S.length - (r.closed ? 1 : 0), chain = lat => { const C = []; for (let i = 0; i < L; i++) { const s = r.S[i]; C.push(add(s.x - s.tz * lat, s.z + s.tx * lat, s.y, lat < 0 ? r.name + '-' : r.name, lat || r.type === 3 ? 0 : Math.min(LANE, r.hw * .4))); } return C; };
       // Getrennte Fahrbahnen: gegen die Richtung nur auf kurzen Stücken sinnvoll
-      if (r.median) { const A = chain(r.hw / 2), B = chain(-r.hw / 2); for (let i = 0; i < L; i++) { if (i) { link(A[i - 1], A[i], 1, 4); link(B[i - 1], B[i], 4, 1); } if (r.S[i].open) link(A[i], B[i], 1, 1, 10); } roads.push(...A, ...B); ends.push(A[0], B[0], A[L - 1], B[L - 1]); }
+      if (r.median) { const A = chain(r.hw / 2), B = chain(-r.hw / 2); for (let i = 0; i < L; i++) { if (i) { link(A[i - 1], A[i], 1, 4); link(B[i - 1], B[i], 4, 1); } if (r.S[i].open) link(A[i], B[i], 1, 1, 10); } roads.push(...A, ...B); if (r.closed) { link(A[L - 1], A[0], 1, 4); link(B[L - 1], B[0], 4, 1); } else ends.push(A[0], B[0], A[L - 1], B[L - 1]); }
       else { const C = chain(0); for (let i = 1; i < L; i++) link(C[i - 1], C[i]); if (r.closed) link(C[L - 1], C[0]); else ends.push(C[0], C[L - 1]); roads.push(...C); }
     }
     // Stadtraster in Schritten von 10 m
@@ -95,7 +95,7 @@ export class Nav {
     this.P.needsUpdate = this.A.needsUpdate = true;
   }
   // ---- Karten ----
-  // Route als Linie in Kartenkoordinaten; k = Bildpunkte je Meter
-  draw(c, k, w) { const p = this.path; if (!p || this.there) return; if (!this.line) { this.line = new Path2D(); for (let i = 0; i < p.n; i += i + 2 < p.n ? 2 : 1) this.line[i ? 'lineTo' : 'moveTo']((p.S[i].x + EXT) * k, (p.S[i].z + EXT) * k); } c.lineCap = c.lineJoin = 'round'; for (const [q, f] of [[w * 1.75, '#161413'], [w, '#ff4a12']]) { c.lineWidth = q; c.strokeStyle = f; c.stroke(this.line); } }
+  // Route als Linie in Kartenkoordinaten; K = Kartenausschnitt mit Ecke x0, z0 und k Bildpunkten je Meter
+  draw(c, K, w) { const p = this.path; if (!p || this.there) return; if (!this.line || this.lk !== K.k) { const { k, x0, z0 } = K; this.lk = k; this.line = new Path2D(); for (let i = 0; i < p.n; i += i + 2 < p.n ? 2 : 1) this.line[i ? 'lineTo' : 'moveTo']((p.S[i].x - x0) * k, (p.S[i].z - z0) * k); } c.lineCap = c.lineJoin = 'round'; for (const [q, f] of [[w * 1.75, '#161413'], [w, '#ff4a12']]) { c.lineWidth = q; c.strokeStyle = f; c.stroke(this.line); } }
   text() { if (!this.path || this.there) return ''; if (this.turn) return 'wenden'; const r = this.rest ?? this.path.len; return r < 950 ? Math.round(r / 10) * 10 + ' m' : (r / 1000).toFixed(1).replace('.', ',') + ' km'; }
 }

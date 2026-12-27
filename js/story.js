@@ -200,7 +200,10 @@ export const HINTS = [
   ['tempo', g => g.sim.speed * 3.6 > 190, 'selim', 'Fast zweihundert! Mit einem meiner Autos wärst du schon da, wo du hinwillst.'],
   ['crash', g => g.bumps > 3, 'gokhan', 'Das hab ich bis in die Werkstatt gehört. Kontakt kostet dich die Kette, also Abstand zu den Wänden.'],
   ['bahn', g => g.sim.g?.road?.r.name === 'Küstenautobahn' && g.sim.g.road.d < 13, 'selim', 'Willkommen auf der Küstenautobahn! Dicht hinter anderen Autos zieht dich der Windschatten mit.'],
-  ['berg', g => g.sim.y > 60, 'selcuk', 'Drachenpass. Bergab bremst du früher, als du denkst. Und schau in die Kurve, nicht auf die Leitplanke.'],
+  ['berg', g => g.sim.y > 60 && g.sim.z < 1400, 'selcuk', 'Drachenpass. Bergab bremst du früher, als du denkst. Und schau in die Kurve, nicht auf die Leitplanke.'],
+  ['insel', g => g.t > 100 && g.sim.z < 1300 && g.sim.speed > 5, 'selim', 'Warst du schon auf der Südinsel? Von der Küstenautobahn über die rote Brücke. Vierzehn Kilometer Autobahnring, und in der Mitte Straßen nur zum Driften.'],
+  ['ring', g => g.sim.g?.road?.r.name === 'Inselring' && g.sim.speed > 25, 'selim', 'Der Inselring! Fahr knapp an den anderen vorbei. Jede Lücke in Folge zählt mehr, und wer jemanden berührt, verliert die ganze Serie.'],
+  ['feuer', g => g.sim.g?.road?.r.isle && g.sim.g.road.r.type === 2, 'selcuk', 'Hier fährt kein Verkehr. Nur du, die Kurven und viel Zeit zum Üben. Genau so habe ich es gelernt.'],
   ['nacht', g => g.lightsOn && g.t > 90, 'selcuk', 'Nachts sieht die Stadt am besten aus. Mit der Kamerataste findest du deinen Blickwinkel.'],
 ];
 // Gelegentliche Funksprüche, ab Level

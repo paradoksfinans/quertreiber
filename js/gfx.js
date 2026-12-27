@@ -69,7 +69,7 @@ export class Gfx {
    for(int i=0;i<SSR;i++){ vec3 q=V+R*t; vec4 s=P*vec4(q,1.); s.xyz/=s.w; vec2 u=s.xy*.5+.5; if(u.x<0.||u.x>1.||u.y>1.||u.y<0.||q.z>-.2) break; float z=vp(u,texture2D(tD,u).r).z; float df=z-q.z; if(df>0.&&df<st*2.2+.5){ hit=min(texture2D(tC,u).rgb,vec3(9.)); vec2 e=smoothstep(vec2(0.),vec2(.12),u)*smoothstep(vec2(0.),vec2(.1),1.-u); ok=e.x*e.y; break; } st*=STG; t+=st; }
    col=mix(col,hit,ok*F*mask)+hit*ok*mask*.06; }
  #endif
-  if(d<1.){ vec3 W=(cW*vec4(V,1.)).xyz; float L=length(V); vec3 D=(W-camP)/L; float k=.012; float fo=dens*exp(-max(camP.y-4.,0.)*k)*(1.-exp(-L*D.y*k))/(D.y*k+(abs(D.y)<1e-4?1e-4:0.)); float a=1.-exp(-max(fo,0.)); a=min(a,.985); col=mix(col,mix(fogC,fogS,pow(max(dot(D,sunD),0.),6.)*.65),a); }
+  if(d<1.){ vec3 W=(cW*vec4(V,1.)).xyz; float L=length(V); vec3 D=(W-camP)/L; float k=.012; float fo=dens*exp(-max(camP.y-4.,0.)*k)*L*(abs(L*D.y*k)<.01?1.-L*D.y*k*.5:(1.-exp(-L*D.y*k))/(L*D.y*k)); float a=1.-exp(-max(fo,0.)); a=min(a,.985); col=mix(col,mix(fogC,fogS,pow(max(dot(D,sunD),0.),6.)*.65),a); }
   gl_FragColor=vec4(max(col,0.),1.); }`);
     this.mCompose.defines = { SSR: 28, STG: 1.13 };
     this.mPre = M({ t: v(null), px: v(new THREE.Vector2()) }, `uniform sampler2D t; uniform vec2 px; void main(){ vec3 c=vec3(0.); for(int i=0;i<4;i++){ vec2 o=vec2(i%2==0?-1.:1.,i<2?-1.:1.)*px; vec3 s=min(texture2D(t,vUv+o).rgb,vec3(24.)); c+=s/(1.+max(s.r,max(s.g,s.b))*.12); } c*=.25; float b=max(c.r,max(c.g,c.b)); float k=clamp(b-.75,0.,1.); gl_FragColor=vec4(c*max(k*k*.5,b-1.25)/max(b,1e-4)+c*.012,1.); }`);
