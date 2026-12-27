@@ -12,7 +12,7 @@ import { newCar, exportCode, importCode } from './save.js';
 import { cloud } from './cloud.js';
 import { estateUI } from './estateui.js';
 import { fig, blase, vorladen } from './figur.js';
-import { kaufrat, kauffrisch, werkrat, umbau, antrieb, vorstufe, stufe, teil, eingebaut, regler } from './meinung.js';
+import { lockruf, kaufrat, kauffrisch, werkrat, umbau, antrieb, vorstufe, stufe, teil, eingebaut, regler } from './meinung.js';
 const $ = s => document.querySelector(s), nf = n => Math.round(n).toLocaleString('de-DE'), eur = n => nf(n) + ' €', esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), hex = n => '#' + (n >>> 0).toString(16).padStart(6, '0');
 const tm = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0').replace('.', ',')}`, st3 = n => '★'.repeat(n) + `<s>${'★'.repeat(3 - n)}</s>`, EC = { drift: '#ff4a12', free: '#ffc227', time: '#4bb9ff', race: '#57e08a', duel: '#ff3d68', battle: '#ff3d68', folge: '#57e08a', quest: '#c9b6ff' };
 const face = w => WHO[w]?.r ? `<img class="fc" src="img/${w}_g.webp" alt="" width="80" height="80" style="--c:${WHO[w].c}">` : '', tip = (w, t, b = '', m = 'ruhig') => blase(w, WHO[w], m, t, { b, cls: 'in' }), bust = (w, m) => `<div class="pt">${fig(w, m, { name: WHO[w].n })}</div>`;
@@ -56,8 +56,9 @@ export class UI {
     const [w, m, t, b = ''] = r; this.bw = t; return blase(w, WHO[w], m, esc(t), { b, cls: 'bu b-' + n });
   }
   begruessung() {                             // Hauptmenü: meist Selçuk mit dem nächsten Ziel, dazwischen die beiden anderen
-    const g = this.g, k = this.hv = !this.prev || ['home', 'start', 'scene'].includes(this.prev) ? this.hv || 0 : (this.hv || 0) + 1, up = k % 3 === 1 && this.best(), nc = k % 3 === 2 && this.better(), go = (a, t) => `<button class="btn" data-a="${a}">${t}</button>`;
-    if (up) return ['gokhan', 'ruhig', `${up.u[1]} Stufe ${up.l + 1} für ${eur(up.p)}. Fahr rein, dauert nicht lang.`, go('go:tune', 'Zur Werkstatt')]; if (nc) return ['selim', 'gut', `Ich hab was für dich: ${nc.n}, ${nf(nc.hp)} PS, ${eur(nc.price)}. Komm gucken.`, go('zeig:' + nc.id, 'Zum Autohaus')];
+    const g = this.g, s = g.save, go = (a, t) => `<button class="btn" data-a="${a}">${t}</button>`; if (this.hv === undefined || this.prev !== 'home') { this.hv = s.hv; s.hv = (s.hv + 1) % 60; }   // reihum, auch über einen Neustart hinweg
+    const k = this.hv % 3, up = k === 1 && this.best(); if (up) return ['gokhan', 'ruhig', `${up.u[1]} Stufe ${up.l + 1} für ${eur(up.p)}. Fahr rein, dauert nicht lang.`, go('go:tune', 'Zur Werkstatt')];
+    if (k === 2) { const nc = this.better(), voll = this.full(), [m, t] = lockruf(g, nc, voll, SHOWN(g), Math.floor(this.hv / 3)); return ['selim', m, t, voll ? go('go:garage', 'Zur Garage') : go(nc ? 'zeig:' + nc.id : 'go:shop', 'Zum Autohaus')]; }
     return ['selcuk', g.finals() ? 'gut' : 'ruhig', g.aimText(), go('go:career', 'Zur Karriere')];
   }
   a_zeig(id) { this.sh = 'Alle'; this.sel = id; this.a_go('shop'); }

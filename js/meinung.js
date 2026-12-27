@@ -19,6 +19,15 @@ export function kaufrat(g, c, tipp) {
 export function kauffrisch(g, c) {            // direkt nach dem Kauf
   const [m] = kaufrat(g, c); return { schlecht: ['schlecht', 'Gekauft ist gekauft. Ich hab dich gewarnt, das steht sogar auf der Rechnung.'], naja: ['naja', 'Deine Entscheidung. Schlüssel steckt, Tank ist fast voll. Fast.'], wow: ['wow', 'Der gehört jetzt dir! Bring ihn mir bitte nicht in Einzelteilen zurück!'] }[m] || ['gut', 'Glückwunsch, sauberer Kauf. Fahr vorsichtig vom Hof, danach ist es mir egal.'];
 }
+// Selim im Hauptmenü: hat immer etwas zu sagen, auch wenn gerade kein besseres Auto bezahlbar ist. n = wie oft Selim schon dran war
+export function lockruf(g, tipp, voll, L, n) {
+  const s = g.save, me = byId[s.cars[s.cur].id].n; if (voll) return ['naja', 'Ich würde dir gern was verkaufen, aber bei dir ist alles zugeparkt. Besorg dir erst einen Stellplatz.'];
+  if (tipp && n % 3 < 2) return ['gut', `Ich hab was für dich: ${tipp.n}, ${nf(tipp.hp)} PS, ${eur(tipp.price)}. Komm gucken.`];
+  const z = !tipp && L.filter(c => c.price > s.money && c.hp > g.sim.st.hp * 1.12 && !s.cars.some(x => x.id === c.id)).sort((a, b) => a.price - b.price)[0];
+  if (z && n % 2 === 0) return ['ruhig', `Der ${z.n} hat ${nf(z.hp)} PS und wartet auf dich. Dir fehlen noch ${eur(z.price - s.money)}. Ich stell ihn solange nach hinten.`];
+  const T = [['gut', `Na, läuft der ${me}? Kratzer sehe ich keine. Oder du hast gut geparkt.`], ['ruhig', 'Komm mal rum. Gucken kostet nichts. Anfassen auch nicht, nur Kaufen.'], ['gut', 'Der Kaffee ist frisch, die Autos sind poliert. Eins von beiden ist umsonst.'], ['ruhig', `Alle fragen nach deinem ${me}. Ich sag immer, der ist nicht zu verkaufen. Stimmt doch, oder?`], ['naja', 'Heute war einer da, der wollte ein sparsames Auto. Ich hab ihm die Bushaltestelle gezeigt.']];
+  return T[n % T.length];
+}
 
 // ---- Gökhan: Rat je Reiter, bevor man etwas anfasst ----
 const NAECHSTES = { tyr: 'Fang mit den Reifen an. Die beste Leistung nützt nichts, wenn sie nur qualmt.', eng: 'Jetzt der Motor. Mehr Luft, mehr Sprit, mehr Lärm.', dif: 'Als Nächstes das Sperrdifferenzial. Dann kommen beide Räder gleichzeitig quer.', tur: 'Zeit für mehr Ladedruck. Das Pfeifen gibt es gratis dazu.', sus: 'Fahrwerk. Damit das Auto macht, was du meinst, und nicht, was du lenkst.', gea: 'Das Getriebe ist zu lang für die engen Sachen. Kürzer machen.', brk: 'Bremsen! Wer später bremst, war länger schnell.', wgt: 'Raus mit Rückbank, Radio und Handschuhfach. Gewicht ist der Feind.', ang: 'Mehr Lenkeinschlag. Damit fängst du auch die wilden Winkel ab.' };
