@@ -78,7 +78,7 @@ export class Meet {
   update(dt) {
     const g = this.g, S = g.sim, c = g.gfx.cam.position, n = gu.uNight.value; this.t += dt; this.slow = (this.slow || 0) - dt; const chk = this.slow <= 0; if (chk) this.slow = .5;
     for (const p of this.L) {
-      const d = Math.hypot(p.fx - S.x, p.fz - S.z); if (chk) { this.near(p, d < (p.on ? 330 : 260)); if (d < 900) this.label(p); if (p.P.wand && d < 400) this.paintWall(); } p.G.visible = d < 1100; if (!p.G.visible) continue;
+      const d = Math.hypot(p.fx - S.x, p.fz - S.z); if (chk) { this.near(p, d < (p.on ? 330 : 260)); if (d < 900) this.label(p); if (p.P.wand && d < 400) this.paintWall(); } p.G.visible = d < 1100 && !g.ev?.e.alle; if (!p.G.visible) continue;
       const cd = Math.hypot(p.fx - c.x, p.fz - c.z), k = Math.min(9, Math.max(1.9, cd * .034)); p.tag.visible = !g.ev && !!p.tag.material.map; p.tag.scale.set(k, k * .3125, 1); p.tag.position.y = p.y + p.h + .25 + k * .17; p.tag.material.opacity = cd > 420 ? Math.max(0, 1 - (cd - 420) / 160) : 1;
       p.ring.visible = !g.ev; p.ring.material.opacity = .6 + .3 * Math.sin(this.t * 3); if (!p.fig.visible) continue;
       let a = Math.atan2(c.x - p.fx, c.z - p.fz) - p.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); p.fig.rotation.y = p.yaw + a; p.fig.scale.y = p.h * (1 + Math.sin(this.t * 1.7 + p.fx) * .004); p.fig.scale.x = p.fw * (1 - Math.sin(this.t * 1.7 + p.fx) * .003); p.fig.material.emissiveIntensity = .08 + n * .3; p.fig.material.color.setScalar(1 - n * .8); if (p.P.wand && this.wm) { this.wm.color.setScalar(1 - n * .9); this.wm.emissiveIntensity = .1 + n * .16; }   // nachts gegen das Scheinwerferlicht abdunkeln
