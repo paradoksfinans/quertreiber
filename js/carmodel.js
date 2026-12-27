@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { buildBody, Mesher } from './carbody.js';
 import { ownBody, loadOwn, ownReady, RIM_ORIG } from './ownbody.js';
 
-export const RIMS = ['Fünfstern', 'Kreuzspeiche', 'Sechsspeiche TE', 'Tiefbett', 'Doppelspeiche', 'Achtstern', 'Y-Speiche', 'Lochscheibe', 'Zehnspeiche', 'Turbofan', 'Cup-Fünfstern', 'Stahlfelge', 'Classic-Fünfspeiche', 'Sechsarm', 'Original', 'Sternspeiche', 'Dreifachspeiche'];
+export const RIMS = ['Fünfstern', 'Kreuzspeiche', 'Sechsspeiche TE', 'Tiefbett', 'Doppelspeiche', 'Achtstern', 'Y-Speiche', 'Lochscheibe', 'Zehnspeiche', 'Turbofan', 'Cup-Fünfstern', 'Stahlfelge', 'Classic-Fünfspeiche', 'Sechsarm', 'Original', 'Sternspeiche', 'Dreifachspeiche', 'Vielspeiche', 'Radkappe', 'Breite Doppelspeiche'];
 export const FINISH = ['Uni-Glanz', 'Metallic', 'Perleffekt', 'Matt', 'Chrom', 'Candy'];
 export const VINYL = ['Keine', 'Rennstreifen', 'Seitenstreifen', 'Zweifarbig', 'Splitter-Camo', 'Pinselstrich', 'Verlauf', 'Halbton', 'Blitz', 'Startnummer', 'Haubenstreifen'];
 
@@ -121,7 +121,7 @@ function rimGeo(type, q, r = .735) {
   lathe('tyre', [[r - .01, -.31], [lerp(r, 1, .45), -.35], [.955, -.33], [.99, -.27], [1, -.15], [1, 0], [1, .15], [.99, .27], [.955, .33], [lerp(r, 1, .45), .35], [r - .01, .31]]);
   if (q) for (const x of [-.14, 0, .14]) lathe('seam', [[1.0015, x - .012], [1.0015, x + .012]]);
   const deep = type === 3 ? .02 : type === 1 ? .12 : .2;
-  const two = type > 14;                          // zweifarbig: poliertes Gesicht, dunkles Bett und dunkle Flanken
+  const two = type === 15 || type === 16;                          // zweifarbig: poliertes Gesicht, dunkles Bett und dunkle Flanken
   if (two) { lathe('satin', [[r - .02, -.31], [r - .06, -.28], [r - .09, 0], [r - .085, deep], [r - .03, .29]]); lathe('rim', [[r - .05, .27], [r - .045, .3], [r - .01, .335], [r + .02, .345], [r + .024, .32]]); }
   else lathe('rim', [[r - .02, -.31], [r - .06, -.28], [r - .09, 0], [r - .085, deep], [r - .04, .29], [r + .012, .315], [r + .012, .3], [r - .025, .27]]);
   // Strebe von (Winkel, Radius, Höhe) nach (Winkel, Radius, Höhe)
@@ -135,6 +135,10 @@ function rimGeo(type, q, r = .735) {
   if (type === 10) spoke(5, .3, .2, .1, .03, { dish: .02 }); if (type === 12) { spoke(5, .1, .17, .09, .02, { dish: .03 }); } if (type === 13) spoke(6, .17, .2, .09, .03);
   if (type === 11) { lathe('rim', [[.1, deep + .05], [.2, deep + .07], [.34, deep + .02], [r * .72, deep - .01], [r - .07, deep + .06]]); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; M.geo('seam', new THREE.CircleGeometry(.036, 10), new THREE.Matrix4().makeRotationY(Math.PI / 2).setPosition(deep + .03, Math.sin(a) * r * .74, Math.cos(a) * r * .74)); } lathe('chrome', [[0, deep + .16], [.08, deep + .15], [.13, deep + .1], [.14, deep + .05]], 20); }
   if (type === 8) spoke(10, .07, .06, .08, .07); if (type === 9) { lathe('rim', [[.1, deep + .1], [.45, deep + .085], [r - .06, deep + .06]]); spoke(12, .03, .02, .03, .02, { dish: -.04 }); lathe('seam', [[.555, deep + .083], [.6, deep + .08]]); }
+  if (type > 16) lathe('rim', [[0, deep + .118], [.07, deep + .115], [.09, deep + .1], [.2, deep + .075], [.23, deep + .02]], 28);
+  if (type === 17) spoke(20, .05, .042, .09, .05, { dish: .015 });
+  if (type === 18) { lathe('satin', [[.1, deep + .02], [r - .05, deep + .02]]); lathe('rim', [[.1, deep + .1], [.2, deep + .095], [.24, deep + .05]]); spoke(25, .03, .1, .05, .03); }
+  if (type === 19) spoke(5, .115, .095, .1, .05, { twin: .125 });
   lathe('rim', [[0, deep + .11], [.05, deep + .11], [.06, deep + .1], [.14, deep + .07], [.15, deep - .03]], 20); lathe('seam', [[0, deep + .113], [.042, deep + .113]], 14);
   if (q) for (let i = 0; i < 5; i++) { const a = (i + .5) / 5 * 6.283; M.geo('chrome', new THREE.CylinderGeometry(.016, .016, .03, 6), new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(deep + .085, Math.sin(a) * .1, Math.cos(a) * .1)); }
   if (q) lathe('disc', [[.12, -.02], [.52, -.02], [.52, .02], [.12, .02]], 28);

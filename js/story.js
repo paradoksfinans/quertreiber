@@ -5,7 +5,7 @@ export const WHO = {
   samed: { n: 'Samed', r: 'Boss Level 5', c: '#9ccfa4' }, kerim: { n: 'Kerim', r: 'Boss Level 6', c: '#ff7b4a' }, serdar: { n: 'Serdar', r: 'Boss Level 7', c: '#8fc4ee' }, du: { n: 'Du', r: '', c: '#f4efe8' }, '–': { n: '', r: '', c: '#a39c95' },
 };
 // Halbzeit im Duell: ein Spruch vom Boss über Funk
-export const TALK = { ab: 'Halbzeit! Das ist immer noch mein Parkplatz!', bb: 'Kamera läuft! Winken nicht vergessen!', cb: 'Interessant. Du liegst außerhalb der Fehlertoleranz.', db: 'Hörst du die sieben Liter? Das ist der Klang von Verlieren.', fb: 'Ruhig bleiben. Ich bin es auch.', gb: 'Platz da.', hb: 'Nicht schlecht. Aber die anderen sechs waren hier auch noch dabei.' };
+export const TALK = { ab: 'Halbzeit! Das ist immer noch mein Parkplatz!', bb: 'Kamera läuft! Winken nicht vergessen!', cb: 'Interessant. Du liegst außerhalb der Fehlertoleranz.', db: 'Hörst du die zwölf Zylinder? Das ist der Klang von Verlieren.', fb: 'Ruhig bleiben. Ich bin es auch.', gb: 'Platz da.', hb: 'Nicht schlecht. Aber die anderen sechs waren hier auch noch dabei.' };
 export const SCENES = {
   // Wer schon vor der Story gespielt hat, lernt die drei hier kennen
   alt: [
@@ -46,9 +46,9 @@ export const SCENES = {
   ],
   k3: [
     ['selim', 'Der Hafen. Früher hab ich da Autos vom Schiff geholt. Ganz legal. Größtenteils.'],
-    ['gokhan', 'Tarık fährt über siebenhundert PS. Du brauchst nicht genauso viel, aber du brauchst was. Komm vorbei, bevor du dich blamierst.'],
+    ['gokhan', 'Tarık fährt zwölf Zylinder mit Biturbo. Du brauchst nicht genauso viele, aber du brauchst was. Komm vorbei, bevor du dich blamierst.'],
     ['tarik', 'Der ganze Hafen gehört uns. Wer hier quer parkt, parkt für immer.'],
-    ['selcuk', 'Lass ihn reden. Viel Leistung heißt viel Bremsweg. Da holst du ihn dir.'],
+    ['selcuk', 'Lass ihn reden. Zwei Tonnen heißt viel Bremsweg. Da holst du ihn dir.'],
   ],
   k4: [
     ['selcuk', 'Vier von sieben. So weit ist lange niemand gekommen.'],
@@ -85,7 +85,7 @@ export const SCENES = {
   w0: [['emre', 'Hier, der Schlüssel. Und ein Tipp von mir: Der zweite Gang klemmt, wenn man ihn anschreit.'], ['selcuk', 'Einer weg, sechs übrig. Das hast du gut gemacht.']],
   w1: [['mertkaan', 'Ich stell das Video online. Titel: „Legende verliert mit Absicht“. Okay? Okay.'], ['selim', 'Der Wagen ist ein schönes Stück. Falls du ihn loswerden willst, du weißt, wo ich bin.']],
   w2: [['metehan', 'Ich habe nachgerechnet. Du fährst nicht nach Plan, deshalb passt du in kein Modell. Oben im Archiv gibt es nur eine Aufzeichnung, die deiner ähnelt. Sie ist zehn Jahre alt.'], ['du', 'Von wem?'], ['metehan', 'Die Datei heißt nur „S“.']],
-  w3: [['tarik', 'Pass auf den Wagen auf. Und falls jemand fragt: Du hast geschummelt.'], ['gokhan', 'Siebenhundert PS, und er tritt sie alle in der Kurve in den Asphalt. Sag ich doch. Komm rein, wir feiern mit Tee.']],
+  w3: [['tarik', 'Pass auf den Wagen auf. Und falls jemand fragt: Du hast geschummelt.'], ['gokhan', 'Zwölf Zylinder, und er tritt sie alle in der Kurve in den Asphalt. Sag ich doch. Komm rein, wir feiern mit Tee.']],
   w4: [['samed', 'Die drei haben auch immer hier angehalten. Genau an dieser Stelle. Dann haben sie gestritten, wer der Beste ist.'], ['du', 'Und wer war es?'], ['samed', 'Das haben sie nie herausgefunden. Deshalb haben sie aufgehört, sagen sie.']],
   w5: [['kerim', 'Mach Serdar fertig.'], ['du', 'Das waren drei Wörter mehr als sonst.'], ['kerim', 'Ich weiß.']],
   // ---- Die Enthüllung ----
