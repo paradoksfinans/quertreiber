@@ -47,10 +47,10 @@ export function sharedMats() {
     gloss: glowPatch(S({ color: 0x060607, roughness: .12, ...off }), '1.'), glass: glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x0a0e12, roughness: .03, metalness: .0, ior: 1.7, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.25, ...off, polygonOffsetFactor: -2 }), '1.'),
     glassT: seeThrough(glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x05080a, roughness: .03, ior: 1.7, clearcoat: 1, clearcoatRoughness: .02, opacity: .62, ...off, polygonOffsetFactor: -2 }), '1.')),
     clear: seeThrough(glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x0b0d10, roughness: .04, ior: 1.5, clearcoat: .6, clearcoatRoughness: .03, opacity: .1, ...off, polygonOffsetFactor: -3 }), '1.')),
-    lampc: S({ color: 0xc9ced6, roughness: .22, metalness: .9, side: THREE.DoubleSide }), lampd: S({ color: 0x0d0e10, roughness: .3, metalness: .3, side: THREE.DoubleSide }), silver: S({ color: 0x9ba0a6, roughness: .35, metalness: .7, ...off }),
+    lampc: S({ color: 0xc9ced6, roughness: .22, metalness: .9, side: THREE.DoubleSide }), lampd: S({ color: 0x0d0e10, roughness: .3, metalness: .3, side: THREE.DoubleSide }), lampr: S({ color: 0x520509, roughness: .2, metalness: .1, side: THREE.DoubleSide }), silver: S({ color: 0x9ba0a6, roughness: .35, metalness: .7, ...off }),
     inner: S({ color: 0x131315, roughness: .85 }), seat: S({ color: 0x1c1c1f, roughness: .8 }),
     chrome: glowPatch(S({ color: 0xdfe3e8, roughness: .1, metalness: 1 }), '1.'), carbon: S({ map: carbon, roughness: .32, metalness: .2 }), grille: S({ map: grille, roughness: .55, metalness: .3, ...off }),
-    lens: S({ map: lens, roughness: .12, metalness: .75, ...off }), lensd: S({ color: 0x15181c, roughness: .08, metalness: .5, ...off }),
+    lens: S({ map: lens, roughness: .12, metalness: .75, ...off }), lensw: S({ map: lens, roughness: .2, metalness: .15, ...off }), lensd: S({ color: 0x15181c, roughness: .08, metalness: .5, ...off }),
     amber: S({ color: 0xc65a08, roughness: .2, emissive: 0x7a2c00, emissiveIntensity: .35, ...off }), roof: S({ color: 0x101012, roughness: .95 }),
     tyre: S({ color: 0x0e0e0f, roughness: .88 }), disc: S({ color: 0x8d9096, roughness: .35, metalness: .9 }),
     // zusätzliche Materialien der fertig modellierten Autos
@@ -172,6 +172,7 @@ export class CarModel extends THREE.Group {
     this.mLed = new THREE.MeshStandardMaterial({ color: 0xe8edf2, roughness: .15, emissive: 0xffffff, emissiveIntensity: .3, polygonOffset: true, polygonOffsetFactor: -3 });
     this.mLedw = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: .3, emissive: 0xffffff, emissiveIntensity: .1, polygonOffset: true, polygonOffsetFactor: -3 });
     this.mTail = new THREE.MeshStandardMaterial({ color: 0xc0080c, map: tailTex(), emissiveMap: tailTex(), roughness: .14, emissive: 0xff0a0a, emissiveIntensity: .25, polygonOffset: true, polygonOffsetFactor: -2 });
+    this.mTails = this.mTail.clone(); this.mTails.map = this.mTails.emissiveMap = null;      // glattes Rot ohne Raster
     this.mPlate = new THREE.MeshStandardMaterial({ roughness: .5 }); this.mGlass = s.glass;
     this.blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex(), color: 0, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); this.blob.renderOrder = 1; this.blob.position.y = .025; this.add(this.blob);
     if (spec.own) {
@@ -185,7 +186,7 @@ export class CarModel extends THREE.Group {
     this.body.clear(); for (const w of this.wheels) this.remove(w); this.wheels = [];
     applyPaint(this.mPaint, { ...vis, vinyl: own && vis.vinyl === 10 ? 0 : vis.vinyl, roof2: vis.roof2 ? this.spec.gh[1][1] - .13 : 0 }); this.mRim.color.set(vis.rimCol); this.mCal.color.set(vis.caliper); this.mPlate.map = plateTex(vis.plate || 'DRIFT'); this.mPlate.needsUpdate = true;
     this.mLed.emissive.set(vis.headCol ?? 0xfff1d8);
-    const mat = { ...s, paint: this.mPaint, paint2: this.mPaint, led: this.mLed, ledw: this.mLedw, tail: this.mTail, plate: this.mPlate };
+    const mat = { ...s, paint: this.mPaint, paint2: this.mPaint, led: this.mLed, ledw: this.mLedw, tail: this.mTail, tails: this.mTails, plate: this.mPlate };
     if (vis.hood === 3) mat.carbon = s.carbon;
     if (own) { Object.assign(mat, { edge: this.mEdge, stripe: this.mStripe }); this.mEdge.color.set(vis.color).multiplyScalar(.25); this.mStripe.color.set(vis.color2 ?? 0x0c0c0e); }
     const parts = Object.entries(B.geos); if (own) parts.push(...Object.entries(own.add), ...own.plates.map(g => ['plate', g]));
@@ -210,6 +211,6 @@ export class CarModel extends THREE.Group {
     const v = this.vis, d = -(v.drop || 0) * .07; this.body.position.y = d + heave; this.body.rotation.set(pitch, 0, roll);
     this.wheels.forEach((W, i) => { const u = W.userData; W.rotation.y = u.f ? steer : 0; W.position.y = (u.f ? this.data.wr : this.data.wrR) + (comp ? comp[i] : 0); u.spin.rotation.x = (u.f ? spinF : spinR) * u.sd; u.hub.rotation.z = -(v.camber || 0) * (u.f ? .14 : .09) * u.sd * (u.sd < 0 ? -1 : 1) * (u.sd > 0 ? -1 : -1); });
   }
-  lights(on, brake) { this.mLed.emissiveIntensity = on ? 7 : .35; this.mLedw.emissiveIntensity = on ? 3 : .08; this.mTail.emissiveIntensity = brake ? 6 : on ? 1.6 : .22; for (const c of this.body.children) if (c.name === 'pop') c.visible = on; }
-  dispose() { this.gone = 1; this.mEdge?.dispose(); this.mStripe?.dispose(); for (const m of [this.mPaint, this.mRim, this.mCal, this.mLed, this.mLedw, this.mTail, this.mPlate]) m.dispose(); }
+  lights(on, brake) { this.mLed.emissiveIntensity = on ? 7 : .35; this.mLedw.emissiveIntensity = on ? 3 : .08; this.mTail.emissiveIntensity = this.mTails.emissiveIntensity = brake ? 6 : on ? 1.6 : .22; for (const c of this.body.children) if (c.name === 'pop') c.visible = on; }
+  dispose() { this.gone = 1; this.mEdge?.dispose(); this.mStripe?.dispose(); for (const m of [this.mPaint, this.mRim, this.mCal, this.mLed, this.mLedw, this.mTail, this.mTails, this.mPlate]) m.dispose(); }
 }

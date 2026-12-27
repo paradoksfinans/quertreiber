@@ -105,9 +105,9 @@ export class Mesher {
     if (area(poly) < 0) poly = [...poly].reverse();
     const tri = THREE.ShapeUtils.triangulateShape(poly.map(p => new THREE.Vector2(p[0], p[1])), []).map(t => { const q = t.map(i => poly[i]); return area(q) < 0 ? q.reverse() : q; }).filter(q => area(q) > 1e-9);
     const x0 = Math.min(...poly.map(p => p[0])), x1 = Math.max(...poly.map(p => p[0])), y0 = Math.min(...poly.map(p => p[1])), y1 = Math.max(...poly.map(p => p[1]));
-    const ia = view === 's' ? 2 : 0, ib = view === 't' ? 2 : 1;
+    const ia = view === 's' ? 2 : 0, ib = view === 't' ? 2 : 1, cv = this.corner;
     for (const m of mats) {
-      const b = this.b[m]; if (!b) continue; const I = b.i, out = [], AB = v => view === 'uv' ? [b.uv[v * 2], b.uv[v * 2 + 1]] : [b.p[v * 3 + ia], b.p[v * 3 + ib]];
+      const b = this.b[m]; if (!b) continue; const I = b.i, out = [], AB = v => view === 'uv' ? [b.uv[v * 2], b.uv[v * 2 + 1]] : view === 'c' ? [cv.a(b.p[v * 3], b.p[v * 3 + 2]), b.p[v * 3 + 1]] : [b.p[v * 3 + ia], b.p[v * 3 + ib]];
       for (let i = 0; i < I.length; i += 3) {
         const V = [I[i], I[i + 1], I[i + 2]], A = V.map(AB);
         if (Math.max(A[0][0], A[1][0], A[2][0]) <= x0 || Math.min(A[0][0], A[1][0], A[2][0]) >= x1 || Math.max(A[0][1], A[1][1], A[2][1]) <= y0 || Math.min(A[0][1], A[1][1], A[2][1]) >= y1 || (cond && !cond((b.p[V[0] * 3] + b.p[V[1] * 3] + b.p[V[2] * 3]) / 3, (b.p[V[0] * 3 + 1] + b.p[V[1] * 3 + 1] + b.p[V[2] * 3 + 1]) / 3, (b.p[V[0] * 3 + 2] + b.p[V[1] * 3 + 2] + b.p[V[2] * 3 + 2]) / 3))) { out.push(V[0], V[1], V[2]); continue; }
@@ -160,9 +160,26 @@ function toGeo(b) {
 }
 
 // Projektion eines Punkts entlang einer Achse auf die fertige Außenhaut, liefert auch deren Normale
+// Schräger Blick auf die hintere Ecke (Ansicht 'c'), für Leuchten, die vom Heck auf die Seite laufen.
+// a ist dort x plus der nach vorn abgewickelte Weg, damit Heck und Seite in einem Umriss liegen.
+class Corner {
+  constructor(L, deg = 40) { this.h = L / 2; this.t = Math.tan(deg * Math.PI / 180); this.c = Math.cos(deg * Math.PI / 180); this.s = Math.sin(deg * Math.PI / 180); }
+  a(x, z) { return Math.abs(x) + (z + this.h) * this.t; }
+  d(x, z) { return x * this.s - z * this.c; }
+  xz(a, d) { const z = this.c * ((a - this.h * this.t) * this.s - d); return [a - (z + this.h) * this.t, z]; }
+}
 class Projector {
-  constructor(src) {
-    this.v = {};
+  constructor(src, corner) {
+    this.v = {}; this.corner = corner;
+    if (corner) {
+      const g = new Map(), T = [];
+      for (const B of src) for (let i = 0; i < B.i.length; i += 3) {
+        const V = [B.i[i], B.i[i + 1], B.i[i + 2]]; if (V.some(v => B.p[v * 3] < .2 || B.p[v * 3 + 2] > .8 - corner.h) || B.n[V[0]][0] * corner.s - B.n[V[0]][2] * corner.c < -.05) continue;
+        const p = V.map(v => [corner.a(B.p[v * 3], B.p[v * 3 + 2]), B.p[v * 3 + 1], corner.d(B.p[v * 3], B.p[v * 3 + 2]), B.n[v]]), id = T.push(p) - 1, F = (f, q) => Math.floor(f(p[0][q], p[1][q], p[2][q]) / .06);
+        for (let x = F(Math.min, 0); x <= F(Math.max, 0); x++) for (let y = F(Math.min, 1); y <= F(Math.max, 1); y++) { const k = x * 1000 + y; (g.get(k) || g.set(k, []).get(k)).push(id); }
+      }
+      this.v.c = { g, T };
+    }
     for (const [name, a, b, d, sg] of [['f', 0, 1, 2, 1], ['r', 0, 1, 2, -1], ['s', 2, 1, 0, 1], ['t', 0, 2, 1, 1]]) {
       const g = new Map(), T = [], c = .06;
       for (const B of src) for (let i = 0; i < B.i.length; i += 3) {
@@ -188,9 +205,10 @@ class Projector {
   }
   hit(view, a, b) { return this.raw(view, a, b)?.d ?? null; }
   at(view, a, b, off = 0) {                 // { p, n } mit Abstand off entlang der Normalen
-    let h = this.raw(view, a, b); const e = view === 'f' || view === 'r' ? 40 : 6;
+    let h = this.raw(view, a, b); const e = view === 'f' || view === 'r' || view === 'c' ? 40 : 6;
     for (let k = 0; k < e && !h; k++) { if (e === 40) a -= Math.sign(a) * .006; else b -= .006; h = this.raw(view, a, b); }   // an der Silhouette enden lassen
     if (!h) return null;
+    if (view === 'c') { const [x, z] = this.corner.xz(a, h.d); return { p: [x + h.n[0] * off, b + h.n[1] * off, z + h.n[2] * off], n: h.n }; }
     const p = view === 'f' ? [a, b, h.d] : view === 'r' ? [a, b, -h.d] : view === 's' ? [h.d, b, a] : [a, h.d, b];
     return { p: [p[0] + h.n[0] * off, p[1] + h.n[1] * off, p[2] + h.n[2] * off], n: h.n };
   }
@@ -297,7 +315,7 @@ export function buildBody(S, mod = {}, q = 1) {
   // Normalen gemeinsam glätten, dann getrennt weiterverarbeiten
   { const j = M.bucket('J'), T0 = M.b.cabT, S0b = M.b.cabS; const n0 = T0.p.length / 3; j.p = [...T0.p, ...S0b.p]; j.uv = [...T0.uv, ...S0b.uv.map(() => -9)]; j.i = [...T0.i, ...S0b.i.map(x => x + n0)]; M.bake('J', S.cabC ?? 50); const J = M.b.J, sp = f => { const o = { p: J.p, uv: J.uv, n: J.n, i: [] }; for (let i = 0; i < J.i.length; i += 3) if (f(J.uv[J.i[i] * 2] < -8)) o.i.push(J.i[i], J.i[i + 1], J.i[i + 2]); return o; }; M.b.cabT = smoothed(sp(x => !x), 50); M.b.cabS = smoothed(sp(x => x), 50); delete M.b.J; }
   M.bake('paint', S.edge ?? 38);
-  const pr0 = new Projector([M.b.paint]);
+  const corner = M.corner = (S.det || []).some(d => d[0] === 'c') ? new Corner(L) : null, pr0 = new Projector([M.b.paint], corner);
   for (const [a, R, w] of AX) {                // Radläufe exakt rund ausschneiden, innen die Radhausschale
     const n = [10, 22, 34][q], A = [[a + R * .985, yb0 - .3]]; for (let i = 0; i <= n; i++) { const t = Math.PI * i / n; A.push([a + Math.cos(t) * R, w + Math.sin(t) * R]); } A.push([a - R * .985, yb0 - .3]);
     const E = A.slice(1, -1); E.unshift([a + R, yb0 + .01]); E.push([a - R, yb0 + .01]);
@@ -307,22 +325,24 @@ export function buildBody(S, mod = {}, q = 1) {
   const pr = pr0, prA = new Projector([M.b.paint, M.b.cabT, M.b.cabS]); pr.lim = prA.lim = L / 2 - .62;
 
   // ---- Flächen und Öffnungen auf der Haut ----
-  let layer = 0; const OUT = { f: [0, 0, 1], r: [0, 0, -1], s: [1, 0, 0], t: [0, 1, 0] };
-  const conv = (view, P) => view === 's' ? P.map(p => [zOf(p[0]), p[1], ...p.slice(2)]) : view === 't' ? P.map(p => [p[0], zOf(p[1]), ...p.slice(2)]) : P;
+  let layer = 0; const OUT = { f: [0, 0, 1], r: [0, 0, -1], s: [1, 0, 0], t: [0, 1, 0], c: corner && [corner.s, 0, -corner.c] };
+  // Ansicht 'c': Punkte bis 1,5 sind x am Heck, größere sind s an der Seite
+  const toCorner = ([v, y, ...r]) => { const z = v < 1.5 ? -(pr.hit('r', v, y) ?? corner.h) : zOf(v), x = v < 1.5 ? v : pr.hit('s', z, y) ?? W; return [corner.a(x, z), y, ...r]; };
+  const conv = (view, P) => view === 'c' ? P.map(toCorner) : view === 's' ? P.map(p => [zOf(p[0]), p[1], ...p.slice(2)]) : view === 't' ? P.map(p => [p[0], zOf(p[1]), ...p.slice(2)]) : P;
   const mapV = (view, dep = 0) => (a, b, o) => { const r = pr.at(view, a, b, o); if (r && dep) { const d = OUT[view]; r.p = r.p.map((x, k) => x - d[k] * dep); } return r; };
   const fill = (map, mat, poly, out, mir, o = 0, rowsN = q ? 5 : 3, stepA = .035, uv) => {
     if (q === 1 && /^(glassT|clear|lamp|lens)/.test(mat)) { stepA *= 2; rowsN = Math.ceil(rowsN / 2); }
     const w = Math.max(...poly.map(p => p[0])) - Math.min(...poly.map(p => p[0])), cols = columns(poly, q ? Math.max(4, Math.min(40, Math.round(w / stepA))) : Math.max(3, Math.round(w / .14))), P = [], N = [];
     for (const [a, lo, hi] of cols) { if (hi < lo) continue; const c = [], d = []; for (let k = 0; k <= rowsN; k++) { const p = map(a, lerp(lo, hi, k / rowsN), typeof o === 'function' ? o(a, lerp(lo, hi, k / rowsN)) : o); if (!p) break; c.push(p.p); d.push(p.n); } if (c.length === rowsN + 1) { P.push(c); N.push(d); } }
-    if (P.length > 1) M.grid(mat, P, out, mir, uv || ((u, v, p) => out[0] ? [p[2], p[1]] : out[1] ? [p[0], p[2]] : [p[0], p[1]]), N);
+    if (P.length > 1) M.grid(mat, P, out, mir, uv || ((u, v, p) => out[0] && out[2] ? [corner.a(p[0], p[2]), p[1]] : out[0] ? [p[2], p[1]] : out[1] ? [p[0], p[2]] : [p[0], p[1]]), N);
   };
   const ringS = (map, mat, A, B, out, mir, oa = .003, ob = oa) => {      // Rahmen zwischen zwei gleich langen Polygonen
     const P = [], N = []; for (let i = 0; i <= A.length; i++) { const a = map(...A[i % A.length].slice(0, 2), oa), b = map(...B[i % A.length].slice(0, 2), ob); if (!a || !b) continue; P.push([a.p, b.p]); N.push([a.n, b.n]); } if (P.length > 1) M.grid(mat, P, out, mir, null, N);
   };
   const dens = (P, d = .03) => { const o = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], k = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / d)); for (let j = 0; j < k; j++) o.push([lerp(a[0], b[0], j / k), lerp(a[1], b[1], j / k)]); } return o; };
   const HOLES = [], inP = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
-  const holed = p => HOLES.some(([v, P]) => (v === 'f' ? p[2] > pr.lim : v === 'r' ? p[2] < -pr.lim : v === 's') && (v === 's' ? inP(P, p[2], p[1]) : inP(P, p[0], p[1]) || inP(P, -p[0], p[1])));
-  const isMir = (view, P) => view === 's' || Math.min(...P.map(p => p[0])) > .001;
+  const holed = p => HOLES.some(([v, P]) => v === 'c' ? p[2] < -pr.lim && inP(P, corner.a(p[0], p[2]), p[1]) : (v === 'f' ? p[2] > pr.lim : v === 'r' ? p[2] < -pr.lim : v === 's') && (v === 's' ? inP(P, p[2], p[1]) : inP(P, p[0], p[1]) || inP(P, -p[0], p[1])));
+  const isMir = (view, P) => view === 's' || view === 'c' || Math.min(...P.map(p => p[0])) > .001;
   const patch = (view, mat, poly, o = {}) => { poly = roundPoly(conv(view, poly), o.r ?? 0); fill(mapV(view), mat, poly, OUT[view], o.one ? false : isMir(view, poly), (q ? .0025 : .01) + (layer++ % 8) * .0007 + (o.lift || 0)); };
   const line = (view, pts, w = .0065, mat = 'seam', pj = pr) => {
     if (!q) return; const P = [], N = []; pts = conv(view, pts); const flush = () => { if (P.length > 1) M.grid(mat, [...P], OUT[view], view === 's' || pts.every(p => p[0] > .001), null, [...N]); P.length = N.length = 0; };
@@ -334,7 +354,7 @@ export function buildBody(S, mod = {}, q = 1) {
   };
   const SKIN = ['paint', 'gloss', 'trim', 'chrome', 'paint2', 'carbon', 'grille', 'tail', 'seam', 'silver'];
   const hole = (view, P, mir) => {
-    HOLES.push([view, P]); const lim = pr.lim, c = view === 'f' ? (x, y, z) => z > lim : view === 'r' ? (x, y, z) => z < -lim : view === 's' ? x => Math.abs(x) > W * .55 : (x, y) => y > .4, A = [P]; if (mir && view !== 's') A.push(P.map(p => [-p[0], p[1]]));
+    HOLES.push([view, P]); const lim = pr.lim, c = view === 'f' ? (x, y, z) => z > lim : view === 'r' || view === 'c' ? (x, y, z) => z < -lim : view === 's' ? x => Math.abs(x) > W * .55 : (x, y) => y > .4, A = [P]; if (mir && view !== 's' && view !== 'c') A.push(P.map(p => [-p[0], p[1]]));
     for (const Q of A) M.cut(SKIN, view, Q, c);
   };
   const walls = (view, P, dep, mat, mir) => { const d = OUT[view], R = []; for (const p of [...P, P[0]]) { const a = pr.at(view, p[0], p[1], 0); if (a) R.push([a.p, a.p.map((x, k) => x - d[k] * dep)]); } if (R.length > 2) { let cx = 0, cy = 0; for (const r of R) { cx += r[0][0] / R.length; cy += r[0][1] / R.length; } M.grid(mat, R, view === 's' ? A => [0, cy - A[1], 0] : A => [cx - A[0], cy - A[1], 0], mir); } };
@@ -354,16 +374,18 @@ export function buildBody(S, mod = {}, q = 1) {
   };
   const lamp = (view, poly, o = {}) => {
     let P = roundPoly(conv(view, poly), o.r ?? .014); const mir = isMir(view, P), out = OUT[view];
-    if (!q) return patch(view, view === 'r' ? 'tail' : 'lens', poly);
+    if (!q) return patch(view, view === 'r' || view === 'c' ? 'tail' : 'lens', poly);
     P = dens(P); const dep = o.d ?? .055, c = P.reduce((a, p) => [a[0] + p[0] / P.length, a[1] + p[1] / P.length], [0, 0]), rx = Math.max(...P.map(p => Math.abs(p[0] - c[0]))), ry = Math.max(...P.map(p => Math.abs(p[1] - c[1])));
-    hole(view, P, mir); walls(view, P, dep, o.h === 'dark' ? 'lampd' : 'lampc', mir);
-    fill(mapV(view, dep), o.h === 'dark' ? 'lampd' : o.h === 'flute' ? 'lens' : 'lampc', inset(P, -.004), out, mir, 0, 6, .025);
+    hole(view, P, mir); const back = { dark: 'lampd', red: 'lampr' }[o.h] || 'lampc'; walls(view, P, dep, back, mir);
+    fill(mapV(view, dep), o.h === 'flute' ? 'lens' : back, inset(P, -.004), out, mir, 0, 6, .025);
     for (const e of o.in || []) {
       const [k, a, b, r, z] = e;
       if (k === 'P') { tube(view, a, b, r, r * .72, .012 + (z || 0), .03, 'chrome', mir); disc(view, a, b, r * .74, .03 + (z || 0), 'led', mir, r * .42); }
       else if (k === 'R') { tube(view, a, b, r, r * .25, .01 + (z || 0), .038, 'lampc', mir, 26); disc(view, a, b, r * .3, .04 + (z || 0), 'led', mir, r * .3); }
       else if (k === 'X') { tube(view, a, b, r, r * .8, .006 + (z || 0), .02, 'chrome', mir); disc(view, a, b, r * .86, .012 + (z || 0), 'ledw', mir); }
-      else { const Q = a ? roundPoly(conv(view, a), .005) : inset(P, .006); fill(mapV(view, (b ?? .012) * (k === 'T' && !(b < .01) ? 1.6 : .7)), { L: 'led', A: 'amber', C: 'chrome', D: 'lampd', T: 'tail', W: 'ledw', B: 'paint2', K: 'lens' }[k], Q, out, mir, 0, 3, .02); }
+      else if (k === 'H') { const Q = half(half(inset(P, e[5] ?? .007), p => p[1] - a), p => b - p[1]); fill(mapV(view, z), r, Q, out, mir, 0, 4, .02); }      // Lampenumriss zwischen zwei Höhen
+      else if (k === 'O') { const [m] = conv(view, [[a, b]]), C = d => circ(m[0], m[1], d * (view === 'c' ? 1.35 : 1), d, 32); z ? ringS(mapV(view, e[6]), e[5], C(r), C(r - z), out, mir, 0) : fill(mapV(view, e[6]), e[5], C(r), out, mir, 0, 6, .012); }      // Kreis oder Ring
+      else { const Q = a ? roundPoly(conv(view, a), .005) : inset(P, .006); fill(mapV(view, (b ?? .012) * (k === 'T' && !(b < .01) ? 1.6 : .7)), { L: 'led', A: 'amber', C: 'chrome', D: 'lampd', T: 'tail', W: 'ledw', B: 'paint2', K: 'lens', G: 'tails', U: 'refl', Y: 'lensw' }[k], Q, out, mir, 0, 3, .02); }
     }
     const bulge = o.bulge || 0; fill(mapV(view), 'clear', inset(P, -.001), out, mir, bulge ? (a, b) => .001 + bulge * Math.sqrt(Math.max(0, 1 - ((a - c[0]) / rx) ** 2 - ((b - c[1]) / ry) ** 2)) : .001, 6, .025);
     if (o.bz) ringS(mapV(view), o.bm || 'chrome', inset(P, -o.bz), P, out, mir, .002, .009);
