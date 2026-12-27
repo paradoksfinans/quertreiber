@@ -64,6 +64,7 @@ class Game {
   persist() { settle(this.save).forEach(m => this.ui.rolled(m)); store(this.save); cloud.changed(); }
   toMenu(page = 'home') { this.endEvent(); this.mode = 'menu'; this.sl = 0; this.draft.m.visible = false; if (this.model) this.garage.show(this.model); this.garage.spin = page === 'home' || page === 'start'; this.garage.view('all'); this.model?.pose({ steer: page === 'home' ? .35 : 0 }); document.body.dataset.mode = 'menu'; this.ui.page(page); this.persist(); }
   toWorld(x, z, yaw) {
+    this.prompt = null; this.ui.prompt(null);   // Knopf der letzten Säule weg; stepWorld zeigt ihn neu, wenn hier eine steht
     const S = this.gfx.scene; S.add(this.model); this.hall.clear(); this.mode = 'drive'; document.body.dataset.mode = 'drive'; this.ui.close(); this.sim.help = this.save.opt.help; this.sim.auto = this.save.opt.auto;
     if (x === undefined) { const p = this.save.pos; if (p) { [x, z, yaw] = p; } else { x = -63; z = 566; yaw = 0; } } this.sim.place(x, z, yaw, (a, b) => this.map.ground(a, b)); this.cam.yaw = yaw; this.traffic.cold = 1; this.resetDrift(); this.placeModel(this.model, this.sim, 1); this.safe = [x, z, yaw]; if (!this.ev) this.miss.build();
   }
