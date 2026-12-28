@@ -278,8 +278,8 @@ export class UI {
   // ---- Anzeigen beim Fahren ----
   // Kurvenansage: Pfeil, Entfernung, rot heißt bremsen. Nur bei Änderung wird die Seite angefasst
   kurve(ev, v) {
-    const e = this.ku ??= $('#kurve'), a = ansage(ev, v, this.g.map.wetGrip), n = a ? Math.max(10, Math.round(a.d / 10) * 10) : 0, rot = a ? a.rot || this.kr && a.zu && this.kb === a.b : false, sig = a ? `${a.w}|${n}|${rot}` : ''; if (sig === this.ks) return; this.ks = sig; this.kr = rot; e.className = a ? rot ? 'on rot' : 'on' : ''; if (!a) return;
-    if (this.kb !== a.b) { this.kb = a.b; e.querySelector('path').setAttribute('d', pfeil(a.w)); } e.querySelector('b').textContent = n + ' m'; e.classList.toggle('dr', ['drift', 'battle'].includes(ev.e.type));
+    const e = this.ku ??= $('#kurve'), a = ansage(ev, v, this.g.map.wetGrip), n = a ? Math.max(10, Math.round(a.d / 10) * 10) : 0, rot = a ? a.rot || this.kr && a.zu && this.kb === a.b : false, sig = a ? `${a.w}|${n}|${rot}` : ''; if (sig === this.ks) return; this.ks = sig; this.kr = rot; e.className = a ? rot ? 'on rot' : 'on' : ''; const ruhig = a && ['drift', 'battle'].includes(ev.e.type); $('#rand').className = (this.kw = a ? a.w > 0 ? 're ' : 'li ' : this.kw || 'li ') + e.className; document.body.classList.toggle('bremsen', !!rot && !ruhig); if (!a) return;
+    if (this.kb !== a.b) { this.kb = a.b; e.querySelector('path').setAttribute('d', pfeil(a.w)); } e.querySelector('b').textContent = n + ' m';
   }
   evStart(ev) { document.body.classList.toggle('race', !!ev.route); this.kb = 0; const e = ev.e; $('#ev').innerHTML = `<span>${e.n}</span><b id="e1"></b><div class="bar"><i id="e2"></i></div><span class="st" id="e3"></span><small id="e4"></small>`; } evEnd() { document.body.classList.remove('race'); this.kurve(null, 0); this.mv = 0; $('#ev').innerHTML = ''; $('#wrong').style.display = 'none'; }
   set(s, v) { const e = this.el?.[s] ?? ((this.el ??= {})[s] = $(s)); if (e._v !== v) { e._v = v; e.textContent = v; } }
