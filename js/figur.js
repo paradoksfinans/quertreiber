@@ -77,5 +77,7 @@ export const vorladen = (...L) => L.forEach(pic);
 let uid = 0; const esc = s => String(s).replace(/[&"<>]/g, c => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' })[c]);
 // id: gleiche id = gleiche Aussage, die Reaktion läuft dann beim Neuzeichnen nicht noch einmal ab
 export function fig(w, mood = 'ruhig', { n = 0, id = ++uid, cls = '', name = w, key = '' } = {}) { const d = D[w]; if (!d) return ''; figuren(); return `<canvas class="fg ${cls}" data-fig="${w}" data-mood="${mood}" data-say="${n}" data-id="${esc(id)}" ${key ? `data-key="${key}"` : ''} style="aspect-ratio:${d[0] + PX * 2}/${d[1] + PT + PB}" role="img" aria-label="${esc(name)}"></canvas>`; }
+// Linker und rechter Rand des Körpers auf dem Bildschirm, ohne den durchsichtigen Rand
+export function umriss(e) { const r = e.getBoundingClientRect(), d = D[e.dataset.fig], u = d ? PX * r.height / (d[1] + PT + PB) : 0; return [r.left + u, r.right - u]; }
 // Figur mit Sprechblase. html = fertiges HTML (Text vorher maskieren), b = Knöpfe darunter
 export function blase(w, W, mood, html, { b = '', cls = '', id = w + mood + html } = {}) { const n = html.replace(/<[^>]*>/g, '').length; return `<div class="ps ${cls} m-${mood}" style="--c:${W.c}"><div class="sb"><b>${W.n}</b><p>${html}</p>${b}</div>${fig(w, mood, { n, id, name: W.n })}</div>`; }

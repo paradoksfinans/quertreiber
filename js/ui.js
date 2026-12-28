@@ -17,7 +17,7 @@ import { cloud } from './cloud.js';
 import { sagaUI, gestalt, kopf, NEU } from './saga.js';
 import { estateUI } from './estateui.js';
 import { rang, rangUI, tafelVon } from './rang.js';
-import { fig, blase, vorladen } from './figur.js';
+import { umriss, fig, blase, vorladen } from './figur.js';
 import { lockruf, kaufrat, kauffrisch, werkrat, umbau, antrieb, vorstufe, stufe, teil, eingebaut, regler } from './meinung.js';
 const $ = s => document.querySelector(s), nf = n => Math.round(n).toLocaleString('de-DE'), eur = n => nf(n) + ' €', esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), hex = n => '#' + (n >>> 0).toString(16).padStart(6, '0');
 const tm = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0').replace('.', ',')}`, st3 = n => '★'.repeat(n) + `<s>${'★'.repeat(3 - n)}</s>`, EC = { drift: '#ff4a12', free: '#ffc227', time: '#4bb9ff', race: '#57e08a', duel: '#ff3d68', battle: '#ff3d68', folge: '#57e08a', jagd: '#2fe0d0', flucht: '#ff3d68', fang: '#ffc227', team: '#57e08a', drag: '#ffe14a', quest: '#c9b6ff' };
@@ -83,7 +83,14 @@ export class UI {
     const n = this.sn, [w, t, ask, lau, wahl] = n.L[n.i], W = WHO[w], sp = n.side.indexOf(w), m = lau || (/!/.test(t) ? 'gut' : /\?/.test(t) ? 'naja' : 'ruhig');
     return `<div class="sc" data-a="next">${n.side.map((x, i) => x ? WHO[x].art ? gestalt(x, `f${i} ${x === w ? '' : 'dim'}`) : fig(x, x === w ? m : 'ruhig', { n: x === w ? t.length : 0, id: x === w ? n.id + n.i : 'still', cls: `fig f${i} om ${x === w ? '' : 'dim'}`, name: WHO[x].n }) : '').join('')}<div class="bx ${w === '–' ? 'er' : ''} ${sp < 0 ? 'zz' : 'z' + sp}" style="--c:${W.c}">${W.n ? `<b>${w === 'du' ? esc(this.g.save.name || 'Du') : W.n}<small>${W.r}</small></b>` : ''}<p>${this.txt(t)}</p>${ask ? `<input type="text" id="nm" maxlength="14" autocomplete="off" placeholder="Dein Name" value="${esc(this.g.save.name)}" data-i="name" data-a="noop" aria-label="Dein Name">` : ''}${wahl ? `<div class="wahl">${wahl.o.map((o, i) => `<button data-a="opt:${i}">${this.txt(o[0])}</button>`).join('')}</div>` : `<div class="nx"><button data-a="skip">Überspringen</button><button class="btn" data-a="next">${n.i < n.L.length - 1 ? 'Weiter' : 'Los'}</button></div>`}</div></div>`;
   }
-  x_scene() { const e = $('#nm'); if (e) { if (!this.g.touch) e.focus(); e.addEventListener('keydown', k => { if (k.key === 'Enter') { k.preventDefault(); this.a_next(); } }); } }
+  // Die Sprechblase passt sich in die Lücke zwischen den Figuren ein und wird kleiner geschrieben, wenn die Höhe nicht reicht
+  legen() {
+    const b = $('.sc .bx'); if (!b) return; const p = b.querySelector('p'), C = getComputedStyle(document.documentElement), rand = k => 14 + (parseFloat(C.getPropertyValue(k)) || 0), W = innerWidth, H = innerHeight, quer = W > H, F = [0, 1].map(i => $('.sc .fig.f' + i)); b.style.cssText = `--c:${b.style.getPropertyValue('--c')}`; p.style.fontSize = '';
+    for (const f of F) if (f) f.style.height = ''; if (quer) { const l = Math.max(rand('--sl'), F[0] ? umriss(F[0])[1] + 30 : 0), r = Math.min(W - rand('--sr'), F[1] ? umriss(F[1])[0] - 30 : W), w = Math.min(b.offsetWidth, r - l); b.style.width = w + 'px'; b.style.left = Math.min(Math.max(W / 2, l + w / 2), r - w / 2) + 'px'; }
+    const eng = () => { const q = b.getBoundingClientRect(); return q.top < rand('--st') - 8 || q.bottom > H - (quer ? 4 : 0); }; for (let f = parseFloat(getComputedStyle(p).fontSize); f > 13 && eng();) p.style.fontSize = (f -= .5) + 'px';
+    const zu = rand('--st') - 8 - b.getBoundingClientRect().top; if (!quer && zu > 0) { for (const f of F) if (f) f.style.height = f.offsetHeight - zu + 'px'; b.style.bottom = parseFloat(getComputedStyle(b).bottom) - zu + 'px'; }   // kleines Handy hochkant mit langer Auswahl: Figuren etwas kleiner
+  }
+  x_scene() { this.legen(); const e = $('#nm'); if (e) { if (!this.g.touch) e.focus(); e.addEventListener('keydown', k => { if (k.key === 'Enter') { k.preventDefault(); this.a_next(); } }); } }
   a_noop() { } i_name(e) { this.g.save.name = e.value.replace(/\s+/g, ' ').trimStart().slice(0, 14); }
   a_next() { const n = this.sn; if (this.cur !== 'scene' || n.L[n.i][4]) return; if (n.L[n.i][2] && !this.g.save.name.trim()) { this.toast('Schreib erst deinen Namen'); $('#nm')?.focus(); return; } if (++n.i >= n.L.length) return this.a_skip(); this.pose(); this.page('scene'); }
   a_skip() {
