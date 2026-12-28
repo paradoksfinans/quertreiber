@@ -112,9 +112,12 @@ export class Route {
   time(v, mu = 9) { let T = 0; const n = this.loop ? this.n * this.laps : this.n, V = []; for (let i = 0; i < n; i++) V.push(Math.min(v, Math.sqrt(mu / Math.max(1e-4, Math.abs(this.at(i).k))))); V[0] = 6; for (let i = 1; i < n; i++) V[i] = Math.min(V[i], Math.sqrt(V[i - 1] ** 2 + 2 * 4.2 * this.ds)); for (let i = n - 2; i >= 0; i--) V[i] = Math.min(V[i], Math.sqrt(V[i + 1] ** 2 + 2 * 7 * this.ds)); for (const q of V) T += this.ds / q; return T; }
 }
 // Ziele für ein, zwei und drei Sterne
+// Selçuk im Endduell: Punkte von bis, bei jedem Start neu gewürfelt
+export const SELCUK = [70000, 75000];
 export function goalsFor(map, e, r) {
   if (e.goal) return e.goal; if (e.type === 'drag') return [1, 2, 3]; r ??= new Route(map, e); const D = dif(e);
-  if (e.type === 'battle') return [Math.round(r.len * (e.id === 'xs' ? 18.5 : 14) / 500) * 500];
+  if (e.id === 'xs') return [SELCUK[1]];
+  if (e.type === 'battle') return [Math.round(r.len * 14 / 500) * 500];
   if (e.type === 'drift') return [1.8, 5, 10].map(k => Math.round(r.len * k * (1 + D * .16) / 500) * 500);
   if (e.type === 'flucht' || e.type === 'fang' || e.type === 'team') return [1, 2, 3];
   if (e.type === 'time') { const T = r.time(e.traffic ? 62 : 27 + D * 3.4, 7.6 + D * .7); return [1.35, 1.15, 1].map(k => Math.round(T * k * (e.traffic ? 1.06 : 1) * 10) / 10); }
