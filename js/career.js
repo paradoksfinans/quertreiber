@@ -89,7 +89,7 @@ export const EVENTS = [
   // Drag Race (js/drag.js): dist in Metern, vs = Figuren in Reihenfolge (ohne vs drei Fremde), hart = Zuschlag auf das Tempo der Gegner
   E(0, 'q1', 'drag', 'Erste Ampel', { drag: 1, dist: 201, tod: 17, d: 'Die Achtelmeile zum Reinkommen. Drei Gegner, alle genauso nervös wie du.' }),
   E(1, 'q2', 'drag', 'Viertelmeile', { drag: 1, dist: 402, tod: 19.2, d: 'Die klassische Strecke. Hier trennt sich ein guter Start von einem schnellen Auto.' }),
-  E(2, 'q3', 'drag', 'Kurzer Prozess', { drag: 1, dist: 201, tod: 21.5, d: 'Sieben Sekunden bis zur Entscheidung. Wer die Ampel verschläft, sieht nur noch Rücklichter.' }),
+  E(2, 'q3', 'drag', 'Kurzer Prozess', { drag: 1, dist: 201, tod: 21.5, d: 'Sieben Sekunden bis zur Entscheidung. Wer den Start verpatzt, sieht nur noch Rücklichter.' }),
   E(3, 'q4', 'drag', 'Freitag, Mitternacht', { drag: 1, dist: 402, tod: 0, d: 'Volle Tribünen, Flutlicht und drei Leute, die nichts anderes tun.' }),
   E(4, 'q5', 'drag', 'Halbe Meile', { drag: 1, dist: 804, tod: 18.5, d: 'Achthundert Meter Vollgas. Oben raus zählen Leistung, sauberes Schalten und ein voller Lachgastank.' }),
   E(5, 'q6', 'drag', 'Nasser Start', { drag: 1, dist: 402, tod: 22.5, wet: 1, d: 'Es hat geregnet. Weniger Grip für alle, also gewinnt der ruhigere Fuß.' }),
