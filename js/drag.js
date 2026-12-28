@@ -207,7 +207,7 @@ export class Drag {
     const h = C.shake + (this.still ? 0 : Math.max(0, S.speed - 38) * .0007); p.x += Z() * h * .4; p.y += Z() * h * .4; p.z += Z() * h * .4; C.fov = f; c.position.copy(p); c.up.set(0, 1, 0); c.lookAt(l); if (h > .02) c.rotateZ(Z() * h * .03); if (this.ruck > .01) { const r = this.ruck, t = this.ruckT; c.rotateX(Math.sin(t * 62) * r * .016 - r * .008); c.rotateZ(Math.sin(t * 47) * r * .014); } c.fov = f; c.updateProjectionMatrix(); c.updateMatrixWorld(); return true;
   }
   ende() {
-    const g = this.g, du = this.du; this.faehrt = 0; this.tempo = 1; if (this.sieg) this.siege++; const rec = g.save.drag[this.dist], neu = du.et && (!rec || du.et < rec.et); if (neu) g.save.drag[this.dist] = { et: Math.round(du.et * 1000) / 1000, v: du.v, car: g.spec.id }; this.neu = neu && !!rec; this.zettel = this.tafel(); this.ev.wins = this.siege; this.ev.last = this.sieg;
+    const g = this.g, du = this.du; this.faehrt = 0; this.tempo = 1; if (this.sieg) this.siege++; const rec = g.save.drag[this.dist], neu = du.et && (!rec || du.et < rec.et); if (neu) g.save.drag[this.dist] = { et: Math.round(du.et * 1000) / 1000, v: du.v, car: g.spec.id }; if (du.et) g.rang.merke(`d${this.dist}-z`, du.et * 1000, g.spec.id); this.neu = neu && !!rec; this.zettel = this.tafel(); this.ev.wins = this.siege; this.ev.last = this.sieg;
     if (this.sieg && this.nr < this.n - 1) { this.modus('warte'); this.karte(); return; } this.modus('fertig'); this.ev.slip = this.zettel; this.ev.final = this.siege === this.n ? 1 : 2; this.ev.score = this.siege; g.finish();
   }
   karte() { const g = this.g; this.t = 0; g.mode = 'pause'; document.body.dataset.mode = 'pause'; g.ui.page('slip'); }

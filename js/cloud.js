@@ -6,17 +6,18 @@ const ls = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } cat
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''), sha = async t => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))), rand = () => hex(crypto.getRandomValues(new Uint8Array(24)));
 const home = () => location.origin + location.pathname.replace(/index\.html$/, '');
 class Fail extends Error { constructor(code, status) { super(code); this.code = code; this.status = status; } }
-async function call(url, opt = {}) {
+export async function call(url, opt = {}) {
   let r; try { r = await fetch(url, { cache: 'no-store', ...opt, signal: opt.keepalive ? undefined : AbortSignal.timeout(12000) }); } catch { throw new Fail('OFFLINE', 0); }
   const j = await r.json().catch(() => ({})); if (!r.ok) throw new Fail(j.error?.status && !/^(INVALID_ARGUMENT)$/.test(j.error.status) ? j.error.status : j.error?.message || 'HTTP ' + r.status, r.status); return j;
 }
 const post = (url, body) => call(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+export const base = () => `https://firestore.googleapis.com/v1/projects/${FIREBASE.projectId}/databases/(default)/documents`;
 const plain = s => { try { const j = JSON.parse(s); return j && Array.isArray(j.cars) ? j : null; } catch { return null; } };
 // Prüfsumme über den echten Fortschritt; Position, Uhrzeit und Kilometer zählen nicht als Änderung
-const sig = raw => { const j = plain(raw) || {}; return sha(JSON.stringify([j.money, j.rep, (j.cars || []).map(({ km, best, ...c }) => c), j.done, j.coins, j.zones, j.traps, ...(Object.keys(j.quests || {}).length ? [j.quests] : []), ...(j.est ? [j.est] : [])])); };
+const sig = raw => { const j = plain(raw) || {}; return sha(JSON.stringify([j.money, j.rep, (j.cars || []).map(({ km, best, ...c }) => c), j.done, j.coins, j.zones, j.traps, ...(Object.keys(j.quests || {}).length ? [j.quests] : []), ...(j.est ? [j.est] : []), ...(j.rang?.uid || Object.keys(j.rang?.b || {}).length ? [j.rang] : [])])); };
 
 export const cloud = {
-  on: !!(FIREBASE.apiKey && FIREBASE.projectId && FIREBASE.clientId), me: ls.get(META), state: '', clash: null, note: '', tok: null, listen: () => { },
+  on: !!(FIREBASE.apiKey && FIREBASE.projectId && FIREBASE.clientId), me: ls.get(META), state: '', clash: null, note: '', tok: null, listen: () => { }, weg: async () => { },
   set(state) { this.state = state; this.listen(); },
   keep() { if (this.me) ls.set(META, this.me); },
 
@@ -43,7 +44,7 @@ export const cloud = {
   logout() { this.me = null; this.tok = null; this.clash = null; ls.del(META); this.set(''); },
 
   // ---- Abgleich ----
-  doc() { return `https://firestore.googleapis.com/v1/projects/${FIREBASE.projectId}/databases/(default)/documents/saves/${this.me.uid}`; },
+  doc() { return base() + '/saves/' + this.me.uid; },
   async read() { try { const d = await call(this.doc(), { headers: { authorization: 'Bearer ' + await this.token() } }); return { s: d.fields?.s?.stringValue || '', up: d.updateTime }; } catch (e) { if (e.status === 404 && e.code === 'NOT_FOUND') return null; throw e; } },
   async write(s, up, keepalive) {             // up = Stand, auf dem wir aufbauen; hat sich online etwas geändert, lehnt der Server ab
     const g = await sig(s); this.me.pend = [...(this.me.pend || []), g].slice(-6); this.keep(); const pre = up ? 'currentDocument.updateTime=' + encodeURIComponent(up) : 'currentDocument.exists=false', d = await call(this.doc() + '?' + pre, { method: 'PATCH', keepalive, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + await this.token() }, body: JSON.stringify({ fields: { s: { stringValue: s } } }) });
@@ -80,5 +81,5 @@ export const cloud = {
     const { c } = this.clash; if (online) { const s = this.take(c); this.me.up = c.up; this.me.syn = await sig(s); this.keep(); this.clash = null; return true; }
     try { await this.write(localStorage.getItem(SAVE), c.up); this.clash = null; this.set('ok'); } catch (e) { if (e.code === 'FAILED_PRECONDITION') { this.clash = null; await this.sync(); } else this.fail(e); } return false;
   },
-  async erase() { const t = await this.token(); await call(this.doc(), { method: 'DELETE', headers: { authorization: 'Bearer ' + t } }); await post('https://identitytoolkit.googleapis.com/v1/accounts:delete?key=' + FIREBASE.apiKey, { idToken: t }); this.logout(); },
+  async erase() { const t = await this.token(); await this.weg(); await call(this.doc(), { method: 'DELETE', headers: { authorization: 'Bearer ' + t } }); await post('https://identitytoolkit.googleapis.com/v1/accounts:delete?key=' + FIREBASE.apiKey, { idToken: t }); this.logout(); },
 };

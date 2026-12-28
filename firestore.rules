@@ -8,5 +8,25 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['s'])
         && request.resource.data.s is string && request.resource.data.s.size() < 300000;
     }
+
+    // Öffentliche Rangliste. Ein Eintrag enthält nur Anzeigename, Wert, Auto und Zeitpunkt, nie die E-Mail-Adresse.
+    // Tafelname: <Strecke>-z Zeit in Millisekunden (kleiner ist besser), -p Punkte, -v km/h.
+    function besser(tafel, neu, alt) { return tafel.matches('.*-z') ? neu <= alt : neu >= alt; }
+    function moeglich(tafel, w) {
+      return w is int && w > 0 && (tafel.matches('.*-z') ? w >= 3000 && w <= 7200000 : tafel.matches('.*-v') ? w <= 700 : w <= 100000000);
+    }
+    match /bretter/{tafel}/fahrer/{uid} {
+      allow get: if true;
+      allow list: if request.query.limit <= 100;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && tafel.matches('[a-z0-9]{1,10}-[zpv]')
+        && request.resource.data.keys().hasOnly(['n', 'w', 'a', 't']) && request.resource.data.keys().hasAll(['n', 'w', 'a', 't'])
+        && request.resource.data.n is string && request.resource.data.n.matches('[^@<>]{2,20}')
+        && request.resource.data.a is string && request.resource.data.a.size() <= 20
+        && request.resource.data.t == request.time
+        && moeglich(tafel, request.resource.data.w)
+        && (resource == null || besser(tafel, request.resource.data.w, resource.data.w));
+    }
   }
 }
