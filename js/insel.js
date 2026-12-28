@@ -2,16 +2,17 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng, fbm } from './map.js';
+import { strip } from './drag.js';
 const V3 = THREE.Vector3, M4 = THREE.Matrix4, BOX = () => new THREE.BoxGeometry(1, 1, 1);
 const std = o => new THREE.MeshStandardMaterial({ roughness: .7, ...o });
 const TM = (x, y, z, ry = 0, sx = 1, sy = sx, sz = sx) => new M4().compose(new V3(x, y, z), new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), ry), new V3(sx, sy, sz));
 // Balken von a nach b, w breit und h hoch
 const BAR = (a, b, w, h = w) => { const d = b.clone().sub(a), l = d.length(); return new M4().compose(a.clone().add(b).multiplyScalar(.5), new THREE.Quaternion().setFromRotationMatrix(new M4().lookAt(b, a, new V3(0, 1, 0))), new V3(w, h, l)); };
 // Was auf den Schildern steht, je Straße, die in die Autobahn mündet
-const ZIEL = { Südbrücke: 'Stadt', Feuerberg: 'Feuerberg', Schlangental: 'Schlangental', Parkstraße: 'Driftpark', Westweg: 'Rauchplatz' };
+const ZIEL = { Südbrücke: 'Stadt', Feuerberg: 'Feuerberg', Schlangental: 'Schlangental', Parkstraße: 'Driftpark', Westweg: 'Rauchplatz', Stripzufahrt: 'Dragstrip' };
 
 export function insel(W) {
-  const M = W.map; bruecke(W, M); schilder(W, M); park(W, M); platz(W, M); kueste(W, M);
+  const M = W.map; bruecke(W, M); schilder(W, M); park(W, M); platz(W, M); strip(W, M, banner); kueste(W, M);
 }
 function bruecke(W, M) {
   const r = M.road('Südbrücke'), P = [], C = [], at = (s, lat, dy) => { const p = M.at(r, s, lat); return new V3(p.x, p.y + dy, p.z); }, X = r.hw + 3.4, T = [r.len * .3, r.len * .7], H = 58, a0 = 95, a1 = r.len - 110;

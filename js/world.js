@@ -94,7 +94,8 @@ export class World {
  if(ty<.5||ty>.5&&ty<1.5&&false) L=max(L,aaS(ax-.07)*step(fract(s/9.),.44)); 
  if(ty>.5&&ty<1.5){ float m=max(aaS(abs(ax-.16)-.055),0.); c=mix(c,ye,m*(1.-open)); L=max(L,aaS(abs(ax-hw*.5)-.06)*step(fract(s/8.),.4)); }
  if(ty>1.5&&ty<2.5) c=mix(c,ye,aaS(ax-.075)*(1.-open));
- if(ty>3.5){ for(int i=1;i<3;i++) L=max(L,aaS(abs(ax-hw*float(i)/3.)-.07)*step(fract(s/12.),.42)); L=max(L,aaS(abs(ax-(hw-.5))-.11)*(1.-open)); L=max(L,aaS(abs(ax-.75)-.09)*(1.-open)); }
+ if(ty>4.5){ float gr=smoothstep(1.9,.7,abs(ax-3.)); c=mix(c,vec3(.2,.2,.195)*wear,.55*smoothstep(8.,14.,s)); c*=1.-.62*gr*smoothstep(12.,30.,s)*(.75+.5*nz(vec2(x*.9,s*.02)).g); L=max(L,aaS(abs(ax-(hw-.4))-.09)); L=max(L,aaS(ax-.09)); float z=min(abs(s-40.),min(abs(s-241.),min(abs(s-442.),abs(s-844.)))); L=max(L,aaS(z-.16)*step(ax,hw-.4)); if(s>442.5&&s<445.||s>241.5&&s<244.||s>844.5&&s<847.){ vec2 q=floor(vec2(x,s)*1.2); c=mix(c,vec3(.6)*mod(q.x+q.y,2.),step(ax,hw-.4)); } }
+ else if(ty>3.5){ for(int i=1;i<3;i++) L=max(L,aaS(abs(ax-hw*float(i)/3.)-.07)*step(fract(s/12.),.42)); L=max(L,aaS(abs(ax-(hw-.5))-.11)*(1.-open)); L=max(L,aaS(abs(ax-.75)-.09)*(1.-open)); }
  else if(ty>2.5){ float k=smoothstep(hw-1.25,hw-1.2,ax); float st=step(.5,fract(s/3.)); c=mix(c,mix(vec3(.55,.02,.02),vec3(.6),st)*wear,k); L=max(L,aaS(abs(ax-(hw-1.4))-.07)); if(s<9.&&s>5.){ vec2 q=floor(vec2(x,s)*2.); c=mix(c,vec3(.6)*mod(q.x+q.y,2.),1.); } }
  c=mix(c,wh,L); r=mix(r,.55,L*(1.-wet)); float gv=smoothstep(hw+.1,hw+.5,ax); vec3 di=vec3(.13,.115,.09)*(.6+.8*nz(vWp.xz*.8).b); c=mix(c,di,gv); r=mix(r,.95,gv); wet*=1.-gv;
  rgh=r; msk=wet*.93; diffuseColor.rgb=c;
