@@ -6,7 +6,7 @@ import { Mesher } from './carbody.js';
 import { Haut } from './anbau.js';
 import { ATLAS } from './markenatlas.js';
 
-// [Bild, Ansicht, x, y, Breite, Zusatz]. Ansicht: f vorn, r hinten, s Seite (x = Abstand von der vorderen Stoßstange).
+// [Bild, Ansicht, x, y, Breite, Zusatz]. Ansicht: f vorn, r hinten, s Seite (x = Abstand von der vorderen Stoßstange), t Haube (y = Abstand, Zusatz = Länge).
 // x ist aus Sicht des Fahrers positiv nach links; hinten steht der Modellname deshalb links bei positivem x.
 // Zusatz: 1 = steht flach im Grill statt sich der Fläche anzuschmiegen
 const M = {
@@ -34,6 +34,8 @@ const M = {
   kanzler600: ['stern', ['*', 0], ['stern', 'r', 0, 1.02, .075], ['t_s600', 'r', .45, 1.012, .16]],
   kontor500: ['stern', ['*', 0], ['stern', 'r', 0, .925, .09], ['t_e500', 'r', .5, .92, .17]],
   kontor200: ['stern', ['*', 0], ['stern', 'r', 0, .885, .08], ['t_e200', 'r', .5, .86, .15]],
+  twingo: ['renault', ['renault', 'f', 0, .69, .062], ['renault', 'r', 0, .885, .072], ['t_twingo', 'r', -.41, .80, .15], ['d_charme', 't', .47, .34, .24, .30], ['d_genie', 's', 3.04, .80, .20]],
+  ce300: ['stern', ['*', 0], ['stern', 'r', 0, .845, .08], ['t_300ce', 'r', .5, .845, .15], ['amg', 'r', -.5, .845, .13], ['amg', 'f', -.30, .20, .09]],
   sternau190: ['stern', ['*', 0], ['stern', 'r', 0, .92, .08], ['t_e190', 'r', .5, .92, .15], ['t_e16', 'r', -.5, .92, .15]],
   sternau63: ['stern', ['stern', 'f', 0, .625, .18, 1], ['amg', 'f', -.29, .665, .1, 1], ['stern', 'r', 0, .83, .085], ['t_c63', 'r', .5, .85, .15], ['amg', 'r', -.5, .85, .14]],
   orkan63: ['stern', ['stern', 'f', 0, .625, .19, 1], ['stern', 'r', 0, .92, .09], ['t_cls', 'r', .5, .92, .18], ['amg', 'r', -.5, .92, .14]],
@@ -69,12 +71,13 @@ export function marken(S, B, q = 1) {
   B.haut ??= new Haut([...Object.entries(B.geos), ...Object.entries(B.add || {})]);
   const H = B.haut, G = new Mesher(), hoch = S.len / 2;
   for (const [n, view, x, y, w0, flach] of L.slice(1)) {
-    if (n === '*') { G.geo('stern', stern(), new THREE.Matrix4().setPosition(...sternOrt(H, hoch))); continue; }
-    const w = w0 * (view === 'r' && Math.abs(x) > .2 ? 1.2 : 1), h = w * seite(n), sg = view === 'r' ? -1 : 1, nu = flach ? 1 : q > 1 ? 12 : 6, nv = flach ? 1 : 3;
+    if (n === '*') { G.geo('stern', stern(), new THREE.Matrix4().setPosition(...sternOrt(H, hoch, S.stern))); continue; }
+    const w = w0 * (view === 'r' && Math.abs(x) > .2 ? 1.2 : 1), h = w * seite(n), sg = view === 'r' ? -1 : 1, nu = flach ? 1 : q > 1 ? 12 : 6, nv = flach ? 1 : n[0] === 'd' && n[1] === '_' ? 14 : 3;
     if (view === 's') {
       for (const e of [1, -1]) { const P = [], N = []; for (let i = 0; i <= nu; i++) { const r = [], m = []; for (let j = 0; j <= nv; j++) { const z = hoch - x + (i / nu - .5) * w, Y = y + (j / nv - .5) * h, t = H.hit('s', z + 1e-4, Y, S.wid / 2 + .15); r.push([((t?.d ?? S.wid / 2) + .003) * e, Y, z]); m.push(t ? [t.n[0] * e, t.n[1], t.n[2]] : [e, 0, 0]); } P.push(r); N.push(m); } G.grid('m', P, [e, 0, 0], false, (u, v) => uv(n, e > 0 ? 1 - u : u, v), N); }
       continue;
     }
+    if (view === 't') { const P = [], N = []; for (let i = 0; i <= 10; i++) { const r = [], m = []; for (let j = 0; j <= 12; j++) { const X = x + (i / 10 - .5) * w0, z = hoch - y - (j / 12 - .5) * flach, t = H.hit('t', X + 1e-4, z + 1e-4), l = t ? Math.hypot(...t.n) || 1 : 1; r.push([X, (t?.d ?? 0) + .004, z]); m.push(t ? t.n.map(v => v / l) : [0, 1, 0]); } P.push(r); N.push(m); } G.grid('m', P, [0, 1, 0], false, (u, v) => uv(n, u, v), N); continue; }
     const at = (a, b) => H.hit(view, a + 1e-4, b + 1e-4), c = at(x, y) || at(x, y + .02) || at(x, y - .02); if (!c) { console.warn('Emblem ohne Fläche:', S.id, n); continue; }
     if (flach) {
       let d = -9, u0 = 0, o0 = 0; for (let i = 0; i <= 6; i++) for (let j = 0; j <= 4; j++) { const t = at(x + (i / 6 - .5) * w, y + (j / 4 - .5) * h); if (t && t.d > d) d = t.d; } for (const s of [-.5, .5]) { const t = at(x, y + s * h); if (t) s < 0 ? u0 = t.d : o0 = t.d; }
@@ -92,7 +95,7 @@ let sternG; const stern = () => sternG ??= (() => {
   const R = .036, T = [new THREE.TorusGeometry(R, .0032, 8, 32), new THREE.CylinderGeometry(.006, .011, .016, 12).translate(0, -R - .006, 0)];
   for (let i = 0; i < 3; i++) T.push(new THREE.ConeGeometry(.0085, R, 4).translate(0, R / 2, 0).scale(1, 1, .6).rotateZ(i * 2.0944));
   return mergeGeometries(T.map(g => g.index ? g.toNonIndexed() : g)); })();
-function sternOrt(H, hoch) { for (let s = .04; s < .7; s += .02) { const t = H.hit('t', .046, hoch - s + 1e-4); if (t && t.d > .75 && t.n[1] / (Math.hypot(...t.n) || 1) > .93) return [0, t.d + .048, hoch - s - .03]; } return [0, .95, hoch - .3]; }
+function sternOrt(H, hoch, s0) { if (s0) { const t = H.hit('t', .046, hoch - s0 + 1e-4); if (t) return [0, t.d + .046, hoch - s0]; } for (let s = .04; s < .7; s += .02) { const t = H.hit('t', .046, hoch - s + 1e-4); if (t && t.d > .75 && t.n[1] / (Math.hypot(...t.n) || 1) > .93) return [0, t.d + .048, hoch - s - .03]; } return [0, .95, hoch - .3]; }
 
 // Nabendeckel, passend zur Radeinheit (Reifen außen = 1)
 const capG = {}; export function nabe(id, x, r) {

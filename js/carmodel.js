@@ -9,7 +9,7 @@ import { bannerMat, dekoMat, plateTex, schildMat, flankeMat, discMat, fest } fro
 import { marken, markenMat, nabe } from './marken.js';
 export { plateTex };
 
-export const RIMS = ['Fünfstern', 'Kreuzspeiche', 'Sechsspeiche TE', 'Tiefbett', 'Doppelspeiche', 'Achtstern', 'Y-Speiche', 'Lochscheibe', 'Zehnspeiche', 'Turbofan', 'Cup-Fünfstern', 'Stahlfelge', 'Classic-Fünfspeiche', 'Sechsarm', 'Original', 'Sternspeiche', 'Dreifachspeiche', 'Vielspeiche', 'Radkappe', 'Breite Doppelspeiche', 'Doppelsteg', 'Achtloch', 'Dreispeiche', 'Turbinenrad', 'Klinge', 'Gitterrad', 'Zwölfspeiche', 'Schneeflocke', 'Aeroscheibe', 'Siebenstern'];
+export const RIMS = ['Fünfstern', 'Kreuzspeiche', 'Sechsspeiche TE', 'Tiefbett', 'Doppelspeiche', 'Achtstern', 'Y-Speiche', 'Lochscheibe', 'Zehnspeiche', 'Turbofan', 'Cup-Fünfstern', 'Stahlfelge', 'Classic-Fünfspeiche', 'Sechsarm', 'Original', 'Sternspeiche', 'Dreifachspeiche', 'Vielspeiche', 'Radkappe', 'Breite Doppelspeiche', 'Doppelsteg', 'Achtloch', 'Dreispeiche', 'Turbinenrad', 'Klinge', 'Gitterrad', 'Zwölfspeiche', 'Schneeflocke', 'Aeroscheibe', 'Siebenstern', 'AMG-Schüssel', 'Bogenspeiche'];
 export const FINISH = ['Uni-Glanz', 'Metallic', 'Perleffekt', 'Matt', 'Chrom', 'Candy', 'Seidenmatt', 'Chamäleon', 'Gebürstetes Metall', 'Sichtcarbon', 'Glitzer', 'Patina', 'Perlmutt'];
 export const VINYL = ['Keine', 'Rennstreifen', 'Seitenstreifen', 'Zweifarbig', 'Splitter-Camo', 'Pinselstrich', 'Verlauf', 'Halbton', 'Blitz', 'Startnummer', 'Haubenstreifen', 'Flammen', 'Tribal', 'Zielflagge', 'Retro-Schwung', 'Waben', 'Tiger', 'Flecktarn', 'Schuppen', 'Höhenlinien', 'Halb und halb', 'Pixel-Camo', 'Kirschblüten', 'Zacken'];
 
@@ -183,6 +183,12 @@ function rimGeo(type, q, r = .735) {
   if (type === 25) { spoke(10, .042, .036, .07, .05, { lean: .19 }); spoke(10, .042, .036, .07, .05, { lean: -.19 }); }
   if (type === 27) { const h = deep + .08, z = .295, m = r * .55; for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28318; bar(a, .14, h, a, r - .02, z, .075, .05, .08); for (const e of [-1, 1]) bar(a, m * .82, h, a + e * .33, r - .02, z, .05, .045, .08); } }
   if (type === 28) { face('rim', [[.2, deep + .09], [.3, deep + .1], [r - .1, deep + .095], [r - .03, deep + .085]]); for (let i = 0; i < 5; i++) for (const e of [-1, 0, 1]) { const a = i / 5 * 6.283 + e * .13; M.geo('seam', new THREE.PlaneGeometry(.028, r * .42), new THREE.Matrix4().makeRotationX(-a).multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2)).setPosition(deep + .1 - .003, Math.cos(a) * r * .62, Math.sin(a) * r * .62)); } }
+  if (type === 30) {      // dreiteilig: dunkle Schüssel mit fünf Löchern, Schraubenkranz, poliertes Tiefbett
+    const m = r * .68, k = deep + .06; face('chrome', [[m, k - .03], [m + .03, k - .01], [r - .05, .26], [r - .03, .31], [r + .004, .325]]); face('rim', [[.2, k + .04], [.34, k + .035], [m - .02, k + .02], [m + .015, k - .012]]);
+    if (q) for (let i = 0; i < 6; i++) { const a = (i + .5) / 6 * 6.283, c = Math.cos(a), n = Math.sin(a); M.geo('chrom2', new THREE.TorusGeometry(.078, .007, 5, 20), new THREE.Matrix4().makeRotationY(Math.PI / 2).setPosition(k + .03, c * m * .84, n * m * .84)); M.geo('seam', new THREE.CircleGeometry(.078, 20), new THREE.Matrix4().makeRotationY(Math.PI / 2).setPosition(k + .034, c * m * .84, n * m * .84)); }
+    if (q) for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283; M.geo('chrome', new THREE.CylinderGeometry(.009, .009, .03, 6), new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(k + .005, Math.cos(a) * (m + .03), Math.sin(a) * (m + .03))); }
+  }
+  if (type === 31) { const h = deep + .09; face('satin', [[.1, deep + .06], [.4, deep + .065], [r - .03, deep + .075], [r + .004, deep + .1]]); for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28318; let R0 = .15; for (const e of [-1, 1]) for (let j = 0; j < 7; j++) { const f0 = j / 7, f1 = (j + 1.15) / 7, w = f => a + .5 * f * f + e * (.09 + .17 * f), R = f => lerp(.17, r - .02, f); bar(w(f0), R(f0), h, w(f1), R(f1), h + .012, (.03 + .012 * f0), (.03 + .012 * f1), .012); } } }
   if (type === 17) spoke(20, .05, .042, .09, .05, { dish: .015 });
   if (type === 18) { face('satin', [[.1, deep + .02], [r - .05, deep + .02]]); face('rim', [[.1, deep + .1], [.2, deep + .095], [.24, deep + .05]]); spoke(25, .03, .1, .05, .03); }
   if (type === 19) spoke(5, .115, .095, .1, .05, { twin: .125 });
