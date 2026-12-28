@@ -114,7 +114,7 @@ export class Route {
 // Ziele für ein, zwei und drei Sterne
 export function goalsFor(map, e, r) {
   if (e.goal) return e.goal; if (e.type === 'drag') return [1, 2, 3]; r ??= new Route(map, e); const D = dif(e);
-  if (e.type === 'battle') return [Math.round(r.len * 14 / 500) * 500];
+  if (e.type === 'battle') return [Math.round(r.len * (e.id === 'xs' ? 18.5 : 14) / 500) * 500];
   if (e.type === 'drift') return [1.8, 5, 10].map(k => Math.round(r.len * k * (1 + D * .16) / 500) * 500);
   if (e.type === 'flucht' || e.type === 'fang' || e.type === 'team') return [1, 2, 3];
   if (e.type === 'time') { const T = r.time(e.traffic ? 62 : 27 + D * 3.4, 7.6 + D * .7); return [1.35, 1.15, 1].map(k => Math.round(T * k * (e.traffic ? 1.06 : 1) * 10) / 10); }
