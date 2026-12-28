@@ -237,3 +237,7 @@ body.touch.drag #ev{left:calc(18px + var(--sl));max-width:26vw}
 
 .quel{margin:18px 0}.quel summary{cursor:pointer;font:700 22px/1 var(--d);padding:10px 0;min-height:44px}.quel p{margin:0 0 8px;font-size:15px;color:var(--m)}.quel a{color:var(--c)}
 .lied{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* Welches Lied läuft: klein unter den Knöpfen oben rechts, im Menü und im Hochformat ganz oben am Rand, nie im Weg */
+#np{position:fixed;right:calc(18px + var(--sr));top:calc(60px + var(--st));display:flex;gap:5px;max-width:min(190px,46vw);font:500 12px/1.2 Saira,system-ui,sans-serif;color:#fffc;text-shadow:0 1px 4px #000c;opacity:0;transition:opacity .4s;pointer-events:none;z-index:5}
+#np span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#np i{font-style:normal;color:var(--y)}#np.on{opacity:.85}
+body:not([data-mode=drive]) #np{top:calc(5px + var(--st))}@media(max-aspect-ratio:1/1){body #np{top:var(--st);font-size:11px}body:not([data-mode=drive]) #np{top:var(--st)}}

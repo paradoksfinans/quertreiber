@@ -2,16 +2,15 @@
 // ein Lied belegt entpackt rund 80 MB, das macht ein iPhone nicht mit. Der Klang läuft durch das Mischpult von audio.js,
 // weil iOS die Lautstärke eines <audio>-Elements nicht ändern lässt.
 import { TITEL } from './titel.js';
-const PEGEL = 1, VORLAUF = 40;   // Lautstärke gegenüber der erzeugten Musik; Sekunden vor Schluss, ab denen der nächste Titel geladen wird
+const PEGEL = 1, VORLAUF = 40;   // Lautstärke der Titel; Sekunden vor Schluss, ab denen der nächste Titel geladen wird
 const STILL = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
 export class Musik {
   constructor(snd) { this.s = snd; this.reihe = []; this.i = 0; this.fehl = 0; this.lauf = 0; this.vor = new Map(); document.addEventListener('visibilitychange', () => { if (document.hidden) this.halt(); }); }
-  // Eigene Titel vorhanden und abspielbar? Sonst springt die erzeugte Musik ein
-  get da() { return TITEL.length > 0 && this.fehl < TITEL.length; }
+  get toent() { return !!(this.an && this.geladen && this.el && !this.el.paused); }
   get titel() { return TITEL[this.reihe[this.i]]; }
   // Bei jeder Berührung: iOS gibt ein Element nur frei, wenn es dabei einmal gespielt hat. Darum gibt es nur dieses eine
   tippen() {
-    if (!this.da || this.s.mus <= .01) return;
+    if (!TITEL.length || this.s.mus <= .01) return;
     if (!this.el) {
       const c = this.s.c, e = this.el = new Audio(); e.preload = 'auto'; this.g = c.createGain(); this.g.gain.value = 0; c.createMediaElementSource(e).connect(this.g); this.g.connect(this.s.mg);
       e.addEventListener('ended', () => { if (this.geladen) this.weiter(1); }); e.addEventListener('error', () => { if (this.geladen) this.kaputt(); });
@@ -21,6 +20,8 @@ export class Musik {
   }
   mischen(letzter) { const R = TITEL.map((_, i) => i); for (let i = R.length - 1; i > 0; i--) { const k = Math.random() * (i + 1) | 0;[R[i], R[k]] = [R[k], R[i]]; } if (R.length > 1 && R[0] === letzter) R.push(R.shift()); return R; }
   holen(t) { let p = this.vor.get(t); if (!p) { p = fetch(`mus/${t.f}`).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }); this.vor.set(t, p); p.catch(() => this.vor.delete(t)); } return p; }
+  // Kleine Titelanzeige (#np) und Optionen (#lied) nachführen; fragt nur viermal je Sekunde
+  anzeige() { const t = performance.now(); if (t < (this.az || 0)) return; this.az = t + 250; const n = this.toent ? this.titel.n : '', e = this.np ??= document.querySelector('#np'); if (n !== this.nn) { this.nn = n; if (n) e.lastChild.textContent = n; e.classList.toggle('on', !!n); const l = document.querySelector('#lied'); if (l && n) l.textContent = n; } }
   // Jedes Bild: Musik ist an
   takt() {
     if (!this.el || document.hidden) return; this.an = true; const e = this.el;
@@ -40,8 +41,8 @@ export class Musik {
     if (this.start) return; const c = this.s.c, n = this.lauf; this.start = true; this.g.gain.cancelScheduledValues(c.currentTime); this.g.gain.setTargetAtTime(PEGEL, c.currentTime, .15);
     this.el.play().then(() => { this.start = false; if (n !== this.lauf) return; this.fehl = 0; this.sperre = false; if (!this.an) this.el.pause(); }, e => { this.start = false; if (e.name === 'NotAllowedError') this.sperre = true; });   // gesperrt: der nächste Tipp versucht es wieder
   }
-  // Titel fehlt oder ist kaputt: nächster. Klappt keiner, übernimmt die erzeugte Musik, nach einer Minute neuer Versuch
-  kaputt() { this.fehl++; if (!this.da) setTimeout(() => { this.fehl = 0; }, 60000); this.weiter(1); this.warte = performance.now() + 1500; }
+  // Titel fehlt oder ist kaputt: nächster. Klappt keiner, etwa ohne Netz, bleibt es still und jede halbe Minute kommt ein neuer Versuch
+  kaputt() { this.fehl++; this.weiter(1); this.warte = performance.now() + (this.fehl < TITEL.length ? 1500 : 30000); }
   weiter(r = 1) {
     if (!this.el) return; this.lauf++; this.laedt = this.geladen = this.sperre = false; this.warte = 0; this.el.pause(); this.g.gain.cancelScheduledValues(this.s.c.currentTime); this.g.gain.setTargetAtTime(0, this.s.c.currentTime, .02);
     this.i += r; if (this.i < 0) this.i = this.reihe.length - 1; if (this.i >= this.reihe.length) { this.reihe = this.mischen(this.reihe[this.reihe.length - 1]); this.i = 0; }
