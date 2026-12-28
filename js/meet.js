@@ -87,7 +87,7 @@ export class Meet {
     if (g.ev) return; if ((this.inv -= dt) < 0 && !g.ui.calling && !g.miss.run && g.sim.speed > 5) { this.inv = 75; const w = WHOS.find(w => this.beaten(w) && !this.count(w) && !g.save.scenes.includes(`p_${w}_a`) && !g.save.tips.includes('ruf_' + w)); if (w) { g.save.tips.push('ruf_' + w); g.ui.call(w, PEOPLE[w].ruf); } }
   }
   // ---- Gespräch ----
-  visit(w) { const s = this.g.save, b = this.beaten(w), id = `p_${w}_${b ? 'a' : 'v'}`; this.w = w; const go = () => this.g.ui.page('person'); if (s.scenes.includes(id)) { if (this.g.mode === 'drive') { this.g.mode = 'pause'; document.body.dataset.mode = 'pause'; } go(); } else this.g.ui.scene(id, 0, go); }
+  visit(w) { if (this.g.saga.besuch(w)) return; const s = this.g.save, b = this.beaten(w), id = `p_${w}_${b ? 'a' : 'v'}`; this.w = w; const go = () => this.g.ui.page('person'); if (s.scenes.includes(id)) { if (this.g.mode === 'drive') { this.g.mode = 'pause'; document.body.dataset.mode = 'pause'; } go(); } else this.g.ui.scene(id, 0, go); }
   sub(w) { const n = this.count(w); return !this.beaten(w) ? `${WHO[w].n}, noch ungeschlagen` : n < 3 ? `${WHO[w].n}: Mission ${n + 1} von 3` : `${WHO[w].n}: Geschichte erzählt`; }
   start(id) {                                    // Mission annehmen: erst die Szene, dann los
     const g = this.g, u = g.ui, w = this.w, m = PEOPLE[w].m.find(m => m.id === id); if (!m || !this.open({ who: w, i: PEOPLE[w].m.indexOf(m) }) || g.miss.done(id)) return; g.miss.track(id); const e = g.miss.step?.e, go = () => e ? u.brief(e) : g.resume();

@@ -13,6 +13,8 @@ const SHAPE = {
   mikro: [[0, .45, 0, .06, .9, .06, 0x3a3f45, .1], [0, 1, 0, .2, .34, .2, 0x6b7178, .2], [0, .78, 0, .24, .06, .24, 0x7dffb0, 2]],
   karte: [[0, .75, 0, .74, .5, .02, 0xf6ecd2, .75], [-.17, .75, .015, .34, .42, .01, 0x4bb9ff, .7], [.22, .84, .015, .2, .03, .01, 0x3a2f28, 0], [.22, .75, .015, .2, .03, .01, 0x3a2f28, 0], [.22, .66, .015, .2, .03, .01, 0x3a2f28, 0]],
   farbe: [[0, .3, 0, .5, .6, .5, 0xd9dde2, .2], [0, .61, 0, .44, .03, .44, 0xff4a12, 1.2], [0, .3, 0, .52, .24, .52, 0xffc227, .5]],
+  spielzeug: [[0, .3, 0, .62, .24, 1.1, 0xe02020, .5], [0, .52, -.06, .5, .24, .56, 0xf4efe8, .4], [-.32, .18, .34, .1, .26, .26, 0x15161a, 0], [.32, .18, .34, .1, .26, .26, 0x15161a, 0], [-.32, .18, -.34, .1, .26, .26, 0x15161a, 0], [.32, .18, -.34, .1, .26, .26, 0x15161a, 0]],
+  flasche: [[0, .2, 0, .9, .4, .64, 0x1f6f4a, .3], ...[-.27, 0, .27].flatMap(x => [-.15, .15].flatMap(z => [[x, .6, z, .19, .5, .19, 0xbfe4f2, .5], [x, .9, z, .08, .1, .08, 0x2a6fd0, .8]]))],
   teil: [[0, .45, 0, .8, .5, .5, 0x9ba0a6, .15], [-.22, .8, 0, .2, .26, .36, 0xdfe3e8, .2], [.02, .8, 0, .2, .26, .36, 0xdfe3e8, .2], [.26, .8, 0, .2, .26, .36, 0xdfe3e8, .2], [0, .45, .27, .6, .1, .04, 0xff4a12, 1.6]],
 };
 export class Missions {
@@ -24,9 +26,9 @@ export class Missions {
   // ---- Stand ----
   st(id) { return this.g.save.quests[id] ??= { s: 0, got: [], ok: 0 }; }
   done(id) { return !!this.g.save.quests[id]?.ok; }
-  open(q) { if (q.who) return this.g.meet.open(q); return q.ch < LEVELS ? q.ch <= this.g.chapter() : this.g.finals(); }
+  open(q) { if (q.saga) return this.g.saga.darf(q); if (q.who) return this.g.meet.open(q); return q.ch < LEVELS ? q.ch <= this.g.chapter() : this.g.finals(); }
   get q() { const q = QUESTS.find(x => x.id === this.g.save.track); return q && this.open(q) && !this.done(q.id) ? q : null; }
-  get step() { const q = this.q; return q && q.steps[this.st(q.id).s]; }
+  get step() { const q = this.q, w = q?.saga && this.g.saga.wartet; if (w) return this.g.saga.geh(w); return q && q.steps[this.st(q.id).s]; }
   pos(p) { if (p.road) { const r = this.g.map.road(p.road), k = this.g.map.at(r, p.f * r.len, p.lat); return { x: k.x, z: k.z, yaw: k.yaw, r: p.r }; } return { yaw: 0, ...p }; }
   track(id) {                                   // Auftrag verfolgen; die Szene dazu holt sich G.next()
     const g = this.g; g.save.track = id; this.build(); g.persist();
@@ -45,6 +47,7 @@ export class Missions {
       if (n && b < 4.2) { s.got.push(n.i); this.root.remove(n.o); this.items = this.items.filter(x => x !== n); g.snd.win(); g.ui.call(q.by, st.say[s.got.length - 1]); g.persist(); if (!this.items.length) this.advance(); }
     } else if (st.k === 'riddle') { const p = this.pos(st.pts[s.got.length]); this.near = Math.hypot(p.x - S.x, p.z - S.z); this.rt = (this.rt || 0) + dt; if (this.near < p.r) { g.ui.call(q.by, st.say[s.got.length], 9); s.got.push(1); this.rt = 0; g.snd.win(); g.persist(); if (s.got.length === st.pts.length) this.advance(); } }
     else if (st.k === 'deliver') this.deliver(dt, q, st);
+    else if (st.k === 'geh') { const p = g.meet.at(st.who); this.near = Math.hypot(p.x - S.x, p.z - S.z); if (this.near > 45) this.aim(p.x, p.z); else this.beacon.visible = false; }
     else if (st.k === 'stop') this.halt(dt, q, st, s); else if (st.k === 'hold') this.hold(dt, q, st);
   }
   deliver(dt, q, st) {
@@ -71,7 +74,7 @@ export class Missions {
   advance() {
     const g = this.g, q = this.q, s = this.st(q.id); s.s++; s.got = []; this.run = null; this.rt = 0;
     if (s.s < q.steps.length) { this.build(); g.persist(); return; }
-    s.ok = 1; if (q.who) { this.beacon.visible = false; g.meet.won(q); return; } const m = Math.round(PAY[q.ch] * (q.ch < LEVELS ? 1.1 : .5) / 100) * 100, r = q.ch < LEVELS ? (q.ch + 1) * 170 : 500; g.save.money += m; g.save.rep += r; g.save.track = ''; g.snd.win(); this.build(); this.beacon.visible = false; g.persist();
+    s.ok = 1; if (q.saga) { this.beacon.visible = false; g.saga.won(q); return; } if (q.who) { this.beacon.visible = false; g.meet.won(q); return; } const m = Math.round(PAY[q.ch] * (q.ch < LEVELS ? 1.1 : .5) / 100) * 100, r = q.ch < LEVELS ? (q.ch + 1) * 170 : 500; g.save.money += m; g.save.rep += r; g.save.track = ''; g.snd.win(); this.build(); this.beacon.visible = false; g.persist();
     g.ui.toast(`Auftrag geschafft: ${q.n} · +${nf(m)} €, +${r} Ruf`); if (!q.end) g.ui.call(q.by, q.done);
   }
   // ---- Anzeige ----
@@ -81,7 +84,8 @@ export class Missions {
     if (st.k === 'riddle') { a = `Rätsel ${s.got.length + 1} von 3`; b = st.q[s.got.length] + (this.rt > 150 ? ` (Selçuk flüstert: ${nf(Math.round(this.near / 50) * 50)} m entfernt)` : ''); }
     if (st.k === 'stop') b = `${s.got.length + 1} von ${st.pts.length}: ${st.n[s.got.length]}${this.near < 1e8 ? `, ${nf(this.near)} m` : ''}`;
     if (st.k === 'hold') b = this.ho > .2 ? `Halten! Noch ${Math.max(0, st.sec - this.ho).toFixed(1).replace('.', ',')} s über ${st.kmh} km/h` : `${st.sec} Sekunden über ${st.kmh} km/h auf der ${st.road}`;
-    if (st.k === 'ev') b = `Start bei der Figur: ${g.meet.at(q.who).P.ort}`;
+    if (st.k === 'geh') { const p = g.meet.at(st.who).P; b = `${p.ort}, ${p.wo}`; }
+    if (st.k === 'ev' && q.saga) b = 'Start an der hellen Säule oder über die Karriere'; else if (st.k === 'ev') b = `Start bei der Figur: ${g.meet.at(q.who).P.ort}`;
     if (st.k === 'chain') b = `Beste Kette bisher: ${nf(g.car.best)}`;
     if (st.k === 'zone') b = st.ids.filter(i => !s.got.includes(i)).map(i => { const z = g.zones.find(z => z.id === i); return `${z.n}: ${nf(z.goal[st.star])}`; }).join(', ');
     if (st.k === 'trap') b = st.ids.filter(i => !s.got.includes(i)).map(i => { const z = g.traps.find(z => z.id === i); return `${z.n}: ${z.goal} km/h`; }).join(', ');
@@ -92,6 +96,8 @@ export class Missions {
     const st = this.step, g = this.g; if (!st) return []; const got = this.st(this.q.id).got;
     if (st.k === 'zone') return st.ids.filter(i => !got.includes(i)).map(i => { const z = g.zones.find(z => z.id === i), p = g.map.at(z.r, z.a - 20); return { x: p.x, z: p.z, n: z.n, s: z.r, at: z.a - 60 }; });
     if (st.k === 'trap') return st.ids.filter(i => !got.includes(i)).map(i => { const z = g.traps.find(z => z.id === i); return { x: z.x, z: z.z, n: z.n, s: z.r, at: Math.max(40, z.s - 900) }; });
+    if (st.k === 'geh') { const p = g.meet.at(st.who); return [{ x: p.x, z: p.z, n: p.P.ort }]; }
+    if (st.k === 'ev' && this.q.saga) { const o = g.saga.ort; return o ? [{ ...o, n: this.q.n }] : []; }
     if (st.k === 'ev') { const p = g.meet.at(this.q.who); return [{ x: p.x, z: p.z, n: p.P.ort }]; }
     if (st.k === 'stop') { const i = this.st(this.q.id).got.length, p = this.pos(st.pts[i]); return [{ x: p.x, z: p.z, n: st.n[i] }]; }
     if (st.k === 'hold') { const r = g.map.road(st.road), p = g.map.at(r, r.len * .12); return [{ x: p.x, z: p.z, n: st.road, s: r, at: r.len * .12 }]; }

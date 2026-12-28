@@ -15,9 +15,10 @@ export const CHAPTERS = [
 ];
 export const COUS = 10;                         // Kapitelnummer von Cousengs Rennen, kommt nach allen zehn Bossen
 export const INSEL = 11;                        // Seite der Südinsel in der Karriere, ihre Events gehören zu den Leveln 1 bis 7
+export const SAGA = 20;                        // Seite der zweiten Story (saga.js), ihre Events tragen saga:1 und eine eigene Schwierigkeit
 export const LEVELS = 7;                         // normale Level, alles danach sind Endbosse
 const DIF = [0, 1, 2, 3, 3.4, 3.8, 4.2, 5, 5, 5, 5];  // Schwierigkeit je Kapitel
-export const dif = e => DIF[e.ch];
+export const dif = e => e.dif ?? DIF[e.ch];
 export const PAY = [2600, 5200, 9500, 16000, 20000, 26000, 34000, 60000, 60000, 60000, 100000];
 // Stadtkurse: Rasterkreuzungen [i,j]
 const G = (i, j) => [CITY.x0 + i * 120, CITY.z0 + j * 120];
@@ -106,6 +107,7 @@ export function goalsFor(map, e, r) {
   if (e.goal) return e.goal; r ??= new Route(map, e); const D = dif(e);
   if (e.type === 'battle') return [Math.round(r.len * 14 / 500) * 500];
   if (e.type === 'drift') return [1.8, 5, 10].map(k => Math.round(r.len * k * (1 + D * .16) / 500) * 500);
+  if (e.type === 'flucht' || e.type === 'fang' || e.type === 'team') return [1, 2, 3];
   if (e.type === 'time') { const T = r.time(e.traffic ? 62 : 27 + D * 3.4, 7.6 + D * .7); return [1.35, 1.15, 1].map(k => Math.round(T * k * (e.traffic ? 1.06 : 1) * 10) / 10); }
   return [3, 2, 1];
 }
