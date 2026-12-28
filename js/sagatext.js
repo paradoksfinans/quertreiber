@@ -172,7 +172,7 @@ export const KAPITEL = [
       steps: [{ k: 'hold', road: CO, kmh: 200, sec: 18, t: 'Auf Höhe des Schiffs bleiben' }],
       out: [['serdar', 'Ich hab den Kran! Links … tiefer … und … sie schwingen rüber!'], ['–', 'Eine Kiste fliegt über das Wasser und landet mit einem Krachen auf der Ladefläche von Kerims Anhänger.'], ['kerim', 'Stein sechs. Stein sieben.'], ['tarik', 'Und hinter uns zwanzig Paar Scheinwerfer.', 0, 'naja']] },
     { n: 'Anderthalb Liter', by: 'selcuk', t: 'Flieh mit den Steinen über die Küstenautobahn. Die vier hinter dir haben Flaschen.', in: [
-      ['selcuk', '{name} vorne mit den Steinen. Ich, Serdar, Kerim und Tarık auf der Ladefläche vom Packesel. Gökhan fährt.'],
+      ['selcuk', '{name} vorne mit den Steinen. Ich, Serdar, Kerim und Tarık auf der Ladefläche vom Hilux. Gökhan fährt.'],
       ['gokhan', 'Ich fahr nur, ich werf nicht! … Na gut, eine.'],
       ['serdar', 'Alles wie damals. Nur dass wir diesmal auf derselben Seite stehen.'],
       ['kerim', 'Hab lange geübt.', 0, 'gut'], ['tarik', 'FÜR DAS LEERGUT!', 0, 'wow']],
@@ -233,7 +233,7 @@ export const KAPITEL = [
     { n: 'Strom für alle', by: 'serdar', bei: 'serdar', t: 'Such fünf Bauteile für Serdars Alarmanlage am Drachenpass und im Kiefernwald.', in: [
       ['serdar', 'Wir ziehen um. Zu mir. Ich hab mir ein Haus gebaut, wusstest du das? Vom Keller bis zum Dach.'],
       ['selcuk', 'Er hat dreimal nachgemessen, ob die Klingel gerade hängt.'], ['serdar', 'Viermal.'],
-      ['serdar', 'Ich bin Elektroingenieur, bei Zuffen. Tagsüber sorge ich dafür, dass in den Sportwagen jedes Kabel weiß, wohin es gehört. Abends hab ich dasselbe mit meinem Haus gemacht.', 0, 'gut'],
+      ['serdar', 'Ich bin Elektroingenieur, bei Porsche. Tagsüber sorge ich dafür, dass in den Sportwagen jedes Kabel weiß, wohin es gehört. Abends hab ich dasselbe mit meinem Haus gemacht.', 0, 'gut'],
       ['du', 'Und jetzt soll es eine Festung werden?'],
       ['serdar', 'Eine höfliche Festung. Mir fehlen noch fünf Teile. Der Lieferant hat sie heute Morgen auf dem Pass verloren. Ja, schon wieder ein offener Kofferraum. Es liegt an diesem Berg.']],
       steps: [{ k: 'find', icon: 'teil', t: 'Teile für die Alarmanlage', pts: [at('Drachenpass', .15, 3.2), at('Drachenpass', .42, -3.2), at('Drachenpass', .7, 3.2), at('Kiefernweg', .3, -3), at('Westabfahrt', .2, 3.4)], say: ['Der Trafo. Vorsicht, der ist schwerer, als er aussieht.', 'Bewegungsmelder. Der hat dich schon gemeldet, bevor du ihn hattest.', 'Kabeltrommel, zweihundert Meter. Damit bin ich glücklich zu machen.', 'Das Steuergerät. So eins ähnlich hatte ich mal bei der Arbeit auf dem Tisch.', 'Und die Klingel. Eine zweite. Man weiß nie.'] }],

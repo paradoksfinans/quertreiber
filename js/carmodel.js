@@ -6,6 +6,7 @@ import { ownBody, loadOwn, ownReady, RIM_ORIG } from './ownbody.js';
 import { anbau, grund } from './anbau.js';
 import { NEU } from './tuning.js';
 import { bannerMat, dekoMat, plateTex, schildMat, flankeMat, discMat, fest } from './optik.js';
+import { marken, markenMat, nabe } from './marken.js';
 export { plateTex };
 
 export const RIMS = ['Fünfstern', 'Kreuzspeiche', 'Sechsspeiche TE', 'Tiefbett', 'Doppelspeiche', 'Achtstern', 'Y-Speiche', 'Lochscheibe', 'Zehnspeiche', 'Turbofan', 'Cup-Fünfstern', 'Stahlfelge', 'Classic-Fünfspeiche', 'Sechsarm', 'Original', 'Sternspeiche', 'Dreifachspeiche', 'Vielspeiche', 'Radkappe', 'Breite Doppelspeiche', 'Doppelsteg', 'Achtloch', 'Dreispeiche', 'Turbinenrad', 'Klinge', 'Gitterrad', 'Zwölfspeiche', 'Schneeflocke', 'Aeroscheibe', 'Siebenstern'];
@@ -261,6 +262,7 @@ export class CarModel extends THREE.Group {
     if (own) { Object.assign(mat, { edge: this.mEdge, stripe: this.mStripe }); this.mEdge.color.set(vis.color).multiplyScalar(.25); this.mStripe.color.set(vis.color2 ?? 0x0c0c0e); }
     const parts = Object.entries(B.geos); if (an) parts.push(...Object.entries(an.geos)); if (own) parts.push(...Object.entries(own.add), ...own.plates.map(g => ['plate', g]));
     for (const [k, g] of parts) { const m = new THREE.Mesh(g, mat[k] || s.trim); m.castShadow = k === 'paint' || k === 'roof' || k === 'carbon'; const see = k === 'banner' || k === 'deko' || k === 'glassT' || k === 'clear' || k === 'cover' || k === 'ruby'; m.receiveShadow = this.q > 0 && !see; if (see) m.renderOrder = k === 'glassT' ? 1 : k === 'banner' || k === 'deko' ? 3 : 2; this.body.add(m); }
+    if (this.q) { const E = marken(this.spec, B0, this.q); if (E?.flach) { const m = new THREE.Mesh(E.flach, markenMat()); m.renderOrder = 3; m.receiveShadow = true; this.body.add(m); } if (E?.stern) { const m = new THREE.Mesh(E.stern, s.chrome); m.castShadow = true; this.body.add(m); } }
     // Klappscheinwerfer
     if (this.spec.pop) { const [x, z, w] = this.spec.pop, y = this.spec.hl[1]; for (const e of [1, -1]) { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(w * .92, .125, .2), this.mPaint), l = new THREE.Mesh(new THREE.BoxGeometry(w * .82, .1, .01), s.lens), d = new THREE.Mesh(new THREE.BoxGeometry(w * .6, .07, .01), this.mLed); l.position.z = .1; d.position.z = .104; g.add(b, l, d); g.position.set(x * e, y, this.spec.len / 2 - z + .06); g.name = 'pop'; this.body.add(g); } }
     const sp = this.spec, rq = this.q ? 1 : 0, orig = own && vis.rim === RIM_ORIG, rt = vis.rim === RIM_ORIG ? 12 : vis.rim, gr = r => Math.max(.5, Math.min(.85, r + [0, .035, .07, -.045][vis.rimz | 0])), rr = this.q ? [gr(sp.rr ?? .68), gr(sp.rrR ?? sp.rr ?? .68)] : [sp.rr ?? .68, sp.rrR ?? sp.rr ?? .68], RG = orig ? own.rad : [rimGeo(rt, rq, rr[0]), rimGeo(rt, rq, rr[1])], RT = this.q ? this.radTeile(vis, orig, tief(rt)) : [];
@@ -270,6 +272,7 @@ export class CarModel extends THREE.Group {
       const R = RG[f ? 0 : 1], wr = f ? B.wr : B.wrR, wd = ((sp.tw || [.225, .245])[f ? 0 : 1] + .012) + (vis.kit ? .03 : 0), sc = wd / .7, dm = this.q && !orig && vis.disc ? discMat(vis.disc) : 0;
       for (const k in R) { const m = new THREE.Mesh(R[k], k === 'rim' ? this.mRim : k === 'disc' && dm || s[k] || s.trim); m.castShadow = k === 'tyre'; spin.add(m); }
       for (const [k, m0, d] of RT) { const m = new THREE.Mesh(radTeil(k, orig ? .745 : rr[f ? 0 : 1], d), m0); if (orig) m.scale.set(sc, wr, wr); if (k === 'flanke') m.renderOrder = 1; spin.add(m); }
+      if (this.q && (orig || vis.rim === sp.rim) && vis.nuts !== 1) { const g = orig ? nabe(sp.id, own.nabe[f ? 0 : 1], .032) : nabe(sp.id, tief(rt) + (rt > 16 ? .1215 : .1165), rt > 16 ? .09 : rt === 11 ? .1 : .075); if (g) { const c = new THREE.Mesh(g, markenMat()); if (rt === 11) c.position.x = .05; c.renderOrder = 1; spin.add(c); } }
       if (!orig) spin.scale.set(sc, wr, wr); spin.rotation.order = 'YXZ'; if (sd < 0) hub.rotation.y = Math.PI;
       hub.add(spin); if (orig) { const c = new THREE.Mesh(own.cal[f ? 0 : 1], this.mCal); c.scale.z = sd; hub.add(c); } else if (this.q) { const c = new THREE.Mesh(caliper(rr[f ? 0 : 1], tief(rt)), this.mCal); c.scale.set(sc, wr, wr); c.rotation.x = (f ? Math.PI : 0) + (f ? -.25 : .25) * sd; hub.add(c); }
       W.add(hub); W.position.set(sd * ((f ? B.trackF : B.trackR) - wd / 2 + (vis.offset || 0) * .05 - .002), wr, f ? B.sf : B.sr); W.userData = { f, sd, spin, hub, x: W.position.x }; this.wheels.push(W); this.add(W);

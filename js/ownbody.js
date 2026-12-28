@@ -19,10 +19,12 @@ function unpack(buf) {
   G.plates = h.info.plates.map(([x, y, z, w, t, back]) => { const g = new THREE.PlaneGeometry(w, t); if (back) g.rotateY(Math.PI); return g.translate(x, y, z); });
   return { ...h.info, G };
 }
+// Wie weit die Radmitte außen steht (dort sitzt der Nabendeckel)
+function mitteAussen(R) { let m = 0; for (const g of Object.values(R)) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) if (Math.hypot(p.getY(i), p.getZ(i)) < .034 && p.getX(i) > m) m = p.getX(i); } return m + .0015; }
 export function ownBody(spec, v, q) {
   const F = files[spec.id], O = OWN[spec.id]; if (!F) return null; const l = q > 1 ? 2 : 1, m = { only: 1 }; for (const k in O.parts) m[k] = O.parts[k].includes(v[k] | 0) ? v[k] | 0 : 0;
   const any = Object.keys(O.parts).some(k => m[k]), key = [spec.id, l, ...Object.keys(O.parts).map(k => m[k])].join(); if (built.has(key)) return built.get(key);
-  const wide = [0, 0, 1, 1.17, .85][m.kit], B = { ...F, geos: F.G['body' + l], plates: F.G.plates, add: any ? buildBody({ ...spec, ...O.anker, lip: 0, skirt: 0, diff: 0 }, m, 1).geos : {}, trackF: F.trackF + wide * .055, trackR: F.trackR + wide * .07, rad: [F.G['radF' + l], F.G['radR' + l]], cal: [F.G.cal2.cal, F.G.calR2.cal] };
+  const wide = [0, 0, 1, 1.17, .85][m.kit], B = { ...F, geos: F.G['body' + l], plates: F.G.plates, add: any ? buildBody({ ...spec, ...O.anker, lip: 0, skirt: 0, diff: 0 }, m, 1).geos : {}, trackF: F.trackF + wide * .055, trackR: F.trackR + wide * .07, rad: [F.G['radF' + l], F.G['radR' + l]], nabe: F.nabe ??= [F.G['radF' + l], F.G['radR' + l]].map(mitteAussen), cal: [F.G.cal2.cal, F.G.calR2.cal] };
   if (built.size > 24) { const [k, b] = built.entries().next().value; for (const g of Object.values(b.add)) g.dispose(); built.delete(k); }
   built.set(key, B); return B;
 }
