@@ -236,3 +236,4 @@ body.touch.drag #ev{left:calc(18px + var(--sl));max-width:26vw}
 @media(max-height:460px){.home nav:has(>:nth-child(8)) button{font-size:7.3vh}.rkopf h3{font-size:32px}.rl li{min-height:46px}}
 
 .quel{margin:18px 0}.quel summary{cursor:pointer;font:700 22px/1 var(--d);padding:10px 0;min-height:44px}.quel p{margin:0 0 8px;font-size:15px;color:var(--m)}.quel a{color:var(--c)}
+.lied{display:grid;grid-template-columns:1fr 1fr;gap:8px}

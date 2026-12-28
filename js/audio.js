@@ -1,12 +1,15 @@
 // Klang: Motor aus Aufnahmen (motoren.js, snd/), dazu Reifen, Turbo, Wind und Musik aus dem Browser.
 // Bis die Aufnahme geladen ist oder wenn sie fehlt, springt eine künstliche Zündfolge ein.
 import { MOTOR, EFFEKT } from './motoren.js';
+import { Musik } from './musik.js';
 const PAT = { 4: { n: 4, a: [1, .82, .95, .88] }, 5: { n: 5, a: [1, .7, .95, .75, .9] }, 6: { n: 6, a: [1, .93, .97, .94, .98, .92] }, 8: { n: 8, a: [1, .45, .95, .7, .4, 1, .55, .85], j: [0, .02, -.02, .03, 0, -.03, .02, 0] }, 12: { n: 12, a: Array(12).fill(.95) }, r: { n: 6, a: [1, .98, 1, .98, 1, .98], buzz: 1 }, b: { n: 4, a: [1, .5, .92, .42], j: [0, .06, 0, .06] } };
+const SENDER = ['Nachtlinie FM', 'Kuhglocke 140', 'Regenradio'];
 const TIEFER = .1;   // ganz oben klingt der Motor 10 % tiefer als die echte Drehzahl, angenehmer auf kleinen Lautsprechern
 const PEGEL = 1.35;   // Lautstärke der Motoren gegenüber Reifen, Wind und Musik
 export class Sound {
-  constructor() { this.vol = .7; this.mus = .35; this.station = 0; }
-  start() {
+  constructor() { this.vol = .7; this.mus = .35; this.station = 0; this.mu = new Musik(this); }
+  start() { this.anlassen(); if (this.c) this.mu.tippen(); }
+  anlassen() {
     if (this.c) { this.c.resume(); return; } const C = window.AudioContext || window.webkitAudioContext; if (!C) return; const c = this.c = new C(); this.out = c.createDynamicsCompressor(); this.out.threshold.value = -14; this.out.connect(c.destination); this.fx = c.createGain(); this.fx.gain.value = this.vol; this.fx.connect(this.out); this.mg = c.createGain(); this.mg.gain.value = this.mus; this.mg.connect(this.out);
     const N = this.noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = N.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     this.car = c.createGain(); this.car.gain.value = 0; this.car.connect(this.fx);
@@ -51,7 +54,7 @@ export class Sound {
     if (!this.c) return; const t = this.c.currentTime; if (this.want && this.want !== this.et && t > (this.nv || 0)) { this.nv = t + 8; this.engine(this.want, true); } if (!o.on && this.pr) o = this.probelauf(t); else { this.pr = null; if (this.eigen && this.want !== this.eigen && (o.on || !this.car.gain.value || this.car.gain.value < .01)) this.engine(this.eigen); } const S = (p, v, k = .05) => p.setTargetAtTime(v, t, k); S(this.fx.gain, this.vol); S(this.mg.gain, this.mus); S(this.car.gain, o.on ? 1 : 0, .1); if (o.on) {
       this.motor(o, S, t); const sk = Math.min(1, Math.max(0, o.slip - 2) / 9) * (o.wet ? .35 : 1); S(this.sk.g.gain, sk * .34); S(this.sk2.g.gain, sk * sk * .16); S(this.sk.b.frequency, 720 + o.slip * 26 + Math.sin(t * 31) * 40); S(this.sk2.b.frequency, 1500 + o.slip * 40); S(this.wind.g.gain, Math.min(.22, (o.v / 80) ** 2 * .3) + (o.draft || 0) * .1); S(this.wind.b.frequency, 500 + (o.draft || 0) * 900, .15); S(this.road.g.gain, o.off ? Math.min(.6, o.v * .03) : Math.min(.12, o.v * .003)); S(this.rain.g.gain, (o.rain || 0) * .06, .4);
       this.sp = (this.sp || 0) + ((o.thr > .5 ? o.rpm : 0) - (this.sp || 0)) * .06; S(this.tur.frequency, 1800 + this.sp * 5200); const tu = o.turbo || this.mo?.turbo; S(this.tg.gain, tu ? this.sp * .0025 : 0); S(this.zisch.b.frequency, 1900 + this.sp * 3200); S(this.zisch.g.gain, tu ? this.sp * this.sp * .1 : 0); if (tu && this.lt > .6 && o.thr < .2 && this.sp > .35) this.blow(); this.lt = o.thr;
-    } if (this.mus > .01) this.music();
+    } if (this.mus <= .01) this.mu.halt(); else if (this.mu.da) this.mu.takt(); else this.music();
   }
   probelauf(t) {
     const P = this.pr, a = t - P.t, thr = a > 1.1 && a < 1.45 || a > 2.1 && a < 2.5 || a > 3.4 && a < 5 ? 1 : 0; if (this.roh && a < 3 && !P.w) P.t = t; if (!this.roh) P.w = 1; if (a > 6.6) { this.pr = null; return { on: false }; }
@@ -65,6 +68,9 @@ export class Sound {
   // Drag Race: Donnerschlag beim Start, Herzschlag an der Ampel, Jubel der Tribünen
   boom() { this.tone(170, .5, .5, 'sine', 42); this.burst('lowpass', 900, .8, .5, .5, 70); } herz() { this.tone(112, .11, .4, 'sine', 58); setTimeout(() => this.tone(98, .13, .28, 'sine', 50), 140); } jubel(len = 2, v = .2) { this.burst('bandpass', 1050, .7, v, len, 760); this.burst('bandpass', 2300, 1.4, v * .4, len * .7, 1500); }
   click() { this.tone(520, .05, .06, 'square'); } cash() { this.tone(880, .1, .1); setTimeout(() => this.tone(1320, .18, .1), 80); } win() { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => this.tone(f, .35, .12), i * 110)); } count(go) { this.tone(go ? 1040 : 520, go ? .5 : .18, .16, 'square'); }
+  // Nächster oder voriger Titel, ohne eigene Titel der nächste Sender. Gibt den Namen zurück
+  wechsel(r = 1) { if (this.mu.da && this.mu.el) { this.mu.weiter(r); return this.mu.titel.n; } this.station = (this.station + r + 3) % 3; this.step = 0; return SENDER[this.station]; }
+  get laeuft() { return this.mu.da && this.mu.titel ? this.mu.titel.n : this.mu.da ? '' : SENDER[this.station]; }
   music() {
     const c = this.c, ST = [{ n: 'Nachtlinie FM', bpm: 104, bass: [45, 45, 45, 45, 41, 41, 41, 41, 48, 48, 48, 48, 43, 43, 43, 43], ch: [[57, 60, 64], [53, 57, 60], [55, 60, 64], [55, 59, 62]], st: 0 }, { n: 'Kuhglocke 140', bpm: 140, bass: [38, 0, 38, 41, 38, 0, 36, 0, 38, 0, 38, 43, 41, 0, 36, 0], ch: [[50, 53, 57], [50, 53, 57], [48, 53, 57], [46, 50, 53]], st: 1 }, { n: 'Regenradio', bpm: 82, bass: [41, 0, 0, 41, 0, 0, 45, 0, 38, 0, 0, 38, 0, 0, 43, 0], ch: [[60, 64, 67, 71], [57, 60, 64, 69], [62, 65, 69, 72], [55, 59, 62, 65]], st: 2 }], s = ST[this.station % 3]; this.stName = s.n;
     const hz = m => 440 * 2 ** ((m - 69) / 12), sp = 60 / s.bpm / 4, note = (t, f, len, v, type, cut) => { const o = c.createOscillator(), g = c.createGain(), l = c.createBiquadFilter(); o.type = type; o.frequency.value = f; o.detune.value = Math.random() * 10 - 5; l.type = 'lowpass'; l.frequency.setValueAtTime(cut, t); l.frequency.exponentialRampToValueAtTime(cut * .35, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(l); l.connect(g); g.connect(this.mg); o.start(t); o.stop(t + len + .02); }, hit = (t, type, f, v, len) => { const n = c.createBufferSource(); n.buffer = this.noise; const b = c.createBiquadFilter(); b.type = type; b.frequency.value = f; const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + len); n.connect(b); b.connect(g); g.connect(this.mg); n.start(t, Math.random()); n.stop(t + len); }, kick = t => { const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .13); g.gain.setValueAtTime(.8, t); g.gain.exponentialRampToValueAtTime(.001, t + .28); o.connect(g); g.connect(this.mg); o.start(t); o.stop(t + .3); };
