@@ -38,10 +38,11 @@ const tyre = s => Math.sin(1.42 * Math.atan(9 * s));
 export class CarSim {
   constructor(spec, tune) { this.x = this.z = this.y = 0; this.yaw = 0; this.vx = this.vz = this.vy = 0; this.r = 0; this.ws = 0; this.steer = 0; this.gear = 1; this.rpm = .15; this.shiftT = 0; this.nosAmt = 1; this.roll = this.pitch = this.rv = this.pv = 0; this.tN = [0, 1, 0]; this.spinF = this.spinR = 0; this.beta = 0; this.speed = 0; this.slipR = 0; this.slipF = 0; this.air = false; this.hit = 0; this.thr = 0; this.help = 1; this.auto = true; this.heave = 0; this.set(spec, tune); }
   set(spec, tune) { this.spec = spec; this.st = carStats(spec, tune); }
-  place(x, z, yaw, ground) { this.x = x; this.z = z; this.yaw = yaw; this.vx = this.vz = this.vy = this.r = this.ws = 0; this.gear = 1; this.y = ground ? ground(x, z).h : 0; this.beta = this.speed = 0; this.roll = this.pitch = this.rv = this.pv = 0; }
+  place(x, z, yaw, ground) { this.x = x; this.z = z; this.yaw = yaw; this.vx = this.vz = this.vy = this.r = this.ws = 0; this.gear = 1; this.y = ground ? ground(x, z).h : 0; this.beta = this.speed = 0; this.roll = this.pitch = this.rv = this.pv = this.heave = this.hv = 0; }
   gearTop(g) { const v1 = 15; return v1 * Math.pow(this.st.vmax / v1, (g - 1) / 5); }
   // inp: steer -1..1 (links +), thr 0..1, brk 0..1, hb bool, nos bool
   step(dt, inp, ground) {
+    if (!(dt > 0)) return;   // ohne Zeit wird die Steigung 0/0, heave zu NaN und die Karosserie unsichtbar
     const n = Math.max(1, Math.ceil(dt / (1 / 220))), h = dt / n; for (let i = 0; i < n; i++) this.sub(h, inp, ground, i === 0);
   }
   sub(h, inp, ground, first) {
