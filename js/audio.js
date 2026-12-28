@@ -2,6 +2,7 @@
 // Bis die Aufnahme geladen ist oder wenn sie fehlt, springt eine künstliche Zündfolge ein.
 import { MOTOR, EFFEKT } from './motoren.js';
 const PAT = { 4: { n: 4, a: [1, .82, .95, .88] }, 5: { n: 5, a: [1, .7, .95, .75, .9] }, 6: { n: 6, a: [1, .93, .97, .94, .98, .92] }, 8: { n: 8, a: [1, .45, .95, .7, .4, 1, .55, .85], j: [0, .02, -.02, .03, 0, -.03, .02, 0] }, 12: { n: 12, a: Array(12).fill(.95) }, r: { n: 6, a: [1, .98, 1, .98, 1, .98], buzz: 1 }, b: { n: 4, a: [1, .5, .92, .42], j: [0, .06, 0, .06] } };
+const TIEFER = .1;   // ganz oben klingt der Motor 10 % tiefer als die echte Drehzahl, angenehmer auf kleinen Lautsprechern
 const PEGEL = 1.35;   // Lautstärke der Motoren gegenüber Reifen, Wind und Musik
 export class Sound {
   constructor() { this.vol = .7; this.mus = .35; this.station = 0; }
@@ -36,7 +37,7 @@ export class Sound {
   // rpm im Spiel ist ein Anteil (0 bis 1,04) der Höchstdrehzahl; daraus wird hier die echte Drehzahl des Motors
   motor(o, S, t) {
     const m = this.mo, L = this.loops; if (!m || !L?.length) return; const last = o.cut ? 0 : o.thr; this.la = (this.la || 0) + (last - (this.la || 0)) * .25;
-    const leer = Math.max(0, 1 - (o.rpm * m.max - m.leer) / 900), zit = Math.sin(t * 7.3) * .5 + Math.sin(t * 17.1 + 1) * .3 + Math.sin(t * 31.7) * .2, R = Math.max(m.leer, o.rpm * m.max) * (1 + zit * (.003 + .012 * leer)), x = Math.log(R);
+    const leer = Math.max(0, 1 - (o.rpm * m.max - m.leer) / 900), zit = Math.sin(t * 7.3) * .5 + Math.sin(t * 17.1 + 1) * .3 + Math.sin(t * 31.7) * .2, R = Math.max(m.leer, o.rpm * m.max * (1 - TIEFER * Math.min(1, o.rpm))) * (1 + zit * (.003 + .012 * leer)), x = Math.log(R);
     let i = 0; while (i < L.length - 1 && R > L[i + 1].rpm) i++;
     L.forEach((l, k) => {
       let g = 0; if (L.length === 1 || (k === 0 && R <= l.rpm) || (k === L.length - 1 && R >= l.rpm)) g = 1; else if (k === i || k === i + 1) { const a = Math.log(L[i].rpm), b = Math.log(L[i + 1].rpm), u = Math.min(1, Math.max(0, ((x - a) / (b - a) - .2) / .6)); g = k === i ? Math.cos(u * 1.5708) : Math.sin(u * 1.5708); }
@@ -49,7 +50,7 @@ export class Sound {
   update(o) {
     if (!this.c) return; const t = this.c.currentTime; if (this.want && this.want !== this.et && t > (this.nv || 0)) { this.nv = t + 8; this.engine(this.want, true); } if (!o.on && this.pr) o = this.probelauf(t); else { this.pr = null; if (this.eigen && this.want !== this.eigen && (o.on || !this.car.gain.value || this.car.gain.value < .01)) this.engine(this.eigen); } const S = (p, v, k = .05) => p.setTargetAtTime(v, t, k); S(this.fx.gain, this.vol); S(this.mg.gain, this.mus); S(this.car.gain, o.on ? 1 : 0, .1); if (o.on) {
       this.motor(o, S, t); const sk = Math.min(1, Math.max(0, o.slip - 2) / 9) * (o.wet ? .35 : 1); S(this.sk.g.gain, sk * .34); S(this.sk2.g.gain, sk * sk * .16); S(this.sk.b.frequency, 720 + o.slip * 26 + Math.sin(t * 31) * 40); S(this.sk2.b.frequency, 1500 + o.slip * 40); S(this.wind.g.gain, Math.min(.22, (o.v / 80) ** 2 * .3) + (o.draft || 0) * .1); S(this.wind.b.frequency, 500 + (o.draft || 0) * 900, .15); S(this.road.g.gain, o.off ? Math.min(.6, o.v * .03) : Math.min(.12, o.v * .003)); S(this.rain.g.gain, (o.rain || 0) * .06, .4);
-      this.sp = (this.sp || 0) + ((o.thr > .5 ? o.rpm : 0) - (this.sp || 0)) * .06; S(this.tur.frequency, 1800 + this.sp * 5200); const tu = o.turbo || this.mo?.turbo; S(this.tg.gain, tu ? this.sp * .0025 : 0); S(this.zisch.b.frequency, 2200 + this.sp * 5200); S(this.zisch.g.gain, tu ? this.sp * this.sp * .16 : 0); if (tu && this.lt > .6 && o.thr < .2 && this.sp > .35) this.blow(); this.lt = o.thr;
+      this.sp = (this.sp || 0) + ((o.thr > .5 ? o.rpm : 0) - (this.sp || 0)) * .06; S(this.tur.frequency, 1800 + this.sp * 5200); const tu = o.turbo || this.mo?.turbo; S(this.tg.gain, tu ? this.sp * .0025 : 0); S(this.zisch.b.frequency, 1900 + this.sp * 3200); S(this.zisch.g.gain, tu ? this.sp * this.sp * .1 : 0); if (tu && this.lt > .6 && o.thr < .2 && this.sp > .35) this.blow(); this.lt = o.thr;
     } if (this.mus > .01) this.music();
   }
   probelauf(t) {
