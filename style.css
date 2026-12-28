@@ -49,6 +49,8 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
 body.touch[data-mode=drive] #touch{display:block}
 #stick{position:absolute;width:148px;height:52px;border-radius:26px;background:#0d0c0c66;border:2px solid #fff6;transform:translate(-50%,-50%);display:none}#stick i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--p)}
 #arrows{display:none;position:absolute;left:calc(16px + var(--sl));bottom:calc(20px + var(--sb));gap:12px}.arrows #arrows{display:flex}
+body{--rg:min(100vw - 230px,clamp(140px,42vmin,210px))}#rad{display:none;position:absolute;left:calc(14px + var(--sl));bottom:calc(14px + var(--sb));width:var(--rg);height:var(--rg);border-radius:50%;pointer-events:auto;touch-action:none;background:#0d0c0c40}.rad #rad{display:block}
+#rad svg{width:100%;height:100%;display:block;overflow:visible;transition:transform .2s ease-out;filter:drop-shadow(0 2px 6px #000a)}#rad.on svg{transition:none}#rad .kranz{fill:none;stroke:#1b1918;stroke-width:24}#rad .naht{fill:none;stroke:#fff8;stroke-width:2;stroke-dasharray:5 5}#rad .arm{fill:#2a2726e6;stroke:#fff5;stroke-width:2}#rad .nabe{fill:#0d0c0c;stroke:#fff7;stroke-width:3}#rad .q{fill:none;stroke:var(--o);stroke-width:5}#rad .mitte{fill:var(--o);stroke:none}#rad.on .naht{stroke:var(--o)}
 #touch button{background:#0d0c0c80;border:2px solid #fff7;display:grid;place-items:center;font:600 15px/1 Saira,system-ui,sans-serif;text-align:center;touch-action:none}#touch button.on{background:var(--o);color:var(--k);border-color:var(--o)}
 #arrows button{width:86px;height:86px;border-radius:14px}#arrows svg{width:38px}
 #pedals{position:absolute;right:calc(14px + var(--sr));bottom:calc(16px + var(--sb));display:grid;grid-template-columns:84px 96px;grid-template-rows:62px 104px;gap:10px;align-items:end}
@@ -196,12 +198,12 @@ body.bremsen #touch [data-in=brk]:not(.on){border-color:#ff3a28;box-shadow:0 0 0
 .mp .me{z-index:4}
 body:not(.touch).race #call{bottom:calc(244px + var(--sb))}
 body.touch.race #mini{width:134px;height:134px}body.touch.race #ev{left:calc(162px + var(--sl))}body.touch #kurve{left:calc(23px + var(--sl));bottom:auto;top:calc(155px + var(--st))}
-@media(min-aspect-ratio:1/1){body.touch.race #call{top:calc(198px + var(--st))}}
+@media(min-aspect-ratio:1/1){body.touch.race #call{top:calc(198px + var(--st))}}@media(min-aspect-ratio:1/1) and (max-height:620px){body.touch.rad #call{left:calc(var(--rg) + 28px + var(--sl));top:calc(136px + var(--st))}}@media(min-aspect-ratio:1/1) and (max-height:370px){body.touch.rad #call{top:calc(88px + var(--st))}}
 @media(max-aspect-ratio:1/1){body.touch.race #ev{max-width:calc(100vw - 176px)}}
 @media(prefers-reduced-motion:reduce){#rand.rot{animation:none}}
 #dn{display:block;margin-top:9px;font:600 17px/1 Saira,system-ui,sans-serif;color:var(--y);min-height:17px}
 /* Drag Race */
-#drag{display:none;position:absolute;inset:0;text-align:center;text-shadow:0 1px 8px #000c;overflow:hidden}body.drag #drag{display:block}body.drag #mini,body.drag #drift,body.drag #ev .bar,body.drag #arrows,body.drag #stick,body.drag #pedals,body.drag #tach,body.drag #call,body.drag #top [data-a=reset]{display:none!important}
+#drag{display:none;position:absolute;inset:0;text-align:center;text-shadow:0 1px 8px #000c;overflow:hidden}body.drag #drag{display:block}body.drag #mini,body.drag #drift,body.drag #ev .bar,body.drag #arrows,body.drag #rad,body.drag #stick,body.drag #pedals,body.drag #tach,body.drag #call,body.drag #top [data-a=reset]{display:none!important}
 #drag .rand{position:absolute;inset:0;opacity:0;--g:#2cf06a;box-shadow:inset 0 0 90px 14px var(--g)}#drag .rand.gut{animation:rnd .5s}#drag .rand.blau{--g:#3aa9ff;animation:rnd .9s}#drag .rand.gold{--g:#ffc227;animation:rnd 1.2s}#drag .rand.rot{--g:#ff3a22;animation:rnd .9s}@keyframes rnd{0%{opacity:1}100%{opacity:0}}
 #drag::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .18s;background:repeating-conic-gradient(from 0deg at 50% 46%,#cfe6ff30 0 .5deg,#0000 .9deg 4.3deg,#ffffff24 4.6deg 5deg,#0000 5.4deg 9.7deg);-webkit-mask:radial-gradient(circle at 50% 46%,#0000 34%,#000 78%);mask:radial-gradient(circle at 50% 46%,#0000 34%,#000 78%)}#drag.turbo::after{opacity:1}
 #drag .ob,#drag .un{opacity:0;transition:opacity .2s}#drag .ob.an,#drag .un.an{opacity:1}#drag .ob{position:absolute;left:50%;top:calc(30px + var(--st));transform:translateX(-50%);width:min(440px,38vw)}
