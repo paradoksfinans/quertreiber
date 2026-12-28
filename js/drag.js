@@ -9,13 +9,17 @@ import { CarSim, carStats } from './physics.js';
 import { loadOwn } from './ownbody.js';
 import { CHAPTERS, EVENTS, Route, DRAG, PAY, dif } from './career.js';
 import { WHO } from './story.js';
+import { fig } from './figur.js';
+import { GLOWB } from './world.js';
 const $ = s => document.querySelector(s), clamp = (x, a, b) => x < a ? a : x > b ? b : x, wrap = a => { while (a > Math.PI) a -= 6.28319; while (a < -Math.PI) a += 6.28319; return a; };
 export const DISTS = [201, 402, 804];
 export const dn = d => ({ 201: 'Achtelmeile', 402: 'Viertelmeile', 804: 'Halbe Meile' })[d] || d + ' Meter';
 export const START = 40;                        // Startlinie, Meter ab Straßenanfang
 const BOX = 25, LANE = 3, PIN = START + 7;    // Platz zum Warmfahren, Spurmitte, Ampelbaum
+// schub = Mehrleistung, schubSek = Dauer bei voller Ladung, lad = Ladung am Start, min = ab hier zündbar, band = wie stark der Gegner in Sichtweite gehalten wird
 // Stellschrauben. grip = Haftung der Bahn, heat = Sekunden bis zum warmen Reifen, dreh = grüner Bereich beim Start (Mitte je Antrieb, halbe Breite)
-export const D = { grip: 1.28, heat: 2.4, dreh: { AWD: .74, RWD: .62, FWD: .56 }, breit: .075, takt: .5, schalt: [.74, .8, .85, .86, .87], oben: .99, rest: .1, jeLevel: .013, jeLauf: .03, reakt: .3 };
+export const D = { grip: 1.28, heat: 1.7, dreh: { AWD: .74, RWD: .62, FWD: .56 }, breit: .075, takt: .5, schalt: [.74, .8, .85, .86, .87], oben: .99, rest: .082, jeLevel: .003, jeLauf: .016, reakt: .3, schub: .28, schubSek: 2.2, lad: .15, min: .3, band: .15 };
+const SEG = 20;                                // Leuchten in der Drehzahlanzeige
 // Zuschlag je Figur beim freien Rennen: kleiner = schneller
 const FIG = { gokhan: -.012, selcuk: -.004, selim: -.006, serdar: 0, kerim: .008, samed: .018, tarik: .022, metehan: .03, mertkaan: .042, emre: .055 };
 const SAGT = {
@@ -35,13 +39,29 @@ const sek = (t, n = 3) => t === undefined ? '–' : t.toFixed(n).replace('.', ',
 export const laeufe = e => e.vs?.length || 3;
 
 // Reine Fahrzeit auf ebener Bahn ab dem Losfahren, zum Abstimmen der Gegner
-function fahrzeit(st, spec, dist, grip, kick, shift) {
-  const s = new CarSim(spec, {}), g = { h: 0, gx: 0, gz: 0, grip }, i = { steer: 0, thr: 1, brk: 0, hb: false, nos: false }; s.st = { ...st, shift }; lang(s); s.help = 2; s.place(0, 0, 0); s.vz = s.ws = kick; let t = 0;
-  while (s.z < dist && t < 60) { s.step(1 / 60, i, () => g); t += 1 / 60; } return t - (s.z - dist) / Math.max(5, s.speed);
+function fahrzeit(st, spec, dist, grip, kick, shift, plus = () => 1) {
+  const s = new CarSim(spec, {}), g = { h: 0, gx: 0, gz: 0, grip }, i = { steer: 0, thr: 1, brk: 0, hb: false, nos: false }; s.st = { ...st, shift }; lang(s); s.help = 2; s.place(0, 0, 0); s.vz = s.ws = kick; let t = 0; const P = s.st.P;
+  while (s.z < dist && t < 60) { s.st.P = P * plus(t, s.z); s.step(1 / 60, i, () => g); t += 1 / 60; } return t - (s.z - dist) / Math.max(5, s.speed);
 }
 // Längere Gänge als auf der Straße, sonst müsste man bei starken Autos alle halbe Sekunde schalten
 const gang1 = 22, lang = s => { s.gearTop = g => gang1 * Math.pow(s.st.vmax / gang1, (g - 1) / 5); return s; };
 const KICK = { perfekt: 1.9, gut: 1.1, schlecht: .4 };
+
+// ---- Glut: Blitzlichter, Flammensäulen, Funkenregen und Konfetti. Ein einziger Zeichenaufruf ----
+class Glut {
+  constructor(g, n = 620) {
+    this.g = g; this.n = n; this.i = 0; this.p = Array.from({ length: n }, () => ({ l: 0 })); const q = this.q = new THREE.BufferGeometry(), A = (k, m) => q.setAttribute(k, new THREE.BufferAttribute(new Float32Array(n * m), m).setUsage(THREE.DynamicDrawUsage)); A('position', 3); A('col', 3); A('gr', 1); this.u = { H: { value: 700 } };
+    this.m = new THREE.Points(q, new THREE.ShaderMaterial({ uniforms: this.u, transparent: true, depthWrite: false, ...GLOWB, vertexShader: 'attribute vec3 col; attribute float gr; uniform float H; varying vec3 c; void main(){ c=col; vec4 p=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*p; gl_PointSize=min(gr*H*projectionMatrix[1][1]*.5/max(.1,-p.z),H*.35); }', fragmentShader: 'varying vec3 c; void main(){ float r=length(gl_PointCoord-.5)*2., a=smoothstep(1.,0.,r); gl_FragColor=vec4(c*a*a,0.); }' })); this.m.frustumCulled = false; this.m.renderOrder = 9; g.gfx.scene.add(this.m);
+  }
+  add(x, y, z, vx, vy, vz, l, s, col, gv = 0, art = 0) { Object.assign(this.p[this.i = (this.i + 1) % this.n], { x, y, z, vx, vy, vz, l, L: l, s, col, gv, art }); }
+  update(dt) {
+    const { position: P, col: C, gr: G } = this.q.attributes; let k = 0; this.u.H.value = this.g.gfx.rt?.height || innerHeight;
+    for (const p of this.p) { if (p.l <= 0) continue; p.l -= dt; p.vy -= p.gv * dt; if (p.art === 2) { const d = Math.exp(-dt * 1.6); p.vx *= d; p.vz *= d; p.vy = Math.max(p.vy, -1.6); } p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; const h = Math.max(0, p.l / p.L), f = p.art === 2 ? Math.min(1, h * 4) * (.25 + Math.abs(Math.sin(p.l * 9 + p.x * 7))) : h; P.setXYZ(k, p.x, p.y, p.z); C.setXYZ(k, p.col[0] * f, p.col[1] * f, p.col[2] * f); G.setX(k, p.art === 1 ? p.s * (1.9 - h) : p.s); k++; }
+    this.q.setDrawRange(0, k); this.m.visible = k > 0; P.needsUpdate = C.needsUpdate = G.needsUpdate = true;
+  }
+  weg() { this.m.removeFromParent(); this.q.dispose(); this.m.material.dispose(); }
+}
+const BUNT = [[3, .5, .25], [3, 2.1, .3], [.4, 2.6, .8], [.4, 1.2, 3.2], [2.6, .5, 2.4], [2.4, 2.4, 2.4]], Z = () => Math.random() - .5;
 
 export class Drag {
   static async start(g, e) {
@@ -49,9 +69,13 @@ export class Drag {
     const r = new Route(g.map, e), ev = g.ev = { e, route: r, goal: [1, 2, 3], score: 0, time: 0, cd: 0, cn: 9, t: { i: 0, s: 0, d: 0 }, pos: 1, left: 0 }, d = ev.drag = new Drag(g, ev);
     const k = d.punkt(BOX, -LANE); g.toWorld(k.x, k.z, k.yaw); g.traffic.only = null; g.traffic.update(0, g.sim, false); g.traffic.cold = 1; g.miss.beacon.visible = g.miss.root.visible = false; g.nav.hide(); g.snapEnv = 1; g.cam.ox = 0; g.ui.evStart(ev); d.hud(1); await d.lauf(0); g.ui.fade(0);
   }
-  constructor(g, ev) { this.g = g; this.ev = ev; this.r = g.map.road('Dragstrip'); this.dist = ev.e.dist || 402; this.siege = 0; this.phase = 'laden'; this.t = 0; this.n = laeufe(ev.e); const p = g.map.at(this.r, 0); this.o = p; }
+  constructor(g, ev) {
+    this.g = g; this.ev = ev; this.r = g.map.road('Dragstrip'); this.dist = ev.e.dist || 402; this.siege = 0; this.phase = 'laden'; this.t = 0; this.tempo = 1; this.n = laeufe(ev.e); this.o = g.map.at(this.r, 0); this.glut = new Glut(g);
+    this.feuer = g.fire.map(f => { const m = new THREE.Mesh(f.geometry, f.material.clone()); m.visible = false; m.renderOrder = 9; g.gfx.scene.add(m); return m; });   // Auspuffflammen des Gegners
+  }
   punkt(s, lat) { return this.g.map.at(this.r, s, lat); }
   strecke(S) { return (S.x - this.o.x) * this.o.tx + (S.z - this.o.z) * this.o.tz; }
+  weit(S) { return this.strecke(S) - START + 2.2; }
   // ---- Gegner und Aufstellung ----
   async lauf(nr) {
     const g = this.g, e = this.ev.e; this.nr = nr; for (const a of g.ai) { g.gfx.scene.remove(a.model); a.model.dispose(); } g.ai = [];
@@ -60,88 +84,154 @@ export class Drag {
     const vis = { ...stockVis(spec), ...(b ? { plate: b.n.toLocaleUpperCase('tr'), ...g.bossVis(b) } : { color: FARB[R() * 7 | 0], plate: 'RIVALE', kit: R() < .4 ? 1 : 0, lip: 2 }) }, sim = new CarSim(spec, tune), model = new CarModel(spec, vis, 1); sim.help = 2; g.gfx.scene.add(model);
     this.w = w; this.name = b ? b.n : NAMEN[R() * NAMEN.length | 0]; this.a = { sim, model, n: this.name, w, t: { i: 0, s: 0 }, in: { steer: 0, thr: 0, brk: 0 }, lat: 0 }; g.ai.push(this.a);
     // Kraft des Gegners so wählen, dass seine Fahrzeit zum eigenen Auto passt. Wer deutlich stärker getunt ist, gewinnt trotzdem leichter
-    const haft = D.grip * (1 - (e.wet || 0) * .1), ideal = fahrzeit(my, g.spec, this.dist, haft * 1.04, KICK.perfekt, .05), mehr = e.frei ? (w ? FIG[w] : .03) + .012 : D.rest - lvl * D.jeLevel - nr * D.jeLauf + Math.max(0, .07 - lvl * .03) + (w ? FIG[w] * .3 : 0), ziel = ideal * (1 + mehr - (e.hart || 0)), st0 = { ...sim.st }, mit = x => ({ ...st0, P: st0.P * x, muF: st0.muF * Math.sqrt(x), muR: st0.muR * Math.sqrt(x), vmax: st0.vmax * x ** .25 });
-    let lo = Math.log(.55), hi = Math.log(1.75); for (let i = 0; i < 11; i++) { const m = (lo + hi) / 2; if (fahrzeit(mit(Math.exp(m)), spec, this.dist, haft, KICK.gut, st0.shift) > ziel) lo = m; else hi = m; } sim.st = mit(Math.exp((lo + hi) / 2)); lang(sim); this.plan = { ideal, ziel };
-    this.rt = clamp(D.reakt - lvl * .02 + (R() - .5) * .1, .12, .45); this.bahn = nr % 2 ? 1 : -1; this.du = {}; this.er = {}; this.heat = 0; this.rev = .13; this.foul = 0; this.boost = 0; this.start = null; this.modus('warm'); this.an = [0, 0, 0, 0, 0, 0];
-    g.sim.set(g.spec, g.car); lang(g.sim); g.nosFill(); this.pin(g.sim, BOX, this.bahn * LANE); this.pin(sim, BOX, -this.bahn * LANE); g.sim.gear = sim.gear = 1; g.resetDrift(); g.cam.yaw = this.o.yaw; g.cam.C = 0; if (w && SAGT[w]) g.ui.call(w, SAGT[w][0]); this.licht();
+    const haft = D.grip * (1 - (e.wet || 0) * .1), ideal = fahrzeit(my, g.spec, this.dist, haft * 1.04, KICK.perfekt, .05, (t, x) => 1.035 + (t > 3 && t < 3 + D.schubSek ? D.schub : 0)), mehr = e.frei ? (w ? FIG[w] : .03) + .03 : D.rest - lvl * D.jeLevel - nr * D.jeLauf + Math.max(0, .015 - lvl * .008) + (w ? FIG[w] * .3 : 0), ziel = ideal * (1 + mehr - (e.hart || 0)), st0 = { ...sim.st }, mit = x => ({ ...st0, P: st0.P * x, muF: st0.muF * Math.sqrt(x), muR: st0.muR * Math.sqrt(x), vmax: st0.vmax * x ** .25 });
+    this.erAb = .5 + R() * .16; this.erP = 0; this.erNos = 0; this.patzer = R() < .34 - lvl * .04 ? 2 + (R() * 3 | 0) : 0; const ab = this.erAb * this.dist, plus = (t, x) => x > ab && x < ab + this.dist * .16 ? 1.2 : 1;
+    let lo = Math.log(.55), hi = Math.log(1.75); for (let i = 0; i < 11; i++) { const m = (lo + hi) / 2; if (fahrzeit(mit(Math.exp(m)), spec, this.dist, haft, KICK.gut, st0.shift, plus) > ziel) lo = m; else hi = m; } sim.st = mit(Math.exp((lo + hi) / 2)); sim.st.P0 = sim.st.P; lang(sim); this.plan = { ideal, ziel };
+    this.rt = clamp(D.reakt - lvl * .02 + (R() - .5) * .1, .12, .45); this.bahn = nr % 2 ? 1 : -1; this.du = {}; this.er = {}; this.heat = 0; this.rev = .13; this.foul = 0; this.start = null; this.an = [0, 0, 0, 0, 0, 0]; this.faehrt = 0;
+    this.boost = 0; this.kette = this.beste = this.sauber = 0; this.lad = D.lad + my.nos * .1; this.schub = 0; this.fk = 1 + D.schub + my.nos * .03; this.lupe = 0; this.tempo = 1; this.jets = null; this.puls = 0; this.oben = 0; this.hb0 = this.nos0 = true; this.taste = {}; this.k = null; this.reihe = '';
+    g.sim.set(g.spec, g.car); lang(g.sim); g.nosFill(); this.pin(g.sim, BOX, this.bahn * LANE); this.pin(sim, BOX, -this.bahn * LANE); g.sim.gear = sim.gear = 1; g.resetDrift(); g.cam.yaw = this.o.yaw; g.cam.C = 0; this.licht(); this.vs(b, spec, my); this.modus('intro'); g.snd.boom();
   }
   modus(p) { this.phase = p; this.t = 0; }
   pin(S, s, lat) { const p = this.punkt(s, lat); S.x = p.x; S.z = p.z; S.yaw = p.yaw; S.vx = S.vz = S.r = 0; S.u = S.speed = 0; S.steer = 0; S.air = false; S.vy = 0; S.y = this.g.map.ground(p.x, p.z).h; }
-  // ---- Eingabe: aus Gas und Schaltknopf wird das, was die Fahrphysik braucht ----
+  // ---- Eingabe: aus Gas, Schaltknopf und Schub wird das, was die Fahrphysik braucht ----
+  knopf(k) { if (this.g.mode === 'drive') this.taste[k] = 1; }       // Fingertipps sofort merken, auch wenn sie kürzer als ein Bild sind
   eingabe(dt, inp) {
-    const g = this.g, S = g.sim, k = inp.hb && !this.hb0; this.hb0 = inp.hb; S.auto = false; S.help = this.start === 'durch' && this.seit < 1 ? 0 : 2; this.gas = g.touch && g.save.opt.autogas && this.phase !== 'lauf' ? g.tin.thr : inp.thr; if (k) this.tipp();
-    const steer = this.lenk(S, this.bahn * LANE); if (this.phase === 'lauf' && this.start && !this.du.fin) return { steer, thr: inp.thr * (this.start === 'ab' && this.seit < .8 ? .4 : 1), brk: inp.brk, hb: false, nos: inp.nos }; if (this.start) return { steer, thr: 0, brk: this.t > .3 || this.du.fin ? .6 : 0, hb: false, nos: false };
+    const g = this.g, S = g.sim, q = this.taste, k = q.hb || inp.hb && !this.hb0, n = this.start && q.thr || inp.nos && !this.nos0; this.taste = {}; this.hb0 = inp.hb; this.nos0 = inp.nos; S.auto = false; S.help = this.start === 'durch' && this.seit < 1 ? 0 : 2; this.gas = g.touch && !g.pilot ? g.tin.thr || 0 : inp.thr;
+    if (this.phase === 'intro' && (k || q.thr) && this.t > .4) { this.modus('warm'); this.gas = 0; } else { if (k) this.tipp(); if (n) this.zuenden(); }
+    const steer = this.lenk(S, this.bahn * LANE); if (this.phase === 'lauf' && this.start && !this.du.fin) return { steer, thr: inp.brk > .1 ? 0 : this.start === 'ab' && this.seit < .8 ? .4 : 1, brk: inp.brk, hb: false, nos: false }; if (this.start) return { steer, thr: 0, brk: this.seit > .3 || this.du.fin ? .6 : 0, hb: false, nos: false };
     return NULL;
   }
   lenk(S, lat) { const p = this.punkt(this.strecke(S) + 14 + S.speed * .6, lat), e = wrap(Math.atan2(p.x - S.x, p.z - S.z) - S.yaw); return clamp(e * 2.6 - S.r * .12, -1, 1); }
   boden(x, z) { const o = this.g.map.ground(x, z); o.grip *= D.grip * (.95 + .09 * clamp(this.heat / .7, 0, 1) - clamp((this.heat - 1.1) * .4, 0, .1)) * (this.start === 'durch' && this.seit < 1 ? .74 : this.start === 'perfekt' && this.seit < 2 ? 1.04 : 1); return o; }
-  // Der eine Knopf: Warmfahren beenden, einkuppeln, schalten
+  // Der Schaltknopf: Warmfahren beenden, einkuppeln, schalten
   tipp() {
     const S = this.g.sim, U = this.g.ui; if (this.phase === 'warm') { if (this.t > .6) this.modus('rollen'); return; }
-    if (this.phase === 'baum' && this.t > this.w0) { this.foul = 1; this.du.rt = this.t - this.gruen; this.g.snd.tone(150, .6, .2, 'sawtooth'); U.flash('Rot! Zu früh losgefahren', 2); this.modus('lauf'); this.zeit = this.du.rt; this.licht(); return; }
+    if (this.phase === 'baum' && this.t > this.w0) { this.foul = 1; this.du.rt = this.t - this.gruen; this.g.snd.tone(150, .6, .2, 'sawtooth'); this.g.cam.shake = .3; U.flash('Rot! Zu früh losgefahren', 2); this.modus('lauf'); this.zeit = this.du.rt; this.licht(); return; }
     if (this.phase !== 'lauf' || this.foul || this.du.fin) return;
     if (!this.start) return this.los(); if (S.gear >= 6 || S.shiftT > 0) return;
     const r = S.rpm, lo = D.schalt[S.gear - 1], q = r > D.oben ? 'spät' : r >= lo ? 'perfekt' : r >= lo - .13 ? 'gut' : 'früh'; this.gang(q);
   }
-  gang(q) { const S = this.g.sim, U = this.g.ui; S.gear++; S.shifted = 1; S.shiftT = { perfekt: .05, gut: S.st.shift, früh: S.st.shift * 1.7, spät: S.st.shift * 1.3 }[q]; if (q === 'perfekt') { this.boost = .7; this.sauber = (this.sauber || 0) + 1; this.g.snd.tone(988, .08, .06, 'sine'); } U.flash({ perfekt: 'Perfekt geschaltet', gut: 'Etwas früh', früh: 'Viel zu früh', spät: 'Zu spät geschaltet' }[q], q === 'perfekt' ? 1 : q === 'gut' ? 0 : 2); }
+  gang(q) {
+    const g = this.g, S = g.sim; S.gear++; S.shifted = 1; S.shiftT = { perfekt: .05, gut: S.st.shift, früh: S.st.shift * 1.7, spät: S.st.shift * 1.3 }[q]; g.cam.shake = Math.max(g.cam.shake, q === 'perfekt' ? .16 : .08); g.snd.burst('lowpass', 420, 1, .35, .09, 120);
+    if (q === 'perfekt') { this.sauber++; this.treffer(.2); this.boost = .7; g.ft = .22; g.fb = 0; g.ui.flash(this.kette > 1 ? `Perfekt ×${this.kette}` : 'Perfekt geschaltet', 1); } else { this.kette = 0; if (q === 'gut') this.laden(.08); g.ui.flash({ gut: 'Etwas früh', früh: 'Viel zu früh', spät: 'Zu spät geschaltet' }[q], q === 'gut' ? 0 : 2); }
+  }
+  // Perfekte Aktionen in Folge: jede hebt die Kette, lädt den Schub und klingt einen Ton höher
+  treffer(l) { const g = this.g; this.kette++; this.beste = Math.max(this.beste, this.kette); this.laden(l + this.kette * .04); this.blink('gut'); const f = 660 * 2 ** (Math.min(7, this.kette) / 6); g.snd.tone(f, .1, .09, 'sine'); setTimeout(() => g.snd.tone(f * 1.5, .16, .08, 'sine'), 60); }
+  laden(l) { const v = this.lad; this.lad = Math.min(1, this.lad + l); if (v < 1 && this.lad >= 1) this.g.snd.tone(1320, .25, .06, 'triangle', 1760); }
+  zuenden() {
+    const g = this.g; if (this.phase !== 'lauf' || !this.start || this.du.fin || this.schub > 0) return; if (this.lad < D.min) { g.snd.tone(180, .1, .06, 'square'); return; }
+    this.schub = this.lad * D.schubSek; this.lad = 0; g.cam.shake = .4; g.snd.burst('highpass', 1800, .7, .32, 1.1, 5200); g.snd.tone(90, .8, .3, 'sawtooth', 240); this.blink('blau'); g.ui.flash('Schub!', 1);
+  }
+  blink(k) { const e = this.el?.r; if (!e) return; e.className = 'rand'; void e.offsetWidth; e.className = 'rand ' + k; }
   fenster() { const S = this.g.sim, m = D.dreh[S.st.awd ? 'AWD' : S.st.fwd ? 'FWD' : 'RWD'], b = D.breit + (this.g.car.upg.dif || 0) * .008; return [m - b, m + b]; }
   los() {
-    const S = this.g.sim, [a, b] = this.fenster(), r = this.rev, q = this.start = r >= a && r <= b ? 'perfekt' : r < a - .12 ? 'ab' : r > b + .12 ? 'durch' : 'gut', k = KICK[q] ?? KICK.schlecht; this.seit = 0; this.du.rt = this.zeit; S.vx = this.o.tx * k; S.vz = this.o.tz * k; S.ws = q === 'durch' ? 11 : k; S.gear = 1; S.shiftT = 0;
-    this.g.ui.flash({ perfekt: 'Perfekter Start', gut: 'Guter Start', ab: 'Zu wenig Drehzahl', durch: 'Räder drehen durch' }[q] + ` · ${sek(this.zeit)} s`, q === 'perfekt' ? 1 : q === 'gut' ? 0 : 2);
+    const g = this.g, S = g.sim, [a, b] = this.fenster(), r = this.rev, q = this.start = r >= a && r <= b ? 'perfekt' : r < a - .12 ? 'ab' : r > b + .12 ? 'durch' : 'gut', k = KICK[q] ?? KICK.schlecht; this.seit = 0; this.du.rt = this.zeit; S.vx = this.o.tx * k; S.vz = this.o.tz * k; S.ws = q === 'durch' ? 11 : k; S.gear = 1; S.shiftT = 0;
+    if (q === 'perfekt') { if (this.zeit < .3) this.treffer(.3); else this.laden(.3); } else if (q === 'gut') this.laden(.12); g.cam.shake = q === 'ab' ? .1 : .55; if (q !== 'ab') { g.snd.boom(); this.qualm(S, 1); g.ft = .3; g.fb = 0; }
+    g.ui.flash({ perfekt: this.zeit < .3 ? 'Traumstart' : 'Perfekter Start', gut: 'Guter Start', ab: 'Zu wenig Drehzahl', durch: 'Räder drehen durch' }[q] + ` · ${sek(this.zeit)} s`, q === 'perfekt' ? 1 : q === 'gut' ? 0 : 2);
   }
+  qualm(S, k) { const g = this.g, W = new THREE.Color(.95, .95, .97); for (let i = 0; i < 26 * k; i++) { const l = Z() * 2, x = S.x - this.o.tx * 1.4 - this.o.tz * l, z = S.z - this.o.tz * 1.4 + this.o.tx * l; g.smoke.emit(x, S.y + .2, z, -this.o.tx * (1 + Math.random() * 4) + Z() * 4, .4 + Math.random(), -this.o.tz * (1 + Math.random() * 4) + Z() * 4, .7, 1.2 + Math.random() * 1.3, .2, W); } g.sparks.burst(S.x - this.o.tx * 1.5, S.y + .15, S.z - this.o.tz * 1.5, -this.o.tx * 9, -this.o.tz * 9, 14); }
   // ---- Gegner ----
   gegner(a, dt) {
-    const s = a.sim, i = a.in, fahr = this.faehrt; i.nos = false; i.hb = false; i.steer = fahr ? this.lenk(s, -this.bahn * LANE) : 0; i.thr = fahr && !this.er.fin ? 1 : 0; i.brk = this.er.fin ? .6 : 0; const gr = (x, z) => { const o = this.g.map.ground(x, z); o.grip *= D.grip; return o; }; s.step(dt, i, gr);
+    const s = a.sim, i = a.in, fahr = this.faehrt; i.nos = false; i.hb = false; i.steer = fahr ? this.lenk(s, -this.bahn * LANE) : 0; if (this.phase !== 'warm') i.thr = fahr && !this.er.fin ? 1 : 0; i.brk = this.er.fin ? .6 : 0;
+    if (fahr && !this.er.fin) {
+      // Beide bleiben in Sichtweite: Der Rückstand wird kleiner gemacht, aber nie umgedreht. Auf dem letzten Stück zählt nur noch, was gefahren wurde
+      const gap = this.strecke(this.g.sim) - this.strecke(s), w = this.weit(s) / this.dist, nah = this.foul || !this.start ? 0 : clamp(gap / 14, -1, 1) * D.band * clamp((.9 - w) * 6, 0, 1);
+      if (!this.erNos && w > this.erAb) { this.erNos = 1; this.erP = this.dist * .16; if (!this.du.fin && !this.foul) { this.g.ui.flash(`${this.name} zündet Lachgas!`, 2); this.g.snd.burst('highpass', 1500, .7, .16, .8, 4200); } } const an = this.erNos && w < this.erAb + .16; this.erP = an; s.st.P = s.st.P0 * (1 + nah) * (an ? 1.2 : 1);
+      if (s.shifted) { s.shifted = 0; this.erF = .16; if (s.gear === this.patzer && w < .7) { this.patzer = 0; s.shiftT += .32; if (!this.foul) this.g.ui.flash(`${this.name} verschaltet sich!`, 1); } }
+    }
+    s.step(dt, i, (x, z) => { const o = this.g.map.ground(x, z); o.grip *= D.grip; return o; });
   }
   // ---- Ablauf ----
   schritt(dt) {
-    const g = this.g, ev = this.ev, S = g.sim, A = this.a, s = A?.sim, P = this.phase; if (P === 'laden' || !s) return; this.t += dt; const lat = this.bahn * LANE;
-    if (P === 'warm') {
-      const an = this.gas > .5; this.heat = clamp(this.heat + (an ? dt / D.heat : -dt * .04), 0, 1.4); this.rev += clamp((an ? .85 : .13) - this.rev, -dt * 1.5, dt * 2); this.dreh(S, BOX, lat, an ? 19 : 0); const er = this.t > .4 && this.t < 2.9; this.dreh(s, BOX, -lat, er ? 18 : 0); A.in.thr = er ? 1 : 0; g.cam.ox = .7 * -this.bahn; g.cam.oy = .02; g.cam.idle = 0;
-      if (this.heat >= .7 && !an || this.heat >= 1.3 || this.t > 9) this.modus('rollen');
+    const g = this.g, ev = this.ev, S = g.sim, A = this.a, s = A?.sim, P = this.phase; if (P === 'laden' || !s) return; this.t += dt; const lat = this.bahn * LANE; this.show(dt);
+    if (P === 'intro') { this.dreh(S, BOX, lat, 0); this.dreh(s, BOX, -lat, 0); this.rev = .13 + .3 * Math.max(0, Math.sin(this.t * 7)) * (this.t > .5 && this.t < 1.9); if (this.t > 2.9) this.modus('warm'); }
+    else if (P === 'warm') {
+      const an = this.gas > .5; this.heat = clamp(this.heat + (an ? dt / D.heat : -dt * .04), 0, 1.4); this.rev += clamp((an ? .85 : .13) - this.rev, -dt * 1.5, dt * 2.6); this.dreh(S, BOX, lat, an ? 21 : 0); const er = this.t > .2 && this.t < 1.9; this.dreh(s, BOX, -lat, er ? 20 : 0); A.in.thr = er ? 1 : 0; if (an) g.cam.shake = Math.max(g.cam.shake, .1);
+      if (this.heat >= .7 && !an || this.heat >= 1.25 || this.t > 9) this.modus('rollen');
     } else if (P === 'rollen') {
-      const k = clamp(this.t / 1.7, 0, 1), q = BOX + (START - 2.2 - BOX) * k * k * (3 - 2 * k), v = 6 * k * (1 - k) * (START - 2.2 - BOX) / 1.7; for (const [o, l] of [[S, lat], [s, -lat]]) { this.pin(o, q, l); o.ws = v; o.slipR = 0; o.speed = v; } this.rev = Math.max(.13, this.rev - dt); if (this.t > 1.9) { this.modus('baum'); this.w0 = 1 + Math.random() * .9; this.gruen = this.w0 + D.takt * 3; g.snd.tone(660, .08, .08, 'sine'); }
+      const T = 1.25, k = clamp(this.t / T, 0, 1), q = BOX + (START - 2.2 - BOX) * k * k * (3 - 2 * k), v = 6 * k * (1 - k) * (START - 2.2 - BOX) / T; for (const [o, l] of [[S, lat], [s, -lat]]) { this.pin(o, q, l); o.ws = v; o.slipR = 0; o.speed = v; } this.rev = Math.max(.13, this.rev - dt); if (this.t > T + .1) { this.modus('baum'); this.w0 = 1.1 + Math.random() * 1.1; this.gruen = this.w0 + D.takt * 3; this.puls = 0; g.snd.tone(660, .08, .08, 'sine'); }
     } else if (P === 'baum') {
-      this.halten(S, lat, s, dt); const n = Math.floor((this.t - this.w0) / D.takt); if (n !== this.nn && n >= 0 && n < 3) g.snd.count(false); this.nn = n; if (this.t >= this.gruen) { this.modus('lauf'); this.zeit = 0; g.snd.count(true); }
+      this.halten(S, lat, s, dt); if ((this.puls -= dt) <= 0) { this.puls = clamp(.8 - this.t * .12, .42, .8); g.snd.herz(); }
+      const n = Math.floor((this.t - this.w0) / D.takt); if (n !== this.nn && n >= 0 && n < 3) { g.snd.count(false); g.cam.shake = .07; } this.nn = n; if (this.t >= this.gruen) { this.modus('lauf'); this.zeit = 0; g.snd.count(true); this.blink('gut'); this.jets = { t: .9, s: [START + 4, START + 14] }; g.snd.jubel(1.6, .16); }
     } else if (P === 'lauf') {
-      this.zeit += dt; this.seit = (this.seit || 0) + dt; ev.time = Math.max(0, this.zeit); if (!this.start) this.halten(S, lat, null, dt); if (!this.faehrt) { this.pin(s, START - 2.2, -lat); s.ws = 0; if (this.zeit >= this.rt) { this.faehrt = 1; this.er.rt = this.rt; s.vx = this.o.tx * KICK.gut; s.vz = this.o.tz * KICK.gut; s.ws = KICK.gut; s.gear = 1; } }
-      if (this.start && !this.du.fin) { S.st.P0 ??= S.st.P; this.boost = Math.max(0, this.boost - dt); if (S.rpm > 1) this.oben = (this.oben || 0) + dt; else this.oben = 0; if (this.oben > .9 && S.gear < 6) { this.oben = 0; this.gang('spät'); } }
-      this.messen(this.du, S, dt); this.messen(this.er, s, dt); ev.gapS = this.strecke(S) - this.strecke(s);
-      if (this.du.fin && !this.du.ton) { this.du.ton = 1; g.snd.tone(880, .5, .14, 'square'); g.ui.count('ZIEL'); }
-      if (this.du.fin && (this.er.fin || this.zeit > this.du.fin + 3.5) || this.foul && this.t > 2.3 || this.er.fin && this.zeit > this.er.fin + 9) { this.modus('ziel'); this.sieg = !this.foul && !!this.du.fin && !(this.er.fin < this.du.fin); }
-    } else if (P === 'ziel') { if (this.foul) this.halten(S, lat, null, dt); if (this.t > 1.5) this.ende(); } else if (P === 'warte') { if (this.t > .1) this.karte(); }
-    ev.t.i = clamp(Math.round(this.strecke(S) / ev.route.ds), 0, ev.route.n - 1); ev.prog = clamp((this.strecke(S) - START + 2.2) / this.dist, 0, 1); ev.pos = ev.gapS < 0 ? 2 : 1; S.st.P0 ??= S.st.P; if (this.boost > 0) S.st.P = S.st.P0 * 1.09; this.licht(); this.hud();
+      this.zeit += dt; this.seit = (this.seit || 0) + dt; ev.time = Math.max(0, this.zeit); if (!this.start) this.halten(S, lat, null, dt); if (!this.faehrt) { this.pin(s, START - 2.2, -lat); s.ws = 0; if (this.zeit >= this.rt) { this.faehrt = 1; this.er.rt = this.rt; s.vx = this.o.tx * KICK.gut; s.vz = this.o.tz * KICK.gut; s.ws = KICK.gut; s.gear = 1; this.qualm(s, .7); } }
+      if (this.start && !this.du.fin) { if (S.rpm > 1) { this.oben += dt; if (Math.random() < dt * 14) { g.ft = .08; g.fb = 0; g.snd.pop(); } } else this.oben = 0; if (this.oben > .9 && S.gear < 6) { this.oben = 0; this.gang('spät'); } }
+      this.messen(this.du, S, dt); this.messen(this.er, s, dt); ev.gapS = this.strecke(S) - this.strecke(s); this.zielbild(S, s);
+      if (this.du.fin && !this.du.ton) { this.du.ton = 1; const vorn = !(this.er.fin < this.du.fin); g.ui.flash(''); this.jets = { t: vorn ? 1.6 : .7, s: [START + this.dist + 2, START + this.dist + 12, START + this.dist + 22] }; g.snd.jubel(vorn ? 3.2 : 1.8, vorn ? .34 : .16); if (vorn) { g.snd.win(); this.konfetti = 2.6; } else g.snd.tone(300, .5, .12, 'triangle', 150); g.ui.count(vorn ? 'SIEG!' : 'ZIEL'); this.blink(vorn ? 'gold' : 'rot'); }
+      if (this.du.fin && (this.er.fin || this.zeit > this.du.fin + 3.5) || this.foul && this.t > 2.3 || this.er.fin && this.zeit > this.er.fin + 9) { this.modus('ziel'); this.sieg = !this.foul && !!this.du.fin && !(this.er.fin < this.du.fin); const df = Math.abs(this.du.fin - this.er.fin); if (df < .12) g.ui.flash(`Fotofinish: ${sek(df)} Sekunden`, this.sieg ? 1 : 2); }
+    } else if (P === 'ziel') { this.tempo = Math.min(1, this.tempo + dt * 3); this.lupe = 0; if (this.foul) this.halten(S, lat, null, dt); if (this.t > (this.foul ? 1.2 : 2.1)) this.ende(); } else if (P === 'warte') { if (this.t > .1) this.karte(); }
+    this.boost = Math.max(0, this.boost - dt); this.schub = this.du.fin ? 0 : Math.max(0, this.schub - dt); S.st.P0 ??= S.st.P; S.st.P = S.st.P0 * (1 + (this.boost > 0 ? .07 + Math.min(5, this.kette) * .008 : 0)) * (this.schub > 0 ? this.fk : 1); S.nosOn = this.schub > 0; if (S.nosOn) g.cam.shake = Math.max(g.cam.shake, .13);
+    ev.t.i = clamp(Math.round(this.strecke(S) / ev.route.ds), 0, ev.route.n - 1); ev.prog = clamp(this.weit(S) / this.dist, 0, 1); ev.pos = ev.gapS < 0 ? 2 : 1; this.licht(); this.hud();
+  }
+  // Zeitlupe, sobald die Autos dicht beieinander auf die Ziellinie zufahren
+  zielbild(S, s) {
+    const a = this.weit(S), b = this.weit(s), v = Math.max(S.speed, s.speed, 5), rest = (this.dist - Math.max(a, b)) / v; if (this.foul || !this.start || this.du.fin && this.er.fin) return; if (!this.lupe && rest < .32 && rest > -.05 && Math.abs(a - b) < v * .3) { this.lupe = 1; this.schnitt = 1; this.g.ui.flash(''); this.g.snd.tone(420, 1.4, .16, 'sine', 60); this.g.snd.burst('lowpass', 1800, .6, .3, 1.5, 120); }
+    if (!this.schnitt && (this.dist - a) / Math.max(5, S.speed) < .3) this.schnitt = 1; this.tempo = this.lupe ? .2 : 1;
   }
   dreh(S, s, lat, ws) { this.pin(S, s, lat); S.ws = ws; S.slipR = ws * .62; if (S === this.g.sim) { S.rpm = this.rev; S.thr = this.gas; } }
   halten(S, lat, s, dt) {                       // an der Startlinie: Kupplung getreten, der Motor dreht frei
-    const an = this.gas > .3; this.rev += an ? dt * .8 * this.gas : -dt * .55; if (this.rev > .985) this.rev = .9; this.rev = clamp(this.rev, .13, 1); this.pin(S, START - 2.2, lat); S.ws = S.slipR = 0; S.rpm = this.rev; S.thr = this.gas; S.gear = 1; if (s) { this.pin(s, START - 2.2, -lat); s.ws = s.slipR = 0; }
+    const an = this.gas > .3; this.rev += an ? dt * .8 * this.gas : -dt * .55; if (this.rev > .985) { this.rev = .9; this.g.ft = .1; this.g.fb = 0; this.g.snd.pop(); } this.rev = clamp(this.rev, .13, 1); this.pin(S, START - 2.2, lat); S.ws = S.slipR = 0; S.rpm = this.rev; S.thr = this.gas; S.gear = 1; if (this.rev > .5) this.g.cam.shake = Math.max(this.g.cam.shake, this.rev * .05); if (s) { this.pin(s, START - 2.2, -lat); s.ws = s.slipR = 0; }
   }
-  messen(m, S, dt) { if (m.rt === undefined || m.fin || this.foul && m === this.du) return; const w = this.strecke(S) - START + 2.2, v = S.speed, t = this.zeit - m.rt, zu = x => t - Math.max(0, (w - x) / Math.max(4, v)); if (m.t18 === undefined && w >= 18.3) m.t18 = zu(18.3); if (m.t100 === undefined && v >= 27.78) m.t100 = t; if (this.dist > 201 && m.t201 === undefined && w >= 201) m.t201 = zu(201); if (w >= this.dist) { m.et = zu(this.dist); m.fin = m.et + m.rt; m.v = Math.round(v * 3.6); } }
+  messen(m, S, dt) { if (m.rt === undefined || m.fin || this.foul && m === this.du) return; const w = this.weit(S), v = S.speed, t = this.zeit - m.rt, zu = x => t - Math.max(0, (w - x) / Math.max(4, v)); if (m.t18 === undefined && w >= 18.3) m.t18 = zu(18.3); if (m.t100 === undefined && v >= 27.78) m.t100 = t; if (this.dist > 201 && m.t201 === undefined && w >= 201) m.t201 = zu(201); if (w >= this.dist) { m.et = zu(this.dist); m.fin = m.et + m.rt; m.v = Math.round(v * 3.6); } }
+  // ---- Schau: Blitzlichter auf den Tribünen, Flammensäulen, Konfetti, Auspuffflammen des Gegners ----
+  show(dt) {
+    const G = this.glut, P = this.phase, y = this.r.y, rand = this.r.hw + 2.2, R = Math.random, rate = this.du.fin ? 60 : P === 'lauf' ? this.t < 2 ? 50 : 26 : P === 'baum' ? 34 : 12;
+    if (R() < rate * dt) { const ziel = this.du.fin, k = R() < .5 ? 1 : -1, q = R() * 7 | 0, p = ziel ? this.punkt(START + this.dist + 5 + Z() * 40, k * (rand + 1 + R() * 3)) : this.punkt(34 + R() * 180, k * (rand + 6 + q * 1.5)); G.add(p.x, y + (ziel ? 1.5 + R() : 2.1 + q * .75), p.z, 0, 0, 0, .13, 1.5 + R() * 1.3, [7, 7.4, 9]); }
+    if (this.jets) { this.jets.t -= dt; for (const s of this.jets.s) for (const k of [-1, 1]) for (let i = 0; i < 2; i++) if (R() < dt * 45) { const p = this.punkt(s, k * (rand - 1)), h = R(); G.add(p.x + Z() * .3, y + .4, p.z + Z() * .3, Z() * 1.4, 8 + R() * 6, Z() * 1.4, .35 + R() * .3, .9 + R() * .7, h < .3 ? [1.9, 1, .3] : [1.5, .42, .04], -3, 1); if (R() < .5) G.add(p.x, y + 1, p.z, Z() * 7, 7 + R() * 7, Z() * 7, .8 + R() * .6, .16, [6, 3.4, .8], 11); } if (this.jets.t <= 0) this.jets = null; }
+    if (this.konfetti > 0) { this.konfetti -= dt; for (let i = 0; i < 3; i++) if (R() < dt * 70) { const S = this.g.sim, p = this.punkt(this.strecke(S) + 1 + R() * 9, this.bahn * LANE + Z() * 9); G.add(p.x, y + 3 + R() * 1.5, p.z, S.vx * .8 + Z() * 4, 2 + R() * 3, S.vz * .8 + Z() * 4, 2.6 + R() * 1.4, .2 + R() * .12, BUNT[R() * 6 | 0], 7, 2); } }
+    G.update(dt); this.erF = Math.max(0, (this.erF || 0) - dt); const m = this.a.model, T = m.data.tips; this.feuer.forEach((f, i) => { const t = T[Math.min(i, T.length - 1)], blau = this.erP && this.faehrt && !this.er.fin; f.visible = !!t && (blau || this.erF > 0); if (!f.visible) return; f.position.set(...t).applyMatrix4(m.matrixWorld); f.quaternion.copy(m.quaternion); f.scale.setScalar(blau ? 1.2 + R() * .5 : .6 + R() * .5); f.scale.z *= blau ? 1.6 : 1; f.material.uniforms.k.value = 1; f.material.uniforms.b.value = blau ? 1 : 0; });
+  }
+  // ---- Kamera: eigene Einstellungen je Abschnitt. Beide Autos bleiben im Bild ----
+  kamera(c, dt) {
+    const g = this.g, S = g.sim, C = g.cam, P = this.phase, por = innerWidth < innerHeight, y = this.r.y, b = this.bahn, V = (s, l, h) => { const p = this.punkt(s, l); return new THREE.Vector3(p.x, y + h, p.z); }; if (g.mode === 'photo' || P === 'laden') return false; C.shake *= Math.exp(-dt * 6); C.yaw = this.o.yaw; C.y = S.y; C.dd = undefined; let p, l, f; this.still = 1;
+    if (P === 'intro') { const k = clamp(this.t / 2.9, 0, 1), q = k * k * (3 - 2 * k); p = V(BOX + (por ? 13 : 7.4) - q * 1.2, b * (por ? 2.4 - q * 4.8 : 4.6 - q * 9.2), .75 + q * .5); l = V(BOX + .4, 0, por ? .55 : .75); f = por ? 74 : 50; }
+    else if (P === 'warm') { const k = Math.min(1, this.t / 3); p = V(BOX - 4.6 - k * .6, b * (LANE + 2.5 - k * .7), .62 + k * .2); l = V(BOX + 2.4, b * (LANE - 1.6), .75); f = por ? 72 : 52; }
+    else if (this.du.fin && this.er.fin && !this.foul && this.lupe !== 1) { const s = this.strecke(S), k = Math.min(1, this.t / 2); p = V(s + (por ? 9 : 7) + k * 1.5, b * (LANE - 4.4 + k * 1.6), .8 + k * .5); l = V(s - 1, b * (LANE - (por ? -.1 : .9)), .75); f = por ? 66 : 48; }
+    else if (this.schnitt && !this.foul) { const z = START - 2.2 + this.dist, a = this.strecke(S), e = this.strecke(this.a.sim), m = clamp(this.du.fin && !this.lupe ? a : (a + e) / 2, z - 60, z + 90); p = V(z + 8, -b * (this.r.hw - 1.1), 1.05); l = V(m, b * (this.lupe ? 0 : LANE), .7); f = (por ? 82 : 52) - (this.lupe ? 0 : clamp((m - z - 8) * .3, 0, 22)); }
+    else {
+      if (C.mode === 2) { this.still = 0; return false; } this.still = 0; const v = S.speed, los = this.phase === 'lauf' && this.start, z = this.schub > 0, K = this.k ??= { d: por ? 10 : 5.5, h: 1.2, f: por ? 66 : 48 }, q = 1 - Math.exp(-dt * 5), zu = (n, x) => K[n] += (x - K[n]) * q;
+      zu('d', P === 'baum' || !los && P === 'lauf' ? (por ? 10.6 : 6.2) - Math.min(1, this.t * .22) : (por ? 9.6 : 6.6) + v * .014 + (z ? 1.3 : 0)); zu('h', los ? 1.5 + v * .004 : 1.15); zu('f', (por ? 74 : 54) + (los ? Math.min(22, v * .34) + (z ? 11 : 0) : -Math.min(6, this.t * 2)));
+      const s = this.strecke(S), i = por ? 2.3 : 1.5; p = V(s - K.d, b * (LANE - i), K.h); l = V(s + 9, b * (LANE - i - (por ? .3 : .5)), .85); f = K.f;
+    }
+    const h = C.shake + (this.still ? 0 : Math.max(0, S.speed - 38) * .0007); p.x += Z() * h * .4; p.y += Z() * h * .4; p.z += Z() * h * .4; C.fov = f; c.position.copy(p); c.up.set(0, 1, 0); c.lookAt(l); if (h > .02) c.rotateZ(Z() * h * .03); c.fov = f; c.updateProjectionMatrix(); c.updateMatrixWorld(); return true;
+  }
   ende() {
-    const g = this.g, du = this.du; this.faehrt = 0; if (this.sieg) this.siege++; const rec = g.save.drag[this.dist], neu = du.et && !this.foul && (!rec || du.et < rec.et); if (neu) g.save.drag[this.dist] = { et: Math.round(du.et * 1000) / 1000, v: du.v, car: g.spec.id }; this.neu = neu && !!rec; this.zettel = this.tafel(); this.ev.wins = this.siege; this.ev.last = this.sieg;
+    const g = this.g, du = this.du; this.faehrt = 0; this.tempo = 1; if (this.sieg) this.siege++; const rec = g.save.drag[this.dist], neu = du.et && !this.foul && (!rec || du.et < rec.et); if (neu) g.save.drag[this.dist] = { et: Math.round(du.et * 1000) / 1000, v: du.v, car: g.spec.id }; this.neu = neu && !!rec; this.zettel = this.tafel(); this.ev.wins = this.siege; this.ev.last = this.sieg;
     if (this.sieg && this.nr < this.n - 1) { this.modus('warte'); this.karte(); return; } this.modus('fertig'); this.ev.slip = this.zettel; this.ev.final = this.siege === this.n ? 1 : 2; this.ev.score = this.siege; g.finish();
   }
   karte() { const g = this.g; this.t = 0; g.mode = 'pause'; document.body.dataset.mode = 'pause'; g.ui.page('slip'); }
-  async weiter() { const g = this.g; g.ui.callEnd(); g.ui.fade(1); await new Promise(r => setTimeout(r, 260)); if (g.ev !== this.ev) return; this.phase = 'laden'; await this.lauf(this.nr + 1); g.mode = 'drive'; document.body.dataset.mode = 'drive'; g.ui.close(); g.keys = {}; g.last = performance.now(); g.ui.fade(0); }
+  async weiter() { const g = this.g; g.ui.callEnd(); g.ui.fade(1); await new Promise(r => setTimeout(r, 260)); if (g.ev !== this.ev) return; this.phase = 'laden'; this.schnitt = 0; await this.lauf(this.nr + 1); g.mode = 'drive'; document.body.dataset.mode = 'drive'; g.ui.close(); g.keys = {}; g.last = performance.now(); g.ui.fade(0); }
   tafel() {
     const a = this.du, b = this.er, z = (n, x, y, k) => `<tr><th>${n}</th><td class="${k && x !== undefined && (y === undefined || x < y) ? 'b' : ''}">${k === 2 ? x ?? '–' : sek(x)}</td><td>${k === 2 ? y ?? '–' : sek(y)}</td></tr>`, diff = a.fin && b.fin ? Math.abs(a.fin - b.fin) : 0;
-    return `<p class="lead"><b>${this.foul ? 'Frühstart: Du bist vor Grün losgefahren.' : this.sieg ? diff ? `Du warst ${sek(diff)} Sekunden vor ${this.name}.` : `${this.name} war noch unterwegs.` : diff ? `${this.name} war ${sek(diff)} Sekunden vor dir.` : `${this.name} war deutlich schneller.`}</b>${this.neu ? ' Neue Bestzeit!' : ''}</p><table class="slip"><tr><th></th><th>Du</th><th>${this.name}</th></tr>${z('Reaktion', a.rt, b.rt, 1)}${z('18 Meter', a.t18, b.t18, 1)}${z('0 auf 100', a.t100, b.t100, 1)}${this.dist > 201 ? z('201 Meter', a.t201, b.t201, 1) : ''}${z(this.dist + ' Meter', a.et, b.et, 1)}${`<tr><th>Tempo im Ziel</th><td>${a.v ? a.v + ' km/h' : '–'}</td><td>${b.v ? b.v + ' km/h' : '–'}</td></tr>`}</table>${this.w ? `<p class="say">${WHO[this.w].n}: „${SAGT[this.w][this.sieg ? 1 : 2]}“</p>` : ''}`;
+    return `<p class="lead"><b>${this.foul ? 'Frühstart: Du bist vor Grün losgefahren.' : this.sieg ? diff ? `Du warst ${sek(diff)} Sekunden vor ${this.name}.` : `${this.name} war noch unterwegs.` : diff ? `${this.name} war ${sek(diff)} Sekunden vor dir.` : `${this.name} war deutlich schneller.`}</b>${this.neu ? ' Neue Bestzeit!' : ''}${this.beste > 1 ? ` Längste Perfekt-Kette: ×${this.beste}.` : ''}</p><table class="slip"><tr><th></th><th>Du</th><th>${this.name}</th></tr>${z('Reaktion', a.rt, b.rt, 1)}${z('18 Meter', a.t18, b.t18, 1)}${z('0 auf 100', a.t100, b.t100, 1)}${this.dist > 201 ? z('201 Meter', a.t201, b.t201, 1) : ''}${z(this.dist + ' Meter', a.et, b.et, 1)}${`<tr><th>Tempo im Ziel</th><td>${a.v ? a.v + ' km/h' : '–'}</td><td>${b.v ? b.v + ' km/h' : '–'}</td></tr>`}</table>${this.w ? `<p class="say">${WHO[this.w].n}: „${SAGT[this.w][this.sieg ? 1 : 2]}“</p>` : ''}`;
   }
   // ---- Ampelbaum in der Welt: je Spur Vorstart, drei Gelb, Grün, Rot ----
   licht() {
-    const P = this.phase, n = P === 'baum' ? Math.floor((this.t - this.w0) / D.takt) : -1, st = P === 'baum' || P === 'lauf', gr = P === 'lauf' && this.zeit >= 0 && this.t < 9, L = [st ? 1 : P === 'rollen' && this.t > 1.2 ? 1 : 0, n >= 0 ? 1 : 0, n >= 1 ? 1 : 0, n >= 2 ? 1 : 0, gr ? 1 : 0, 0], key = L.join('') + this.foul + this.bahn; if (key === this.lk) return; this.lk = key; this.an = L.slice(); if (this.foul) { this.an[4] = 0; this.an[5] = 1; }
+    const P = this.phase, n = P === 'baum' ? Math.floor((this.t - this.w0) / D.takt) : -1, st = P === 'baum' || P === 'lauf', gr = P === 'lauf' && this.zeit >= 0 && this.t < 9, L = [st ? 1 : P === 'rollen' && this.t > .9 ? 1 : 0, n >= 0 ? 1 : 0, n >= 1 ? 1 : 0, n >= 2 ? 1 : 0, gr ? 1 : 0, 0], key = L.join('') + this.foul + this.bahn; if (key === this.lk) return; this.lk = key; this.an = L.slice(); if (this.foul) { this.an[4] = 0; this.an[5] = 1; }
     BAUM?.(this.bahn > 0 ? this.an : L, this.bahn > 0 ? L : this.an);
   }
   // ---- Anzeige ----
-  hud(neu) {
-    let e = $('#drag'); if (!e) { e = document.createElement('div'); e.id = 'drag'; e.innerHTML = '<div class="amp"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="rev"><u></u><s></s></div><b></b><div class="weg"><i></i><i></i></div>'; $('#hud').append(e); }
-    if (neu) { document.body.classList.add('drag'); const b = $('[data-in=hb]'); this.hbT ??= b.innerHTML; b.innerHTML = 'Schalten'; this.el = { l: [...e.querySelectorAll('.amp i')], u: e.querySelector('.rev u'), s: e.querySelector('.rev s'), b: e.querySelector('b'), w: e.querySelectorAll('.weg i'), k: b }; return; }
-    const E = this.el, S = this.g.sim, P = this.phase, T = this.g.touch, F = !!this.start; this.an.forEach((v, i) => { if (E.l[i].v !== v) { E.l[i].v = v; E.l[i].className = v ? 'on' : ''; } });
-    const [a, b] = P === 'warm' ? [.7 / 1.3, 1.1 / 1.3] : F ? [D.schalt[S.gear - 1] ?? 2, D.oben] : this.fenster(), v = P === 'warm' ? this.heat / 1.3 : F ? S.rpm : this.rev, ok = v >= a && v <= b; E.u.style.left = a * 100 + '%'; E.u.style.width = Math.max(0, b - a) * 100 + '%'; E.u.style.opacity = a > 1 ? 0 : 1; E.s.style.width = clamp(v, 0, 1) * 100 + '%'; E.s.className = ok ? 'ok' : v > b ? 'zu' : ''; E.k.classList.toggle('jetzt', ok && P === 'lauf' && !this.du.fin && !this.foul);
-    const kn = T ? '„Schalten“' : 'Leertaste', gas = T ? 'Gas' : 'W', t = P === 'warm' ? this.heat < .7 ? `Reifen aufwärmen: ${gas} halten` : 'Warm! Gas loslassen' : P === 'rollen' ? 'Vorrollen zur Startlinie' : P === 'baum' ? `Drehzahl halten, bei Grün ${kn}` : P === 'lauf' && this.foul ? 'Frühstart' : P === 'lauf' && !F ? `Los! ${kn}` : P === 'lauf' && !this.du.fin ? S.gear > 5 ? 'Letzter Gang, stehen lassen' : ok ? 'Jetzt schalten' : 'Im grünen Bereich schalten' : ''; if (E.t !== t) { E.t = t; E.b.textContent = t; }
-    const w = o => clamp((this.strecke(o) - START + 2.2) / this.dist, 0, 1) * 100 + '%'; E.w[0].style.left = w(S); E.w[1].style.left = w(this.a.sim);
+  // Vorstellung vor jedem Lauf: Gegner oben, du unten, dazwischen die beiden Autos
+  vs(b, spec, my) {
+    const g = this.g, w = this.w, e = this.el.v, st = this.a.sim.st, W = w ? WHO[w] : null, rec = g.save.drag[this.dist]; e.style.setProperty('--c', W?.c || '#9aa0a6'); e.className = 'vs'; void e.offsetWidth; e.className = 'vs an';
+    e.innerHTML = `<div class="er">${w ? fig(w, 'ruhig', { cls: 'om', name: W.n }) : '<i>?</i>'}<p><b>${this.name}</b><small>${spec.n}, ${Math.round(st.hp)} PS</small>${w && SAGT[w] ? `<q>${SAGT[w][0]}</q>` : ''}</p></div><em>VS</em><div class="du"><p><b>Du</b><small>${g.spec.n}, ${Math.round(my.hp)} PS</small><small>${dn(this.dist)}${rec ? `, Bestzeit ${sek(rec.et)} s` : ''}</small></p></div>`;
+    this.el.g.forEach((x, i) => { x.innerHTML = i ? w && W.r ? `<img src="img/${w}_g.webp" alt="">` : this.name[0] : 'DU'; x.style.borderColor = i ? W?.c || '#9aa0a6' : ''; });
   }
-  weg() { delete this.g.sim.gearTop; document.body.classList.remove('drag'); const b = $('[data-in=hb]'); if (this.hbT) b.innerHTML = this.hbT; b.classList.remove('jetzt'); BAUM?.([0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]); this.g.sim.set(this.g.spec, this.g.car); }
+  hud(neu) {
+    let e = $('#drag'); if (!e) { e = document.createElement('div'); e.id = 'drag'; e.innerHTML = `<div class="rand"></div><div class="ob"><div class="weg"><i></i><i></i></div><span></span></div><div class="amp"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="un"><b></b><div class="rev">${'<u></u>'.repeat(SEG)}</div><div class="za"><em></em><strong></strong><small></small></div></div><div class="vs"></div>`; $('#hud').append(e); }
+    if (neu) { document.body.classList.add('drag'); const q = s => e.querySelector(s); this.el = { e, r: q('.rand'), l: [...e.querySelectorAll('.amp i')], amp: q('.amp'), s: [...e.querySelectorAll('.rev u')], b: q('.un>b'), un: q('.un'), g: [...e.querySelectorAll('.weg i')], ab: q('.ob span'), ob: q('.ob'), v: q('.vs'), ga: q('.za em'), km: q('.za strong'), eh: q('.za small'), hb: $('#dhb'), hbt: $('#dhb b'), hbs: $('#dhb small'), th: $('#dgas'), tht: $('#dgas b'), ths: $('#dgas small') }; return; }
+    const E = this.el, g = this.g, S = g.sim, P = this.phase, T = g.touch, F = !!this.start, laeuft = P === 'lauf' && F && !this.du.fin && !this.foul, zeig = (x, v) => { if (x.zv !== v) { x.zv = v; x.classList.toggle('an', v); } }, txt = (x, v) => { if (x.tv !== v) { x.tv = v; x.textContent = v; } };
+    this.an.forEach((v, i) => { if (E.l[i].v !== v) { E.l[i].v = v; E.l[i].className = v ? 'on' : ''; } }); zeig(E.amp, P === 'baum' || P === 'lauf' && (this.foul ? this.t < 1.2 : !F || this.seit < .22)); zeig(E.ob, P === 'lauf' && F && this.seit > .3 || P === 'ziel'); zeig(E.un, P === 'warm' || P === 'rollen' || P === 'baum' || P === 'lauf' && !this.du.fin && !this.lupe); if (P !== 'intro' && E.v.className !== 'vs') { E.v.className = 'vs'; E.v.innerHTML = ''; }
+    const [a, b] = P === 'warm' ? [.7 / 1.3, 1.1 / 1.3] : F ? [D.schalt[S.gear - 1] ?? 2, D.oben] : this.fenster(), v = P === 'warm' ? this.heat / 1.3 : F ? S.rpm : this.rev, ok = v >= a && v <= b, rk = `${Math.round(v * SEG * 2)}|${a.toFixed(3)}|${ok}`;
+    if (rk !== this.reihe) { this.reihe = rk; E.s.forEach((x, i) => { const m = (i + .5) / SEG, c = (m >= a - .5 / SEG && m <= b ? 'z' : m > b ? 'r' : '') + (v >= m ? ' on' : ''); if (x.cv !== c) { x.cv = c; x.className = c; } }); }
+    const jetzt = ok && laeuft && S.gear < 6; zeig(E.r, false); E.hb.classList.toggle('jetzt', jetzt || P === 'lauf' && !F && !this.foul); E.e.classList.toggle('jetzt', jetzt); E.e.classList.toggle('turbo', this.schub > 0); if (this.kl !== P + !!this.du.fin) { this.kl = P + !!this.du.fin; document.body.classList.toggle('vorspann', P === 'intro'); document.body.classList.toggle('imziel', !!this.du.fin || P === 'ziel'); } if (jetzt && !this.jz) g.snd.tone(1560, .04, .035, 'square'); this.jz = jetzt;
+    txt(E.ga, F ? S.gear : P === 'warm' ? '' : 'N'); txt(E.km, P === 'warm' ? '' : Math.round(S.speed * (g.save.opt.mph ? 2.237 : 3.6))); txt(E.eh, P === 'warm' ? 'Reifen' : g.save.opt.mph ? 'mph' : 'km/h');
+    const voll = this.lad >= D.min, gas = T ? 'Gas' : 'W', kn = T ? 'START' : 'Leertaste', t = P === 'intro' ? '' : P === 'warm' ? this.heat < .7 ? `${gas} halten, Reifen aufwärmen` : 'Warm! Loslassen' : P === 'rollen' ? 'Vor zur Startlinie' : P === 'baum' ? ok ? `Halten! Bei Grün: ${kn}` : v < a ? `${gas}: Drehzahl ins Grüne` : 'Zu viel, kurz loslassen' : P === 'lauf' && this.foul ? 'Frühstart' : P === 'lauf' && !F ? kn + '!' : laeuft ? this.schub > 0 ? 'Schub!' : jetzt ? 'Schalten!' : voll && S.speed > 16 ? T ? 'Schub bereit' : 'Schub bereit: Umschalt' : S.gear > 5 ? 'Letzter Gang' : '' : ''; txt(E.b, t);
+    if (T) { const A = P === 'intro' ? 'Weiter' : P === 'warm' ? 'Fertig' : F ? 'Schalten' : 'Start', B = F ? 'Schub' : P === 'intro' ? 'Weiter' : 'Gas', q = F ? this.schub > 0 ? this.schub / D.schubSek : this.lad : 1; txt(E.hbt, A); txt(E.hbs, laeuft ? S.gear < 6 ? `Gang ${S.gear + 1}` : 'höchster Gang' : ''); txt(E.tht, B); txt(E.ths, laeuft ? this.kette > 1 ? `Kette ×${this.kette}` : voll ? 'bereit' : 'lädt' : ''); const k = Math.round(q * 50) * 2 + (F ? 'f' : 'g'); if (k !== this.qk) { this.qk = k; E.th.style.setProperty('--f', Math.round(q * 50) * 2 + '%'); } E.th.classList.toggle('schub', F); E.th.classList.toggle('jetzt', F && laeuft && voll && this.schub <= 0); }
+    else if (F) txt(E.eh, `${g.save.opt.mph ? 'mph' : 'km/h'}  ·  Schub ${Math.round(this.lad * 100)} %`);
+    const w = o => clamp(this.weit(o) / this.dist, 0, 1) * 100 + '%'; E.g[0].style.left = w(S); E.g[1].style.left = w(this.a.sim); if (F && this.ev.gapS !== undefined && !(this.du.fin && this.er.fin)) { const q = this.ev.gapS, z = q / Math.max(8, q > 0 ? this.a.sim.speed : S.speed); if ((this.tk = (this.tk || 0) + 1) % 5 === 0) { txt(E.ab, `${z < 0 ? '−' : '+'}${Math.abs(z).toFixed(2).replace('.', ',')}`); E.ab.className = z < 0 ? 'zu' : 'vor'; } } else if (this.du.fin && this.er.fin) { const z = this.er.fin - this.du.fin; txt(E.ab, `${z < 0 ? '−' : '+'}${sek(Math.abs(z))}`); E.ab.className = z < 0 ? 'zu' : 'vor'; } else txt(E.ab, '');
+  }
+  weg() { const g = this.g; delete g.sim.gearTop; document.body.classList.remove('drag', 'vorspann', 'imziel'); this.glut.weg(); for (const f of this.feuer) { f.removeFromParent(); f.material.dispose(); } if (this.el) { this.el.v.className = 'vs'; this.el.v.innerHTML = ''; this.el.e.classList.remove('jetzt', 'turbo'); this.el.hb.classList.remove('jetzt'); this.el.th.classList.remove('jetzt', 'schub'); } g.sim.nosOn = false; g.cam.shake = 0; g.cam.C = 0; BAUM?.([0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]); g.sim.set(g.spec, g.car); }
 }
 const NULL = { steer: 0, thr: 0, brk: 0, hb: false, nos: false };
 
@@ -149,12 +239,12 @@ const NULL = { steer: 0, thr: 0, brk: 0, hb: false, nos: false };
 const nf = n => Math.round(n).toLocaleString('de-DE');
 export function dragSeite(U, liste) {
   const g = U.g, s = g.save, L = EVENTS.filter(e => e.drag), d = U.dd ??= 402, wer = Object.keys(WHO).filter(w => FIG[w] !== undefined && CHAPTERS.some(c => c.boss.who === w) && g.meet.beaten(w));
-  return `<div class="panel w">${U.hd('Karriere')}<div class="chs">${liste}<div class="bd"><div class="lv"><div><h3>Drag Race</h3><p class="lead">Zwei Autos, eine Gerade, eine Ampel. Reifen aufwärmen, die Drehzahl im grünen Bereich halten, bei Grün losfahren und jeden Gang im richtigen Moment schalten. Das Auto hält die Spur von allein.</p><p class="lead">${DISTS.map(x => `<span style="white-space:nowrap">${dn(x)}: <b>${s.drag[x] ? sek(s.drag[x].et) + ' s' : 'noch keine Zeit'}</b></span>`).join(' &ensp; ')}</p><button class="btn s" style="margin-top:12px" data-a="strip">Zum Dragstrip reisen</button></div></div><div class="lab">Ausscheidungen<em>Drei Läufe, wer verliert, ist raus</em></div><div class="evs">${L.map(e => U.evKnopf(e)).join('')}</div><div class="lab">Freies Rennen<em>Ein Lauf, so oft du willst</em></div><div class="opts dd">${DISTS.map(x => `<button class="${x === d ? 'on' : ''}" data-a="dd:${x}">${dn(x)}<small>${x} Meter</small></button>`).join('')}</div><div class="dq"><button data-a="dq:"><i class="fc">?</i><b>Irgendwer</b><small>Ein Fremder mit ähnlichem Auto</small></button>${wer.map(w => `<button data-a="dq:${w}"><img class="fc" src="img/${w}_g.webp" alt="" style="--c:${WHO[w].c}"><b>${WHO[w].n}</b><small>${byId[CHAPTERS.find(c => c.boss.who === w).boss.car].n}</small></button>`).join('')}</div>${wer.length < 10 ? '<p class="lead">Wen du in der Karriere besiegt hast, der tritt auch hier gegen dich an.</p>' : ''}</div></div></div>`;
+  return `<div class="panel w">${U.hd('Karriere')}<div class="chs">${liste}<div class="bd"><div class="lv"><div><h3>Drag Race</h3><p class="lead">Zwei Autos, eine Gerade, eine Ampel. Reifen aufwärmen, die Drehzahl im grünen Bereich halten, bei Grün losfahren und jeden Gang im richtigen Moment schalten. Perfekte Gänge laden den Schub, und wann du ihn zündest, entscheidest du. Das Auto hält die Spur von allein.</p><p class="lead">${DISTS.map(x => `<span style="white-space:nowrap">${dn(x)}: <b>${s.drag[x] ? sek(s.drag[x].et) + ' s' : 'noch keine Zeit'}</b></span>`).join(' &ensp; ')}</p><button class="btn s" style="margin-top:12px" data-a="strip">Zum Dragstrip reisen</button></div></div><div class="lab">Ausscheidungen<em>Drei Läufe, wer verliert, ist raus</em></div><div class="evs">${L.map(e => U.evKnopf(e)).join('')}</div><div class="lab">Freies Rennen<em>Ein Lauf, so oft du willst</em></div><div class="opts dd">${DISTS.map(x => `<button class="${x === d ? 'on' : ''}" data-a="dd:${x}">${dn(x)}<small>${x} Meter</small></button>`).join('')}</div><div class="dq"><button data-a="dq:"><i class="fc">?</i><b>Irgendwer</b><small>Ein Fremder mit ähnlichem Auto</small></button>${wer.map(w => `<button data-a="dq:${w}"><img class="fc" src="img/${w}_g.webp" alt="" style="--c:${WHO[w].c}"><b>${WHO[w].n}</b><small>${byId[CHAPTERS.find(c => c.boss.who === w).boss.car].n}</small></button>`).join('')}</div>${wer.length < 10 ? '<p class="lead">Wen du in der Karriere besiegt hast, der tritt auch hier gegen dich an.</p>' : ''}</div></div></div>`;
 }
 export const freiesRennen = (g, w, dist) => ({ ch: Math.min(6, g.chapter()), id: 'dragfrei', type: 'drag', n: 'Freies Drag Race', drag: 1, frei: 1, dist, vs: [w || undefined], tod: g.save.tod, d: '' });
 export const preis = (g, st) => st ? Math.round(PAY[Math.min(6, g.chapter())] * .26 / 50) * 50 : 0;
 export function slipKarte(U) { const d = U.g.ev.drag; return `<div class="card" style="--c:#ffe14a"><h2>Lauf ${d.nr + 1} gewonnen</h2>${d.zettel}<div class="row"><button class="btn" data-a="dweiter">Nächster Gegner</button><button class="btn n" data-a="quit">Aufhören</button></div></div>`; }
-export const steuerung = T => T ? 'Gas hält die Drehzahl, „Schalten“ kuppelt bei Grün ein und legt danach jeden Gang ein.' : 'W hält die Drehzahl, die Leertaste kuppelt bei Grün ein und legt danach jeden Gang ein. Umschalt zündet das Lachgas.';
+export const steuerung = T => T ? 'Rechter Daumen: Gas und später Schub. Linker Daumen: Start bei Grün, danach schalten, sobald es grün leuchtet. Perfekte Gänge laden den Schub.' : 'W hält die Drehzahl, die Leertaste startet bei Grün und schaltet danach jeden Gang. Perfekte Gänge laden den Schub, Umschalt zündet ihn.';
 
 // ---- Dragstrip in der Welt ----
 let BAUM = null;
