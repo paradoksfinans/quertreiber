@@ -14,8 +14,8 @@ export const NOS = { sec: 2.6, perLvl: .5, min: .25, wait: 1.2, idle: .015 };
 // Abheben: Bordsteine, Straßenränder und Böschungen dürfen das Auto nicht hochschleudern. max 4,5 m/s sind höchstens rund 80 cm Flughöhe
 export const JUMP = { tau: .1, max: 4.5 };
 export const SWAPS = [
-  { id: 0, n: 'Serienmotor', hp: 0, price: 0 }, { id: 1, n: 'R6 Biturbo „Kettensäge“', hp: 420, snd: 6, kg: 40, price: 26000 },
-  { id: 2, n: 'V8 Sauger „Donnerkeil“', hp: 480, snd: 8, kg: 30, price: 32000 }, { id: 3, n: 'Dreischeiben-Wankel „Kreisel“', hp: 540, snd: 'r', kg: -20, price: 45000 }, { id: 4, n: 'V12 „Oper“', hp: 680, snd: 12, kg: 70, price: 85000 },
+  { id: 0, n: 'Serienmotor', hp: 0, price: 0 }, { id: 1, n: 'R6 Biturbo „Kettensäge“', hp: 420, mot: 'aquila80', kg: 40, price: 26000 },
+  { id: 2, n: 'V8 Sauger „Donnerkeil“', hp: 480, mot: 'bronco15', kg: 30, price: 32000 }, { id: 3, n: 'Dreischeiben-Wankel „Kreisel“', hp: 540, mot: 'wankel7', kg: -20, price: 45000 }, { id: 4, n: 'V12 „Oper“', hp: 680, mot: 'tauro', kg: 70, price: 85000 },
 ];
 export const stockSetup = () => ({ lock: .5, bal: .5, bias: .6, gear: .5, stiff: .5, pwr: .5, rearGrip: .5 });
 
@@ -29,7 +29,7 @@ export function carStats(spec, tune = {}) {
     hp, kg, awd, fwd, vmax, shift: .3 - l('gea') * .05, P: hp * 735 * .9,
     muF: 1.12 + l('tyr') * .045 + (s.bal - .5) * -.12, muR: (.98 + l('tyr') * .022 + (s.rearGrip - .5) * .24) * (spec.mid ? 1.05 : 1),
     lock: (.62 + l('ang') * .07) * (.8 + s.lock * .4), brake: 1 + l('brk') * .1, bias: s.bias, dif: .55 + l('dif') * .15, stiff: (.8 + l('sus') * .15) * (.7 + s.stiff * .6), agi: 1 + l('sus') * .04,
-    nos: l('nos'), split: awd ? .2 + (1 - s.pwr) * .35 : fwd ? 1 : 0, wb: spec.wb, a: spec.wb * (spec.mid ? .56 : .49), snd: sw.snd ?? spec.snd,
+    nos: l('nos'), split: awd ? .2 + (1 - s.pwr) * .35 : fwd ? 1 : 0, wb: spec.wb, a: spec.wb * (spec.mid ? .56 : .49), mot: sw.mot ?? spec.id,
     pi: Math.round(100 + hp / kg * 900 + l('tyr') * 14 + l('sus') * 8 + l('brk') * 5 + l('gea') * 6 + (awd ? 25 : 0)),
   };
 }

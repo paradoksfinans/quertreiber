@@ -234,3 +234,5 @@ body.touch.drag #ev{left:calc(18px + var(--sl));max-width:26vw}
 .rkopf h3{font-size:38px}.lk2{color:var(--y);text-decoration:underline;text-underline-offset:4px;font:inherit;padding:8px 0;min-height:44px;text-align:left}#rz:empty{display:none}
 @media(max-aspect-ratio:1/1){.rkopf{margin-top:12px}.home nav:has(>:nth-child(8)) button{font-size:36px}}
 @media(max-height:460px){.home nav:has(>:nth-child(8)) button{font-size:7.3vh}.rkopf h3{font-size:32px}.rl li{min-height:46px}}
+
+.quel{margin:18px 0}.quel summary{cursor:pointer;font:700 22px/1 var(--d);padding:10px 0;min-height:44px}.quel p{margin:0 0 8px;font-size:15px;color:var(--m)}.quel a{color:var(--c)}
