@@ -15,6 +15,7 @@ export const CHAPTERS = [
 ];
 export const COUS = 10;                         // Kapitelnummer von Cousengs Rennen, kommt nach allen zehn Bossen
 export const INSEL = 11;                        // Seite der Südinsel in der Karriere, ihre Events gehören zu den Leveln 1 bis 7
+export const DRAG = 12;                        // Seite Drag Race, die Events gehören zu den Leveln 1 bis 7
 export const LEVELS = 7;                         // normale Level, alles danach sind Endbosse
 const DIF = [0, 1, 2, 3, 3.4, 3.8, 4.2, 5, 5, 5, 5];  // Schwierigkeit je Kapitel
 export const dif = e => DIF[e.ch];
@@ -84,12 +85,20 @@ export const EVENTS = [
   E(5, 'j12', 'drift', 'Feuerberg hinab', { insel: 1, road: 'Feuerberg', f: [.95, .06], tod: 19.3, d: 'Vier Kilometer bergab. Wer hier bremst, hat vorher etwas falsch gemacht.' }),
   E(6, 'j13', 'race', 'Langstrecke Südinsel', { insel: 1, road: 'Inselring', f: [0, 1], laps: 2, lat: 6.5, traffic: 1, ai: 4, tod: 18.4, d: 'Zwei Runden, siebenundzwanzig Kilometer. Das längste Rennen im Spiel.' }),
   E(6, 'j14', 'drift', 'Parkmeister', { insel: 1, road: 'Driftpark', f: [.01, .985], tod: 21, wet: .8, d: 'Der ganze Driftpark unter Flutlicht, auf nassem Asphalt.' }),
+  // Drag Race (js/drag.js): dist in Metern, vs = Figuren in Reihenfolge (ohne vs drei Fremde), hart = Zuschlag auf das Tempo der Gegner
+  E(0, 'q1', 'drag', 'Erste Ampel', { drag: 1, dist: 201, tod: 17, d: 'Die Achtelmeile zum Reinkommen. Drei Gegner, alle genauso nervös wie du.' }),
+  E(1, 'q2', 'drag', 'Viertelmeile', { drag: 1, dist: 402, tod: 19.2, d: 'Die klassische Strecke. Hier trennt sich ein guter Start von einem schnellen Auto.' }),
+  E(2, 'q3', 'drag', 'Kurzer Prozess', { drag: 1, dist: 201, tod: 21.5, d: 'Sieben Sekunden bis zur Entscheidung. Wer die Ampel verschläft, sieht nur noch Rücklichter.' }),
+  E(3, 'q4', 'drag', 'Freitag, Mitternacht', { drag: 1, dist: 402, tod: 0, d: 'Volle Tribünen, Flutlicht und drei Leute, die nichts anderes tun.' }),
+  E(4, 'q5', 'drag', 'Halbe Meile', { drag: 1, dist: 804, tod: 18.5, d: 'Achthundert Meter Vollgas. Oben raus zählen Leistung, sauberes Schalten und ein voller Lachgastank.' }),
+  E(5, 'q6', 'drag', 'Nasser Start', { drag: 1, dist: 402, tod: 22.5, wet: 1, d: 'Es hat geregnet. Weniger Grip für alle, also gewinnt der ruhigere Fuß.' }),
+  E(6, 'q7', 'drag', 'König der Geraden', { drag: 1, dist: 804, tod: 20, d: 'Die drei schnellsten Fremden der Insel. Danach kennt hier jeder deinen Namen.' }),
   E(10, 'cr', 'race', 'Cousengs Rennen', { road: 'Autodrom Kurve 9', f: [0, 1], laps: 3, ai: 10, alle: 1, tod: 18.3, d: 'Alle zehn Cousins, drei Runden Autodrom. Du startest ganz hinten.' }),
 ];
-export const TYPES = { drift: 'Driftwertung', free: 'Freestyle', time: 'Zeitfahren', race: 'Rennen', duel: 'Duell', battle: 'Drift-Duell', folge: 'Kolonne', jagd: 'Autobahnjagd' };
+export const TYPES = { drift: 'Driftwertung', free: 'Freestyle', time: 'Zeitfahren', race: 'Rennen', duel: 'Duell', battle: 'Drift-Duell', folge: 'Kolonne', jagd: 'Autobahnjagd', drag: 'Drag Race' };
 export class Route {
   constructor(map, e) {
-    this.map = map; this.loop = !!e.loop; this.laps = e.laps || 1; let S;
+    if (e.type === 'drag') e = { ...e, road: 'Dragstrip', f: [0, 1] }; this.map = map; this.loop = !!e.loop; this.laps = e.laps || 1; let S;
     if (e.city) { const { pts, ds } = spline(cityPts(e.city, e.loop), e.loop); S = pts.map(p => ({ x: p[0], z: p[1], y: BASE, hw: 7.2 })); this.ds = ds; }
     else { const r = map.road(e.road), [a, b] = e.f, dir = b > a ? 1 : -1, len = Math.abs(b - a) * r.len, n = Math.round(len / 4); this.ds = len / n; S = []; for (let i = 0; i <= n; i++) { const q = map.at(r, (a + (b - a) * i / n) * r.len, (e.lat || 0) * dir); S.push({ x: q.x, z: q.z, y: q.y, hw: e.lat ? 5.6 : r.hw }); } if (r.closed && Math.abs(b - a) > .999) this.loop = true; }
     if (this.loop) S.pop(); const n = this.n = S.length; const at = i => this.loop ? S[(i + n) % n] : S[Math.max(0, Math.min(n - 1, i))];
@@ -103,7 +112,7 @@ export class Route {
 }
 // Ziele für ein, zwei und drei Sterne
 export function goalsFor(map, e, r) {
-  if (e.goal) return e.goal; r ??= new Route(map, e); const D = dif(e);
+  if (e.goal) return e.goal; if (e.type === 'drag') return [1, 2, 3]; r ??= new Route(map, e); const D = dif(e);
   if (e.type === 'battle') return [Math.round(r.len * 14 / 500) * 500];
   if (e.type === 'drift') return [1.8, 5, 10].map(k => Math.round(r.len * k * (1 + D * .16) / 500) * 500);
   if (e.type === 'time') { const T = r.time(e.traffic ? 62 : 27 + D * 3.4, 7.6 + D * .7); return [1.35, 1.15, 1].map(k => Math.round(T * k * (e.traffic ? 1.06 : 1) * 10) / 10); }

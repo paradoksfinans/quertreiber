@@ -21,7 +21,7 @@ export const ISLE = { x0: -2860, z0: 2560, cell: 10, nx: 611, nz: 381 };
 export const REG = [{ n: 'Stadt und Berge', x0: -EXT, z0: -EXT, size: 2 * EXT }, { n: 'Südinsel', x0: -2660, z0: 1150, size: 5700 }];
 export const regOf = z => z > SEA ? 1 : 0;
 const RING = [[700, 2960], [1100, 2950], [1560, 3000], [2080, 3140], [2520, 3440], [2800, 3860], [2880, 4320], [2760, 4780], [2440, 5160], [1980, 5330], [1500, 5390], [1060, 5600], [640, 5860], [150, 5980], [-360, 5930], [-820, 5720], [-1220, 5430], [-1680, 5250], [-2120, 5000], [-2420, 4600], [-2500, 4140], [-2360, 3700], [-2030, 3370], [-1580, 3200], [-1120, 3170], [-660, 3090], [-200, 2980], [250, 2950]];
-const VOLC = [250, 4430], PLAT = [[1870, 4340, 430, 330, 16], [-1500, 4350, 95, 70, 30]];   // ebene Flächen: Mitte, halbe Größe, Höhe
+const VOLC = [250, 4430], PLAT = [[1870, 4340, 430, 330, 16], [-1500, 4350, 95, 70, 30], [-1530, 4800, 625, 44, 14]];   // ebene Flächen: Mitte, halbe Größe, Höhe
 let ringPts, coastG;
 // Punkt auf der Mittellinie des Autobahnrings, damit Anschlüsse genau treffen
 const onto = (x, z) => { ringPts ??= spline(RING, 1).pts; return ringPts.reduce((a, p) => Math.hypot(p[0] - x, p[1] - z) < Math.hypot(a[0] - x, a[1] - z) ? p : a); };
@@ -75,6 +75,9 @@ const DEF = () => [
   ['Rauchplatz', 90, [[-1570, 4350], [-1500, 4350], [-1430, 4350]], { type: 3, flat: 1, y: 30, isle: 1, pad: 1 }],
   ['Westweg', 12, [onto(-2500, 4150), [-2330, 4170], [-2130, 4260], [-1930, 4270], [-1740, 4345], [-1570, 4350]], { type: 0, lamp: 1, isle: 1 }],
   ['Moorweg', 11, [[-1430, 4350], [-1290, 4365], [-1150, 4470], [-1000, 4470], [-870, 4360], [-720, 4330], [-580, 4420], [-500, 4560], [-360, 4640], [-220, 4620], [-90, 4700], [-60, 4830], [57, 4925]], { type: 2, rail: 1, isle: 1 }],
+  // Dragstrip: 1,2 km schnurgerade und eben, siehe drag.js. type 5 = eigene Bemalung
+  ['Dragstrip', 18, [[-2130, 4800], [-1530, 4800], [-930, 4800]], { type: 5, flat: 1, y: 14, lamp: 1, isle: 1, pad: 1 }],
+  ['Stripzufahrt', 12, [onto(-2290, 4800), [-2225, 4772], [-2175, 4795], [-2130, 4800]], { type: 0, lamp: 1, isle: 1 }],
 ];
 export function spline(P, closed, step = 4) {        // zentripetale Catmull-Rom, gleichmäßig abgetastet
   const n = P.length, raw = [], at = i => closed ? P[(i + n) % n] : i < 0 ? [2 * P[0][0] - P[1][0], 2 * P[0][1] - P[1][1]] : i >= n ? [2 * P[n - 1][0] - P[n - 2][0], 2 * P[n - 1][1] - P[n - 2][1]] : P[i];
