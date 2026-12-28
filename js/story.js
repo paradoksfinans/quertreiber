@@ -8,7 +8,7 @@ export const WHO = {
 export const PAARE = [['selcuk', 'serdar'], ['selim', 'samed'], ['tarik', 'kerim']], BRUDER = Object.fromEntries(PAARE.flatMap(([a, b]) => [[a, b], [b, a]]));
 export const familie = w => BRUDER[w] ? `Bruder von ${WHO[BRUDER[w]].n}, Cousin der anderen acht` : 'Cousin der anderen neun';
 // Halbzeit im Duell: ein Spruch vom Boss über Funk
-export const TALK = { ab: 'Halbzeit! Das ist immer noch mein Parkplatz!', bb: 'Kamera läuft! Winken nicht vergessen!', cb: 'Interessant. Du liegst außerhalb der Fehlertoleranz.', db: 'Hörst du die zwölf Zylinder? Das ist der Klang von Verlieren.', fb: 'Ruhig bleiben. Ich bin es auch.', gb: 'Platz da.', hb: 'Nicht schlecht. Aber die anderen sechs waren hier auch noch dabei.' };
+export const TALK = { ab: 'Halbzeit! Das ist immer noch mein Parkplatz!', bb: 'Kamera läuft! Winken nicht vergessen!', cb: 'Interessant. Du liegst außerhalb der Fehlertoleranz.', db: 'Sieben Sitze, und alle fahren vor dir ins Ziel!', fb: 'Ruhig bleiben. Ich bin es auch.', gb: 'Platz da.', hb: 'Nicht schlecht. Aber die anderen sechs waren hier auch noch dabei.' };
 export const SCENES = {
   // Wer schon vor der Story gespielt hat, lernt die drei hier kennen
   alt: [
@@ -50,7 +50,7 @@ export const SCENES = {
   ],
   k3: [
     ['selim', 'Der Hafen. Früher hab ich da Autos vom Schiff geholt. Ganz legal. Größtenteils.'],
-    ['gokhan', 'Tarık fährt zwölf Zylinder mit Biturbo. Du brauchst nicht genauso viele, aber du brauchst was. Komm vorbei, bevor du dich blamierst.'],
+    ['gokhan', 'Tarık fährt den Grand Scénic von seinem Vater. Lach nicht, den hab ich selbst umgebaut, da steckt ein Turbo drin. Komm vorbei, bevor du dich blamierst.'],
     ['tarik', 'Der ganze Hafen gehört uns. Wer hier quer parkt, parkt für immer.'],
     ['tarik', 'Und wenn du glaubst, mit mir wird es schwer: Warte, bis du meinen Bruder Kerim triffst. Der sagt dir das nur nicht vorher.'],
     ['selcuk', 'Lass ihn reden. Zwei Tonnen heißt viel Bremsweg. Da holst du ihn dir.'],
@@ -94,7 +94,7 @@ export const SCENES = {
   w0: [['emre', 'Hier, der Schlüssel. Und ein Tipp von mir: Der zweite Gang klemmt, wenn man ihn anschreit.'], ['selcuk', 'Einer weg, sechs übrig. Das hast du gut gemacht.']],
   w1: [['mertkaan', 'Ich stell das Video online. Titel: „Legende verliert mit Absicht“. Okay? Okay.'], ['selim', 'Der Wagen ist ein schönes Stück. Falls du ihn loswerden willst, du weißt, wo ich bin.']],
   w2: [['metehan', 'Ich habe nachgerechnet. Du fährst nicht nach Plan, deshalb passt du in kein Modell. Oben im Archiv gibt es nur eine Aufzeichnung, die deiner ähnelt. Sie ist zehn Jahre alt.'], ['du', 'Von wem?'], ['metehan', 'Die Datei heißt nur „S“.']],
-  w3: [['tarik', 'Pass auf den Wagen auf. Und falls mein Bruder fragt: Du hast geschummelt.'], ['gokhan', 'Zwölf Zylinder, und er tritt sie alle in der Kurve in den Asphalt. Sag ich doch. Komm rein, wir feiern mit Tee.']],
+  w3: [['tarik', 'Pass auf den Wagen auf, der ist von meinem Vater. Und falls mein Bruder fragt: Du hast geschummelt.'], ['gokhan', 'Geschlagen, und das mit sieben Sitzen! In der letzten Kurve saß Tarık auf allen gleichzeitig. Komm rein, wir feiern mit Tee.']],
   w4: [['samed', 'Die drei haben auch immer hier angehalten. Genau an dieser Stelle. Dann haben sie gestritten, wer der Beste ist.'], ['du', 'Und wer war es?'], ['samed', 'Das haben sie nie herausgefunden. Deshalb haben sie aufgehört, sagen sie.'], ['selim', 'Samed? Hier ist dein Bruder. Gut gefahren. … Er hat aufgelegt. Das heißt bei ihm danke.']],
   w5: [['tarik', 'Du hast uns beide geschlagen, mich und meinen Bruder! Das schafft sonst nur unser Navi!'], ['kerim', 'Mach Serdar fertig.'], ['du', 'Das waren drei Wörter mehr als sonst.'], ['kerim', 'Ich weiß.']],
   // ---- Die Enthüllung ----

@@ -31,7 +31,7 @@ const SAGT = {
   emre: ['Viertel Meile, eine Ampel, keine Kurve. Da kannst nicht mal du dich verfahren.', 'Die Ampel war kaputt! Bei mir war länger Gelb!', 'Zack! Wer parkt jetzt um, hä?'],
   mertkaan: ['Kamera läuft! Bitte einmal freundlich qualmen.', 'Okay, das schneide ich so, dass es knapp aussieht.', 'Danke fürs Mitmachen! Du bist in der Zeitlupe richtig gut zu sehen.'],
   metehan: ['Deine Drehzahl schwankt an der Ampel um neun Prozent. Meine nicht.', 'Interessant. Ich muss den Luftdruck neu berechnen.', 'Zwei Hundertstel über der Prognose. Ich bin fast unzufrieden.'],
-  tarik: ['Zwei Tonnen Leder gegen dich. Halt dich fest, der Fahrtwind kommt von mir.', 'Ich hatte die Sitzmassage noch an. Das zählt nicht.', 'Und dabei war mir nicht mal kalt.'],
+  tarik: ['Sieben Sitze gegen dich. Halt dich fest, der Fahrtwind kommt von mir.', 'Ich hatte die dritte Sitzreihe noch drin. Das zählt nicht.', 'Und das im Familienvan von meinem Vater!'],
   samed: ['Hör nicht auf den Motor. Hör auf die Ampel.', 'Ruhig geblieben. Schön.', 'Du warst laut im Kopf. Das hört man.'],
   kerim: ['Geradeaus. Kann ich.', 'Hm. Sauber geschaltet.', 'Hm.'],
   serdar: ['Volles Drehmoment ab der ersten Umdrehung. Mal sehen, was du daraus machst.', 'Der Start war besser als meiner. Das passiert mir selten.', 'Am Start verloren, nicht oben raus. Üb die Drehzahl.'],

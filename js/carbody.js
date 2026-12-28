@@ -344,7 +344,7 @@ export function buildBody(S, mod = {}, q = 1) {
   // Normalen gemeinsam glätten, dann getrennt weiterverarbeiten
   { const j = M.bucket('J'), T0 = M.b.cabT, S0b = M.b.cabS; const n0 = T0.p.length / 3; j.p = [...T0.p, ...S0b.p]; j.uv = [...T0.uv, ...S0b.uv.map(() => -9)]; j.i = [...T0.i, ...S0b.i.map(x => x + n0)]; M.bake('J', S.cabC ?? 50); const J = M.b.J, sp = f => { const o = { p: J.p, uv: J.uv, n: J.n, i: [] }; for (let i = 0; i < J.i.length; i += 3) if (f(J.uv[J.i[i] * 2] < -8)) o.i.push(J.i[i], J.i[i + 1], J.i[i + 2]); return o; }; M.b.cabT = smoothed(sp(x => !x), 50); M.b.cabS = smoothed(sp(x => x), 50); delete M.b.J; }
   M.bake('paint', S.edge ?? 38);
-  const corner = M.corner = (S.det || []).some(d => d[0] === 'c') ? new Corner(L) : null, pr0 = new Projector([M.b.paint], corner);
+  const corner = M.corner = (S.det || []).some(d => d[0] === 'c') || S.horn ? new Corner(L) : null, pr0 = new Projector([M.b.paint], corner);
   for (const [a, R, w] of AX) {                // Radläufe exakt rund ausschneiden, innen die Radhausschale
     const n = [10, 22, 34][q], A = [[a + R * .985, yb0 - .3]]; for (let i = 0; i <= n; i++) { const t = Math.PI * i / n; A.push([a + Math.cos(t) * R, w + Math.sin(t) * R]); } A.push([a - R * .985, yb0 - .3]);
     const E = A.slice(1, -1), un = q ? 5 : 1; for (let i = 1; i <= un; i++) { E.unshift([a + R, lerp(w, boden(a + R) + .012, i / un)]); E.push([a - R, lerp(w, boden(a - R) + .012, i / un)]); }
@@ -363,7 +363,7 @@ export function buildBody(S, mod = {}, q = 1) {
       M.grid(wm, G, [1, .2, 0], true, null, N);
     }
   }
-  const pr = pr0, prA = new Projector([M.b.paint, M.b.cabT, M.b.cabS]); if (!mod.only) for (const P of S.gurt || []) M.faerben('paint', 'trim', P.map(p => [zOf(p[0]), p[1]])); pr.lim = prA.lim = L / 2 - .62;
+  const pr = pr0, prA = new Projector([M.b.paint, M.b.cabT, M.b.cabS]), PC = S.horn && new Projector([M.b.paint, M.b.cabT, M.b.cabS], corner); if (!mod.only) for (const P of S.gurt || []) M.faerben('paint', 'trim', P.map(p => [zOf(p[0]), p[1]])); pr.lim = prA.lim = L / 2 - .62;
 
   // ---- Flächen und Öffnungen auf der Haut ----
   let layer = 0; const OUT = { f: [0, 0, 1], r: [0, 0, -1], s: [1, 0, 0], t: [0, 1, 0], c: corner && [corner.s, 0, -corner.c] };
@@ -390,7 +390,7 @@ export function buildBody(S, mod = {}, q = 1) {
   // Fase: schmaler Lackstreifen, dessen Normale sich in den Spalt neigt. Dadurch fängt jede Fuge Licht wie ein echter Blechspalt
   const kipp = (n, a, b, k) => { const d = unit([b[0] - a[0], b[1] - a[1], b[2] - a[2]]); return unit([n[0] + d[0] * k, n[1] + d[1] * k, n[2] + d[2] * k]); };
   const FLAECHE = [], unter = (view, P) => { const c = P.reduce((a, p) => [a[0] + p[0] / P.length, a[1] + p[1] / P.length], [0, 0]); for (let i = FLAECHE.length - 1; i >= 0; i--) if (FLAECHE[i][0] === view && (inP(FLAECHE[i][2], c[0], c[1]) || inP(FLAECHE[i][2], -c[0], c[1]))) return FLAECHE[i][1]; return 'fase'; };
-  if (S.gurt) S.gurt.forEach((P, i) => { const y = P.map(p => p[1]), a = Math.min(...y), b = Math.max(...y); FLAECHE.push([i ? 'r' : 'f', 'trim', [[-9, a], [9, a], [9, b], [-9, b]]]); });      // Stoßgürtel zählen für Fasen als schwarzer Kunststoff
+  if (S.gurt) S.gurt.forEach(P => { const y = P.map(p => p[1]), a = Math.min(...y), b = Math.max(...y); FLAECHE.push([P[0][0] > L / 2 ? 'r' : 'f', 'trim', [[-9, a], [9, a], [9, b], [-9, b]]]); });      // Stoßgürtel zählen für Fasen als schwarzer Kunststoff
   const fasRing = (view, P, mir, w = .007, d0 = 0, k = .95) => {
     if (q < 2) return; const m = mapV(view), A = inset(P, -w - d0), B = d0 ? inset(P, -d0) : P, G = [], N = [];
     for (let i = 0; i <= P.length; i++) { const a = m(...A[i % P.length].slice(0, 2), .0012), b = m(...B[i % P.length].slice(0, 2), .0008); if (!a || !b) continue; G.push([a.p, b.p]); N.push([a.n, kipp(b.n, a.p, b.p, k)]); }
@@ -572,7 +572,7 @@ export function buildBody(S, mod = {}, q = 1) {
     if (hd0.t !== 'bar') patch('s', 'seam', rect(s - .075, y - .025, s + .075, y + .022), { r: .02 }); const ry = Math.atan2(r.n[2], r.n[0]);
     for (const e of [1, -1]) M.soft(hd0.m || 'paint2', (r.p[0] + (hd0.t === 'bar' ? .022 : .004)) * e, y + .004, r.p[2], hd0.t === 'bar' ? .018 : .02, .026, .17, .5, 0, -ry * e * .9, 0, 10);
   }
-  if (!S.mid || S.hood) { const h = S.hood || [.2, gh[0][0] - .06], hw = W * (S.hoodW ?? .8), h1 = W * (S.hoodN ?? (S.hoodW ?? .8) - .06); line('t', weich([[h1 * .9, h[0] + .02], [h1, h[0] + .07, .04], [hw, h[0] + .45, .3], [hw * (S.hoodB ?? .98), h[1] + .05]])); const f = [-1, -.5, 0, .5, 1].map(u => [u * h1 * .9, h[0] - .03 * (1 - u * u) + .02]); if (!S.gurt) line('t', f); }
+  if (!S.mid || S.hood) { const h = S.hood || [.2, gh[0][0] - .06], hw = W * (S.hoodW ?? .8), h1 = W * (S.hoodN ?? (S.hoodW ?? .8) - .06); line('t', weich([[h1 * .9, h[0] + .02], [h1, h[0] + .07, .04], [hw, h[0] + .45, .3], [hw * (S.hoodB ?? .98), h[1] + .05]])); const f = [-1, -.5, 0, .5, 1].map(u => [u * h1 * .9, h[0] - .03 * (1 - u * u) + .02]); if (!S.gurt?.some(P => P[0][0] < 1)) line('t', f); }
   const tr = S.trunk; if (tr) { const hw = W * (S.trW ?? .72); line('t', [[hw, tr[0]], [hw * .99, tr[1]]]); line('t', [[-hw, tr[0]], [hw, tr[0]]]); if (tr[2]) { line('r', [[hw * .99, top(tr[1]) - .03], [hw * .97, tr[2]], [hw * .9, tr[2]]]); line('r', [[-hw * .9, tr[2]], [hw * .9, tr[2]]]); } }
   const bl = [...(S.bl || [.42, .42])]; for (const e of S.det || []) if (e[1] === 'LINE' && (e[0] === 'f' || e[0] === 'r')) { const y = e[2].map(p => p[1]), k = e[0] === 'f' ? 0 : 1; if (bl[k] && Math.max(...y) - Math.min(...y) < .01 && Math.max(...e[2].map(p => p[0])) > W * .7) bl[k] = y[0]; } if (bl[0]) { const d = Math.sqrt(Math.max(.02, RF * RF - (bl[0] - wrF) ** 2)); line('s', [[.15, bl[0]], [sf - d - .012, bl[0]]]); } if (bl[1]) { const d = Math.sqrt(Math.max(.02, RR * RR - (bl[1] - wrR) ** 2)); line('s', [[sr + d + .012, bl[1]], [L - .15, bl[1]]]); }
   if (S.fuel) line('s', Array.from({ length: 17 }, (_, i) => [S.fuel[0] + Math.cos(i / 8 * Math.PI) ** 1 * .075, S.fuel[1] + Math.sin(i / 8 * Math.PI) * .07]), .005);
@@ -649,6 +649,21 @@ export function buildBody(S, mod = {}, q = 1) {
   // Antenne auf dem Dach ('rod' = Stab, 'fin' = Finne) und Heckwischer
   if (S.ant && q && !mod.only && !mod.ohneAnt) { const [k, s, l, ax = 0] = S.ant, y = prA.hit('t', ax || .001, zOf(s)); if (y !== null) { if (k === 'fin') { const g = new THREE.BoxGeometry(.035, .075, .15, 1, 1, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 0) { p.setX(i, p.getX(i) * .25); p.setZ(i, p.getZ(i) > 0 ? -.03 : -.085); } M.geo('gloss', g, new THREE.Matrix4().setPosition(0, y + .03, zOf(s))); } else { const a = -.5; M.geo('trim', new THREE.CylinderGeometry(.003, .005, l, 6).translate(0, l / 2, 0), new THREE.Matrix4().makeRotationX(a).setPosition(ax, y, zOf(s))); M.geo('trim', new THREE.CylinderGeometry(.007, .02, .06, 8).translate(0, .022, 0), new THREE.Matrix4().makeRotationX(a).setPosition(ax, y, zOf(s))); } } }
   if (S.rwip && q && !mod.only) { const at = (t, u) => { const i = iOf(lerp(aR0, aR1, t)), p = T(i, u, .018); return new THREE.Vector3(...p); }, a = at(.86, 0), b = at(.8, .58), d = b.clone().sub(a), l = d.length(); M.geo('trim', new THREE.CylinderGeometry(.007, .011, l, 6), new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()), new THREE.Vector3(1, 1, 1))); M.soft('trim', a.x, a.y, a.z, .06, .05, .05, .7); }
+  if (S.reling && q) {      // Dachreling: Rohr mit etwas Abstand, vorn und hinten aufs Dach heruntergezogen
+    const [a, b, x, h] = S.reling, P = []; for (let i = 0; i <= 24; i++) { const t = i / 24, s = lerp(a, b, t), X = x - .035 * Math.abs(t * 2 - 1) ** 3, y = prA.hit('t', X, zOf(s)); if (y !== null) P.push(new THREE.Vector3(X, y + (h - .02) * Math.min(1, Math.min(t, 1 - t) * 9) + .006, zOf(s))); }
+    if (P.length > 6) { const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P), q > 1 ? 40 : 20, .014, q > 1 ? 8 : 5); for (const e of [1, -1]) M.geo('silver', g, new THREE.Matrix4().makeScale(e, 1, 1)); }
+  }
+  if (S.horn) {      // Rückleuchte, die von der Karosserie auf die Dachsäule steigt: eigene Haut über beiden, Zeilen [y, x innen am Heck, s außen an der Seite]
+    const Z = S.horn.p, [w0, w1, wa, wb] = S.horn.w, nr = [10, 22, 40][q], nc = [3, 7, 12][q], ya = Z[0][0], ye = Z[Z.length - 1][0];
+    const at = y => { let i = 0; while (i < Z.length - 2 && Z[i + 1][0] < y) i++; const t = clamp((y - Z[i][0]) / (Z[i + 1][0] - Z[i][0]), 0, 1); return [lerp(Z[i][1], Z[i + 1][1], t), lerp(Z[i][2], Z[i + 1][2], t)]; };
+    const A = [], D = []; for (let j = 0; j <= nr; j++) { const y = lerp(ya, ye, j / nr), [x, s] = at(y), a0 = corner.a(x, -(prA.hit('r', x, y) ?? corner.h)), a1 = corner.a(prA.hit('s', zOf(s), y) ?? W, zOf(s)), ar = [], dr = []; let l = null; for (let i = 0; i <= nc; i++) { const a = lerp(a0, a1, i / nc); l = PC.hit('c', a, y) ?? l; ar.push(a); dr.push(l); } for (let i = nc; i >= 0; i--) dr[i] ??= dr[i + 1]; A.push(ar); D.push(dr); }
+    const k = Math.round(nr / 6), G = D.map((r, j) => r.map((d, i) => { let v = 0, n = 0; for (let o = -k; o <= k; o++) { const e = D[j + o]?.[i]; if (e != null) { v += e * (k + 1 - Math.abs(o)); n += k + 1 - Math.abs(o); } } return Math.max(d, v / n); }));
+    const P = (j, u, o) => { const i = Math.min(nc - 1, u * nc | 0), f = u * nc - i, a = lerp(A[j][i], A[j][i + 1], f), [x, z] = corner.xz(a, lerp(G[j][i], G[j][i + 1], f) + o); return [x, lerp(ya, ye, j / nr), z]; }, out = [corner.s, 0, -corner.c], J = [...Array(nr + 1).keys()], I = [...Array(nc + 1).keys()].map(i => i / nc);
+    M.grid('refl', J.map(j => I.map(u => P(j, u, .012))), out, true); const yv = j => lerp(ya, ye, j / nr), JW = J.filter(j => yv(j) >= w0 && yv(j) <= w1);
+    M.grid('lensw', JW.map(j => I.map(u => P(j, lerp(wa, wb, u), .016))), out, true, (u, v, p) => [p[0] * 3, p[1] * 3]);
+    for (const u of [0, 1]) M.grid('seam', J.map(j => [P(j, u, .012), P(j, u, -.03)]), [out[0] * (u ? 1 : -1), 0, u ? .5 : -.5], true); for (const j of [0, nr]) M.grid('seam', I.map(u => [P(j, u, .012), P(j, u, -.03)]), [0, j ? 1 : -1, 0], true);
+    M.grid('tail', J.filter(j => yv(j) < w0 - .012 && yv(j) > ya + .012).map(j => I.map(u => P(j, lerp(.05, .95, u), .0145))), out, true);
+  }
   // Lufthutze
   const hd = mod.hood ?? S.hd ?? 0, hs = lerp(S.hood?.[0] ?? .25, s0, .62), hy = top(hs);
   if (!S.mid && hd) {
