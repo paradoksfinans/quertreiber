@@ -40,6 +40,7 @@ export function island(x, z) {
   for (const [cx, cz, a, b, y] of PLAT) h = lerp(h, y, ss(210, 25, Math.hypot(Math.max(0, Math.abs(x - cx) - a), Math.max(0, Math.abs(z - cz) - b))));
   return lerp(-9, h, ss(-155, -48, d));
 }
+const CITYR = [CITY.x0 - 8, CITY.z0 - 8, CITY.x1 + 8, CITY.z1 + 8], HARBR = [HARBOR.x0 - 6, HARBOR.z0 - 6, HARBOR.x1 + 6, HARBOR.z1 + 6];
 export function natural(x, z) {
   if (z > 1900) return island(x, z);
   let fd = 1e9; for (const r of zones) fd = Math.min(fd, rectD(x, z, r));
@@ -166,13 +167,15 @@ export class GameMap {
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
       const x = x0 + i * cell, z = z0 + j * cell, N = natural(x, z), L = this.hash.get(hk(x, z)); let h = N, road = 255;
       if (L) {
-        let W = 0, Y = 0, mn = 1e9, rw = 1e9, my = 0, low = 1e9, dach = 1e9;
-        for (const c of L) { const r = this.roads[c >> 12], a = r.S[c & 4095]; const b = r.S[(c & 4095) + 1], dx = b.x - a.x, dz = b.z - a.z, t = clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz), 0, 1), e = Math.hypot(x - a.x - dx * t, z - a.z - dz * t), d = Math.max(0, e - r.hw), w = 1 / (d * d * d + 2), y0 = a.y + (b.y - a.y) * t; if (this.hang(r, a.s)) { if (d < 9) dach = Math.min(dach, y0 - .6); continue; } const y = r.over.length ? this.surf({ r, y: y0, s: a.s + r.ds * t }, x, z) : y0; W += w; Y += w * y; if (r.over.length && d < 6) low = Math.min(low, y); if (d < mn || d === mn && e < rw) { mn = d; rw = e; my = y; } }   // auf der Fahrbahn zählt das nächste Stück, sonst ragt das Gelände an Steigungen durch
+        let W = 0, Y = 0, mn = 1e9, rw = 1e9, my = 0, low = 1e9, dach = 1e9, unter = 1e9;
+        for (const c of L) { const r = this.roads[c >> 12], a = r.S[c & 4095]; const b = r.S[(c & 4095) + 1], dx = b.x - a.x, dz = b.z - a.z, t = clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz), 0, 1), e = Math.hypot(x - a.x - dx * t, z - a.z - dz * t), d = Math.max(0, e - r.hw), w = 1 / (d * d * d + 2), y0 = a.y + (b.y - a.y) * t; if (this.hang(r, a.s)) { unter = Math.min(unter, d); if (d < 9) dach = Math.min(dach, y0 - .6); continue; } const y = r.over.length ? this.surf({ r, y: y0, s: a.s + r.ds * t }, x, z) : y0; W += w; Y += w * y; if (r.over.length && d < 6) low = Math.min(low, y); if (d < mn || d === mn && e < rw) { mn = d; rw = e; my = y; } }   // auf der Fahrbahn zählt das nächste Stück, sonst ragt das Gelände an Steigungen durch
         if (mn < 1e8) {
         for (const m of this.mouthHash.get(hk(x, z)) || []) { const e = this.fillet(m, x, z); if (e && e.e < mn) { mn = Math.max(0, e.e); my = this.surf(e.n, x, z); } }
         const f = ss(33, 5, mn), avg = mn < 5 ? my : lerp(my, Y / W, ss(5, 12, mn)); h = lerp(N, avg - .22 - .3 * ss(4, 0, mn), f); for (const b of this.bays) { const e = Math.hypot(x - b.x, z - b.z); if (e < 27 && mn > .5) h = lerp(h, my - .12, ss(26, 14, e)); } h = Math.min(h, low - .1); road = Math.min(255, mn * 6); }
-        h = Math.min(h, dach);
+        h = Math.min(h, dach); road = Math.min(road, unter * 6);   // unter der Brücke wächst nichts durch die Fahrbahn
       }
+      // Abstand auch zu Stadt und Hafen, sonst zieht die Glättung zwischen den Rasterpunkten das Gras bis auf die Randstraßen
+      road = Math.min(road, 6 * rectD(x, z, CITYR), 6 * rectD(x, z, HARBR));
       if (x > CITY.x0 - 8 && x < CITY.x1 + 8 && z > CITY.z0 - 8 && z < CITY.z1 + 8) { h = BASE - .4; road = 0; }
       if (x > HARBOR.x0 - 6 && x < HARBOR.x1 + 6 && z > HARBOR.z0 - 6 && z < HARBOR.z1 + 6) { h = BASE - .4; road = 0; }
       H[j * nx + i] = h; D[j * nx + i] = road;
