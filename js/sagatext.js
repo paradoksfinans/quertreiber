@@ -46,7 +46,7 @@ export const KAPITEL = [
       out: [['gokhan', 'Und zu! Ha! Hast du ihre Gesichter gesehen? Ich auch nicht, die haben alle dieselbe Sonnenbrille.'], ['–', 'Stein Nummer eins kommt ins Regal, gleich neben das kleine rote Auto.'], ['serdar', 'Einer bei uns, einer bei denen, acht noch irgendwo. Und die wissen offenbar auch, wo sie suchen müssen.']] },
     { n: 'Kundendienst', by: 'emre', t: 'Lenk den Werkschutz auf dem Parkplatz mit einer Minute Rauch ab.', bei: 'emre', in: [
       ['emre', 'Die parken immer noch da. Seit gestern. Ohne Parkschein!'],
-      ['emre', 'Weißt du, dass ich das gelernt hab, mit schwierigen Leuten? Ich hab Verkäufer gelernt, beim Knauser-Markt. Eine richtige Ausbildung!'],
+      ['emre', 'Weißt du, dass ich das gelernt hab, mit schwierigen Leuten? Ich hab Verkäufer gelernt, beim Lidl. Eine richtige Ausbildung!'],
       ['du', 'Und, lief das gut?'],
       ['emre', 'Am dritten Tag sagt einer zu mir: „Der Joghurt ist aber teuer.“ Sag ich: „Dann iss halt keinen.“ Sagt er: „Ich will den Chef sprechen.“ Sag ich: „Der will DICH aber nicht sprechen.“', 0, 'gut'],
       ['selim', 'Ich hab ihn danach nie im Autohaus arbeiten lassen. Aus Liebe zu meinen Kunden.'],
@@ -151,12 +151,12 @@ export const KAPITEL = [
       ['kerim', 'Zwanzig Wagen am Tor.'],
       ['serdar', 'Zwanzig gegen uns vier. Weißt du, woran mich das erinnert?'],
       ['selcuk', 'Serdar. Nein.'], ['serdar', 'Doch.'],
-      ['serdar', 'Selçuk und ich gegen Kerim und Tarık. Die beiden waren vielleicht vier und sechs. Und wir hatten lauter leere Wasserflaschen vom Knauser-Markt. Anderthalb Liter, die mit dem guten Griff.', 0, 'gut'],
+      ['serdar', 'Selçuk und ich gegen Kerim und Tarık. Die beiden waren vielleicht vier und sechs. Und wir hatten lauter leere Wasserflaschen vom Lidl. Anderthalb Liter, die mit dem guten Griff.', 0, 'gut'],
       ['tarik', 'Die FLASCHENSCHLACHT! Ihr habt uns verhauen! Mit Leergut!', 0, 'gut'],
       ['selcuk', 'Ihr habt zurückgehauen! Tarık hat mir auf den Kopf getrommelt wie auf eine Davul!', 0, 'gut'],
       ['kerim', 'Hat nicht wehgetan. War nur laut.'],
       ['serdar', 'Genau. Es tut keinem weh, es ist nur unfassbar laut. {name}, wir brauchen Leergut. Sehr viel Leergut.']],
-      steps: [{ k: 'find', icon: 'flasche', t: 'Kisten mit Leergut', pts: [{ x: 893, z: 890 }, at('Ringallee', .3, 5), at('Ringallee', .5, -5), { x: 180, z: 840 }, { x: 420, z: 480 }], say: ['Eine Kiste! Hör mal, wie die klappern. Musik!', 'Zwei. Da steht sogar noch „Knauser-Markt“ drauf. Emre, warst du das?', 'Drei Kisten. Selçuk hält sich schon den Kopf.', 'Vier! Kerim testet gerade eine an mir. Aua. Nein, tut nicht weh.', 'Fünf! Das sind über vierhundert Flaschen. Die arme Stadt.'] }],
+      steps: [{ k: 'find', icon: 'flasche', t: 'Kisten mit Leergut', pts: [{ x: 893, z: 890 }, at('Ringallee', .3, 5), at('Ringallee', .5, -5), { x: 180, z: 840 }, { x: 420, z: 480 }], say: ['Eine Kiste! Hör mal, wie die klappern. Musik!', 'Zwei. Da steht sogar noch „Lidl“ drauf. Emre, warst du das?', 'Drei Kisten. Selçuk hält sich schon den Kopf.', 'Vier! Kerim testet gerade eine an mir. Aua. Nein, tut nicht weh.', 'Fünf! Das sind über vierhundert Flaschen. Die arme Stadt.'] }],
       out: [['emre', 'Ich hab früher am Pfandautomaten gearbeitet. Es ist sehr schwer für mich, das mitanzusehen.', 0, 'schlecht'], ['metehan', '412 Flaschen zu 25 Cent sind 103 Euro. Ich möchte nur, dass es jemand weiß.'], ['kerim', 'Ist es wert.']] },
     { n: 'Zu zweit geht mehr', by: 'kerim', t: 'Gewinne das Teamrennen mit Kerim und Tarık gegen den Werkschutz.', in: [
       ['kerim', 'Tor geht nur für die Schicht auf.'], ['tarik', 'Mein Bruder meint: Der Werkschutz fährt jeden Abend ein Rennen, wer die Nachtschicht übernimmt. Wer gewinnt, bekommt den Kranplatz am Schiff!'],
