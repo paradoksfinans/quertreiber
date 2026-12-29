@@ -266,7 +266,13 @@ export class CarModel extends THREE.Group {
     this.mLed.emissive.set(vis.headCol ?? 0xfff1d8);
     const mat = { ...s, paint: this.mPaint, paint2: this.mPaint, fase: this.mFase, led: this.mLed, ledw: this.mLedw, tail: this.mTail, tails: this.mTails, plate: this.mPlate };
     if (this.q) this.extra(vis, mat, an);
-    if (own) { Object.assign(mat, { edge: this.mEdge, stripe: this.mStripe }); this.mEdge.color.set(vis.color).multiplyScalar(.25); this.mStripe.color.set(vis.color2 ?? 0x0c0c0e); if (own.mat) this.bildMat(vis, mat, own.mat); if (own.xmat) Object.assign(mat, own.xmat); }
+    if (own) { Object.assign(mat, { edge: this.mEdge, stripe: this.mStripe }); this.mEdge.color.set(vis.color).multiplyScalar(.25); this.mStripe.color.set(vis.color2 ?? 0x0c0c0e); if (own.mat) this.bildMat(vis, mat, own.mat); if (own.xmat) {
+        Object.assign(mat, own.xmat);
+        if (own.xmat.dach && vis.roof2 !== 2) {
+          const m = this.mDach ??= paintMat(); applyPaint(m, { ...vis, vinyl: 0, color: vis.roof2 === 3 ? 0x050506 : vis.roof2 === 1 ? vis.color2 : vis.color }); mat.dach = m;
+        }
+        if (own.xmat.m5tail) mat.m5tail = this.m5tail ??= own.xmat.m5tail.clone();
+      } }
     const parts = Object.entries(B.geos); if (an) parts.push(...Object.entries(an.geos)); if (own) parts.push(...Object.entries(own.add), ...own.plates.map(g => ['plate', g]));
     for (const [k, g] of parts) { const m = new THREE.Mesh(g, mat[k] || s.trim); m.castShadow = k === 'paint' || k === 'dach' || k === 'roof' || k === 'carbon'; const see = k === 'banner' || k === 'deko' || k === 'glassT' || k === 'clear' || k === 'cover' || k === 'ruby' || k === 'abz'; m.receiveShadow = this.q > 0 && !see; if (see) m.renderOrder = k === 'glassT' ? 1 : k === 'banner' || k === 'deko' ? 3 : 2; this.body.add(m); }
     if (this.q) { const E = marken(this.spec, B0, this.q); if (E?.flach) { const m = new THREE.Mesh(E.flach, markenMat()); m.renderOrder = 3; m.receiveShadow = true; this.body.add(m); } if (E?.stern) { const m = new THREE.Mesh(E.stern, s.chrome); m.castShadow = true; this.body.add(m); } }
@@ -317,6 +323,6 @@ export class CarModel extends THREE.Group {
     const v = this.vis, d = -(v.drop || 0) * .07; this.body.position.y = d + heave; this.body.rotation.set(pitch, 0, roll);
     this.wheels.forEach((W, i) => { const u = W.userData; W.rotation.y = u.f ? steer : 0; W.position.y = (u.f ? this.data.wr : this.data.wrR) + (comp ? comp[i] : 0); u.spin.rotation.x = (u.f ? spinF : spinR) * u.sd; u.hub.rotation.z = -(v.camber || 0) * (u.f ? .14 : .09) * u.sd * (u.sd < 0 ? -1 : 1) * (u.sd > 0 ? -1 : -1); });
   }
-  lights(on, brake) { this.mLed.emissiveIntensity = on ? 7 : .35; this.mLedw.emissiveIntensity = on ? 3 : .08; this.mTail.emissiveIntensity = this.mTails.emissiveIntensity = (brake ? 6 : on ? 1.6 : .22) * (this.tk || 1); this.lit = on; if (this.mBild) { const L = this.mBild; L.ledT.emissiveIntensity = on ? 8 : 1.1; L.linse.emissiveIntensity = on ? 16 : 0; L.blau.emissiveIntensity = on ? 2.4 : .25; } if (this.mX?.ring) this.mX.ring.emissiveIntensity = on ? 2.2 : 1; for (const c of this.body.children) if (c.name === 'pop') c.visible = on; }
-  dispose() { this.gone = 1; for (const k in this.mX) this.mX[k].dispose(); for (const k in this.mBild) this.mBild[k].dispose(); this.mEdge?.dispose(); this.mStripe?.dispose(); for (const m of [this.mPaint, this.mFase, this.mRim, this.mCal, this.mLed, this.mLedw, this.mTail, this.mTails, this.mPlate]) m.dispose(); }
+  lights(on, brake) { this.mLed.emissiveIntensity = on ? 7 : .35; this.mLedw.emissiveIntensity = on ? 3 : .08; this.mTail.emissiveIntensity = this.mTails.emissiveIntensity = (brake ? 6 : on ? 1.6 : .22) * (this.tk || 1); this.lit = on; if (this.m5tail) this.m5tail.emissiveIntensity = brake ? 4 : on ? 1.3 : .2; if (this.mBild) { const L = this.mBild; L.ledT.emissiveIntensity = on ? 8 : 1.1; L.linse.emissiveIntensity = on ? 16 : 0; L.blau.emissiveIntensity = on ? 2.4 : .25; } if (this.mX?.ring) this.mX.ring.emissiveIntensity = on ? 2.2 : 1; for (const c of this.body.children) if (c.name === 'pop') c.visible = on; }
+  dispose() { this.gone = 1; for (const k in this.mX) this.mX[k].dispose(); for (const k in this.mBild) this.mBild[k].dispose(); this.mEdge?.dispose(); this.mStripe?.dispose(); this.mDach?.dispose(); this.m5tail?.dispose(); for (const m of [this.mPaint, this.mFase, this.mRim, this.mCal, this.mLed, this.mLedw, this.mTail, this.mTails, this.mPlate]) m.dispose(); }
 }

@@ -540,3 +540,9 @@ export const SHAPES = {
   const V = SHAPES.tiger, kz = 4.917 / V.len, ky = 1.668 / 1.624, st = L => L.map(([a, b, ...c]) => [a * kz, b * ky, ...c]);
   SHAPES.brockenx6 = { ...V, len: 4.917, wid: 1.996, wb: 2.95, fo: .887, wr: .3485, wrR: .3441, rr: .77, rrR: .79, tw: [.314, .315], gc: .205, plan: V.plan.map(([a, b]) => [a * kz, b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a, ...c]) => [a * kz, ...c]), doors: V.doors.map(a => a.map(x => x * kz)), hood: V.hood.map(x => x * kz), deck: [4.65, 1.22], rsp: null, sp: 0 };
 }
+
+// BMW M5 F90: Maße des 3D-Modells und Ersatzform während des Ladens.
+{
+  const V = SHAPES.sternau63, kz = 4.9621 / V.len, ky = 1.526 / 1.44, st = L => L.map(([a, b, ...c]) => [a * kz, b * ky, ...c]);
+  SHAPES.brockenm5 = { ...V, len: 4.9621, wid: 1.8882, wb: 2.995, fo: .8671, wr: .3516, wrR: .3583, rr: .775, rrR: .76, tw: [.3024, .3174], gc: .149, plan: V.plan.map(([a, b]) => [a * kz, b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a, ...c]) => [a*kz, ...c]), doors: V.doors.map(a => a.map(x => x*kz)), hood: V.hood.map(x => x*kz), deck: [4.67, 1.12], rsp: null, sp: 0 };
+}

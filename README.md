@@ -16,4 +16,6 @@ Steuerung am PC: WASD, Leertaste Handbremse, Umschalt Lachgas, C Kamera, M Karte
 
 **3D-Modell des BMW X6 M:** „[BMW X6M Competition Assetto | www.vecarz.com](https://sketchfab.com/3d-models/bmw-x6m-competition-assetto-wwwvecarzcom-3979a908081948e0971f5a5380b60a0f)“ von [vecarz](https://sketchfab.com/heynic), Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), für das Spiel verändert.
 
+**3D-Modell des BMW M5 F90:** „[2018 BMW M5](https://sketchfab.com/3d-models/2018-bmw-m5-30fa0c4408bc43be8c3a67c51fcc6184)“ von [Outlaw Games™](https://sketchfab.com/Outlaw_Games), Lizenz [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), für das Spiel verändert.
+
 Nutzt [three.js](https://threejs.org) 0.170 (MIT, siehe `lib/LICENSE`).

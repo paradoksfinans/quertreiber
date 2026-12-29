@@ -6,11 +6,12 @@ export const RIM_ORIG = 14;                            // Felge "Original": die 
 // Anbauteile, die auf diese Karosserien passen, und wo sie sitzen
 export const OWN = {
   tiger: { parts: { kit: [0, 2, 3, 4], spoiler: [0, 3, 4, 5, 6, 7, 8, 9], lip: [0, 1, 2, 3, 4, 5], skirt: [0, 1, 2, 3, 4], diff: [0, 3], hood: [0, 2, 4, 5, 6, 7], exhaust: [0, 8], rfl: [0, 3] }, anker: { rsp: null, deck: [4.5, 1.155], top: [[0, .74], [.1, .85], [.5, .96], [1.15, 1.055], [3.6, 1.18], [4.4, 1.165], [4.55, 1.145], [4.699, 1.07]] } },
+  brockenm5: { parts: { kit: [0], spoiler: [0, 7, 8, 9], lip: [0, 4, 5], skirt: [0, 3, 4], diff: [0, 3], hood: [0, 5, 6, 7], exhaust: [0, 8], rfl: [0, 1, 2, 3] }, anker: { rsp: null, deck: [4.67, 1.12] } },
   brockenx6: { parts: { kit: [0], spoiler: [0, 7, 8, 9], lip: [0, 4, 5], skirt: [0, 3, 4], diff: [0, 3], hood: [0, 5, 6, 7], exhaust: [0, 8], rfl: [0, 1, 2, 3] }, anker: { rsp: null, deck: [4.65, 1.22] } },
   brocken8: { parts: { kit: [0], spoiler: [0, 3, 4, 5, 7, 8, 9], lip: [0, 4, 5], skirt: [0, 3, 4], diff: [0], hood: [0, 5, 6, 7], exhaust: [0, 8], rfl: [0, 1, 2, 3] }, anker: { rsp: null, deck: [4.62, 1.02] } },
 };
 // Namensnennung für fremde Modelle (Pflicht laut Lizenz), steht im Spiel unter Optionen
-export const MODELLE = [{ auto: 'BMW M8 Competition Coupé', titel: '2020 BMW M8 Coupe', von: 'Outlaw Games™', vu: 'https://sketchfab.com/WarEntertainment', u: 'https://sketchfab.com/3d-models/2020-bmw-m8-coupe-f69bc7c528804552b2ff032d7c1e9fb4', l: 'CC BY-NC 4.0', lu: 'https://creativecommons.org/licenses/by-nc/4.0/deed.de', neu: 'Für das Spiel verändert: verborgene Teile entfernt, Räder geglättet, Materialien, Leuchten, Embleme und Kennzeichen angepasst.' }, { auto: 'BMW X6 M Competition', titel: 'BMW X6M Competition Assetto | www.vecarz.com', von: 'vecarz', vu: 'https://sketchfab.com/heynic', u: 'https://sketchfab.com/3d-models/bmw-x6m-competition-assetto-wwwvecarzcom-3979a908081948e0971f5a5380b60a0f', l: 'CC BY 4.0', lu: 'https://creativecommons.org/licenses/by/4.0/deed.de', neu: 'Für das Spiel verändert: Geometrie vereinfacht, Räder getrennt, Materialien, Leuchten und Kennzeichen angepasst.' }];
+export const MODELLE = [{ auto: 'BMW M8 Competition Coupé', titel: '2020 BMW M8 Coupe', von: 'Outlaw Games™', vu: 'https://sketchfab.com/WarEntertainment', u: 'https://sketchfab.com/3d-models/2020-bmw-m8-coupe-f69bc7c528804552b2ff032d7c1e9fb4', l: 'CC BY-NC 4.0', lu: 'https://creativecommons.org/licenses/by-nc/4.0/deed.de', neu: 'Für das Spiel verändert: verborgene Teile entfernt, Räder geglättet, Materialien, Leuchten, Embleme und Kennzeichen angepasst.' }, { auto: 'BMW X6 M Competition', titel: 'BMW X6M Competition Assetto | www.vecarz.com', von: 'vecarz', vu: 'https://sketchfab.com/heynic', u: 'https://sketchfab.com/3d-models/bmw-x6m-competition-assetto-wwwvecarzcom-3979a908081948e0971f5a5380b60a0f', l: 'CC BY 4.0', lu: 'https://creativecommons.org/licenses/by/4.0/deed.de', neu: 'Für das Spiel verändert: Geometrie vereinfacht, Räder getrennt, Materialien, Leuchten und Kennzeichen angepasst.' }, { auto: 'BMW M5 F90', titel: '2018 BMW M5', von: 'Outlaw Games™', vu: 'https://sketchfab.com/Outlaw_Games', u: 'https://sketchfab.com/3d-models/2018-bmw-m5-30fa0c4408bc43be8c3a67c51fcc6184', l: 'CC BY-NC 4.0', lu: 'https://creativecommons.org/licenses/by-nc/4.0/deed.de', neu: 'Für das Spiel verändert: Geometrie und Texturen gepackt, verborgene Motorteile entfernt, Räder getrennt, Leuchten und Kennzeichen angepasst.' }];
 const files = {}, wait = {}, built = new Map();
 export const ownReady = id => !!files[id];
 export function loadOwn(id) {                          // Promise, scheitert nie: ohne Datei bleibt die gebaute Form
@@ -35,15 +36,27 @@ async function bilder(t, buf, o) {
     abz: abz(T.abz), mlogo: abz(T.mlogo), wabe: S({ map: T.wabe, normalMap: T.waben, normalScale: n(1.4), roughness: .5, metalness: .3 }), netz: S({ map: T.netz, roughness: .6, metalness: .6 }),
     leder: L({ color: 0x55565a, normalMap: T.leder }), leder2: L({ color: 0x47484c, normalMap: T.leder2 }) };
 }
-// X6 M: eigene UV-Texturen ohne die M8-spezifischen Materialannahmen.
+// Eigene UV-Texturen für die Modelle mit abweichenden Materialatlanten.
 async function xBilder(t, buf, o) {
   const T = {};
   await Promise.all(Object.entries(t).map(async ([n, [at, len]]) => {
     const u = URL.createObjectURL(new Blob([new Uint8Array(buf, o + at, len)], { type: 'image/webp' }));
-    try { const x = T[n] = await new THREE.TextureLoader().loadAsync(u); x.flipY = false; x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 4; if (n !== 'tyren') x.colorSpace = THREE.SRGBColorSpace; }
+    try { const x = T[n] = await new THREE.TextureLoader().loadAsync(u); x.flipY = false; x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 4; if (!['tyren', 'm5lichtm', 'm5badgen', 'm5carbonn', 'm5grillen', 'm5radn', 'm5discn'].includes(n)) x.colorSpace = THREE.SRGBColorSpace; }
     finally { URL.revokeObjectURL(u); }
   }));
   const S = o => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, ...o });
+  if (T.m5licht) {
+    const badge = map => S({ map, transparent: true, alphaTest: .05, depthWrite: false, roughness: .32, metalness: .38, polygonOffset: true, polygonOffsetFactor: -4 });
+    return { leuchte: S({ map: T.m5licht, metalnessMap: T.m5lichtm, metalness: .85, roughness: .29 }),
+      m5tail: S({ map: T.m5licht, color: 0xbc1119, emissive: 0xff1010, emissiveMap: T.m5licht, emissiveIntensity: .2, roughness: .25 }),
+      abz: badge(T.m5badge), xhub: badge(T.m5hub),
+      dach: S({ map: T.m5carbon, normalMap: T.m5carbonn, roughness: .28, metalness: .38 }),
+      grille: S({ color: 0x151619, normalMap: T.m5grillen, roughness: .49, metalness: .35 }),
+      m5dash: S({ map: T.m5dash, emissiveMap: T.m5dash, emissive: 0xffffff, emissiveIntensity: .4, roughness: .5 }),
+      xtyre: S({ map: T.m5rad, normalMap: T.m5radn, roughness: .87, metalness: .05 }),
+      m5disc: S({ map: T.m5disc, normalMap: T.m5discn, roughness: .48, metalness: .55 }),
+      m5rim2: S({ color: 0x888a90, roughness: .28, metalness: .8 }) };
+  }
   return { xlogo: S({ map: T.logo, roughness: .48, metalness: .25 }), xtyre: S({ map: T.tyre, normalMap: T.tyren, roughness: .88, metalness: 0, alphaTest: .1 }), xhub: S({ map: T.tyre, roughness: .35, metalness: .2, alphaTest: .15 }) };
 }
 // Wie weit die Radmitte außen steht (dort sitzt der Nabendeckel)
