@@ -29,7 +29,7 @@ export function carStats(spec, tune = {}) {
     hp, kg, awd, fwd, vmax, shift: .3 - l('gea') * .05, P: hp * 735 * .9,
     muF: 1.12 + l('tyr') * .045 + (s.bal - .5) * -.12, muR: (.98 + l('tyr') * .022 + (s.rearGrip - .5) * .24) * (spec.mid ? 1.05 : 1),
     lock: (.62 + l('ang') * .07) * (.8 + s.lock * .4), brake: 1 + l('brk') * .1, bias: s.bias, dif: .55 + l('dif') * .15, stiff: (.8 + l('sus') * .15) * (.7 + s.stiff * .6), agi: 1 + l('sus') * .04,
-    nos: l('nos'), split: awd ? .2 + (1 - s.pwr) * .35 : fwd ? 1 : 0, wb: spec.wb, a: spec.wb * (spec.mid ? .56 : .49), mot: sw.mot ?? spec.id,
+    nos: l('nos'), split: awd ? .2 + (1 - s.pwr) * .35 : fwd ? 1 : 0, wb: spec.wb, a: spec.wb * (spec.mid ? .56 : .49), mot: sw.mot ?? spec.mot ?? spec.id,
     pi: Math.round(100 + hp / kg * 900 + l('tyr') * 14 + l('sus') * 8 + l('brk') * 5 + l('gea') * 6 + (awd ? 25 : 0)),
   };
 }

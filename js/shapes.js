@@ -534,3 +534,9 @@ export const SHAPES = {
   SHAPES.brocken8 = { ...V, len: 4.867, wid: 1.907, wb: 2.827, fo: .957, wr: .3455, wrR: .3515, rr: .745, rrR: .74, tw: [.275, .285], gc: .13, plan: V.plan.map(([a, b]) => [a * kz, b]), top: st(V.top), sh: st(V.sh),
     gh: [[1.43, .985], [2.17, 1.29, .25], [2.72, 1.345, .6], [3.4, 1.28, .4], [4.42, 1.0]], dlo: V.dlo.map(([a, ...c]) => [a * kz, ...c]), doors: [[1.62, 3.12, 1.6, 3.14]], hood: [.15, 1.36], trunk: [4.4, 4.8, .66], deck: [4.62, 1.02], sp: 0, spW: .62, cabd: undefined };
 }
+
+// BMW X6 M Competition: Maße aus dem eingebauten Modell; Ersatzform für das Laden.
+{
+  const V = SHAPES.tiger, kz = 4.917 / V.len, ky = 1.668 / 1.624, st = L => L.map(([a, b, ...c]) => [a * kz, b * ky, ...c]);
+  SHAPES.brockenx6 = { ...V, len: 4.917, wid: 1.996, wb: 2.95, fo: .887, wr: .3485, wrR: .3441, rr: .77, rrR: .79, tw: [.314, .315], gc: .205, plan: V.plan.map(([a, b]) => [a * kz, b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a, ...c]) => [a * kz, ...c]), doors: V.doors.map(a => a.map(x => x * kz)), hood: V.hood.map(x => x * kz), deck: [4.65, 1.22], rsp: null, sp: 0 };
+}

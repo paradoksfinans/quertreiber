@@ -6,21 +6,22 @@ export const RIM_ORIG = 14;                            // Felge "Original": die 
 // Anbauteile, die auf diese Karosserien passen, und wo sie sitzen
 export const OWN = {
   tiger: { parts: { kit: [0, 2, 3, 4], spoiler: [0, 3, 4, 5, 6, 7, 8, 9], lip: [0, 1, 2, 3, 4, 5], skirt: [0, 1, 2, 3, 4], diff: [0, 3], hood: [0, 2, 4, 5, 6, 7], exhaust: [0, 8], rfl: [0, 3] }, anker: { rsp: null, deck: [4.5, 1.155], top: [[0, .74], [.1, .85], [.5, .96], [1.15, 1.055], [3.6, 1.18], [4.4, 1.165], [4.55, 1.145], [4.699, 1.07]] } },
+  brockenx6: { parts: { kit: [0], spoiler: [0, 7, 8, 9], lip: [0, 4, 5], skirt: [0, 3, 4], diff: [0, 3], hood: [0, 5, 6, 7], exhaust: [0, 8], rfl: [0, 1, 2, 3] }, anker: { rsp: null, deck: [4.65, 1.22] } },
   brocken8: { parts: { kit: [0], spoiler: [0, 3, 4, 5, 7, 8, 9], lip: [0, 4, 5], skirt: [0, 3, 4], diff: [0], hood: [0, 5, 6, 7], exhaust: [0, 8], rfl: [0, 1, 2, 3] }, anker: { rsp: null, deck: [4.62, 1.02] } },
 };
 // Namensnennung für fremde Modelle (Pflicht laut Lizenz), steht im Spiel unter Optionen
-export const MODELLE = [{ auto: 'BMW M8 Competition Coupé', titel: '2020 BMW M8 Coupe', von: 'Outlaw Games™', vu: 'https://sketchfab.com/WarEntertainment', u: 'https://sketchfab.com/3d-models/2020-bmw-m8-coupe-f69bc7c528804552b2ff032d7c1e9fb4', l: 'CC BY-NC 4.0', lu: 'https://creativecommons.org/licenses/by-nc/4.0/deed.de', neu: 'Für das Spiel verändert: verborgene Teile entfernt, Räder geglättet, Materialien, Leuchten, Embleme und Kennzeichen angepasst.' }];
+export const MODELLE = [{ auto: 'BMW M8 Competition Coupé', titel: '2020 BMW M8 Coupe', von: 'Outlaw Games™', vu: 'https://sketchfab.com/WarEntertainment', u: 'https://sketchfab.com/3d-models/2020-bmw-m8-coupe-f69bc7c528804552b2ff032d7c1e9fb4', l: 'CC BY-NC 4.0', lu: 'https://creativecommons.org/licenses/by-nc/4.0/deed.de', neu: 'Für das Spiel verändert: verborgene Teile entfernt, Räder geglättet, Materialien, Leuchten, Embleme und Kennzeichen angepasst.' }, { auto: 'BMW X6 M Competition', titel: 'BMW X6M Competition Assetto | www.vecarz.com', von: 'vecarz', vu: 'https://sketchfab.com/heynic', u: 'https://sketchfab.com/3d-models/bmw-x6m-competition-assetto-wwwvecarzcom-3979a908081948e0971f5a5380b60a0f', l: 'CC BY 4.0', lu: 'https://creativecommons.org/licenses/by/4.0/deed.de', neu: 'Für das Spiel verändert: Geometrie vereinfacht, Räder getrennt, Materialien, Leuchten und Kennzeichen angepasst.' }];
 const files = {}, wait = {}, built = new Map();
 export const ownReady = id => !!files[id];
 export function loadOwn(id) {                          // Promise, scheitert nie: ohne Datei bleibt die gebaute Form
-  return wait[id] ??= fetch(new URL(`../own/${id}.bin`, import.meta.url)).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(async b => { const f = unpack(b); f.mat = f.t ? await bilder(f.t, b, f.o) : null; files[id] = f; }).catch(e => { console.warn('Eigenes Auto nicht geladen:', id, e.message); delete wait[id]; });
+  return wait[id] ??= fetch(new URL(`../own/${id}.bin`, import.meta.url)).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(async b => { const f = unpack(b); f.mat = f.t ? await bilder(f.t, b, f.o) : null; f.xmat = f.xt ? await xBilder(f.xt, b, f.o) : null; files[id] = f; }).catch(e => { console.warn('Eigenes Auto nicht geladen:', id, e.message); delete wait[id]; });
 }
 function unpack(buf) {
   const n = new DataView(buf).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), o = 4 + n, G = {};
   const flt = ([at, len], k) => { const s = new Int16Array(buf, o + at, len), f = new Float32Array(len); for (let i = 0; i < len; i++) f[i] = s[i] * k; return new THREE.BufferAttribute(f, 3); };
   for (const g in h.g) { G[g] = {}; for (const k in h.g[g]) { const p = h.g[g][k], e = new THREE.BufferGeometry(); e.setAttribute('position', flt(p.p, h.q / 32767)); e.setAttribute('normal', flt(p.n, 1 / 32767)); if (p.u) e.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(buf, o + p.u[0], p.u[1]), 2)); e.setIndex(new THREE.BufferAttribute(new (p.i[2] === 4 ? Uint32Array : Uint16Array)(buf, o + p.i[0], p.i[1]), 1)); G[g][k] = e; } }
   G.plates = h.info.plates.map(([x, y, z, w, t, back, neig]) => { const g = new THREE.PlaneGeometry(w, t); if (neig) g.rotateX(-neig); if (back) g.rotateY(Math.PI); return g.translate(x, y, z); });
-  return { ...h.info, G, t: h.t, o };
+  return { ...h.info, G, t: h.t, xt: h.xt, o };
 }
 // Eingepackte Bilder auspacken und daraus die Materialien bauen, die sich alle Autos dieser Form teilen
 async function bilder(t, buf, o) {
@@ -33,6 +34,17 @@ async function bilder(t, buf, o) {
   return { T, leuchte: S({ map: T.licht, metalnessMap: T.lichtm, metalness: 1, roughness: .3 }), innen: S({ map: T.innen, normalMap: T.innenn, roughness: .72, metalness: .05 }), rad: S({ map: T.rad, normalMap: T.radn, metalnessMap: T.radm, metalness: 1, roughness: .62 }),
     abz: abz(T.abz), mlogo: abz(T.mlogo), wabe: S({ map: T.wabe, normalMap: T.waben, normalScale: n(1.4), roughness: .5, metalness: .3 }), netz: S({ map: T.netz, roughness: .6, metalness: .6 }),
     leder: L({ color: 0x55565a, normalMap: T.leder }), leder2: L({ color: 0x47484c, normalMap: T.leder2 }) };
+}
+// X6 M: eigene UV-Texturen ohne die M8-spezifischen Materialannahmen.
+async function xBilder(t, buf, o) {
+  const T = {};
+  await Promise.all(Object.entries(t).map(async ([n, [at, len]]) => {
+    const u = URL.createObjectURL(new Blob([new Uint8Array(buf, o + at, len)], { type: 'image/webp' }));
+    try { const x = T[n] = await new THREE.TextureLoader().loadAsync(u); x.flipY = false; x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 4; if (n !== 'tyren') x.colorSpace = THREE.SRGBColorSpace; }
+    finally { URL.revokeObjectURL(u); }
+  }));
+  const S = o => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, ...o });
+  return { xlogo: S({ map: T.logo, roughness: .48, metalness: .25 }), xtyre: S({ map: T.tyre, normalMap: T.tyren, roughness: .88, metalness: 0, alphaTest: .1 }), xhub: S({ map: T.tyre, roughness: .35, metalness: .2, alphaTest: .15 }) };
 }
 // Wie weit die Radmitte außen steht (dort sitzt der Nabendeckel)
 function mitteAussen(R) { let m = 0; for (const g of Object.values(R)) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) if (Math.hypot(p.getY(i), p.getZ(i)) < .034 && p.getX(i) > m) m = p.getX(i); } return m + .0015; }

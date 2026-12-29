@@ -14,4 +14,6 @@ Steuerung am PC: WASD, Leertaste Handbremse, Umschalt Lachgas, C Kamera, M Karte
 
 **3D-Modell des BMW M8:** „[2020 BMW M8 Coupe](https://sketchfab.com/3d-models/2020-bmw-m8-coupe-f69bc7c528804552b2ff032d7c1e9fb4)“ von [Outlaw Games™](https://sketchfab.com/WarEntertainment), Lizenz [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), für das Spiel verändert. `own/brocken8.bin` darf deshalb nur nicht kommerziell genutzt werden.
 
+**3D-Modell des BMW X6 M:** „[BMW X6M Competition Assetto | www.vecarz.com](https://sketchfab.com/3d-models/bmw-x6m-competition-assetto-wwwvecarzcom-3979a908081948e0971f5a5380b60a0f)“ von [vecarz](https://sketchfab.com/heynic), Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), für das Spiel verändert.
+
 Nutzt [three.js](https://threejs.org) 0.170 (MIT, siehe `lib/LICENSE`).
