@@ -546,3 +546,9 @@ export const SHAPES = {
   const V = SHAPES.sternau63, kz = 4.9621 / V.len, ky = 1.526 / 1.44, st = L => L.map(([a, b, ...c]) => [a * kz, b * ky, ...c]);
   SHAPES.brockenm5 = { ...V, len: 4.9621, wid: 1.8882, wb: 2.995, fo: .8671, wr: .3516, wrR: .3583, rr: .775, rrR: .76, tw: [.3024, .3174], gc: .149, plan: V.plan.map(([a, b]) => [a * kz, b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a, ...c]) => [a*kz, ...c]), doors: V.doors.map(a => a.map(x => x*kz)), hood: V.hood.map(x => x*kz), deck: [4.67, 1.12], rsp: null, sp: 0 };
 }
+
+// Bugatti Bolide: Maße des 3D-Modells; Ersatzkarosserie bis zum Laden.
+{
+  const V = SHAPES.tauro, kz = 4.6768 / V.len, ky = 1.083 / 1.136, st = L => L.map(([a, b, ...c]) => [a*kz, b*ky, ...c]);
+  SHAPES.bolide = { ...V, len: 4.6768, wid: 2, wb: 2.7445, fo: .9754, wr: .35085, wrR: .35085, rr: .775, rrR: .775, tw: [.4306, .4306], gc: .083, plan: V.plan.map(([a, b]) => [a*kz, b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a, ...c]) => [a*kz, ...c]), doors: V.doors.map(a => a.map(x => x*kz)), hood: V.hood.map(x => x*kz), rsp: null, deck: [4.5, .82], sp: 0 };
+}

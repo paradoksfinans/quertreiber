@@ -6,12 +6,13 @@ export const RIM_ORIG = 14;                            // Felge "Original": die 
 // Anbauteile, die auf diese Karosserien passen, und wo sie sitzen
 export const OWN = {
   tiger: { parts: { kit: [0, 2, 3, 4], spoiler: [0, 3, 4, 5, 6, 7, 8, 9], lip: [0, 1, 2, 3, 4, 5], skirt: [0, 1, 2, 3, 4], diff: [0, 3], hood: [0, 2, 4, 5, 6, 7], exhaust: [0, 8], rfl: [0, 3] }, anker: { rsp: null, deck: [4.5, 1.155], top: [[0, .74], [.1, .85], [.5, .96], [1.15, 1.055], [3.6, 1.18], [4.4, 1.165], [4.55, 1.145], [4.699, 1.07]] } },
+  bolide: { parts: { kit: [0], spoiler: [0], lip: [0], skirt: [0], diff: [0], hood: [0], exhaust: [0], rfl: [0], vent: [0], fin: [0], bull: [0], tow: [0], flap: [0], pins: [0], mirror: [0], cage: [0] }, anker: { rsp: null, deck: [4.5, .82] } },
   brockenm5: { parts: { kit: [0], spoiler: [0, 7, 8, 9], lip: [0, 4, 5], skirt: [0, 3, 4], diff: [0, 3], hood: [0, 5, 6, 7], exhaust: [0, 8], rfl: [0, 1, 2, 3] }, anker: { rsp: null, deck: [4.67, 1.12] } },
   brockenx6: { parts: { kit: [0], spoiler: [0, 7, 8, 9], lip: [0, 4, 5], skirt: [0, 3, 4], diff: [0, 3], hood: [0, 5, 6, 7], exhaust: [0, 8], rfl: [0, 1, 2, 3] }, anker: { rsp: null, deck: [4.65, 1.22] } },
   brocken8: { parts: { kit: [0], spoiler: [0, 3, 4, 5, 7, 8, 9], lip: [0, 4, 5], skirt: [0, 3, 4], diff: [0], hood: [0, 5, 6, 7], exhaust: [0, 8], rfl: [0, 1, 2, 3] }, anker: { rsp: null, deck: [4.62, 1.02] } },
 };
 // Namensnennung für fremde Modelle (Pflicht laut Lizenz), steht im Spiel unter Optionen
-export const MODELLE = [{ auto: 'BMW M8 Competition Coupé', titel: '2020 BMW M8 Coupe', von: 'Outlaw Games™', vu: 'https://sketchfab.com/WarEntertainment', u: 'https://sketchfab.com/3d-models/2020-bmw-m8-coupe-f69bc7c528804552b2ff032d7c1e9fb4', l: 'CC BY-NC 4.0', lu: 'https://creativecommons.org/licenses/by-nc/4.0/deed.de', neu: 'Für das Spiel verändert: verborgene Teile entfernt, Räder geglättet, Materialien, Leuchten, Embleme und Kennzeichen angepasst.' }, { auto: 'BMW X6 M Competition', titel: 'BMW X6M Competition Assetto | www.vecarz.com', von: 'vecarz', vu: 'https://sketchfab.com/heynic', u: 'https://sketchfab.com/3d-models/bmw-x6m-competition-assetto-wwwvecarzcom-3979a908081948e0971f5a5380b60a0f', l: 'CC BY 4.0', lu: 'https://creativecommons.org/licenses/by/4.0/deed.de', neu: 'Für das Spiel verändert: Geometrie vereinfacht, Räder getrennt, Materialien, Leuchten und Kennzeichen angepasst.' }, { auto: 'BMW M5 F90', titel: '2018 BMW M5', von: 'Outlaw Games™', vu: 'https://sketchfab.com/Outlaw_Games', u: 'https://sketchfab.com/3d-models/2018-bmw-m5-30fa0c4408bc43be8c3a67c51fcc6184', l: 'CC BY-NC 4.0', lu: 'https://creativecommons.org/licenses/by-nc/4.0/deed.de', neu: 'Für das Spiel verändert: Geometrie und Texturen gepackt, verborgene Motorteile entfernt, Räder getrennt, Leuchten und Kennzeichen angepasst.' }];
+export const MODELLE = [{ auto: 'BMW M8 Competition Coupé', titel: '2020 BMW M8 Coupe', von: 'Outlaw Games™', vu: 'https://sketchfab.com/WarEntertainment', u: 'https://sketchfab.com/3d-models/2020-bmw-m8-coupe-f69bc7c528804552b2ff032d7c1e9fb4', l: 'CC BY-NC 4.0', lu: 'https://creativecommons.org/licenses/by-nc/4.0/deed.de', neu: 'Für das Spiel verändert: verborgene Teile entfernt, Räder geglättet, Materialien, Leuchten, Embleme und Kennzeichen angepasst.' }, { auto: 'BMW X6 M Competition', titel: 'BMW X6M Competition Assetto | www.vecarz.com', von: 'vecarz', vu: 'https://sketchfab.com/heynic', u: 'https://sketchfab.com/3d-models/bmw-x6m-competition-assetto-wwwvecarzcom-3979a908081948e0971f5a5380b60a0f', l: 'CC BY 4.0', lu: 'https://creativecommons.org/licenses/by/4.0/deed.de', neu: 'Für das Spiel verändert: Geometrie vereinfacht, Räder getrennt, Materialien, Leuchten und Kennzeichen angepasst.' }, { auto: 'BMW M5 F90', titel: '2018 BMW M5', von: 'Outlaw Games™', vu: 'https://sketchfab.com/Outlaw_Games', u: 'https://sketchfab.com/3d-models/2018-bmw-m5-30fa0c4408bc43be8c3a67c51fcc6184', l: 'CC BY-NC 4.0', lu: 'https://creativecommons.org/licenses/by-nc/4.0/deed.de', neu: 'Für das Spiel verändert: Geometrie und Texturen gepackt, verborgene Motorteile entfernt, Räder getrennt, Leuchten und Kennzeichen angepasst.' }, { auto: 'Bugatti Bolide', titel: 'Bugatti Bolide 2024 | www.vecarz.com', von: 'vecarz', vu: 'https://sketchfab.com/heynic', u: 'https://sketchfab.com/3d-models/bugatti-bolide-2024-wwwvecarzcom-8a0b3352bacd494d82927aad5ddd05b6', l: 'CC BY 4.0', lu: 'https://creativecommons.org/licenses/by/4.0/deed.de', neu: 'Für das Spiel verändert: Geometrie vereinfacht, Räder getrennt, UV-Texturen und Beleuchtung angepasst.' }];
 const files = {}, wait = {}, built = new Map();
 export const ownReady = id => !!files[id];
 export function loadOwn(id) {                          // Promise, scheitert nie: ohne Datei bleibt die gebaute Form
@@ -41,10 +42,21 @@ async function xBilder(t, buf, o) {
   const T = {};
   await Promise.all(Object.entries(t).map(async ([n, [at, len]]) => {
     const u = URL.createObjectURL(new Blob([new Uint8Array(buf, o + at, len)], { type: 'image/webp' }));
-    try { const x = T[n] = await new THREE.TextureLoader().loadAsync(u); x.flipY = false; x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 4; if (!['tyren', 'm5lichtm', 'm5badgen', 'm5carbonn', 'm5grillen', 'm5radn', 'm5discn'].includes(n)) x.colorSpace = THREE.SRGBColorSpace; }
+    try { const x = T[n] = await new THREE.TextureLoader().loadAsync(u); x.flipY = false; x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 4; if (!['tyren', 'm5lichtm', 'm5badgen', 'm5carbonn', 'm5grillen', 'm5radn', 'm5discn', 'bolbadgen', 'bolgrille1n', 'bolgrille2n', 'bolinsiden', 'bolradn'].includes(n)) x.colorSpace = THREE.SRGBColorSpace; }
     finally { URL.revokeObjectURL(u); }
   }));
   const S = o => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, ...o });
+  if (T.bollicht) {
+    const carbon = (metalness, roughness, color = 0xffffff) => S({ map: T.bolcarbon, metalness, roughness, color });
+    const grid = (map, normalMap) => S({ map, normalMap, alphaTest: .1, roughness: .48, metalness: .5 });
+    const leuchte = () => S({ map: T.bollicht, emissiveMap: T.bollichtem, emissive: 0xffffff, emissiveIntensity: .12, roughness: .28, metalness: .4 });
+    return { abz: S({ map: T.bolbadge, normalMap: T.bolbadgen, transparent: true, alphaTest: .03, depthWrite: false, roughness: .28, metalness: .35, polygonOffset: true, polygonOffsetFactor: -4 }),
+      carbon: carbon(.2, .5), bolcarbon2: carbon(.25, .48), bolcarbon3: carbon(.65, .34, 0xdedede),
+      bolgrille1: grid(T.bolgrille1, T.bolgrille1n), bolgrille2: grid(T.bolgrille2, T.bolgrille2n),
+      bolinside: S({ map: T.bolinside, normalMap: T.bolinsiden, alphaTest: .05, roughness: .72 }),
+      bolbelt: S({ color: 0x19b72c, roughness: .85 }), bolhead: leuchte(), boltail: leuchte(),
+      xtyre: S({ map: T.bolrad, normalMap: T.bolradn, alphaTest: .08, roughness: .72, metalness: .08 }) };
+  }
   if (T.m5licht) {
     const badge = map => S({ map, transparent: true, alphaTest: .05, depthWrite: false, roughness: .32, metalness: .38, polygonOffset: true, polygonOffsetFactor: -4 });
     return { leuchte: S({ map: T.m5licht, metalnessMap: T.m5lichtm, metalness: .85, roughness: .29 }),

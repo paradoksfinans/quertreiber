@@ -53,6 +53,7 @@ export const CARS = [
  { id: 'rosso40', n: 'Ferrari F40', k: 'Exot', y: 1989, hp: 478, kg: 1240, drive: 'RWD', price: 290000, col: 0xc40c0c, rim: 10, cal: 0x4a4c50, snd: 8, mid: 1, d: 'Roher Biturbo-Keil ohne Fahrhilfen.' },
  { id: 'tauro', n: 'Lamborghini Aventador S', k: 'Exot', y: 2018, hp: 740, kg: 1575, drive: 'AWD', price: 380000, col: 0xe07b00, rim: 6, cal: 0x2a2c30, snd: 12, mid: 1, d: 'V12-Raumschiff aus lauter Kanten.' },
  { id: 'velox', n: 'McLaren 720S', k: 'Exot', y: 2019, hp: 710, kg: 1420, drive: 'RWD', price: 310000, col: 0xff6a00, rim: 4, cal: 0x2a2c30, snd: 8, mid: 1, d: 'Britischer Leichtbau, Carbonzelle, Hecktriebler.' },
+ { id: 'bolide', n: 'Bugatti Bolide', k: 'Exot', y: 2024, hp: 1600, kg: 1450, drive: 'AWD', price: 1250000, col: 0x16c52b, col2: 0x111215, rim: 14, rimCol: 0x36383d, cal: 0x26282a, snd: 16, mot: 'tauro', own: 1, mid: 1, d: 'Kompromissloser Rennwagen mit 8-Liter-W16, vier Turboladern, Carbon-Monocoque und 1.600 PS.' },
  { id: 'packesel', n: 'Toyota Hilux', k: 'Sonder', y: 1990, hp: 160, kg: 1180, drive: 'RWD', price: 10500, col: 0xd9d4c5, rim: 11, cal: 0x4a4c50, snd: 4, d: 'Kleiner Pritschenwagen mit Drift-Umbau. Leeres Heck, volle Show.' },
  { id: 'kobold', n: 'VW T4 Multivan', k: 'Sonder', y: 1998, hp: 204, kg: 1620, drive: 'RWD', price: 19000, col: 0x4aa3b8, rim: 11, cal: 0x4a4c50, snd: 6, two: 1, d: 'Transporter mit Hecktriebler-Umbau. Niemand rechnet damit.' },
 ];
