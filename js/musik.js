@@ -1,7 +1,9 @@
 // Eigene Musiktitel (titel.js, mus/). Jeder Titel wird erst geladen, wenn er dran ist, und nicht entpackt im Speicher gehalten:
 // ein Lied belegt entpackt rund 80 MB, das macht ein iPhone nicht mit. Der Klang läuft durch das Mischpult von audio.js,
 // weil iOS die Lautstärke eines <audio>-Elements nicht ändern lässt.
-import { TITEL } from './titel.js';
+import { TITEL as QUELLTITEL } from './titel.js';
+// Angezeigter Titel unabhängig vom erzeugten Musikkatalog; die Audiodatei bleibt gleich.
+const TITEL = QUELLTITEL.map(t => t.f === 'am-siki-tartar-4f03e2a4.mp3' ? { ...t, n: 'I’m sick of da life ;)' } : t);
 const PEGEL = 1, VORLAUF = 40;   // Lautstärke der Titel; Sekunden vor Schluss, ab denen der nächste Titel geladen wird
 const STILL = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
 export class Musik {
