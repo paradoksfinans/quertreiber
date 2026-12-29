@@ -292,6 +292,7 @@ export const KAPITEL = [
     { n: 'Letzte Fähre', by: 'selim', t: 'Fahr mit dem Nullstein gegen die Uhr über den Inselring zurück zur Brücke.', in: [
       ['selim', 'Die sperren in ein paar Minuten die Brücke! Ich hab gerade einem von denen ein Auto verkauft, er hat es mir erzählt.'],
       ['du', 'Du hast dem Werkschutz ein Auto verkauft?'], ['selim', 'Mit Bodenversiegelung!', 0, 'gut'],
+      ['selim', 'Und falls uns einer kontrolliert: Ich stand schon mal mit einem Schildkrötenpanzer vor dem Zoll. Ein Stein macht mich nicht nervös.', 0, 'gut'],
       ['selim', 'Sechs Kilometer Inselring, voller Feierabendverkehr. Autobahn ist mein Revier, also hör auf mich: Lücke suchen, bevor du sie brauchst!']],
       steps: ev('time', 'Über den Inselring zur Brücke', { road: IR, f: [.55, .97], lat: 6.5, traffic: 1, tod: 17.8, d: 'Sechs Kilometer im Verkehr, dann geht die Schranke zu.', funk: [[.2, 'selim', 'Schau weit nach vorn! Der Laster da blinkt nicht, der denkt nur drüber nach!'], [.65, 'selim', 'Die Schranke blinkt schon! Ich ruf den mit dem neuen Auto an und frag nach seinem Radio. Das hält ihn auf!']] }),
       out: [['selim', 'Durch! Und der Nullstein liegt auf MEINEM Ledersitz. Ohne Unterlage. So sehr mag ich euch.', 0, 'gut'], ['grade', 'Eine Null also. Sie haben gar nichts, und es ist Ihnen auch noch etwas wert.'], ['selcuk', 'Wie kommt der in unseren Funk?', 0, 'schlecht'], ['grade', 'Behalten Sie den Stein ruhig noch ein wenig. Ich hole ihn mir. Ganz auf direktem Weg.']] },

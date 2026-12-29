@@ -69,7 +69,7 @@ export const PEOPLE = {
       { n: 'Ohne Heft', t: 'Fahr irgendwo eine einzige Driftkette mit 12.000 Punkten. Nur so, weil du Lust hast.', in: [['metehan', 'Letzter Versuch. Ich lege das Heft heute weg. Den Stift auch. Das fühlt sich ungewohnt an.'], ['metehan', 'Fahr eine Kette mit 12.000 Punkten, wo du willst und wie du willst. Ich schaue nur zu.']],
         steps: [{ k: 'chain', pts: 12000, t: 'Driftkette mit 12.000 Punkten' }],
         out: [['metehan', 'Ich habe ihn. Den fehlenden Faktor. Er steht jetzt ganz am Ende der Formel.'], ['du', 'Und wie heißt er?'], ['metehan', 'Freude. Die Einheit kläre ich noch.'], ['metehan', 'Morgen fahre ich eine Runde ohne Stoppuhr. Mit 62 Prozent Wahrscheinlichkeit. Nein. Ganz bestimmt.']] }],
-    klein: ['Ich bin gestern ohne Stoppuhr gefahren. Ich kann nicht sagen, wie schnell. Es war wunderbar.', 'Kehre 9 ist heute trocken. Das ist keine Statistik, ich hab hingefasst.', 'Die Einheit für Freude ist übrigens der Querlenker. Abgekürzt Qt.'] },
+    klein: ['Ich bin gestern ohne Stoppuhr gefahren. Ich kann nicht sagen, wie schnell. Es war wunderbar.', 'Kehre 9 ist heute trocken. Das ist keine Statistik, ich hab hingefasst.', 'Die Einheit für Freude ist übrigens der Querlenker. Abgekürzt Qt.', 'Mein Vater hat gefragt, ob er mein Auto leihen darf. Ich habe gesagt: Nur mit Abstand.'] },
 
   tarik: { ch: 3, ort: 'Tarıks Teeplatz', wo: 'Hafen, hinter der Einfahrt', pos: { x: 664, z: 872, yaw: 1.2 }, titel: 'Das Hafenfest', ruf: '{name}, Tarık hier. Der Tee ist fertig. Komm in den Hafen, ich muss was mit dir besprechen. Unter uns.', andenken: 'Ein Teeglas vom ersten Hafenfest',
     props: [[-2.5, .45, .4, 1.1, .9, 1.1, 0x9b6a3a, 0], [-2.5, 1, .4, .3, .26, .3, 0xc9ced3, .1], [-2.2, .96, .7, .1, .14, .1, 0xc8401c, .6], [-2.8, .96, .1, .1, .14, .1, 0xc8401c, .6], [-3.6, .3, 1.1, .6, .6, .6, 0x1f5f8b, 0]],
@@ -141,7 +141,7 @@ export const PEOPLE = {
       { n: 'Die letzte Karte', t: 'Schlag Kerim im Morgenverkehr auf der Küstenautobahn, dann gehört die letzte Karte dir.', in: [['kerim', 'Eine ist noch da.'], ['du', 'Für wen?'], ['kerim', 'Für dich. Gewinn, dann kriegst du sie.']],
         steps: [{ k: 'ev', t: 'Morgenfahrt gegen Kerim', e: { type: 'duel', n: 'Die letzte Karte', road: CO, f: [.95, .32], lat: 6.5, traffic: 1, tod: 6.6, d: 'Die Küstenautobahn zurück, der Sonne davon.', talk: 'Du bist nah dran. Bleib da.', win: 'Hier. Lies sie später.' } }],
         out: [['–', 'Vorne auf der Karte ist der Damm bei Sonnenaufgang. Hinten stehen fünf Zeilen, sehr ordentlich geschrieben.'], ['–', '„{name}, auf der linken Spur ist man meistens allein. Ich dachte, das muss so sein. Jetzt fährt manchmal jemand neben mir. Das ist besser. Kerim.“'], ['du', 'Das ist das Längste, was du je gesagt hast.'], ['kerim', 'Geschrieben.']] }],
-    klein: ['Du. Gut.', 'Hab neue Karten gekauft. Mit Briefmarken.', 'Tarık hat geantwortet. Neun Seiten.', 'Setz dich. Meer.'] },
+    klein: ['Du. Gut.', 'Hab neue Karten gekauft. Mit Briefmarken.', 'Tarık hat geantwortet. Neun Seiten.', 'Setz dich. Meer.', 'Samed hat bald Geburtstag. Bin eingeladen. Mit Aufpasser.'] },
 
   serdar: { ch: 6, ort: 'Die Wand am Gipfel', wo: 'Drachenpass, oben', bay: ['Drachenpass', .92, 1], titel: 'Farbe für die Wand', ruf: 'Hier ist Serdar. Komm noch mal hoch zur Wand, {name}. Es gibt Arbeit, und ich mach sie ungern allein.', andenken: 'Der Pinsel, mit dem alle zehn geschrieben haben', wand: 1,
     props: [[-2.2, .2, .7, .34, .4, .34, 0xd9dde2, .1], [-2.2, .41, .7, .3, .02, .3, 0xff4a12, .6], [-2.8, .2, 1.1, .34, .4, .34, 0xd9dde2, .1], [-2.8, .41, 1.1, .3, .02, .3, 0xffc227, .6]],
@@ -163,7 +163,7 @@ export const PEOPLE = {
       { n: 'Der letzte Strich', t: 'Schlag Serdar auf der Westabfahrt. Wer gewinnt, zieht den letzten Strich.', in: [['serdar', 'Fertig. Fast. Ein Strich fehlt noch, ganz unten rechts. Und den will ich nicht einfach so verschenken.'], ['serdar', 'Einmal die Westabfahrt hinunter, im ersten Licht. Wer vorne ist, zieht ihn.']],
         steps: [{ k: 'ev', t: 'Westabfahrt gegen Serdar', e: { type: 'duel', n: 'Der letzte Strich', road: 'Westabfahrt', f: [.04, .95], tod: 6.4, d: 'Bergab im ersten Licht, um einen Pinselstrich.', talk: 'So hab ich mir das immer vorgestellt. Zwei Autos, ein Berg.', win: 'Der Pinsel gehört dir. Zieh ihn gerade, da schauen noch viele drauf.' } }],
         out: [['–', 'Die Wand leuchtet. Alle Namen sind frisch geschrieben, jeder in der eigenen Handschrift.'], ['–', 'Unten rechts steht jetzt eine kleine Zeile: „Mit Farbe und Geduld: {name}“.'], ['serdar', 'Oben stehen die, die gewonnen haben. Unten steht, wer geholfen hat. Wenn du mich fragst: Unten liest man länger.']] }],
-    klein: ['Gestern waren zwei Neue hier oben. Die haben deinen Namen laut vorgelesen.', 'Die Farbe hält. Ich seh jeden Morgen nach.', 'Schöner Tag. Man sieht bis zum Damm. Da unten steht Kerim.', 'Mein Bruder Selçuk war gestern hier oben. Wir haben beide auf die Wand geschaut und nichts gesagt. War schön.'] },
+    klein: ['Gestern waren zwei Neue hier oben. Die haben deinen Namen laut vorgelesen.', 'Die Farbe hält. Ich seh jeden Morgen nach.', 'Schöner Tag. Man sieht bis zum Damm. Da unten steht Kerim.', 'Mein Bruder Selçuk war gestern hier oben. Wir haben beide auf die Wand geschaut und nichts gesagt. War schön.', 'Ich schau heute noch zweimal nach, ob die Tasche da ist. Bei jedem Aussteigen.'] },
 
   selcuk: { ch: 7, ort: 'Selçuks Bucht', wo: 'Drachenpass, über dem Nordtor', bay: ['Drachenpass', .045, -1], titel: 'Das neue Fahrtenbuch', ruf: '{name}, ich bin unten am Pass. Ich hab mir etwas gekauft, das ich dir zeigen will. Kein Auto, keine Sorge.', andenken: 'Das neue Fahrtenbuch, erste Seite von dir',
     props: [[-2.6, .42, .4, 1.7, .08, .5, 0x8a5a32, 0], [-3.2, .2, .4, .1, .4, .44, 0x3a3f45, 0], [-2, .2, .4, .1, .4, .44, 0x3a3f45, 0], [-2.4, .49, .4, .34, .05, .26, 0xc0301c, .3], [-3.9, .5, .9, .4, 1, .4, 0x8f8a82, 0], [-3.9, 1.1, .9, .3, .3, .3, 0xffc060, 2.6], [-3.9, 1.35, .9, .56, .14, .56, 0x8f8a82, 0]],
@@ -229,11 +229,77 @@ export const PEOPLE = {
       { n: 'Das Originalradio', t: 'Bring das empfindliche Originalradio vom Hafen an die Promenade. Ein Rempler ist erlaubt.', in: [['selim', 'Er steht jetzt hier bei mir. Fast komplett. Nur das Radio fehlt, das hat damals jemand ausgebaut und im Hafen eingelagert.'], ['selim', 'Tarık hat es gefunden und hält es im Arm wie ein Baby. Hol es bitte ab, und fahr bloß nicht über Bordsteine.']],
         steps: [{ k: 'deliver', from: [664, 850], to: [[605, 838], [565, 960], [500, 1072], [300, 1092], [115, 1094]], n: ['Hafenstraße', 'Ringallee Süd', 'Strandbogen', 'Promenade', 'Selims Strandfiliale'], sec: 62, hits: 2, t: 'Originalradio an die Promenade', late: 'Zu spät, Tarık hat mich schon dreimal angerufen und gefragt, ob es heil ist. Noch mal von vorn.', broke: 'Es rauscht nur noch. Das war hoffentlich nur die Verpackung. Noch ein Versuch, ganz sanft.' }],
         out: [['selim', 'Hör mal. … Es geht nur ein Sender. Derselbe wie damals. Das ist der beste Sender der Welt.'], ['selim', 'Heute war jemand da und hat gefragt, was der Beige kosten soll. Weißt du, was ich gesagt hab?'], ['du', 'Einen Preis?'], ['selim', 'Nichts! Ich hab zum ersten Mal in meinem Leben nichts gesagt. Das war herrlich.'], ['selim', 'Der zweite Schlüssel ist für dich, {name}. Falls ich ihn doch mal verkaufen will: Versteck meinen.']] }],
-    klein: ['Der Beige läuft. 75 PS, und ich überhole damit jeden. Auf dem Parkplatz.', 'Heute kein Verkaufsgespräch. Heute nur Meer.', 'Mein Bruder Samed hat den Beigen aufgenommen. Er sagt, der klingt ehrlich. Schönstes Verkaufsargument, das ich nie benutzen werde.', 'Hast du den Schlüssel noch? Gut. Gib ihn mir nicht, egal, was ich sage.'] },
+    klein: ['Der Beige läuft. 75 PS, und ich überhole damit jeden. Auf dem Parkplatz.', 'Heute kein Verkaufsgespräch. Heute nur Meer.', 'Mein Bruder Samed hat den Beigen aufgenommen. Er sagt, der klingt ehrlich. Schönstes Verkaufsargument, das ich nie benutzen werde.', 'Hast du den Schlüssel noch? Gut. Gib ihn mir nicht, egal, was ich sage.', 'Schau mich nicht so an. In der Tasche ist KEIN Schildkrötenpanzer.'] },
+};
+// Von früher: echte Geschichten der Familie als Zusatzmissionen (f), nach dem Sieg jederzeit spielbar und unabhängig von den drei Missionen oben. Ids p_<name>_f<n>
+const FRUEHER = {
+  selim: [
+    { n: 'Freier Fall', t: 'Fahr die Westabfahrt gegen die Uhr hinunter und hol mindestens einen Stern.', in: [
+      ['selim', 'Ich bin mal Fallschirm gesprungen. Freiwillig. Aus einem Flugzeug, das völlig in Ordnung war.', 0, 'gut'],
+      ['du', 'Und wie war das?'],
+      ['selim', 'Die Tür geht auf, und dein Kopf stellt sehr viele Fragen auf einmal. Dann springst du, und er stellt keine einzige mehr.', 0, 'wow'],
+      ['samed', 'Selim, wie er nichts sagt. Das hätte ich gern aufgenommen.', 0, 'gut'],
+      ['selim', 'Seitdem suche ich dieses Gefühl auf der Straße. Am nächsten kommt die Westabfahrt. Fahr sie von ganz oben bis ins Tal. Den Fallschirm lassen wir weg.']],
+      steps: [{ k: 'ev', t: 'Die Westabfahrt im freien Fall', e: { type: 'time', n: 'Freier Fall', road: 'Westabfahrt', f: [.04, .95], tod: 8.4, d: 'Von ganz oben bis ins Tal. Einen Reserveschirm gibt es nicht.' } }],
+      out: [['selim', 'Du hast unten genau das Gesicht, das ich nach der Landung hatte!', 0, 'wow'], ['du', 'Würdest du noch mal springen?'], ['selim', 'Sofort. Aber im Preis hätte ich noch verhandeln sollen.', 0, 'gut']] },
+    { n: 'Auf der Pirsch', t: 'Finde die vier Laternen, die Selçuk im Kiefernwald und im Tal versteckt hat.', in: [
+      ['selim', 'Früher war ich oft im Dorf in der Türkei, jagen. Mit Selçuks Onkel. Und manchmal war Selçuk auch dabei.'],
+      ['selcuk', 'Manchmal? Ich war oft dabei!', 0, 'naja'],
+      ['selim', 'Weißt du, was das Schwerste am Jagen ist? Still sein. Für mich! Stundenlang!', 0, 'schlecht'],
+      ['selcuk', 'Mein Onkel musste nur schauen, dann war Ruhe. Diesen Blick übe ich bis heute.', 0, 'gut'],
+      ['selim', 'Heute jagen wir ohne Tiere. Selçuk hat vier Laternen versteckt, zwischen Wald und Tal. Schleich dich an, {name}. Also, so leise ein Auto eben schleicht.']],
+      steps: [{ k: 'find', icon: 'lampe', t: 'Selçuks Laternen', pts: [at('Kiefernweg', .12, -3), at('Kiefernweg', .3, -3), at('Nordwesttal', .28, 3), at('Nordwesttal', .82, 3)], say: ['Eine! Und kein Reh hat dich gehört. Oder alle.', 'Zwei! Du hast mehr Geduld als ich. Das ist nicht schwer, aber trotzdem.', 'Drei! Selçuk schaut schon ganz böse. Genau der Blick von seinem Onkel!', 'Alle vier! Waidmannsheil! Jetzt gibt es Tee, wie im Dorf.'] }],
+      out: [['–', 'Am Abend stehen vier Laternen auf dem Tisch an der Promenade. Selçuk schenkt Tee ein.'], ['selcuk', 'Im Dorf hat keiner auf die Uhr geschaut. Weißt du noch?'], ['selim', 'Weiß ich noch. Das waren gute Tage.', 0, 'ruhig'], ['selcuk', 'Jetzt war Selim zehn Sekunden still. Mein Onkel wäre stolz.', 0, 'gut']] },
+    { n: 'Nichts zu verzollen', t: 'Halte an drei Kontrollpunkten an: am Kai, am Nordtor und an der Promenade.', in: [
+      ['selim', 'Ich erzähl dir jetzt, warum ich an Flughäfen immer so unschuldig schaue.'],
+      ['selim', 'Ich komm aus dem Urlaub, bester Laune, und plötzlich zieht mich die Polizei zur Seite. „Kommen Sie bitte mal mit.“', 0, 'naja'],
+      ['du', 'Was hattest du denn dabei?'],
+      ['selim', 'Einen Schildkrötenpanzer.', 0, 'ruhig'],
+      ['du', 'Einen WAS?'],
+      ['selim', 'Einen Schildkrötenpanzer! Ich fand den schön! Woher soll ich wissen, dass der Zoll das nicht erlaubt?', 0, 'schlecht'],
+      ['metehan', 'Schildkröten stehen unter Artenschutz. Das steht auf ungefähr jedem Plakat im Flughafen.'],
+      ['selim', 'Ich lese keine Plakate, ich hänge welche auf! Komm, {name}, wir üben das. Drei Kontrollen, überall sauber anhalten und freundlich schauen.', 0, 'gut']],
+      steps: [{ k: 'stop', t: 'Drei Kontrollen', pts: [{ x: 1036, z: 900 }, { x: 60, z: 170 }, { x: -300, z: 1096 }], n: ['Kontrolle am Kai', 'Kontrolle am Nordtor', 'Kontrolle an der Promenade'], say: ['Tarık spielt den Zoll. „Haben Sie etwas zu verzollen?“ Sag Nein. Nicht grinsen!', 'Hier kontrolliert Metehan. Er will den Kofferraum sehen und das Handschuhfach und deinen Reisepass von 2009.', 'Und Emre an der Promenade. „WAS IST DA DRIN?!“ Nichts, Emre. Es ist einfach nur ein Auto.'] }],
+      out: [['selim', 'Dreimal kontrolliert, dreimal durchgewunken! Bei dir geht das!', 0, 'wow'], ['tarik', 'Selim, was liegt da auf deinem Rücksitz unter der Decke?', 0, 'naja'], ['selim', 'Eine Schildkröte aus Plüsch. Mit Kassenzettel! Diesmal hab ich ALLES dabei!', 0, 'gut']] }],
+  serdar: [
+    { n: 'Bis zur Endstation', t: 'Fahr die alte Buslinie ab, bevor das Fundbüro an der Endstation zumacht.', in: [
+      ['serdar', 'Fünfte Klasse. Ich steige aus dem Bus, der Bus fährt weg, und ich merke: Mein Rücken ist so leicht.', 0, 'naja'],
+      ['du', 'Die Schultasche.'],
+      ['serdar', 'Die Schultasche. Und die fuhr jetzt ohne mich weiter, mit allen Heften.'],
+      ['selcuk', 'Jedes andere Kind hätte geweint. Mein kleiner Bruder nicht.', 0, 'gut'],
+      ['serdar', 'Ich hab gedacht: Ein Bus fährt nicht ewig. Irgendwo ist die letzte Haltestelle. Also bin ich hinterher. Allein, den ganzen Weg bis zum Endbahnhof.'],
+      ['serdar', 'Fährst du die Strecke einmal mit mir nach? Haltestelle für Haltestelle. Und trödel nicht, das Fundbüro macht zu.']],
+      steps: [{ k: 'deliver', from: [180, 480], to: [[-60, 660], [-300, 600], [-500, 600], [-572, 700], [-620, 764]], n: ['Haltestelle Werkstatt', 'Haltestelle Innenstadt', 'Haltestelle Westtor', 'Haltestelle Ringallee', 'Endstation, Fundbüro'], sec: 85, hits: 4, t: 'Dem Bus hinterher', late: 'Das Fundbüro hat schon zu. Damals war ich schneller, und ich war in der fünften Klasse. Noch mal von der Schule aus!', broke: 'So fährt kein Linienbus. Zurück zur Schule, wir fangen vorne an.' }],
+      out: [['serdar', 'Und da lag sie. Beim Fundbüro, im Regal, zwischen Regenschirmen. Alle Hefte noch drin.', 0, 'gut'], ['selcuk', 'Jetzt erzähl auch den Rest, Serdar.'], ['serdar', '… Die Schulzeitung hat darüber geschrieben. Weil ich so klein war und mich den ganzen Weg getraut hab.', 0, 'ruhig'], ['emre', 'Du warst in der ZEITUNG?! In der FÜNFTEN KLASSE?!', 0, 'wow'], ['selcuk', 'Mein kleiner Bruder. Mutig, bevor er wusste, wie man das schreibt.', 0, 'gut']] }],
+  kerim: [
+    { n: 'Sameds Geburtstag', t: 'Bring den Kuchen aus der Innenstadt zu Samed ins Tal. Ein Rempler ist erlaubt.', in: [
+      ['kerim', 'Kuchen. Für Samed.'],
+      ['du', 'Hat er heute Geburtstag?'],
+      ['kerim', 'Nein. Ich schulde ihm einen.', 0, 'naja'],
+      ['samed', 'Meine Geburtstagsfeier, als wir klein waren. Es fing ganz normal an. Dann hat Kerim die Gäste verprügelt.'],
+      ['du', 'Einen Gast?'],
+      ['samed', 'Eine Menge Gäste.'],
+      ['kerim', 'Einen am Kopf. Zu fest. Alle dachten, der fällt in Ohnmacht.', 0, 'schlecht'],
+      ['selim', 'Unsere Mama und unser Papa sind AUSGERASTET! Ich hab die zwei noch nie so laut gehört. Und ich bin ihr Sohn!', 0, 'wow'],
+      ['kerim', 'War falsch. Weiß ich.', 0, 'schlecht'],
+      ['kerim', 'Kuchen steht in der Innenstadt. Fahr vorsichtig. Diesmal geht nichts kaputt.']],
+      steps: [{ k: 'deliver', from: [-180, 480], to: [[-300, 600], [-500, 600], at('Nordwesttal', .97), at('Nordwesttal', .78), at('Nordwesttal', .6)], n: ['Innenstadt', 'Westtor', 'Eingang vom Tal', 'Lange Gerade', 'Sameds Lauschplatz'], sec: 130, hits: 2, t: 'Kuchen für Samed', late: 'Kerzen sind runtergebrannt. Noch mal.', broke: 'Kuchen kaputt. Hab noch einen. Vorsichtig.' }],
+      out: [['–', 'Auf dem Kuchen steht mit Zuckerguss ein einziges Wort: „Entschuldigung“. Es ist ein bisschen schief.'], ['samed', 'Das ist lange her, Kerim.', 0, 'ruhig'], ['kerim', 'Trotzdem.'], ['samed', 'Komm, setz dich. Das ist die ruhigste Feier, die ich je hatte.', 0, 'gut'], ['tarik', 'Und mein Bruder hat heute NIEMANDEN gehauen!', 0, 'wow'], ['kerim', 'Abend ist noch lang.', 0, 'gut']] }],
+  metehan: [
+    { n: 'Aussage gegen Aussage', t: 'Gewinne die Revanche auf der Ringallee gegen Metehan. Diesmal mit genug Abstand.', in: [
+      ['metehan', 'Ich erzähle dir jetzt von der teuersten Rechnung meines Lebens. Bezahlt hat sie mein Vater.', 0, 'naja'],
+      ['metehan', 'Ich hatte sein Auto und bin gegen einen Kumpel gefahren. Ein Rennen. Und mein Kumpel hat mich gestreift.'],
+      ['du', 'Habt ihr die Polizei gerufen?'],
+      ['metehan', 'Nein. Er war mein Freund, und er hat geweint. Da ruft man keine Polizei.', 0, 'ruhig'],
+      ['metehan', 'Danach hat sein Vater gesagt, sein Sohn sei nicht schuld gewesen. Es stand Aussage gegen Aussage, und die Versicherung hat nichts bezahlt.', 0, 'schlecht'],
+      ['gokhan', 'Und sein Papa saß auf den Kosten. Der ganze Schaden! Mir tut das heute noch weh, und es war nicht mal meine Rechnung!', 0, 'schlecht'],
+      ['metehan', 'Ich habe daraus zwei Dinge gelernt. Erstens: Rennen gehören nicht in Papas Auto. Zweitens: Abstand. Zeig mir, dass man auch ohne Kratzer gewinnen kann.']],
+      steps: [{ k: 'ev', t: 'Revanche gegen Metehan', e: { type: 'duel', n: 'Aussage gegen Aussage', road: 'Ringallee', f: [.55, 1.2], tod: 19.2, d: 'Metehan fährt sein eigenes Auto. Mert Kaan filmt alles, nur für den Fall.', talk: 'Halbzeit. Abstand ausreichend, Zeugen vorhanden.', win: 'Du hast gewonnen. Diesmal gibt es nur eine Aussage.' } }],
+      out: [['mertkaan', 'Ich hab das ganze Rennen gefilmt. Falls jemand fragt, wer schuld ist.', 0, 'gut'], ['metehan', 'Wäre das damals so gewesen, hätte mein Vater viel Geld gespart.', 0, 'naja'], ['du', 'Und würdest du heute die Polizei rufen?'], ['metehan', 'Ich habe lange gerechnet. … Nein. Er hat geweint. Dafür gibt es keine Formel.', 0, 'ruhig'], ['metehan', 'Aber den Tank von Papas Auto mache ich seitdem immer voll.', 0, 'gut']] }],
 };
 export const WHOS = Object.keys(PEOPLE), qid = (w, i) => `p_${w}_${i + 1}`;
 // Szenen und Aufträge dort anmelden, wo das Spiel sie sucht
 for (const w of WHOS) {
   const P = PEOPLE[w]; SCENES[`p_${w}_v`] = P.vor; SCENES[`p_${w}_a`] = P.auf;
-  P.m.forEach((m, i) => { const id = m.id = qid(w, i); SCENES[id + 'i'] = m.in; SCENES[id + 'o'] = m.out; for (const s of m.steps) if (s.e) Object.assign(s.e, { id, ch: P.ch, meet: w, ...(s.e.type === 'free' || s.e.type === 'time' ? {} : { ai: 1, boss: 1 }) }); QUESTS.push({ id, who: w, i, ch: P.ch, by: w, n: m.n, t: m.t, done: '', steps: m.steps }); });
+  P.f = FRUEHER[w] || []; [...P.m, ...P.f].forEach((m, k) => { const f = k >= P.m.length, i = f ? k - P.m.length : k, id = m.id = f ? `p_${w}_f${i + 1}` : qid(w, i); SCENES[id + 'i'] = m.in; SCENES[id + 'o'] = m.out; for (const s of m.steps) if (s.e) Object.assign(s.e, { id, ch: P.ch, meet: w, ...(s.e.type === 'free' || s.e.type === 'time' ? {} : { ai: 1, boss: 1 }) }); QUESTS.push({ id, who: w, i, f, ch: P.ch, by: w, n: m.n, t: m.t, done: '', steps: m.steps }); });
 }

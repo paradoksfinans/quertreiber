@@ -1,7 +1,7 @@
 // Treffpunkte in der offenen Welt: Figur, Auto, Schild, Gespräche und Extra-Missionen
 import * as THREE from 'three';
 import { PEOPLE, WHOS, qid } from './meetstory.js';
-import { WHO, SCENES } from './story.js';
+import { WHO, SCENES, QUESTS } from './story.js';
 import { CHAPTERS, EVENTS, PAY, LEVELS } from './career.js';
 import { CarModel, stockVis } from './carmodel.js';
 import { byId } from './cars.js';
@@ -17,10 +17,11 @@ export class Meet {
   // ---- Stand ----
   boss(w) { return EVENTS.find(e => e.boss && e.ch === PEOPLE[w].ch); }
   beaten(w) { return !!this.g.save.done[this.boss(w).id]; }
+  neu(w) { return PEOPLE[w].f.filter(m => !this.g.miss.done(m.id)).length; }   // offene Missionen von früher
   count(w) { return PEOPLE[w].m.filter(m => this.g.miss.done(m.id)).length; }
-  open(q) { return this.beaten(q.who) && (!q.i || this.g.miss.done(qid(q.who, q.i - 1))); }
+  open(q) { return this.beaten(q.who) && (q.f || !q.i || this.g.miss.done(qid(q.who, q.i - 1))); }
   // Szene nach einer geschafften Mission, die noch nicht lief
-  scene() { const s = this.g.save; for (const w of WHOS) for (const m of PEOPLE[w].m) if (this.g.miss.done(m.id) && !s.scenes.includes(m.id + 'o')) return m.id + 'o'; return null; }
+  scene() { const s = this.g.save; for (const w of WHOS) for (const m of [...PEOPLE[w].m, ...PEOPLE[w].f]) if (this.g.miss.done(m.id) && !s.scenes.includes(m.id + 'o')) return m.id + 'o'; return null; }
   // ---- Bauen ----
   place(w) {
     const g = this.g, P = PEOPLE[w], M = g.map, G = new THREE.Group(), C = new THREE.Color(WHO[w].c); let x, z, yaw, px, pz;
@@ -88,14 +89,14 @@ export class Meet {
   }
   // ---- Gespräch ----
   visit(w) { if (this.g.saga.besuch(w)) return; const s = this.g.save, b = this.beaten(w), id = `p_${w}_${b ? 'a' : 'v'}`; this.w = w; const go = () => this.g.ui.page('person'); if (s.scenes.includes(id)) { if (this.g.mode === 'drive') { this.g.mode = 'pause'; document.body.dataset.mode = 'pause'; } go(); } else this.g.ui.scene(id, 0, go); }
-  sub(w) { const n = this.count(w); return !this.beaten(w) ? `${WHO[w].n}, noch ungeschlagen` : n < 3 ? `${WHO[w].n}: Mission ${n + 1} von 3` : `${WHO[w].n}: Geschichte erzählt`; }
+  sub(w) { const n = this.count(w); return !this.beaten(w) ? `${WHO[w].n}, noch ungeschlagen` : n < 3 ? `${WHO[w].n}: Mission ${n + 1} von 3` : `${WHO[w].n}: ${this.neu(w) ? 'Neues von früher' : 'Geschichte erzählt'}`; }
   start(id) {                                    // Mission annehmen: erst die Szene, dann los
-    const g = this.g, u = g.ui, w = this.w, m = PEOPLE[w].m.find(m => m.id === id); if (!m || !this.open({ who: w, i: PEOPLE[w].m.indexOf(m) }) || g.miss.done(id)) return; g.miss.track(id); const e = g.miss.step?.e, go = () => e ? u.brief(e) : g.resume();
+    const g = this.g, u = g.ui, w = this.w, m = QUESTS.find(q => q.id === id && q.who === w); if (!m || !this.open(m) || g.miss.done(id)) return; g.miss.track(id); const e = g.miss.step?.e, go = () => e ? u.brief(e) : g.resume();
     if (g.save.scenes.includes(id + 'i')) go(); else u.scene(id + 'i', 0, go);
   }
   result(st) { if (st && this.g.miss.q?.id === this.g.ev.e.id) this.g.miss.advance(); }
   won(q) {
-    const g = this.g, s = g.save, w = q.who, end = q.i === 2, f = [.55, .75, 1.4][q.i] * (q.ch < LEVELS ? 1 : .7), m = Math.round(PAY[q.ch] * f / 100) * 100, r = [90, 120, 220][q.i] * (Math.min(q.ch, 6) + 1) / 2 | 0; s.money += m; s.rep += r; s.track = ''; g.snd.win(); g.miss.build(); g.persist(); g.calm = 0;
+    const g = this.g, s = g.save, w = q.who, end = !q.f && q.i === 2, f = (q.f ? .9 : [.55, .75, 1.4][q.i]) * (q.ch < LEVELS ? 1 : .7), m = Math.round(PAY[q.ch] * f / 100) * 100, r = (q.f ? 140 : [90, 120, 220][q.i]) * (Math.min(q.ch, 6) + 1) / 2 | 0; s.money += m; s.rep += r; s.track = ''; g.snd.win(); g.miss.build(); g.persist(); g.calm = 0;
     g.ui.toast(end ? `${WHO[w].n}s Geschichte geschafft · +${nf(m)} €, +${r} Ruf · Andenken: ${PEOPLE[w].andenken}` : `Mission geschafft: ${q.n} · +${nf(m)} €, +${r} Ruf`);
   }
   // Zur Figur reisen
