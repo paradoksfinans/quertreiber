@@ -528,3 +528,9 @@ export const SHAPES = {
   sp: 0, deck: [4.6, 1.16],
   det: [f('trim', R(-.88, .24, .88, .54)), f('LAMP', [[.46, .62], [.72, .62], [.73, .8], [.48, .78]], { h: 'flute', d: .04, r: .02, in: [['X', .6, .705, .065, .015]] }), f('LAMP', [[.735, .62], [.84, .625], [.85, .81], [.745, .8]], { h: 'flute', d: .02, r: .015, in: [['A', 0, .006]] }), f('HOLE', [[-.45, .635], [.45, .635], [.46, .775], [-.46, .775]], { bars: 3, d: .03 }), f('HOLE', R(-.46, .3, .46, .42), { bars: 2 }), f('LINE', [[-.84, .585], [.84, .585]]), r('trim', R(-.86, .24, .86, .5)), TL(R(.7, .62, .86, .9), [['A', R(.708, .76, .852, .83), .008], ['W', R(.708, .69, .852, .755), .008]]), r('LINE', [[0, .54], [0, 1.1]]), s('LINE', [[2.1, .72], [4.4, .74]], .01), s('trim', R(1.24, .19, 3.45, .24)), r('LINE', [[-.7, .54], [.7, .54]])], plate: .68, plateF: .46, hl: [.62, .7], ex: [[-.5, .035]], ind: [.72, .72] },
 };
+// BMW M8 Competition Coupé: kommt fertig aus own/brocken8.bin. Diese Form dient den Anbauteilen als Maß und als Ersatz, solange die Datei lädt.
+{
+  const V = SHAPES.falke4, kz = 4.867 / V.len, ky = 1.346 / 1.383, st = L => L.map(([a, b, ...c]) => [+(a * kz).toFixed(3), +(b * ky).toFixed(3), ...c]);
+  SHAPES.brocken8 = { ...V, len: 4.867, wid: 1.907, wb: 2.827, fo: .957, wr: .3455, wrR: .3515, rr: .745, rrR: .74, tw: [.275, .285], gc: .13, plan: V.plan.map(([a, b]) => [a * kz, b]), top: st(V.top), sh: st(V.sh),
+    gh: [[1.43, .985], [2.17, 1.29, .25], [2.72, 1.345, .6], [3.4, 1.28, .4], [4.42, 1.0]], dlo: V.dlo.map(([a, ...c]) => [a * kz, ...c]), doors: [[1.62, 3.12, 1.6, 3.14]], hood: [.15, 1.36], trunk: [4.4, 4.8, .66], deck: [4.62, 1.02], sp: 0, spW: .62, cabd: undefined };
+}

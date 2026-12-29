@@ -12,4 +12,6 @@ Steuerung am PC: WASD, Leertaste Handbremse, Umschalt Lachgas, C Kamera, M Karte
 
 **Online-Rangliste:** `js/rang.js`. Öffentlich lesbar sind nur Anzeigename, Bestwert, Auto und Zeitpunkt, und nur von Spielern, die sich selbst eingetragen haben. Sichtbar wird sie im Spiel erst, wenn `firestore.rules` in der Firebase-Konsole veröffentlicht ist.
 
+**3D-Modell des BMW M8:** „[2020 BMW M8 Coupe](https://sketchfab.com/3d-models/2020-bmw-m8-coupe-f69bc7c528804552b2ff032d7c1e9fb4)“ von [Outlaw Games™](https://sketchfab.com/WarEntertainment), Lizenz [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), für das Spiel verändert. `own/brocken8.bin` darf deshalb nur nicht kommerziell genutzt werden.
+
 Nutzt [three.js](https://threejs.org) 0.170 (MIT, siehe `lib/LICENSE`).

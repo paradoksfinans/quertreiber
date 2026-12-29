@@ -12,7 +12,7 @@ export function grund(v) {                               // Optik ohne die Teile
 const lerp = (a, b, t) => a + (b - a) * t, V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // Außenhaut mit schnellem Nachschlagen: äußerster Treffer in einer Ansicht (t = oben, s = Seite, f = vorn, r = hinten)
-const AX = { t: [0, 2, 1, 1], s: [2, 1, 0, 1], f: [0, 1, 2, 1], r: [0, 1, 2, -1] }, HAUT = /^(paint|roof|gloss|glass|glassT|trim|grille|chrome|carbon|tail|tails|clear|cover|ruby|piano|satin|edge|titan|alu|stripe|garnet|refl|lens|paint2|silver)$/, C = .08;
+const AX = { t: [0, 2, 1, 1], s: [2, 1, 0, 1], f: [0, 1, 2, 1], r: [0, 1, 2, -1] }, HAUT = /^(paint|roof|gloss|glass|glassT|trim|grille|chrome|carbon|tail|tails|clear|cover|ruby|piano|satin|edge|titan|alu|stripe|garnet|refl|lens|paint2|silver|dach|leuchte|wabe)$/, C = .08;
 export class Haut {
   constructor(L) { this.G = L.filter(([k]) => HAUT.test(k)).map(([, g]) => [g.attributes.position.array, g.attributes.normal.array, g.index.array]); this.v = {}; }
   bau(n) {

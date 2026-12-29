@@ -224,7 +224,7 @@ function bodyFor(spec, tune, q) {
 let tailT; const tailTex = () => { if (!tailT) { tailT = tex(64, 64, g => { g.fillStyle = '#7d7d7d'; g.fillRect(0, 0, 64, 64); const r = g.createLinearGradient(0, 0, 0, 64); r.addColorStop(0, '#fff'); r.addColorStop(.5, '#bbb'); r.addColorStop(1, '#777'); g.fillStyle = r; g.fillRect(3, 5, 58, 54); }, 1); tailT.repeat.set(16, 22); tailT.colorSpace = THREE.SRGBColorSpace; } return tailT; };
 let shadowT; const blobTex = () => shadowT ??= tex(128, 128, g => { const i = g.createImageData(128, 128); for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const u = Math.max(0, Math.abs(x - 63.5) / 63.5 - .55) / .45, v = Math.max(0, Math.abs(y - 63.5) / 63.5 - .72) / .28, d = Math.min(1, Math.hypot(u, v)); i.data[(y * 128 + x) * 4 + 3] = 255 * (1 - d) ** 1.6 * .82; } g.putImageData(i, 0, 0); });
 
-export const stockVis = c => ({ color: c.col, color2: c.col2 ?? (c.stripe ? 0xf2f2f2 : 0x111215), finish: 1, vinyl: c.stripe ? 1 : c.two ? 3 : 0, rim: c.rim, rimCol: c.rimCol ?? 0xb9bdc4, rimSize: 0, caliper: c.cal ?? 0xc01818, kit: 0, spoiler: c.sp ?? 0, lip: 0, skirt: 0, diff: 0, hood: c.hd ?? 0, exhaust: 0, neon: 0, tint: .5, plate: 'DRIFT', headCol: 0xfff1d8, roof2: c.roof2 ? 1 : 0, drop: 0, camber: 0, offset: 0, smoke: 0xffffff, ...NEU });
+export const stockVis = c => ({ color: c.col, color2: c.col2 ?? (c.stripe ? 0xf2f2f2 : 0x111215), finish: 1, vinyl: c.stripe ? 1 : c.two ? 3 : 0, rim: c.rim, rimCol: c.rimCol ?? 0xb9bdc4, rimSize: 0, caliper: c.cal ?? 0xc01818, kit: 0, spoiler: c.sp ?? 0, lip: 0, skirt: 0, diff: 0, hood: c.hd ?? 0, exhaust: 0, neon: 0, tint: .5, plate: 'DRIFT', headCol: 0xfff1d8, roof2: +c.roof2 || 0, drop: 0, camber: 0, offset: 0, smoke: 0xffffff, ...NEU });
 
 // Zierteile, Scheiben- und Leuchtengläser: je Auswahl ein Material, alle Autos teilen es sich
 const wahlM = {}, einmal = (k, f) => wahlM[k] ??= f();
@@ -262,13 +262,13 @@ export class CarModel extends THREE.Group {
   setVis(vis) {
     this.vis = vis; const s = sharedMats(), gv = grund(vis), own = this.spec.own ? ownBody(this.spec, gv, this.q) : null, B0 = own || bodyFor(this.spec, { vis: gv }, this.q), an = this.q ? anbau(this.spec, vis, B0, this.q) : null, B = this.data = an?.tips ? { ...B0, tips: an.tips } : B0;
     this.body.clear(); for (const w of this.wheels) this.remove(w); this.wheels = [];
-    for (const m of [this.mPaint, this.mFase]) applyPaint(m, { ...vis, vinyl: own && vis.vinyl === 10 ? 0 : vis.vinyl, roof2: vis.roof2 ? this.spec.gh[1][1] - .13 : 0, roofM: vis.roof2 }); this.mRim.color.set(vis.rimCol); this.mCal.color.set(vis.caliper); this.mPlate.map = plateTex(vis.plate || 'DRIFT', vis.plst | 0); this.mPlate.needsUpdate = true;
+    for (const m of [this.mPaint, this.mFase]) applyPaint(m, { ...vis, vinyl: own && vis.vinyl === 10 ? 0 : vis.vinyl, roof2: vis.roof2 && !own?.geos.dach ? this.spec.gh[1][1] - .13 : 0, roofM: vis.roof2 }); this.mRim.color.set(vis.rimCol); this.mCal.color.set(vis.caliper); this.mPlate.map = plateTex(vis.plate || 'DRIFT', vis.plst | 0); this.mPlate.needsUpdate = true;
     this.mLed.emissive.set(vis.headCol ?? 0xfff1d8);
     const mat = { ...s, paint: this.mPaint, paint2: this.mPaint, fase: this.mFase, led: this.mLed, ledw: this.mLedw, tail: this.mTail, tails: this.mTails, plate: this.mPlate };
     if (this.q) this.extra(vis, mat, an);
-    if (own) { Object.assign(mat, { edge: this.mEdge, stripe: this.mStripe }); this.mEdge.color.set(vis.color).multiplyScalar(.25); this.mStripe.color.set(vis.color2 ?? 0x0c0c0e); }
+    if (own) { Object.assign(mat, { edge: this.mEdge, stripe: this.mStripe }); this.mEdge.color.set(vis.color).multiplyScalar(.25); this.mStripe.color.set(vis.color2 ?? 0x0c0c0e); if (own.mat) this.bildMat(vis, mat, own.mat); }
     const parts = Object.entries(B.geos); if (an) parts.push(...Object.entries(an.geos)); if (own) parts.push(...Object.entries(own.add), ...own.plates.map(g => ['plate', g]));
-    for (const [k, g] of parts) { const m = new THREE.Mesh(g, mat[k] || s.trim); m.castShadow = k === 'paint' || k === 'roof' || k === 'carbon'; const see = k === 'banner' || k === 'deko' || k === 'glassT' || k === 'clear' || k === 'cover' || k === 'ruby'; m.receiveShadow = this.q > 0 && !see; if (see) m.renderOrder = k === 'glassT' ? 1 : k === 'banner' || k === 'deko' ? 3 : 2; this.body.add(m); }
+    for (const [k, g] of parts) { const m = new THREE.Mesh(g, mat[k] || s.trim); m.castShadow = k === 'paint' || k === 'dach' || k === 'roof' || k === 'carbon'; const see = k === 'banner' || k === 'deko' || k === 'glassT' || k === 'clear' || k === 'cover' || k === 'ruby' || k === 'abz'; m.receiveShadow = this.q > 0 && !see; if (see) m.renderOrder = k === 'glassT' ? 1 : k === 'banner' || k === 'deko' ? 3 : 2; this.body.add(m); }
     if (this.q) { const E = marken(this.spec, B0, this.q); if (E?.flach) { const m = new THREE.Mesh(E.flach, markenMat()); m.renderOrder = 3; m.receiveShadow = true; this.body.add(m); } if (E?.stern) { const m = new THREE.Mesh(E.stern, s.chrome); m.castShadow = true; this.body.add(m); } }
     // Klappscheinwerfer
     if (this.spec.pop) { const [x, z, w] = this.spec.pop, y = this.spec.hl[1]; for (const e of [1, -1]) { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(w * .92, .125, .2), this.mPaint), l = new THREE.Mesh(new THREE.BoxGeometry(w * .82, .1, .01), s.lens), d = new THREE.Mesh(new THREE.BoxGeometry(w * .6, .07, .01), this.mLed); l.position.z = .1; d.position.z = .104; g.add(b, l, d); g.position.set(x * e, y, this.spec.len / 2 - z + .06); g.name = 'pop'; this.body.add(g); } }
@@ -277,11 +277,11 @@ export class CarModel extends THREE.Group {
     for (let i = 0; i < 4; i++) {
       const f = i < 2, sd = i % 2 ? -1 : 1, W = new THREE.Group(), spin = new THREE.Group(), hub = new THREE.Group();
       const R = RG[f ? 0 : 1], wr = f ? B.wr : B.wrR, wd = ((sp.tw || [.225, .245])[f ? 0 : 1] + .012) + (vis.kit ? .03 : 0), sc = wd / .7, dm = this.q && !orig && vis.disc ? discMat(vis.disc) : 0;
-      for (const k in R) { const m = new THREE.Mesh(R[k], k === 'rim' ? this.mRim : k === 'disc' && dm || s[k] || s.trim); m.castShadow = k === 'tyre'; spin.add(m); }
+      for (const k in R) { const m = new THREE.Mesh(R[k], k === 'rim' ? this.mRim : own?.mat?.[k] || k === 'disc' && dm || s[k] || s.trim); m.castShadow = k === 'tyre'; spin.add(m); }
       for (const [k, m0, d] of RT) { const m = new THREE.Mesh(radTeil(k, orig ? .745 : rr[f ? 0 : 1], d), m0); if (orig) m.scale.set(sc, wr, wr); if (k === 'flanke') m.renderOrder = 1; spin.add(m); }
       if (this.q && (orig || vis.rim === sp.rim) && vis.nuts !== 1) { const g = orig ? nabe(sp.id, own.nabe[f ? 0 : 1], .032) : nabe(sp.id, tief(rt) + (rt > 16 ? .1215 : .1165), rt > 16 ? .09 : rt === 11 ? .1 : .075); if (g) { const c = new THREE.Mesh(g, markenMat()); if (rt === 11) c.position.x = .05; c.renderOrder = 1; spin.add(c); } }
       if (!orig) spin.scale.set(sc, wr, wr); spin.rotation.order = 'YXZ'; if (sd < 0) hub.rotation.y = Math.PI;
-      hub.add(spin); if (orig) { const c = new THREE.Mesh(own.cal[f ? 0 : 1], this.mCal); c.scale.z = sd; hub.add(c); } else if (this.q) { const c = new THREE.Mesh(caliper(rr[f ? 0 : 1], tief(rt)), this.mCal); c.scale.set(sc, wr, wr); c.rotation.x = (f ? Math.PI : 0) + (f ? -.25 : .25) * sd; hub.add(c); }
+      hub.add(spin); if (orig) { const c = new THREE.Mesh(own.cal[f ? 0 : 1], this.mCal); c.scale.z = sd; hub.add(c); if (f && own.logo) { const l = new THREE.Mesh(own.logo, own.mat.mlogo); l.scale.z = sd; hub.add(l); } } else if (this.q) { const c = new THREE.Mesh(caliper(rr[f ? 0 : 1], tief(rt)), this.mCal); c.scale.set(sc, wr, wr); c.rotation.x = (f ? Math.PI : 0) + (f ? -.25 : .25) * sd; hub.add(c); }
       W.add(hub); W.position.set(sd * ((f ? B.trackF : B.trackR) - wd / 2 + (vis.offset || 0) * .05 - .002), wr, f ? B.sf : B.sr); W.userData = { f, sd, spin, hub, x: W.position.x }; this.wheels.push(W); this.add(W);
     }
     this.traverse(m => { m.rang = -1; }); this.pose({});   // Autos zuerst zeichnen, siehe gfx.js
@@ -298,6 +298,13 @@ export class CarModel extends THREE.Group {
     if (v.seatCol !== undefined && v.seatCol !== 0x1c1c1f || v.amb) { mat.seat = fb('sitz', v.seatCol ?? 0x1c1c1f, { roughness: .75 }); mat.seat.emissive.set(v.amb || 0); mat.seat.emissiveIntensity = .22; if (v.amb) { mat.inner = fb('innen', 0x131315, { roughness: .85, side: THREE.FrontSide }); mat.inner.emissive.set(v.amb); mat.inner.emissiveIntensity = .3; } }
     const [me, ro] = [[.85, .25], [.25, .12], [.15, .75], [1, .04], [1, .34]][v.rimf | 0]; this.mRim.metalness = me; this.mRim.roughness = ro;
   }
+  // Autos mit Bildern im Modell (BMW M8): Leuchten, Dach und Leder, die sich je Auto unterscheiden
+  bildMat(v, mat, F) {
+    Object.assign(mat, F); const N = o => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, ...o }), L = this.mBild ??= { dach: paintMat(), ledT: N({ map: F.T.licht, emissiveMap: F.T.licht, emissive: 0xffffff, roughness: .2 }), linse: N({ map: F.T.licht, emissiveMap: F.T.licht, emissive: 0xffffff, roughness: .04, metalness: .2 }), blau: N({ color: 0x0b6fc0, emissive: 0x0d8cff, roughness: .25 }), leder: F.leder.clone(), leder2: F.leder2.clone() };
+    const c = v.roof2 ? v.color2 ?? 0x111215 : v.color; applyPaint(L.dach, v.roof2 === 2 ? { finish: 9, color: 0x111215 } : v.roof2 === 3 ? { finish: 0, color: 0x050506 } : { ...v, vinyl: 0, color: c });
+    if (v.seatCol !== undefined && v.seatCol !== 0x1c1c1f) for (const k of ['leder', 'leder2']) L[k].color.set(v.seatCol); else for (const k of ['leder', 'leder2']) L[k].color.copy(F[k].color);
+    for (const k of ['leder', 'leder2']) { L[k].emissive.set(v.amb || 0); L[k].emissiveIntensity = .22; } L.ledT.emissive.set(v.headCol ?? 0xfff1d8); L.linse.emissive.set(v.headCol ?? 0xfff1d8); Object.assign(mat, L);
+  }
   radTeile(v, orig, d) {                                  // [Bauteil, Material, Tiefe] für jedes Rad
     const L = [], c3 = v.color3 ?? 0xe8331c, fb = (k, c, o) => { const m = this.eig(k, o); m.color.set(c); return m; }; if (v.tyr) L.push(['flanke', flankeMat(v), 0]);
     if (v.wled) { const m = fb('ring', 0x101012); m.emissive.set(v.wledCol ?? 0x05d9e8); m.emissiveIntensity = this.lit ? 2.2 : 1; L.push(['ring', m, 0]); }
@@ -310,6 +317,6 @@ export class CarModel extends THREE.Group {
     const v = this.vis, d = -(v.drop || 0) * .07; this.body.position.y = d + heave; this.body.rotation.set(pitch, 0, roll);
     this.wheels.forEach((W, i) => { const u = W.userData; W.rotation.y = u.f ? steer : 0; W.position.y = (u.f ? this.data.wr : this.data.wrR) + (comp ? comp[i] : 0); u.spin.rotation.x = (u.f ? spinF : spinR) * u.sd; u.hub.rotation.z = -(v.camber || 0) * (u.f ? .14 : .09) * u.sd * (u.sd < 0 ? -1 : 1) * (u.sd > 0 ? -1 : -1); });
   }
-  lights(on, brake) { this.mLed.emissiveIntensity = on ? 7 : .35; this.mLedw.emissiveIntensity = on ? 3 : .08; this.mTail.emissiveIntensity = this.mTails.emissiveIntensity = (brake ? 6 : on ? 1.6 : .22) * (this.tk || 1); this.lit = on; if (this.mX?.ring) this.mX.ring.emissiveIntensity = on ? 2.2 : 1; for (const c of this.body.children) if (c.name === 'pop') c.visible = on; }
-  dispose() { this.gone = 1; for (const k in this.mX) this.mX[k].dispose(); this.mEdge?.dispose(); this.mStripe?.dispose(); for (const m of [this.mPaint, this.mFase, this.mRim, this.mCal, this.mLed, this.mLedw, this.mTail, this.mTails, this.mPlate]) m.dispose(); }
+  lights(on, brake) { this.mLed.emissiveIntensity = on ? 7 : .35; this.mLedw.emissiveIntensity = on ? 3 : .08; this.mTail.emissiveIntensity = this.mTails.emissiveIntensity = (brake ? 6 : on ? 1.6 : .22) * (this.tk || 1); this.lit = on; if (this.mBild) { const L = this.mBild; L.ledT.emissiveIntensity = on ? 8 : 1.1; L.linse.emissiveIntensity = on ? 16 : 0; L.blau.emissiveIntensity = on ? 2.4 : .25; } if (this.mX?.ring) this.mX.ring.emissiveIntensity = on ? 2.2 : 1; for (const c of this.body.children) if (c.name === 'pop') c.visible = on; }
+  dispose() { this.gone = 1; for (const k in this.mX) this.mX[k].dispose(); for (const k in this.mBild) this.mBild[k].dispose(); this.mEdge?.dispose(); this.mStripe?.dispose(); for (const m of [this.mPaint, this.mFase, this.mRim, this.mCal, this.mLed, this.mLedw, this.mTail, this.mTails, this.mPlate]) m.dispose(); }
 }
