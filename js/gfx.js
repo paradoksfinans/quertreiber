@@ -19,6 +19,15 @@ export function dayState(t, o = {}) {
   const day = t > 5.4 && t < 20.1, p = day ? (t - 5.4) / 14.7 : ((t + 24 - 20.1) % 24) / 9.3, an = p * Math.PI, el = day ? Math.max(.03, Math.sin(an) * .95) : .35 + Math.sin(an) * .4;
   o.dir = new THREE.Vector3(Math.cos(an) * .9, el, day ? .35 + .25 * Math.cos(an) : -.5).normalize(); o.day = day; return o;
 }
+// Weniger Rechenarbeit je Bildpunkt (Handys werden sonst heiß): Lampen, die einen Punkt nicht erreichen, werden übersprungen.
+// Das Bild bleibt gleich, tagsüber entfallen so alle Laternen und Scheinwerfer.
+const SC = THREE.ShaderChunk; SC.lights_fragment_begin = SC.lights_fragment_begin.replaceAll('RE_Direct( directLight,', 'if ( directLight.visible ) RE_Direct( directLight,');
+// Handys: weicher Schatten aus 9 statt 16 Abtastungen
+const PCF9 = `vec2 ts = 1. / shadowMapSize, f = fract( shadowCoord.xy * shadowMapSize + .5 ), uv = shadowCoord.xy - ( f - .5 ) * ts - ts * .5; float z = shadowCoord.z; vec3 wx = vec3( 1. - f.x, 1., f.x ), wy = vec3( 1. - f.y, 1., f.y );
+ #define T9(a,b) texture2DCompare( shadowMap, uv + vec2( a, b ) * ts, z )
+ shadow = ( dot( wx, vec3( T9(-1.,-1.), T9(0.,-1.), T9(1.,-1.) ) ) * wy.x + dot( wx, vec3( T9(-1.,0.), T9(0.,0.), T9(1.,0.) ) ) + dot( wx, vec3( T9(-1.,1.), T9(0.,1.), T9(1.,1.) ) ) * wy.z ) * .25;
+ `;
+export function leichterSchatten() { const s = SC.shadowmap_pars_fragment, a = s.indexOf('#if defined( SHADOWMAP_TYPE_PCF )'), b = s.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )', a); if (a > 0 && b > a) SC.shadowmap_pars_fragment = s.slice(0, a) + '#if defined( SHADOWMAP_TYPE_PCF )\n' + PCF9 + s.slice(b); }
 export const gu = { uTime: { value: 0 }, uNight: { value: 0 }, uWet: { value: 0 }, uRain: { value: 0 }, uNoise: { value: null }, uSunDir: { value: new THREE.Vector3(0, 1, 0) } };
 export function noiseTex() {
   const n = 256, d = new Uint8Array(n * n * 4), L = [8, 16, 32, 64].map(p => { const g = new Float32Array(p * p * 4); for (let i = 0; i < g.length; i++) g[i] = Math.random(); return [p, g]; });
@@ -42,11 +51,14 @@ void main(){ vec3 d=normalize(vD); float y=max(d.y,0.); float mu=max(dot(d,sunD)
  if(d.y<0.) c=mix(c,hor*.5,smoothstep(0.,-.1,d.y)); gl_FragColor=vec4(c,1.); }`;
 const FS = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,1.,1.); }';
 export class Gfx {
-  constructor(canvas, q) {
-    const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false }); r.toneMapping = THREE.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.info.autoReset = false;
+  constructor(canvas, q, handy) {
+    if (handy) leichterSchatten();
+    const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: handy ? 'default' : 'high-performance', stencil: false }); r.toneMapping = THREE.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = handy ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap; r.info.autoReset = false;
+    // Nahes zuerst: Autos, dann Straßen und Häuser, dann Gelände, zuletzt der Himmel. Was verdeckt ist, wird so gar nicht erst berechnet
+    r.setOpaqueSort((a, b) => a.groupOrder - b.groupOrder || (a.object.rang | 0) - (b.object.rang | 0) || a.renderOrder - b.renderOrder || a.material.id - b.material.id || a.z - b.z || a.id - b.id);
     this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(62, 1, .3, 6000); gu.uNoise.value = noiseTex(); this.skyU = { zen: { value: C(0) }, hor: { value: C(0) }, sunC: { value: C(0) }, sunD: { value: new THREE.Vector3(0, 1, 0) }, night: { value: 0 }, uTime: gu.uTime, cloud: { value: 1 }, over: { value: 0 }, uNoise: gu.uNoise };
     const skyM = new THREE.ShaderMaterial({ uniforms: this.skyU, side: THREE.BackSide, depthWrite: false, vertexShader: 'varying vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position=p.xyww; }', fragmentShader: SKY });
-    this.sky = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), skyM); this.sky.frustumCulled = false; this.sky.renderOrder = 0; this.scene.add(this.sky);
+    this.sky = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), skyM); this.sky.frustumCulled = false; this.sky.rang = 3; this.scene.add(this.sky);
     this.sun = new THREE.DirectionalLight(0xffffff, 3); this.sun.castShadow = true; this.sun.shadow.bias = -.0004; this.sun.shadow.normalBias = .05; this.scene.add(this.sun, this.sun.target);
     this.hemi = new THREE.HemisphereLight(0xffffff, 0x444444, .3); this.scene.add(this.hemi);
     this.pm = new THREE.PMREMGenerator(r); this.envS = new THREE.Scene(); this.envSky = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 20), new THREE.ShaderMaterial({ uniforms: this.skyU, side: THREE.BackSide, vertexShader: 'varying vec3 vD; void main(){ vD=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: SKY }));

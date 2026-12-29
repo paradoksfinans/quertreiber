@@ -71,14 +71,14 @@ export class World {
       const put = (k, i, j, dy) => { const gi = ci * N + i, gj = cj * N + j, h = H(gi, gj); mx = Math.max(mx, h); P.set([ox + i * cell, h - dy, oz + j * cell], k * 3); const ax = H(gi - 1, gj) - H(gi + 1, gj), az = H(gi, gj - 1) - H(gi, gj + 1), l = Math.hypot(ax, 2 * cell, az); Nn.set([ax / l, 2 * cell / l, az / l], k * 3); R[k] = GD[Math.min(nz - 1, gj) * nx + Math.min(nx - 1, gi)] / 255; };
       for (let j = 0; j < w; j++) for (let i = 0; i < w; i++) put(j * w + i, i, j, 0); for (let i = 0; i < w; i++) { put(w * w + i, i, 0, 5); put(w * w + w + i, i, N, 5); put(w * w + 2 * w + i, 0, i, 5); put(w * w + 3 * w + i, N, i, 5); }
       if (mx < -7.5) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(Nn, 3)); g.setAttribute('aR', new THREE.BufferAttribute(R, 1)); g.setIndex(idx[0]); g.computeBoundingSphere();
-      const m = new THREE.Mesh(g, mat); m.receiveShadow = true; this.add(m); this.terrL.push({ g, m, isle: oz > 1700, c: g.boundingSphere.center, l: 0 });
+      const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.rang = 2; this.add(m); this.terrL.push({ g, m, isle: oz > 1700, c: g.boundingSphere.center, l: 0 });
     }
     this.terrI = idx;
     // Die jeweils andere Landmasse liegt weit weg: ein grobes Netz statt vieler Kacheln
     this.terrF = M.grids.map(({ x0, z0, cell, nx, nz, H, D }, isle) => {
       const st = 4, a = Math.floor((nx - 1) / st) + 1, b = Math.floor((nz - 1) / st) + 1, P = new Float32Array(a * b * 3), R = new Float32Array(a * b), I = [];
       for (let j = 0; j < b; j++) for (let i = 0; i < a; i++) { const k = j * a + i, q = j * st * nx + i * st; P.set([x0 + i * st * cell, H[q], z0 + j * st * cell], k * 3); R[k] = D[q] / 255; if (i < a - 1 && j < b - 1 && Math.max(H[q], H[q + st], H[q + st * nx], H[q + st * nx + st]) > -7.5) I.push(k, k + a, k + 1, k + 1, k + a, k + a + 1); }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('aR', new THREE.BufferAttribute(R, 1)); g.setIndex(I); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); m.visible = false; this.add(m); return { m, isle: !!isle };
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('aR', new THREE.BufferAttribute(R, 1)); g.setIndex(I); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); m.visible = false; m.rang = 2; this.add(m); return { m, isle: !!isle };
     });
     // Ferne Bergkette
     const far = []; for (let i = 0; i <= 180; i++) { const a = -Math.PI * 1.12 + i / 180 * Math.PI * 1.24, h = 90 + 420 * fbm(i * .09, 3, 4) * Math.min(1, i / 18, (180 - i) / 18); far.push([[Math.cos(a) * 2600, -30, Math.sin(a) * 2600], [Math.cos(a) * 3100, h, Math.sin(a) * 3100]]); }

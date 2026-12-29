@@ -284,7 +284,7 @@ export class CarModel extends THREE.Group {
       hub.add(spin); if (orig) { const c = new THREE.Mesh(own.cal[f ? 0 : 1], this.mCal); c.scale.z = sd; hub.add(c); } else if (this.q) { const c = new THREE.Mesh(caliper(rr[f ? 0 : 1], tief(rt)), this.mCal); c.scale.set(sc, wr, wr); c.rotation.x = (f ? Math.PI : 0) + (f ? -.25 : .25) * sd; hub.add(c); }
       W.add(hub); W.position.set(sd * ((f ? B.trackF : B.trackR) - wd / 2 + (vis.offset || 0) * .05 - .002), wr, f ? B.sf : B.sr); W.userData = { f, sd, spin, hub, x: W.position.x }; this.wheels.push(W); this.add(W);
     }
-    this.pose({});
+    this.traverse(m => { m.rang = -1; }); this.pose({});   // Autos zuerst zeichnen, siehe gfx.js
   }
   // Eigene Materialien dieses Autos, erst angelegt, wenn ein Teil sie braucht
   eig(k, o = {}) { return (this.mX ??= {})[k] ??= new THREE.MeshStandardMaterial({ roughness: .4, metalness: .1, side: THREE.DoubleSide, ...o }); }

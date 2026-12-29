@@ -32,15 +32,15 @@ const TOUCH = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in windo
 
 class Game {
   constructor() {
-    this.save = load(); this.touch = TOUCH; this.mode = 'load'; this.keys = {}; this.tin = { steer: 0, thr: 0, brk: 0, hb: 0, nos: 0 }; this.cam = { yaw: 0, mode: 0, ox: 0, oy: 0, shake: 0, fov: 62, idle: 9 }; this.d = { pts: 0, mult: 1, grace: 0, dir: 0, on: 0, last: 0 }; this.ai = []; this.vb = { n: 0, p: 0, m: 1, t: 0 }; this.wet = 0; this.wetT = 0; this.over = 0; this.overT = 0; this.t = 0; this.fps = { t: 0, n: 0, bad: 0, good: 0 };
+    this.save = load(); this.touch = TOUCH; this.mode = 'load'; this.keys = {}; this.tin = { steer: 0, thr: 0, brk: 0, hb: 0, nos: 0 }; this.cam = { yaw: 0, mode: 0, ox: 0, oy: 0, shake: 0, fov: 62, idle: 9 }; this.d = { pts: 0, mult: 1, grace: 0, dir: 0, on: 0, last: 0 }; this.ai = []; this.vb = { n: 0, p: 0, m: 1, t: 0 }; this.wet = 0; this.wetT = 0; this.over = 0; this.overT = 0; this.t = 0; this.fps = { t: 0, n: 0, bad: 0, good: 0, r: 0, hz: 60, z: 60 };
   }
   async boot() {
     const o = this.save.opt; if (!QUALITY[o.q]) o.q = this.touch ? 'med' : 'high';
-    this.gfx = new Gfx($('#view'), o.q); const gl = this.gfx.r.getContext(), dbg = gl.getExtension('WEBGL_debug_renderer_info'); if (/swiftshader|llvmpipe|software/i.test(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : '') && !location.search.includes('q=')) this.gfx.setQuality('low');
+    this.gfx = new Gfx($('#view'), o.q, this.touch); const gl = this.gfx.r.getContext(), dbg = gl.getExtension('WEBGL_debug_renderer_info'); if (/swiftshader|llvmpipe|software/i.test(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : '') && !location.search.includes('q=')) this.gfx.setQuality('low');
     this.map = new GameMap(); this.world = new World(this.gfx, this.map); this.snd = new Sound(); this.snd.vol = o.vol; this.snd.mus = o.mus; this.ui = new UI(this);
     await this.world.build((t, f) => this.ui.loading(t, f)); this.ui.loading('Motoren warmlaufen lassen', .94); await new Promise(r => setTimeout(r, 20));
     const S = this.gfx.scene; this.smoke = new Smoke(S); this.skids = [new Skid(S), new Skid(S, 600), new Skid(S, 600)]; this.sparks = new Sparks(S); this.rain = new Rain(S); this.draft = new Draft(S); this.garage = new Garage(this.gfx, this.world.glow); this.hall = new Hall(this.gfx, this.garage); this.traffic = new Traffic(S, this.map, QUALITY[o.q].traffic); this.traffic.cold = 1; this.props(); this.gfx.setTime(this.save.tod, 0, true);
-    this.input(); addEventListener('resize', () => { this.gfx.resize(); this.ui?.legen(); }); this.gfx.resize(); const my = this.save.cars[this.save.cur]?.id; if (OWN[my]) await Promise.race([loadOwn(my), new Promise(r => setTimeout(r, 6000))]); else setTimeout(() => Object.keys(OWN).forEach(loadOwn), 5000); if (this.save.cars.length) this.setCar(this.save.cur); this.ui.map0(); this.ui.loading('', 1); this.toMenu(this.save.cars.length ? 'home' : 'start'); this.ui.cloudInit(); this.rang = rang; rang.init(this); this.last = performance.now(); this.loop = this.loop.bind(this); requestAnimationFrame(this.loop);
+    this.input(); addEventListener('resize', () => { this.gfx.resize(); this.fps.m = ''; this.ui?.legen(); }); this.gfx.resize(); const my = this.save.cars[this.save.cur]?.id; if (OWN[my]) await Promise.race([loadOwn(my), new Promise(r => setTimeout(r, 6000))]); else setTimeout(() => Object.keys(OWN).forEach(loadOwn), 5000); if (this.save.cars.length) this.setCar(this.save.cur); this.ui.map0(); this.ui.loading('', 1); this.toMenu(this.save.cars.length ? 'home' : 'start'); this.ui.cloudInit(); this.rang = rang; rang.init(this); this.last = performance.now(); this.loop = this.loop.bind(this); requestAnimationFrame(this.loop);
   }
   props() {
     const S = this.gfx.scene, gl = this.world.glow; this.spot = new THREE.SpotLight(0xfff0d6, 0, 95, .62, .75, 1.25); S.add(this.spot, this.spot.target);
@@ -101,8 +101,23 @@ class Game {
     const r = an ? 16 : st === 0 ? 9 : Math.sign(st) !== Math.sign(i.steer) ? 9 : 4.6; i.steer += clamp(st - i.steer, -dt * r, dt * r); i.thr += clamp(th - i.thr, -dt * 9, dt * 7); i.brk += clamp(br - i.brk, -dt * 12, dt * 8); i.hb = hb; i.nos = no; return i;
   }
   // ---- Hauptschleife ----
-  loop(now) { requestAnimationFrame(this.loop); const d = (now - this.last) / 1000, dt = d > 0 ? Math.min(.05, d) : .016; /* nach resume() kann die Bildzeit vor this.last liegen */ this.last = now; if (this.halt) return; this.frame(dt); this.perf(now); }
-  perf(now) { const f = this.fps; f.n++; if (now - f.t > 1000) { const v = f.n * 1000 / (now - f.t); f.v = v; f.t = now; f.n = 0; if (document.hidden) return; const g = this.gfx; if (v < 42) { f.bad++; f.good = 0; } else if (v > 56) { f.good++; f.bad = 0; } else f.bad = f.good = 0; if (f.bad >= 3 && g.dyn > .56) { g.dyn = Math.max(.55, g.dyn - .12); g.resize(); f.bad = 0; f.dn = now; } else if (f.good > 12 && g.dyn < 1 && now - (f.dn || 0) > 45000) { g.dyn = Math.min(1, g.dyn + .1); g.resize(); f.good = 0; } } }
+  // Bildrate: Handys rechnen nie mehr als 60 Bilder je Sekunde, in Menüs und Fotos 30, in der Pause 10. Das hält sie kühl
+  get grenze() { if (!this.touch) return 0; const m = this.mode; return m === 'pause' ? 10 : m !== 'drive' ? 30 : this.save.opt.fps === '30' || this.save.opt.fps !== '60' && this.warm ? 30 : 60; }
+  // Ist dieses Bild dran? hz = Takt des Bildschirms; das Ziel ist immer ein glatter Teil davon, sonst ruckelt es
+  dran(now) {
+    const f = this.fps, g = this.grenze; f.r++; if (now - (f.rt ??= now) > 1000) { const v = f.r * 1000 / (now - f.rt); f.rt = now; f.r = 0; if (v > f.hz + 6) f.hz = Math.min(240, v); } if (!g) { f.z = 60; return true; }
+    const z = f.hz / Math.max(1, Math.ceil(f.hz / g - .3)); if (z !== f.z || f.m !== this.mode) { f.z = z; f.m = this.mode; f.t = now; f.n = f.bad = f.good = 0; return true; } return now - this.last >= 1000 / z - 3 || now < this.last;
+  }
+  loop(now) { requestAnimationFrame(this.loop); if (!this.dran(now)) return; const d = (now - this.last) / 1000, dt = d > 0 ? Math.min(.05, d) : .016; /* nach resume() kann die Bildzeit vor this.last liegen */ this.last = now; if (this.halt) return; this.frame(dt); this.perf(now); }
+  // Schafft das Gerät sein Ziel nicht, sinkt erst die Auflösung. Reicht das auf dem Handy nicht, bremst es sich meist selbst, weil es heiß ist:
+  // dann 30 Bilder bei voller Schärfe bis zum Ende der Sitzung. Auf dem Handy wird die Auflösung nur einmal wieder angehoben, sonst heizt es gleich wieder auf
+  perf(now) {
+    const f = this.fps; f.n++; if (now - f.t <= 1000) return; const v = f.n * 1000 / (now - f.t); f.v = v; f.t = now; f.n = 0; if (document.hidden || this.mode === 'pause') return;
+    const g = this.gfx, H = this.touch; if (v < f.z * .7) { f.bad++; f.good = 0; } else if (v > f.z * .93) { f.good++; f.bad = 0; } else f.bad = f.good = 0;
+    if (f.bad >= 3 && H && this.mode === 'drive' && !this.warm && this.save.opt.fps !== '60' && this.grenze > 30 && g.dyn < .8) { this.warm = true; g.dyn = 1; g.resize(); f.bad = 0; f.dn = now; this.ui.flash('Akku wird geschont: 30 Bilder pro Sekunde'); }
+    else if (f.bad >= 3 && g.dyn > .56) { g.dyn = Math.max(.55, g.dyn - .12); g.resize(); f.bad = 0; f.dn = now; }
+    else if (f.good > 12 && g.dyn < 1 && now - (f.dn || 0) > 45000 && !(H && f.hoch)) { f.hoch = 1; g.dyn = H ? 1 : Math.min(1, g.dyn + .1); g.resize(); f.good = 0; }
+  }
   frame(dt) {
     if (this.mode === 'menu') { const a = innerWidth / innerHeight; if (this.model) { const n = this.car?.vis.neon; const [nc, nk] = neonLook(this.model.vis, performance.now() / 1000); this.garage.neon.material.uniforms.c.value.set(nc); this.garage.neon.material.uniforms.k.value = nk * 1.6; this.model.lights(true, false); } const fi = !!document.querySelector('.ps.bu'); /* Platz für die Figur rechts */ (this.ui.cur === 'garage' ? this.hall : this.garage).render(dt, this.ui.cur === 'home' || this.ui.cur === 'start' ? (a > 1.2 ? [fi ? -.13 : -.3, .1] : [0, fi ? -.5 : -.42]) : a > 1.2 ? [fi ? -.24 : -.36, .02] : [fi ? .3 : 0, -.52], fi ? 1.14 : 1); carU.uNight.value = 0; this.snd.update({ on: false }); return; }
     const run = this.mode === 'drive'; if (run) this.sim1(dt * (this.ev?.drag?.tempo ?? 1)); this.env(run ? dt : 0); this.camera(dt); this.gfx.speed = this.save.opt.blur && run ? clamp((this.sim.speed - 14) / 55, 0, 1) + (this.sim.nosOn ? .35 : 0) + (this.sl || 0) * .25 : 0; if (this.ev?.drag?.still) this.gfx.speed = 0; this.world.update(this.gfx.cam, this.sim, dt); this.meet.update(run ? dt : 0); this.rain.update(this.gfx.cam, this.sim.vx, this.sim.vz); this.gfx.render(this.model.position, dt); if (run) this.ui.hud(dt); this.snd.update(run ? { on: true, rpm: this.sim.rpm, thr: this.sim.thr, slip: this.sim.slipR, v: this.sim.speed, draft: this.sl || 0, off: this.sim.g?.off, turbo: (this.car.upg.tur || 0) > 0, cut: this.sim.shiftT > 0, wet: this.wet > .5, rain: gu.uRain.value } : { on: false });
