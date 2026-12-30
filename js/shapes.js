@@ -654,3 +654,8 @@ SHAPES.brocken30 = { ...SHAPES.brocken30, len: 4.345, wid: 1.68, wb: 2.58099, fo
   SHAPES.sciroccor = { ...V, plan: V.plan.map(([a,b]) => [a*kz,b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a,...c]) => [a*kz,...c]), doors: V.doors.map(a=>a.map(x=>x*kz)), hood: V.hood.map(x=>x*kz), pop: null, len: 4.26, wid: 1.93807, wb: 2.60998, fo: 0.90045, wr: 0.32686, wrR: 0.32674, tw: [0.27163150123056035, 0.2715285165811937], rr: .77, rrR: .77, rsp: null, sp: 0 }; }
 { const V = SHAPES.brockenx6, kz = 5.12 / V.len, st = L => L.map(([a, b, ...c]) => [a*kz, b, ...c]);
   SHAPES.urusse = { ...V, plan: V.plan.map(([a,b]) => [a*kz,b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a,...c]) => [a*kz,...c]), doors: V.doors.map(a=>a.map(x=>x*kz)), hood: V.hood.map(x=>x*kz), pop: null, len: 5.12, wid: 2.05990, wb: 3.00526, fo: 1.06309, wr: 0.39415, wrR: 0.39485, tw: [0.30878906901910474, 0.34792316326702133], rr: .77, rrR: .77, rsp: null, sp: 0 }; }
+
+// Maße und Radachsen der neuen Supra- und Corvette-Modelle.
+Object.assign(SHAPES.aquila80, { len: 4.52, wid: 1.82344, wb: 2.54362, fo: 0.95778, wr: 0.33442, wrR: 0.33442, tw: [0.3071094390032877, 0.3071094390032877], rr: .74, rrR: .74, rsp: null, sp: 0, hd: 0 });
+Object.assign(SHAPES.aquila90, { len: 4.38, wid: 1.89214, wb: 2.46924, fo: 0.97281, wr: 0.32623, wrR: 0.32622, tw: [0.2638594071995155, 0.26386364071264934], rr: .74, rrR: .74, rsp: null, sp: 0, hd: 0 });
+Object.assign(SHAPES.stinger, { len: 4.49, wid: 2.00257, wb: 2.70923, fo: 0.90804, wr: 0.35946, wrR: 0.35946, tw: [0.2848048754271102, 0.2848048754271102], rr: .74, rrR: .74, rsp: null, sp: 0, hd: 0 });
