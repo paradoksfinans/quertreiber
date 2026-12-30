@@ -606,3 +606,17 @@ SHAPES.falke4 = { ...SHAPES.falke4, wb: 2.79299, fo: .83356, wr: .344, wrR: .344
 SHAPES.floh6 = { ...SHAPES.floh6, wb: 2.49083, fo: .84791, wr: .29796, wrR: .29796, rr: .74, rrR: .74, rsp: null, sp: 0 };
 SHAPES.hase4 = { ...SHAPES.hase4, wb: 2.50637, fo: .86434, wr: .308, wrR: .308, rr: .67, rrR: .67, rsp: null, sp: 0 };
 SHAPES.hase6 = { ...SHAPES.hase6, wb: 2.56949, fo: .87985, wr: .312, wrR: .312, rr: .78, rrR: .78, rsp: null, sp: 0 };
+
+// Detailformen: Achsen der gelieferten Modelle; Ersatzformen aus verwandten Fahrzeugen.
+SHAPES.audir8 = { ...SHAPES.audir8, len: 4.44, wid: 1.94, wb: 2.65897, fo: 0.99410, wr: 0.33761, wrR: 0.34457, tw: [0.245, 0.295], rr: 0.78, rrR: 0.78, rsp: null, sp: 0 };
+SHAPES.brocken30 = { ...SHAPES.brocken30, len: 4.345, wid: 1.68, wb: 2.58099, fo: 0.76887, wr: 0.31039, wrR: 0.31039, tw: [0.205, 0.215], rr: 0.71, rrR: 0.71, rsp: null, sp: 0 };
+{ const V = SHAPES.tauro, kz = 4.345 / V.len, st = L => L.map(([a, b, ...c]) => [a*kz, b, ...c]);
+  SHAPES.gallardo = { ...V, plan: V.plan.map(([a,b]) => [a*kz,b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a,...c]) => [a*kz,...c]), doors: V.doors.map(a=>a.map(x=>x*kz)), hood: V.hood.map(x=>x*kz), pop: null, len: 4.345, wid: 1.9, wb: 2.54199, fo: 1.06643, wr: 0.32142, wrR: 0.32142, tw: [0.235, 0.295], rr: 0.78, rrR: 0.78, rsp: null, sp: 0 }; }
+{ const V = SHAPES.tauro, kz = 4.87 / V.len, st = L => L.map(([a, b, ...c]) => [a*kz, b, ...c]);
+  SHAPES.countach = { ...V, plan: V.plan.map(([a,b]) => [a*kz,b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a,...c]) => [a*kz,...c]), doors: V.doors.map(a=>a.map(x=>x*kz)), hood: V.hood.map(x=>x*kz), pop: null, len: 4.87, wid: 2.1, wb: 2.79303, fo: 1.20658, wr: 0.34500, wrR: 0.36900, tw: [0.255, 0.355], rr: 0.79, rrR: 0.79, rsp: null, sp: 0 }; }
+{ const V = SHAPES.brockenx6, kz = 4.82 / V.len, st = L => L.map(([a, b, ...c]) => [a*kz, b, ...c]);
+  SHAPES.g63amg = { ...V, plan: V.plan.map(([a,b]) => [a*kz,b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a,...c]) => [a*kz,...c]), doors: V.doors.map(a=>a.map(x=>x*kz)), hood: V.hood.map(x=>x*kz), pop: null, len: 4.82, wid: 2.0, wb: 2.84531, fo: 0.90455, wr: 0.42511, wrR: 0.42511, tw: [0.285, 0.285], rr: 0.81, rrR: 0.81, rsp: null, sp: 0 }; }
+{ const V = SHAPES.elfer, kz = 4.52 / V.len, st = L => L.map(([a, b, ...c]) => [a*kz, b, ...c]);
+  SHAPES.targa4s = { ...V, plan: V.plan.map(([a,b]) => [a*kz,b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a,...c]) => [a*kz,...c]), doors: V.doors.map(a=>a.map(x=>x*kz)), hood: V.hood.map(x=>x*kz), pop: null, len: 4.52, wid: 1.85, wb: 2.45397, fo: 1.01915, wr: 0.34104, wrR: 0.35947, tw: [0.245, 0.305], rr: 0.78, rrR: 0.78, rsp: null, sp: 0 }; }
+{ const V = SHAPES.hase7, kz = 4.263 / V.len, st = L => L.map(([a, b, ...c]) => [a*kz, b, ...c]);
+  SHAPES.golf7gti = { ...V, plan: V.plan.map(([a,b]) => [a*kz,b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a,...c]) => [a*kz,...c]), doors: V.doors.map(a=>a.map(x=>x*kz)), hood: V.hood.map(x=>x*kz), pop: null, len: 4.263, wid: 1.8, wb: 2.61719, fo: 0.86205, wr: 0.32070, wrR: 0.32098, tw: [0.225, 0.225], rr: 0.78, rrR: 0.78, rsp: null, sp: 0 }; }
