@@ -558,3 +558,9 @@ export const SHAPES = {
   const V = SHAPES.tauro, kz = 4.8534 / V.len, ky = 1.1235 / 1.136, st = L => L.map(([a, b, ...c]) => [a*kz, b*ky, ...c]);
   SHAPES.aventadorsvj = { ...V, len: 4.8534, wid: 2.06, wb: 2.6617, fo: 1.2165, wr: .32374, wrR: .35819, rr: .836, rrR: .836, tw: [.255, .355], gc: .092, plan: V.plan.map(([a, b]) => [a*kz, b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a, ...c]) => [a*kz, ...c]), doors: V.doors.map(a => a.map(x => x*kz)), hood: V.hood.map(x => x*kz), rsp: null, deck: [4.67, .93], sp: 0 };
 }
+
+// Porsche 911 GT3 RS (992): Modellmaße und Ersatzkarosserie bis zum Laden.
+{
+  const V = SHAPES.elfer, kz = 4.5716 / V.len, st = L => L.map(([a, b, ...c]) => [a*kz, b, ...c]);
+  SHAPES.elfer992 = { ...V, len: 4.5716, wid: 1.904, wb: 2.4555, fo: 1.0442, wr: .38783, wrR: .38783, rr: .856, rrR: .856, tw: [.33, .33], gc: .16, plan: V.plan.map(([a, b]) => [a*kz, b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a, ...c]) => [a*kz, ...c]), doors: V.doors.map(a => a.map(x => x*kz)), hood: V.hood.map(x => x*kz), rsp: null, deck: [4.1, 1.05], sp: 0 };
+}

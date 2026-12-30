@@ -250,7 +250,7 @@ export class CarModel extends THREE.Group {
   constructor(spec, vis = stockVis(spec), q = 1) {
     super(); this.spec = spec; this.q = q; this.body = new THREE.Group(); this.add(this.body); this.wheels = [];
     const s = sharedMats();
-    const clean = spec.id === 'aventadorsvj' || spec.id === 'brockenx6'; this.mPaint = paintMat(clean); this.mFase = paintMat(clean); if (clean) this.mPaint.clearcoatRoughness = this.mFase.clearcoatRoughness = .13; Object.assign(this.mFase, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); this.mRim = glowPatch(new THREE.MeshStandardMaterial({ roughness: .25, metalness: .85 }), '1.'); this.mCal = new THREE.MeshStandardMaterial({ roughness: .4 });
+    const clean = spec.id === 'aventadorsvj' || spec.id === 'brockenx6' || spec.id === 'elfer992'; this.mPaint = paintMat(clean); this.mFase = paintMat(clean); if (clean) this.mPaint.clearcoatRoughness = this.mFase.clearcoatRoughness = .13; Object.assign(this.mFase, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); this.mRim = glowPatch(new THREE.MeshStandardMaterial({ roughness: .25, metalness: .85 }), '1.'); this.mCal = new THREE.MeshStandardMaterial({ roughness: .4 });
     this.mLed = new THREE.MeshStandardMaterial({ color: 0xe8edf2, roughness: .15, emissive: 0xffffff, emissiveIntensity: .3, polygonOffset: true, polygonOffsetFactor: -3 });
     this.mLedw = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: .3, emissive: 0xffffff, emissiveIntensity: .1, polygonOffset: true, polygonOffsetFactor: -3 });
     this.mTail = new THREE.MeshStandardMaterial({ color: 0xc0080c, map: tailTex(), emissiveMap: tailTex(), roughness: .14, emissive: 0xff0a0a, emissiveIntensity: .25, polygonOffset: true, polygonOffsetFactor: -2 });
@@ -281,8 +281,9 @@ export class CarModel extends THREE.Group {
           mat.boltail = this.mBolTail ??= own.xmat.boltail.clone();
         }
       } }
-    // Nur beim SVJ: saubere Außenscheiben und weichere Klarlackspiegelung.
-    if (own && this.spec.id === 'aventadorsvj') mat.glass = s.svjglass;
+    // Glatte Außenscheiben für SVJ und GT3 RS.
+    if (own && (this.spec.id === 'aventadorsvj' || this.spec.id === 'elfer992')) mat.glass = s.svjglass;
+    if (own && this.spec.id === 'elfer992') { mat.lampc = s.x6lampc; mat.ruby = s.x6ruby; }
     if (own && this.spec.id === 'brockenx6') { mat.glassT = vis.glas ? glasMat(vis.glas, true) : s.x6glassT; mat.lampc = s.x6lampc; mat.ruby = s.x6ruby; }
     const parts = Object.entries(B.geos); if (an) parts.push(...Object.entries(an.geos)); if (own) parts.push(...Object.entries(own.add), ...own.plates.map(g => ['plate', g]));
     for (const [k, g] of parts) { const m = new THREE.Mesh(g, mat[k] || s.trim); m.castShadow = k === 'paint' || k === 'dach' || k === 'roof' || k === 'carbon'; const see = k === 'banner' || k === 'deko' || k === 'glassT' || k === 'clear' || k === 'cover' || k === 'ruby' || k === 'abz'; m.receiveShadow = this.q > 0 && !see; if (see) m.renderOrder = k === 'glassT' ? 1 : k === 'banner' || k === 'deko' ? 3 : 2; this.body.add(m); }
