@@ -60,7 +60,9 @@ const modellId = id => id === 'tiger' ? 'macanturbo' : id;
 export const ownReady = id => !!files[modellId(id)];
 export function loadOwn(id) {                          // Promise, scheitert nie: ohne Datei bleibt die gebaute Form
   id = modellId(id);
-  return wait[id] ??= fetch(new URL(`../own/${id}.bin`, import.meta.url)).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(async b => { const f = unpack(b); f.mat = f.t ? await bilder(f.t, b, f.o) : null; f.xmat = f.xt ? await xBilder(f.xt, b, f.o) : null; files[id] = f; }).catch(e => { console.warn('Eigenes Auto nicht geladen:', id, e.message); delete wait[id]; });
+  const buf = name => fetch(new URL(`../own/${name}`, import.meta.url)).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); });
+  // Die Corvette-Detailgeometrie liegt wegen ihrer Größe in zwei Binärteilen.
+  return wait[id] ??= (id === 'stinger' ? Promise.all([buf('stinger.bin'), buf('stinger.part2.bin')]).then(([a, b]) => { const c = new Uint8Array(a.byteLength + b.byteLength); c.set(new Uint8Array(a)); c.set(new Uint8Array(b), a.byteLength); return c.buffer; }) : buf(id + '.bin')).then(async b => { const f = unpack(b); f.mat = f.t ? await bilder(f.t, b, f.o) : null; f.xmat = f.xt ? await xBilder(f.xt, b, f.o) : null; files[id] = f; }).catch(e => { console.warn('Eigenes Auto nicht geladen:', id, e.message); delete wait[id]; });
 }
 function unpack(buf) {
   const n = new DataView(buf).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), o = 4 + n, G = {};
