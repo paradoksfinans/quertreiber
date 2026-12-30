@@ -63,6 +63,9 @@ export function sharedMats() {
     trim: S({ color: 0x0b0b0d, roughness: .78 }), seam: S({ color: 0x030303, roughness: .9, ...off }),
     gloss: glowPatch(S({ color: 0x060607, roughness: .12, ...off }), '1.'), glass: glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x0a0e12, roughness: .03, metalness: .0, ior: 1.7, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.25, ...off, polygonOffsetFactor: -2 }), '1.'),
     svjglass: glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x0a0e12, roughness: .12, metalness: 0, ior: 1.7, clearcoat: 1, clearcoatRoughness: .13, envMapIntensity: 1.1 }), '0.7'),
+    x6glassT: seeThrough(glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x05080a, roughness: .12, ior: 1.7, clearcoat: 1, clearcoatRoughness: .13, opacity: .72 }), '0.7')),
+    x6grille: S({ color: 0x202126, roughness: .68, metalness: .14, side: THREE.DoubleSide }), x6taildetail: S({ color: 0x41080b, roughness: .32, metalness: .12, side: THREE.DoubleSide }), x6lampc: S({ color: 0xc3c8d0, roughness: .33, metalness: .65, side: THREE.DoubleSide }),
+    x6ruby: seeThrough(glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x4c0609, roughness: .15, clearcoat: 1, clearcoatRoughness: .12, opacity: .36 }), '0.7')),
     glassT: seeThrough(glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x05080a, roughness: .03, ior: 1.7, clearcoat: 1, clearcoatRoughness: .02, opacity: .62, ...off, polygonOffsetFactor: -2 }), '1.')),
     clear: seeThrough(glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x0b0d10, roughness: .04, ior: 1.5, clearcoat: .6, clearcoatRoughness: .03, opacity: .1, ...off, polygonOffsetFactor: -3 }), '1.')),
     lampc: S({ color: 0xc9ced6, roughness: .22, metalness: .9, side: THREE.DoubleSide }), lampd: S({ color: 0x0d0e10, roughness: .3, metalness: .3, side: THREE.DoubleSide }), lampr: S({ color: 0x520509, roughness: .2, metalness: .1, side: THREE.DoubleSide }), silver: S({ color: 0x9ba0a6, roughness: .35, metalness: .7, ...off }),
@@ -230,8 +233,8 @@ export const stockVis = c => ({ color: c.col, color2: c.col2 ?? (c.stripe ? 0xf2
 // Zierteile, Scheiben- und Leuchtengläser: je Auswahl ein Material, alle Autos teilen es sich
 const wahlM = {}, einmal = (k, f) => wahlM[k] ??= f();
 const zierMat = i => einmal('z' + i, () => glowPatch(new THREE.MeshStandardMaterial({ color: [0, 0x08080a, 0xe0a83a, 0xc8714a][i], roughness: i === 1 ? .12 : .16, metalness: i === 1 ? .3 : 1, side: THREE.DoubleSide }), '1.'));
-function glasMat(i) {
-  return einmal('g' + i, () => { const [c, o, me = 0, r = .03] = [0, [0x0a0f12, .2], [0x030405, .84], [0x010101, .975], [0x1c4fd0, .8, .85, .05], [0xd89a30, .8, .9, .06], [0x8a35d8, .74, .8, .05]][i]; return seeThrough(glowPatch(new THREE.MeshPhysicalMaterial({ color: c, roughness: r, metalness: me, ior: 1.7, clearcoat: 1, clearcoatRoughness: .02, opacity: o, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), '1.')); });
+function glasMat(i, clean = false) {
+  return einmal('g' + i + (clean ? 'x6' : ''), () => { const [c, o, me = 0, r = .03] = [0, [0x0a0f12, .2], [0x030405, .84], [0x010101, .975], [0x1c4fd0, .8, .85, .05], [0xd89a30, .8, .9, .06], [0x8a35d8, .74, .8, .05]][i]; return seeThrough(glowPatch(new THREE.MeshPhysicalMaterial({ color: c, roughness: clean ? Math.max(r, .12) : r, metalness: me, ior: 1.7, clearcoat: 1, clearcoatRoughness: clean ? .13 : .02, opacity: o, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), '1.')); });
 }
 // Leuchtenglas: vorn und hinten getrennt getönt, beide stecken im selben Bauteil
 function lampMat(kind, f, r) {
@@ -247,7 +250,7 @@ export class CarModel extends THREE.Group {
   constructor(spec, vis = stockVis(spec), q = 1) {
     super(); this.spec = spec; this.q = q; this.body = new THREE.Group(); this.add(this.body); this.wheels = [];
     const s = sharedMats();
-    const svj = spec.id === 'aventadorsvj'; this.mPaint = paintMat(svj); this.mFase = paintMat(svj); if (svj) this.mPaint.clearcoatRoughness = this.mFase.clearcoatRoughness = .13; Object.assign(this.mFase, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); this.mRim = glowPatch(new THREE.MeshStandardMaterial({ roughness: .25, metalness: .85 }), '1.'); this.mCal = new THREE.MeshStandardMaterial({ roughness: .4 });
+    const clean = spec.id === 'aventadorsvj' || spec.id === 'brockenx6'; this.mPaint = paintMat(clean); this.mFase = paintMat(clean); if (clean) this.mPaint.clearcoatRoughness = this.mFase.clearcoatRoughness = .13; Object.assign(this.mFase, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); this.mRim = glowPatch(new THREE.MeshStandardMaterial({ roughness: .25, metalness: .85 }), '1.'); this.mCal = new THREE.MeshStandardMaterial({ roughness: .4 });
     this.mLed = new THREE.MeshStandardMaterial({ color: 0xe8edf2, roughness: .15, emissive: 0xffffff, emissiveIntensity: .3, polygonOffset: true, polygonOffsetFactor: -3 });
     this.mLedw = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: .3, emissive: 0xffffff, emissiveIntensity: .1, polygonOffset: true, polygonOffsetFactor: -3 });
     this.mTail = new THREE.MeshStandardMaterial({ color: 0xc0080c, map: tailTex(), emissiveMap: tailTex(), roughness: .14, emissive: 0xff0a0a, emissiveIntensity: .25, polygonOffset: true, polygonOffsetFactor: -2 });
@@ -280,6 +283,7 @@ export class CarModel extends THREE.Group {
       } }
     // Nur beim SVJ: saubere Außenscheiben und weichere Klarlackspiegelung.
     if (own && this.spec.id === 'aventadorsvj') mat.glass = s.svjglass;
+    if (own && this.spec.id === 'brockenx6') { mat.glassT = vis.glas ? glasMat(vis.glas, true) : s.x6glassT; mat.lampc = s.x6lampc; mat.ruby = s.x6ruby; }
     const parts = Object.entries(B.geos); if (an) parts.push(...Object.entries(an.geos)); if (own) parts.push(...Object.entries(own.add), ...own.plates.map(g => ['plate', g]));
     for (const [k, g] of parts) { const m = new THREE.Mesh(g, mat[k] || s.trim); m.castShadow = k === 'paint' || k === 'dach' || k === 'roof' || k === 'carbon'; const see = k === 'banner' || k === 'deko' || k === 'glassT' || k === 'clear' || k === 'cover' || k === 'ruby' || k === 'abz'; m.receiveShadow = this.q > 0 && !see; if (see) m.renderOrder = k === 'glassT' ? 1 : k === 'banner' || k === 'deko' ? 3 : 2; this.body.add(m); }
     if (this.q) { const E = marken(this.spec, B0, this.q); if (E?.flach) { const m = new THREE.Mesh(E.flach, markenMat()); m.renderOrder = 3; m.receiveShadow = true; this.body.add(m); } if (E?.stern) { const m = new THREE.Mesh(E.stern, s.chrome); m.castShadow = true; this.body.add(m); } }
@@ -330,6 +334,6 @@ export class CarModel extends THREE.Group {
     const v = this.vis, d = -(v.drop || 0) * .07; this.body.position.y = d + heave; this.body.rotation.set(pitch, 0, roll);
     this.wheels.forEach((W, i) => { const u = W.userData; W.rotation.y = u.f ? steer : 0; W.position.y = (u.f ? this.data.wr : this.data.wrR) + (comp ? comp[i] : 0); u.spin.rotation.x = (u.f ? spinF : spinR) * u.sd; u.hub.rotation.z = -(v.camber || 0) * (u.f ? .14 : .09) * u.sd * (u.sd < 0 ? -1 : 1) * (u.sd > 0 ? -1 : -1); });
   }
-  lights(on, brake) { this.mLed.emissiveIntensity = on ? 7 : .35; this.mLedw.emissiveIntensity = on ? 3 : .08; this.mTail.emissiveIntensity = this.mTails.emissiveIntensity = (brake ? 6 : on ? 1.6 : .22) * (this.tk || 1); this.lit = on; if (this.m5tail) this.m5tail.emissiveIntensity = brake ? 4 : on ? 1.3 : .2; if (this.mBolHead) { this.mBolHead.emissiveIntensity = on ? 6 : .12; this.mBolTail.emissiveIntensity = brake ? 5 : on ? 1.7 : .2; } if (this.mBild) { const L = this.mBild; L.ledT.emissiveIntensity = on ? 8 : 1.1; L.linse.emissiveIntensity = on ? 16 : 0; L.blau.emissiveIntensity = on ? 2.4 : .25; } if (this.mX?.ring) this.mX.ring.emissiveIntensity = on ? 2.2 : 1; for (const c of this.body.children) if (c.name === 'pop') c.visible = on; }
+  lights(on, brake) { this.mLed.emissiveIntensity = on ? 7 : .35; this.mLedw.emissiveIntensity = on ? 3 : .08; this.mTail.emissiveIntensity = this.mTails.emissiveIntensity = (brake ? 6 : on ? 1.6 : .22) * (this.tk || 1) * (this.spec.id === 'brockenx6' ? .7 : 1); this.lit = on; if (this.m5tail) this.m5tail.emissiveIntensity = brake ? 4 : on ? 1.3 : .2; if (this.mBolHead) { this.mBolHead.emissiveIntensity = on ? 6 : .12; this.mBolTail.emissiveIntensity = brake ? 5 : on ? 1.7 : .2; } if (this.mBild) { const L = this.mBild; L.ledT.emissiveIntensity = on ? 8 : 1.1; L.linse.emissiveIntensity = on ? 16 : 0; L.blau.emissiveIntensity = on ? 2.4 : .25; } if (this.mX?.ring) this.mX.ring.emissiveIntensity = on ? 2.2 : 1; for (const c of this.body.children) if (c.name === 'pop') c.visible = on; }
   dispose() { this.gone = 1; for (const k in this.mX) this.mX[k].dispose(); for (const k in this.mBild) this.mBild[k].dispose(); this.mEdge?.dispose(); this.mStripe?.dispose(); this.mDach?.dispose(); this.m5tail?.dispose(); this.mBolHead?.dispose(); this.mBolTail?.dispose(); for (const m of [this.mPaint, this.mFase, this.mRim, this.mCal, this.mLed, this.mLedw, this.mTail, this.mTails, this.mPlate]) m.dispose(); }
 }
