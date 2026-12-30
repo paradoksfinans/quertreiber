@@ -49,6 +49,7 @@ const M = {
   audir8: ['audi'],
   amggt: ['stern'],
   mclaren570: ['mclaren'],
+  ferrari458: ['ferrari'],
   elfer992: ['porsche'],
   elfer: ['porsche', ['porsche', 'f', 0, .63, .06], ['t_porscheb', 'r', 0, .715, .42], ['t_gt3rs', 'r', 0, .78, .19], ['t_gt3rsd', 's', 2.3, .34, .8]],
   elferk: ['porsche', ['porsche', 'f', 0, .715, .06], ['t_porscheb', 'r', 0, .603, .44, 1], ['t_carrs', 'r', 0, .74, .24]],
