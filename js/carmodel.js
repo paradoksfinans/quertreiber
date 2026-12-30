@@ -282,7 +282,7 @@ export class CarModel extends THREE.Group {
     // Macan: seidenmatter roter Folienlack statt spiegelglatter Lackierung.
     if ((this.spec.id === 'macanturbo' || this.spec.id === 'tiger') && vis.finish === 6) for (const m of [this.mPaint, this.mFase]) { m.metalness = .38; m.roughness = .41; m.clearcoat = .22; m.clearcoatRoughness = .3; }
     // AMG GT: etwas breitere Klarlackreflexe auf den stark gerundeten Kanten.
-    if (this.spec.id === 'amggt') for (const m of [this.mPaint, this.mFase]) m.clearcoatRoughness = vis.finish === 4 ? .13 : .19;
+    if (this.spec.id === 'amggt' || this.spec.id === 'orkan63') for (const m of [this.mPaint, this.mFase]) m.clearcoatRoughness = vis.finish === 4 ? .13 : .19;
     this.mLed.emissive.set(vis.headCol ?? 0xfff1d8);
     const mat = { ...s, paint: this.mPaint, paint2: this.mPaint, fase: this.mFase, led: this.mLed, ledw: this.mLedw, tail: this.mTail, tails: this.mTails, plate: this.mPlate };
     if (this.q) this.extra(vis, mat, an);
@@ -314,7 +314,7 @@ export class CarModel extends THREE.Group {
       const R = RG[f ? 0 : 1], wr = f ? B.wr : B.wrR, wd = ((sp.tw || [.225, .245])[f ? 0 : 1] + .012) + (vis.kit ? .03 : 0), sc = wd / .7, dm = this.q && !orig && vis.disc ? discMat(vis.disc) : 0;
       for (const k in R) { const m = new THREE.Mesh(R[k], k === 'rim' ? this.mRim : own?.mat?.[k] || own?.xmat?.[k] || k === 'disc' && dm || s[k] || s.trim); m.castShadow = k === 'tyre' || k === 'xtyre' || k === 'batchtire' || k === 'batchtiretex' || k === 'macantire'; spin.add(m); }
       for (const [k, m0, d] of RT) { const m = new THREE.Mesh(radTeil(k, orig ? .745 : rr[f ? 0 : 1], d), m0); if (orig) m.scale.set(sc, wr, wr); if (k === 'flanke') m.renderOrder = 1; spin.add(m); }
-      if (this.q && (orig || vis.rim === sp.rim) && !(orig && own.xmat?.xhub) && vis.nuts !== 1) { const g = orig ? nabe(sp.id, own.nabe[f ? 0 : 1], .032) : nabe(sp.id, tief(rt) + (rt > 16 ? .1215 : .1165), rt > 16 ? .09 : rt === 11 ? .1 : .075); if (g) { const c = new THREE.Mesh(g, markenMat()); if (rt === 11) c.position.x = .05; c.renderOrder = 1; spin.add(c); } }
+      if (this.q && (orig || vis.rim === sp.rim) && !(orig && (own.xmat?.xhub || sp.id === 'orkan63')) && vis.nuts !== 1) { const g = orig ? nabe(sp.id, own.nabe[f ? 0 : 1], .032) : nabe(sp.id, tief(rt) + (rt > 16 ? .1215 : .1165), rt > 16 ? .09 : rt === 11 ? .1 : .075); if (g) { const c = new THREE.Mesh(g, markenMat()); if (rt === 11) c.position.x = .05; c.renderOrder = 1; spin.add(c); } }
       if (!orig) spin.scale.set(sc, wr, wr); spin.rotation.order = 'YXZ'; if (sd < 0) hub.rotation.y = Math.PI;
       hub.add(spin); if (orig && own.cal[f ? 0 : 1]) { const c = new THREE.Mesh(own.cal[f ? 0 : 1], this.mCal); c.scale.z = sd; hub.add(c); if (f && own.logo) { const l = new THREE.Mesh(own.logo, own.mat.mlogo); l.scale.z = sd; hub.add(l); } } else if (this.q && (!orig || this.spec.id === 'ferrari458')) { const c = new THREE.Mesh(caliper(rr[f ? 0 : 1], tief(rt)), this.mCal); c.scale.set(sc, wr, wr); c.rotation.x = (f ? Math.PI : 0) + (f ? -.25 : .25) * sd; hub.add(c); }
       W.add(hub); W.position.set(sd * ((f ? B.trackF : B.trackR) - wd / 2 + (vis.offset || 0) * .05 - .002), wr, f ? B.sf : B.sr); W.userData = { f, sd, spin, hub, x: W.position.x }; this.wheels.push(W); this.add(W);

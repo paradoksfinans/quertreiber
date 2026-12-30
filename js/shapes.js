@@ -595,3 +595,6 @@ SHAPES.horizon34.sp = 0;
 // Beide Macan-IDs behalten ihre Spielstände und verwenden dasselbe Detailmodell.
 SHAPES.macanturbo = { ...SHAPES.tiger, wb: 2.82033, fo: .93443, wr: .38252, wrR: .38252, tw: [.26318, .26318], rr: .746, rrR: .746, rsp: null, sp: 0 };
 SHAPES.tiger = { ...SHAPES.macanturbo };
+
+// CLS: Achsen und Serienräder auf das Detailmodell abgestimmt.
+SHAPES.orkan63 = { ...SHAPES.orkan63, wb: 2.89360, fo: .91436, wr: .33459, wrR: .33409, rr: .78, rrR: .78, tw: [.245, .245], rsp: null, sp: 0 };
