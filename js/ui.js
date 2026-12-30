@@ -23,7 +23,13 @@ import { lockruf, kaufrat, kauffrisch, werkrat, umbau, antrieb, vorstufe, stufe,
 const $ = s => document.querySelector(s), nf = n => Math.round(n).toLocaleString('de-DE'), eur = n => nf(n) + ' €', esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), hex = n => '#' + (n >>> 0).toString(16).padStart(6, '0');
 const tm = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0').replace('.', ',')}`, st3 = n => '★'.repeat(n) + `<s>${'★'.repeat(3 - n)}</s>`, EC = { drift: '#ff4a12', free: '#ffc227', time: '#4bb9ff', race: '#57e08a', duel: '#ff3d68', battle: '#ff3d68', folge: '#57e08a', jagd: '#2fe0d0', flucht: '#ff3d68', fang: '#ffc227', team: '#57e08a', drag: '#ffe14a', quest: '#c9b6ff' };
 const face = w => WHO[w]?.art ? kopf(w) : WHO[w]?.r ? `<img class="fc" src="img/${w}_g.webp" alt="" width="80" height="80" style="--c:${WHO[w].c}">` : '', tip = (w, t, b = '', m = 'ruhig') => blase(w, WHO[w], m, t, { b, cls: 'in' }), bust = (w, m) => `<div class="pt">${WHO[w].art ? gestalt(w, 'fg') : fig(w, m, { name: WHO[w].n })}</div>`;
-const HPN = [130, 210, 270, 330, 390, 440, 500, 560, 560, 600, 600], SHOWN = g => CARS.filter(c => !c.only || g.save.cars.some(x => x.id === c.id) || g.save.done[c.only]);
+const HPN = [130, 210, 270, 330, 390, 440, 500, 560, 560, 600, 600];
+// Die beiden Macan-IDs bleiben für Story und Spielstände erhalten, im Autohaus steht nur ein Modell.
+const SHOWN = g => {
+  const besitzt = id => g.save.cars.some(x => x.id === id);
+  const macan = besitzt('tiger') && !besitzt('macanturbo') ? 'tiger' : 'macanturbo';
+  return CARS.filter(c => (c.id !== 'tiger' && c.id !== 'macanturbo' || c.id === macan) && (!c.only || besitzt(c.id) || g.save.done[c.only]));
+};
 const BACK = '<svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg>', COLORS = [0xf4f4f0, 0x9aa0a6, 0x2b2e33, 0x0c0c0e, 0xb3122a, 0xe8331c, 0xff6a00, 0xffc227, 0xd7e021, 0x2f9e44, 0x0f5132, 0x0ea5a5, 0x3a8dde, 0x1746b0, 0x101c4d, 0x5b1a8c, 0xc2378f, 0xf5a9c4, 0x7a5230, 0xd8c7a3];
 const T3 = { rim: ['Felgen', RIMS, RIMS.map((_, i) => 900 + i * 150), 'wheel'], finish: ['Lackart', FINISH, FINP, 'all'], vinyl: ['Folierung', VINYL, VINYL.map((_, i) => i > 10 ? 1100 : i ? 700 : 0), 'all'] }, TEIL = { ...PARTS, ...T3 };
 const kann = (sp, v, k, i) => k === 'rim' ? i !== 14 || !!sp.own : k === 'vinyl' ? i !== 10 || !sp.own : (v.rim !== 14 || !['rimz', 'rimf', 'riml', 'nuts', 'disc'].includes(k)) && passt(sp, k, i);
