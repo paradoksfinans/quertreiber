@@ -22,7 +22,7 @@ export function loadOwn(id) {                          // Promise, scheitert nie
 function unpack(buf) {
   const n = new DataView(buf).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), o = 4 + n, G = {};
   const flt = ([at, len], k) => { const s = new Int16Array(buf, o + at, len), f = new Float32Array(len); for (let i = 0; i < len; i++) f[i] = s[i] * k; return new THREE.BufferAttribute(f, 3); };
-  for (const g in h.g) { G[g] = {}; for (const k in h.g[g]) { const p = h.g[g][k], e = new THREE.BufferGeometry(); e.setAttribute('position', flt(p.p, h.q / 32767)); e.setAttribute('normal', flt(p.n, 1 / 32767)); if (p.u) e.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(buf, o + p.u[0], p.u[1]), 2)); e.setIndex(new THREE.BufferAttribute(new (p.i[2] === 4 ? Uint32Array : Uint16Array)(buf, o + p.i[0], p.i[1]), 1)); G[g][k] = e; } }
+  for (const g in h.g) { G[g] = {}; for (const k in h.g[g]) { const p = h.g[g][k], e = new THREE.BufferGeometry(); e.setAttribute('position', p.pf ? new THREE.BufferAttribute(new Float32Array(buf, o + p.p[0], p.p[1]), 3) : flt(p.p, h.q / 32767)); e.setAttribute('normal', flt(p.n, 1 / 32767)); if (p.u) e.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(buf, o + p.u[0], p.u[1]), 2)); e.setIndex(new THREE.BufferAttribute(new (p.i[2] === 4 ? Uint32Array : Uint16Array)(buf, o + p.i[0], p.i[1]), 1)); G[g][k] = e; } }
   G.plates = h.info.plates.map(([x, y, z, w, t, back, neig]) => { const g = new THREE.PlaneGeometry(w, t); if (neig) g.rotateX(-neig); if (back) g.rotateY(Math.PI); return g.translate(x, y, z); });
   return { ...h.info, G, t: h.t, xt: h.xt, o };
 }

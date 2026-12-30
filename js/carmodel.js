@@ -62,6 +62,7 @@ export function sharedMats() {
   shared = {
     trim: S({ color: 0x0b0b0d, roughness: .78 }), seam: S({ color: 0x030303, roughness: .9, ...off }),
     gloss: glowPatch(S({ color: 0x060607, roughness: .12, ...off }), '1.'), glass: glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x0a0e12, roughness: .03, metalness: .0, ior: 1.7, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.25, ...off, polygonOffsetFactor: -2 }), '1.'),
+    svjglass: glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x0a0e12, roughness: .12, metalness: 0, ior: 1.7, clearcoat: 1, clearcoatRoughness: .13, envMapIntensity: 1.1 }), '0.7'),
     glassT: seeThrough(glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x05080a, roughness: .03, ior: 1.7, clearcoat: 1, clearcoatRoughness: .02, opacity: .62, ...off, polygonOffsetFactor: -2 }), '1.')),
     clear: seeThrough(glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x0b0d10, roughness: .04, ior: 1.5, clearcoat: .6, clearcoatRoughness: .03, opacity: .1, ...off, polygonOffsetFactor: -3 }), '1.')),
     lampc: S({ color: 0xc9ced6, roughness: .22, metalness: .9, side: THREE.DoubleSide }), lampd: S({ color: 0x0d0e10, roughness: .3, metalness: .3, side: THREE.DoubleSide }), lampr: S({ color: 0x520509, roughness: .2, metalness: .1, side: THREE.DoubleSide }), silver: S({ color: 0x9ba0a6, roughness: .35, metalness: .7, ...off }),
@@ -77,9 +78,9 @@ export function sharedMats() {
   shared.trim.side = THREE.DoubleSide; shared.carbon.side = THREE.DoubleSide; shared.chrome.side = THREE.DoubleSide;
   return shared;
 }
-export function paintMat() {
+export function paintMat(clean = false) {
   const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .4, metalness: .3, clearcoat: 1, clearcoatRoughness: .03, side: THREE.DoubleSide });
-  m.userData.key = 'paint';
+  m.userData.key = clean ? 'paint-clean' : 'paint';
   const u = m.userData.u = { cA: { value: new THREE.Color() }, cB: { value: new THREE.Color() }, cC: { value: new THREE.Color() }, uRoofM: { value: 1 }, uFin: { value: 1 }, uVin: { value: 0 }, uDirt: { value: 0 }, uRoof: { value: 0 } };
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, u);
@@ -128,7 +129,7 @@ export function paintMat() {
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=metalness*(1.-dirt);')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
  float nv=clamp(dot(normal,normalize(vViewPosition)),0.,1.);
- if(uFin>.5&&uFin<2.5||uFin>4.5&&uFin<5.5){ normal=normalize(normal+(vec3(h3(fc+1.),h3(fc+2.),h3(fc+3.))-.5)*.15*smoothstep(5.,1.5,dd)); diffuseColor.rgb*=.93+.25*fl; }
+ if(uFin>.5&&uFin<2.5||uFin>4.5&&uFin<5.5){ normal=normalize(normal+(vec3(h3(fc+1.),h3(fc+2.),h3(fc+3.))-.5)*${clean ? '.025' : '.15'}*smoothstep(5.,1.5,dd)); diffuseColor.rgb*=.93+.25*fl; }
  if(uFin>1.5&&uFin<2.5) diffuseColor.rgb=mix(diffuseColor.rgb,cB*1.1,pow(1.-nv,1.6)*.8*(1.-vm));
  if(uFin>4.5&&uFin<5.5) diffuseColor.rgb*=mix(vec3(.25),vec3(1.5),pow(nv,1.5));
  if(uFin>6.5&&uFin<7.5){ float s=smoothstep(.95,.35,nv); diffuseColor.rgb=mix(diffuseColor.rgb,mix(mix(cB,cC,smoothstep(.45,1.,s)),vec3(.5)+.5*cos(6.283*(s*.8+vec3(.0,.33,.67))),.22),s*(1.-vm)); }
@@ -246,7 +247,7 @@ export class CarModel extends THREE.Group {
   constructor(spec, vis = stockVis(spec), q = 1) {
     super(); this.spec = spec; this.q = q; this.body = new THREE.Group(); this.add(this.body); this.wheels = [];
     const s = sharedMats();
-    this.mPaint = paintMat(); this.mFase = paintMat(); Object.assign(this.mFase, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); this.mRim = glowPatch(new THREE.MeshStandardMaterial({ roughness: .25, metalness: .85 }), '1.'); this.mCal = new THREE.MeshStandardMaterial({ roughness: .4 });
+    const svj = spec.id === 'aventadorsvj'; this.mPaint = paintMat(svj); this.mFase = paintMat(svj); if (svj) this.mPaint.clearcoatRoughness = this.mFase.clearcoatRoughness = .13; Object.assign(this.mFase, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); this.mRim = glowPatch(new THREE.MeshStandardMaterial({ roughness: .25, metalness: .85 }), '1.'); this.mCal = new THREE.MeshStandardMaterial({ roughness: .4 });
     this.mLed = new THREE.MeshStandardMaterial({ color: 0xe8edf2, roughness: .15, emissive: 0xffffff, emissiveIntensity: .3, polygonOffset: true, polygonOffsetFactor: -3 });
     this.mLedw = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: .3, emissive: 0xffffff, emissiveIntensity: .1, polygonOffset: true, polygonOffsetFactor: -3 });
     this.mTail = new THREE.MeshStandardMaterial({ color: 0xc0080c, map: tailTex(), emissiveMap: tailTex(), roughness: .14, emissive: 0xff0a0a, emissiveIntensity: .25, polygonOffset: true, polygonOffsetFactor: -2 });
@@ -277,6 +278,8 @@ export class CarModel extends THREE.Group {
           mat.boltail = this.mBolTail ??= own.xmat.boltail.clone();
         }
       } }
+    // Nur beim SVJ: saubere Außenscheiben und weichere Klarlackspiegelung.
+    if (own && this.spec.id === 'aventadorsvj') mat.glass = s.svjglass;
     const parts = Object.entries(B.geos); if (an) parts.push(...Object.entries(an.geos)); if (own) parts.push(...Object.entries(own.add), ...own.plates.map(g => ['plate', g]));
     for (const [k, g] of parts) { const m = new THREE.Mesh(g, mat[k] || s.trim); m.castShadow = k === 'paint' || k === 'dach' || k === 'roof' || k === 'carbon'; const see = k === 'banner' || k === 'deko' || k === 'glassT' || k === 'clear' || k === 'cover' || k === 'ruby' || k === 'abz'; m.receiveShadow = this.q > 0 && !see; if (see) m.renderOrder = k === 'glassT' ? 1 : k === 'banner' || k === 'deko' ? 3 : 2; this.body.add(m); }
     if (this.q) { const E = marken(this.spec, B0, this.q); if (E?.flach) { const m = new THREE.Mesh(E.flach, markenMat()); m.renderOrder = 3; m.receiveShadow = true; this.body.add(m); } if (E?.stern) { const m = new THREE.Mesh(E.stern, s.chrome); m.castShadow = true; this.body.add(m); } }
