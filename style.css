@@ -245,3 +245,6 @@ body.touch.drag #ev{left:calc(18px + var(--sl));max-width:26vw}
 #np{position:fixed;right:calc(18px + var(--sr));top:calc(60px + var(--st));display:flex;gap:5px;max-width:min(190px,46vw);font:500 12px/1.2 Saira,system-ui,sans-serif;color:#fffc;text-shadow:0 1px 4px #000c;opacity:0;transition:opacity .4s;pointer-events:none;z-index:5}
 #np span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#np i{font-style:normal;color:var(--y)}#np.on{opacity:.85}
 body:not([data-mode=drive]) #np{top:calc(5px + var(--st))}@media(max-aspect-ratio:1/1){body #np{top:var(--st);font-size:11px}body:not([data-mode=drive]) #np{top:var(--st)}}
+
+/* Markenüberschriften im Autohaus */
+.shopmarke{font:700 23px var(--d);color:var(--p);margin:24px 0 4px;padding-bottom:7px;border-bottom:2px solid var(--o)}
