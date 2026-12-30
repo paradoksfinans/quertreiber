@@ -26,7 +26,7 @@ const M = {
   kumo: ['honda', ['honda', 'f', 0, .57, .075], ['honda', 'r', 0, .715, .08, 1], ['t_honda', 'r', .6, .632, .13], ['t_nsx', 'r', -.6, .632, .1]],
   mikan: ['mazda', ['mazda', 'f', 0, .58, .1], ['mazda', 'r', 0, .765, .085], ['t_mx5', 'r', .325, .62, .13], ['t_mazda', 'r', -.325, .62, .13]],
   brocken30: ['bmw'],
-  brocken46: ['bmw', ['bmw', 'f', 0, .775, .082], ['bmw', 'r', 0, .905, .08], ['m3', 'r', -.52, .9, .13]],
+  brocken46: ['bmw'], // Karosserieembleme sind im Detailmodell vorhanden.
   brocken82: ['bmw', ['bmw', 'f', 0, .8, .085], ['bmw', 'r', 0, .92, .082], ['m4', 'r', -.52, .95, .13], ['m4', 'f', -.17, .69, .09, 1]],
   brockenm5: ['bmw'],
   brockenx6: ['bmw'],
@@ -40,7 +40,7 @@ const M = {
   twingo: ['renault', ['renault', 'f', 0, .69, .062], ['renault', 'r', 0, .885, .072], ['t_twingo', 'r', -.41, .80, .15], ['d_charme', 't', .47, .34, .24, .30], ['d_genie', 's', 3.04, .80, .20]],
   scenic: ['renault', ['renault', 'f', 0, .775, .1], ['renault', 'r', 0, .915, .095], ['t_scenic', 'r', 0, .79, .26], ['t_bose', 's', 1.26, .845, .075]],
   ce300: ['stern', ['*', 0], ['stern', 'r', 0, .845, .08], ['t_300ce', 'r', .5, .845, .15], ['amg', 'r', -.5, .845, .13], ['amg', 'f', -.30, .20, .09]],
-  sternau190: ['stern', ['*', 0], ['stern', 'r', 0, .92, .08], ['t_e190', 'r', .5, .92, .15], ['t_e16', 'r', -.5, .92, .15]],
+  sternau190: ['stern', ['*', 0], ['stern', 'r', 0, .859, .073, 1]], // Nur ein flacher Heckstern; die Schriftzüge sind bereits im Modell.
   sternau63: ['stern', ['stern', 'f', 0, .625, .18, 1], ['amg', 'f', -.29, .665, .1, 1], ['stern', 'r', 0, .83, .085], ['t_c63', 'r', .5, .85, .15], ['amg', 'r', -.5, .85, .14]],
   orkan63: ['stern'],
   hase6: ['vw', ['vw', 'f', 0, .665, .13, 1], ['vw', 'r', 0, .89, .12], ['t_golf', 'r', .45, .763, .12]],
