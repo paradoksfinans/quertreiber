@@ -21,3 +21,5 @@ Steuerung am PC: WASD, Leertaste Handbremse, Umschalt Lachgas, C Kamera, M Karte
 **3D-Modell des Bugatti Bolide:** „[Bugatti Bolide 2024 | www.vecarz.com](https://sketchfab.com/3d-models/bugatti-bolide-2024-wwwvecarzcom-8a0b3352bacd494d82927aad5ddd05b6)“ von [vecarz](https://sketchfab.com/heynic), Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), für das Spiel verändert.
 
 Nutzt [three.js](https://threejs.org) 0.170 (MIT, siehe `lib/LICENSE`).
+
+**3D-Modell des Lamborghini Aventador SVJ:** „[Lamborghini Aventador SVJ SDC ( FREE )](https://sketchfab.com/3d-models/lamborghini-aventador-svj-sdc-free-784e4656aca649cca55d6b18740a19b2)“ von [SDC PERFORMANCE™️](https://sketchfab.com/Lambo_SC04), Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Für das Spiel verändert: zwei Detailstufen, komprimierte Carbon-Textur, getrennte Räder und Bremssättel, angepasste Materialien und Leuchten.

@@ -552,3 +552,9 @@ export const SHAPES = {
   const V = SHAPES.tauro, kz = 4.6768 / V.len, ky = 1.083 / 1.136, st = L => L.map(([a, b, ...c]) => [a*kz, b*ky, ...c]);
   SHAPES.bolide = { ...V, len: 4.6768, wid: 2, wb: 2.7445, fo: .9754, wr: .35085, wrR: .35085, rr: .775, rrR: .775, tw: [.4306, .4306], gc: .083, plan: V.plan.map(([a, b]) => [a*kz, b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a, ...c]) => [a*kz, ...c]), doors: V.doors.map(a => a.map(x => x*kz)), hood: V.hood.map(x => x*kz), rsp: null, deck: [4.5, .82], sp: 0 };
 }
+
+// Lamborghini Aventador SVJ: Modellmaße und Ersatzkarosserie bis zum Laden.
+{
+  const V = SHAPES.tauro, kz = 4.8534 / V.len, ky = 1.1235 / 1.136, st = L => L.map(([a, b, ...c]) => [a*kz, b*ky, ...c]);
+  SHAPES.aventadorsvj = { ...V, len: 4.8534, wid: 2.06, wb: 2.6617, fo: 1.2165, wr: .32374, wrR: .35819, rr: .836, rrR: .836, tw: [.255, .355], gc: .092, plan: V.plan.map(([a, b]) => [a*kz, b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a, ...c]) => [a*kz, ...c]), doors: V.doors.map(a => a.map(x => x*kz)), hood: V.hood.map(x => x*kz), rsp: null, deck: [4.67, .93], sp: 0 };
+}
