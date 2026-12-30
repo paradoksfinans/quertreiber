@@ -601,3 +601,8 @@ SHAPES.orkan63 = { ...SHAPES.orkan63, wb: 2.89360, fo: .91436, wr: .33459, wrR: 
 
 // Selims M4: Achsen, Reifen und serienmäßiger Heckspoiler aus dem Detailmodell.
 SHAPES.falke4 = { ...SHAPES.falke4, wb: 2.79299, fo: .83356, wr: .344, wrR: .344, rr: .80, rrR: .80, rsp: null, sp: 0 };
+
+// Serienachsen der drei VW-Detailmodelle.
+SHAPES.floh6 = { ...SHAPES.floh6, wb: 2.49083, fo: .84791, wr: .29796, wrR: .29796, rr: .74, rrR: .74, rsp: null, sp: 0 };
+SHAPES.hase4 = { ...SHAPES.hase4, wb: 2.50637, fo: .86434, wr: .308, wrR: .308, rr: .67, rrR: .67, rsp: null, sp: 0 };
+SHAPES.hase6 = { ...SHAPES.hase6, wb: 2.56949, fo: .87985, wr: .312, wrR: .312, rr: .78, rrR: .78, rsp: null, sp: 0 };

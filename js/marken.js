@@ -32,8 +32,8 @@ const M = {
   brockenx6: ['bmw'],
   brocken8: ['bmw'],                                   // Embleme stecken im Modell, hier nur für die Nabendeckel
   falke4: ['bmw'],
-  hase4: ['vw', ['vw', 'f', 0, .685, .13, 1], ['vw', 'r', 0, .91, .11], ['t_golf', 'r', .39, .8, .12]],
-  floh6: ['vw', ['vw', 'f', 0, .665, .12, 1], ['vw', 'r', 0, .9, .11], ['t_polo', 'r', .39, .78, .11]],
+  hase4: ['vw'],
+  floh6: ['vw'],
   kanzler600: ['stern', ['*', 0], ['stern', 'r', 0, 1.02, .075], ['t_s600', 'r', .45, 1.012, .16]],
   kontor500: ['stern', ['*', 0], ['stern', 'r', 0, .925, .09], ['t_e500', 'r', .5, .92, .17]],
   kontor200: ['stern', ['*', 0], ['stern', 'r', 0, .885, .08], ['t_e200', 'r', .5, .86, .15]],
