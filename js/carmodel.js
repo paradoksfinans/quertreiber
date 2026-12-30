@@ -283,6 +283,8 @@ export class CarModel extends THREE.Group {
     if ((this.spec.id === 'macanturbo' || this.spec.id === 'tiger') && vis.finish === 6) for (const m of [this.mPaint, this.mFase]) { m.metalness = .38; m.roughness = .41; m.clearcoat = .22; m.clearcoatRoughness = .3; }
     // Detailmodelle: etwas breitere Klarlackreflexe auf den stark gerundeten Kanten.
     if (this.spec.id === 'amggt' || this.spec.id === 'orkan63' || this.spec.id === 'falke4' || ['floh6','hase4','hase6','audir8','brocken30','gallardo','countach','g63amg','targa4s','golf7gti'].includes(this.spec.id)) for (const m of [this.mPaint, this.mFase]) m.clearcoatRoughness = vis.finish === 4 ? .13 : .19;
+    // E30 und Golf VII: ruhige Lackreflexe trotz feiner Karosseriekanten.
+    if (['brocken30','golf7gti'].includes(this.spec.id) && vis.finish !== 4) for (const m of [this.mPaint, this.mFase]) { m.roughness = Math.max(m.roughness, .40); m.clearcoatRoughness = .29; }
     this.mLed.emissive.set(vis.headCol ?? 0xfff1d8);
     const mat = { ...s, paint: this.mPaint, paint2: this.mPaint, fase: this.mFase, led: this.mLed, ledw: this.mLedw, tail: this.mTail, tails: this.mTails, plate: this.mPlate };
     if (this.q) this.extra(vis, mat, an);
@@ -305,6 +307,7 @@ export class CarModel extends THREE.Group {
     // Glatte Außenscheiben für SVJ und GT3 RS.
     if (own && (this.spec.id === 'aventadorsvj' || this.spec.id === 'elfer992')) mat.glass = s.svjglass;
     if (own && this.spec.batch) { mat.glass = s.svjglass; mat.ruby = s.x6ruby; mat.lampc = s.x6lampc; }
+    if (own && this.spec.id === 'golf7gti') mat.glass = this.mGolf7Glass ??= glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x0a0e12, roughness: .25, metalness: 0, ior: 1.55, clearcoat: .65, clearcoatRoughness: .28, envMapIntensity: .8 }), '0.5');
     if (own && this.spec.id === 'elfer992') { mat.lampc = s.x6lampc; mat.ruby = s.x6ruby; }
     if (own && this.spec.id === 'brockenx6') { mat.glassT = vis.glas ? glasMat(vis.glas, true) : s.x6glassT; mat.lampc = s.x6lampc; mat.ruby = s.x6ruby; }
     const parts = Object.entries(B.geos); if (an) parts.push(...Object.entries(an.geos)); if (own) parts.push(...Object.entries(own.add), ...own.plates.map(g => ['plate', g]));
