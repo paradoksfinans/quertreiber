@@ -598,3 +598,6 @@ SHAPES.tiger = { ...SHAPES.macanturbo };
 
 // CLS: Achsen und Serienräder auf das Detailmodell abgestimmt.
 SHAPES.orkan63 = { ...SHAPES.orkan63, wb: 2.89360, fo: .91436, wr: .33459, wrR: .33409, rr: .78, rrR: .78, tw: [.245, .245], rsp: null, sp: 0 };
+
+// Selims M4: Achsen, Reifen und serienmäßiger Heckspoiler aus dem Detailmodell.
+SHAPES.falke4 = { ...SHAPES.falke4, wb: 2.79299, fo: .83356, wr: .344, wrR: .344, rr: .80, rrR: .80, rsp: null, sp: 0 };
