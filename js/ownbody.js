@@ -48,7 +48,8 @@ async function xBilder(t, buf, o) {
   }));
   const S = o => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, ...o });
   if (T.svjcarbon) {
-    return { carbon: S({ map: T.svjcarbon, roughness: .36, metalness: .55 }),
+    return { carbon: S({ map: T.svjcarbon, roughness: .49, metalness: .3 }),
+      svjgrille: S({ color: 0x171719, roughness: .82, metalness: .08 }),
       svjgold: S({ color: 0xd4a843, roughness: .3, metalness: .75 }),
       svjgreen: S({ color: 0x009b43, roughness: .32 }), svjwhite: S({ color: 0xffffff, roughness: .32 }), svjred: S({ color: 0xe51720, roughness: .32 }),
       svjreverse: S({ color: 0xe6e6e6, roughness: .2, metalness: .25 }),
