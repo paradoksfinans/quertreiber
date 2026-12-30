@@ -13,7 +13,7 @@ export const CARS = [
  { id: 'wankel7', n: 'Mazda RX-7 FD', k: 'JDM', y: 1995, hp: 280, kg: 1260, drive: 'RWD', price: 38000, col: 0xf0b400, rim: 0, cal: 0x6a6d72, snd: 'r', d: 'Kreiskolben, 9.000 Touren und eine Karosserie wie aus Wasser.' },
  { id: 'aquila80', n: 'Toyota Supra A80', k: 'JDM', y: 1994, hp: 330, kg: 1510, drive: 'RWD', price: 52000, col: 0xf06a10, rim: 12, cal: 0x55585c, snd: 6, d: 'Reihensechser-Legende. Mit Umbau vierstellige PS-Zahlen.' },
  { id: 'aquila90', n: 'Toyota GR Supra', k: 'JDM', y: 2020, hp: 387, kg: 1495, drive: 'RWD', price: 68000, col: 0xd9d9dc, rim: 8, snd: 6, d: 'Kurzer Radstand, breite Backen, sofortiger Schub.' },
- { id: 'horizon34', n: 'Nissan Skyline GT-R R34', k: 'JDM', y: 1999, hp: 330, kg: 1560, drive: 'AWD', price: 78000, col: 0x1746b0, rim: 13, cal: 0xb8923a, snd: 6, d: 'Kantiger Allrad-Mythos mit Biturbo-Sechser.' },
+ { id: 'horizon34', n: 'Nissan Skyline GT-R R34', k: 'JDM', y: 1999, hp: 330, kg: 1560, drive: 'AWD', price: 78000, col: 0x1746b0, rim: 14, cal: 0xb8923a, snd: 6, own: 1, batch: 1, d: 'Kantiger Allrad-Mythos mit Biturbo-Sechser.' },
  { id: 'titan35', n: 'Nissan GT-R R35', k: 'JDM', y: 2017, hp: 570, kg: 1750, drive: 'AWD', price: 115000, col: 0x8f979f, rim: 6, cal: 0xc49a34, snd: 6, d: 'Technikmonster. Launch wie ein Katapult.' },
  { id: 'zenith33', n: 'Nissan 350Z', k: 'JDM', y: 2004, hp: 287, kg: 1450, drive: 'RWD', price: 27000, col: 0xc8571b, rim: 12, cal: 0xb8923a, snd: 6, d: 'Bulliger Zweisitzer mit V6. Gutmütig und günstig.' },
  { id: 'raijin9', n: 'Mitsubishi Lancer Evolution IX', k: 'JDM', y: 2006, hp: 290, kg: 1410, drive: 'AWD', price: 36000, col: 0xd8dadd, rim: 8, snd: 4, d: 'Rallye-Limousine mit Riesenflügel und Allradgrip.' },

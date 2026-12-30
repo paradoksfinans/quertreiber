@@ -18,7 +18,7 @@ const M = {
   wankel7: ['mazda', ['mazda', 'f', 0, .53, .1], ['t_rx7', 'r', 0, .645, .18], ['t_mazda', 'r', .5, .755, .13]],
   aquila80: ['toyota', ['toyota', 'f', 0, .57, .115], ['toyota', 'r', 0, .78, .11], ['t_supra', 'r', -.5, .855, .18], ['t_toyota', 'r', .5, .855, .14]],
   aquila90: ['toyota', ['toyota', 'f', 0, .63, .12], ['toyota', 'r', 0, .87, .11], ['t_supra', 'r', 0, .76, .2], ['t_gr', 'r', -.42, .58, .07]],
-  horizon34: ['nissan', ['gtr', 'f', 0, .62, .085, 1], ['nissan', 'r', 0, .82, .1], ['gtr', 'r', -.27, .72, .085]],
+  horizon34: ['nissan'],
   titan35: ['nissan', ['gtr', 'f', 0, .565, .095, 1], ['nissan', 'r', 0, .87, .1], ['gtr', 'r', -.31, .75, .085]],
   zenith33: ['nissan', ['nissan', 'f', 0, .66, .11], ['nissan', 'r', 0, .85, .1], ['t_350z', 'r', .4, .8, .15]],
   raijin9: ['mitsu', ['mitsu', 'f', 0, .67, .085, 1], ['mitsu', 'r', 0, .955, .08], ['t_mitsubishi', 'r', .48, .945, .2], ['t_evo', 'r', -.46, .945, .24]],
