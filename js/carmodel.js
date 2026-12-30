@@ -139,7 +139,7 @@ export function paintMat(clean = false, textured = false) {
  if(uRoof>.5&&vO.y>uRoof&&vm<.5) base=uRoofM<1.5?cB:uRoofM<2.5?vec3(.006+.05*weave(vO,vON,ddv)):vec3(.006);
  float ao=smoothstep(.1,.5,vO.y)*.35+.65; float dd=length(vViewPosition);
  vec3 fc=floor(vO*900.); float fl=h3(fc)*smoothstep(7.,2.,dd);
- diffuseColor.rgb=base*ao${textured ? "*min(vec3(1.),diffuseColor.rgb*1.35)" : ""};`)
+ diffuseColor.rgb=base*ao${textured ? "*min(vec3(1.),diffuseColor.rgb*3.2)" : ""};`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=roughness; float dirt=uDirt*smoothstep(.75,.2,vO.y)*ns(vO.zy*9.+vO.x*4.); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.13,.11,.09),dirt*.8);\n if(uFin>10.5&&uFin<11.5){ vec2 rq=vec2(vO.z*1.7+vO.x*.9,vO.y*2.3-vO.x*1.1); float rn=ns(rq*2.2)*.55+ns(rq*7.)*.28+ns(rq*23.)*.17; float ru=smoothstep(.47,.62,rn+.10*smoothstep(.7,.25,vO.y)); vec3 rc=mix(vec3(.20,.062,.02),vec3(.36,.15,.05),ns(rq*31.)); diffuseColor.rgb=mix(diffuseColor.rgb*(.8+.3*rn),rc,ru); roughnessFactor=mix(roughnessFactor,.95,ru); dirt=max(dirt,ru); }')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=metalness*(1.-dirt);')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
