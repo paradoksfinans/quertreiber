@@ -48,6 +48,7 @@ const M = {
   hase: ['vw', ['vw', 'f', 0, .665, .13, 1], ['t_gti', 'f', -.27, .665, .085, 1], ['vw', 'r', 0, .89, .12], ['t_gti', 'r', .47, .76, .09]],
   audir8: ['audi'],
   amggt: ['stern'],
+  mclaren570: ['mclaren'],
   elfer992: ['porsche'],
   elfer: ['porsche', ['porsche', 'f', 0, .63, .06], ['t_porscheb', 'r', 0, .715, .42], ['t_gt3rs', 'r', 0, .78, .19], ['t_gt3rsd', 's', 2.3, .34, .8]],
   elferk: ['porsche', ['porsche', 'f', 0, .715, .06], ['t_porscheb', 'r', 0, .603, .44, 1], ['t_carrs', 'r', 0, .74, .24]],

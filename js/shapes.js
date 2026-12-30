@@ -576,3 +576,9 @@ export const SHAPES = {
   const V = SHAPES.sternau63, kz = 4.54600 / V.len, st = L => L.map(([a, b, ...c]) => [a*kz, b, ...c]);
   SHAPES.amggt = { ...V, len: 4.54600, wid: 1.94, wb: 2.63910, fo: 0.88925, wr: 0.35610, wrR: 0.35610, rr: 0.84, rrR: 0.84, tw: [0.265, 0.295], gc: 0.13, plan: V.plan.map(([a, b]) => [a*kz, b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a, ...c]) => [a*kz, ...c]), doors: V.doors.map(a => a.map(x => x*kz)), hood: V.hood.map(x => x*kz), rsp: null, deck: [4.32600, .95], sp: 0 };
 }
+
+// McLaren 570S Coupé: Modellmaße und Ersatzkarosserie bis zum Laden.
+{
+  const V = SHAPES.velox, kz = 4.53000 / V.len, st = L => L.map(([a, b, ...c]) => [a*kz, b, ...c]);
+  SHAPES.mclaren570 = { ...V, len: 4.53000, wid: 1.93, wb: 2.66691, fo: 1.07637, wr: 0.34795, wrR: 0.34795, rr: 0.82, rrR: 0.82, tw: [0.245, 0.285], gc: 0.11, plan: V.plan.map(([a, b]) => [a*kz, b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a, ...c]) => [a*kz, ...c]), doors: V.doors.map(a => a.map(x => x*kz)), hood: V.hood.map(x => x*kz), rsp: null, deck: [4.31000, .95], sp: 0 };
+}
