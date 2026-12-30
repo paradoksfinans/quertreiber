@@ -92,7 +92,7 @@ async function xBilder(t, buf, o) {
     for (const [k, map] of Object.entries(T)) {
       if (!k.startsWith('detail_')) continue;
       const tire = k === 'detail_tire', wheel = k === 'detail_wheel' || k.startsWith('detail_rim') || k === 'detail_hub', badge = k.startsWith('detail_badge'), lamp = k.startsWith('detail_lamp') || k.startsWith('detail_tail');
-      M[k] = S({ map, roughness: tire ? .88 : wheel ? .42 : lamp ? .33 : badge ? .42 : .64, metalness: tire ? 0 : wheel ? .46 : lamp ? .22 : badge ? .28 : .12, ...(badge ? { alphaTest: .08, polygonOffset: true, polygonOffsetFactor: -1 } : {}), ...(lamp ? { emissive: 0xffffff, emissiveMap: map, emissiveIntensity: .12 } : {}) });
+      M[k] = S({ map, roughness: tire ? .88 : wheel ? .42 : lamp ? .33 : badge ? .42 : .64, metalness: tire ? 0 : wheel ? .46 : lamp ? .22 : badge ? .28 : .12, ...(badge ? { alphaTest: .08, polygonOffset: true, polygonOffsetFactor: -1 } : {}), ...(lamp ? { emissive: 0xffffff, emissiveMap: map, emissiveIntensity: .12 } : {}), ...(k === 'detail_badge12rear' ? { roughness: .48, metalness: .12, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: .25 } : {}) });
     }
     return M;
   }
