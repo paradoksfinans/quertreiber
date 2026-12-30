@@ -277,6 +277,8 @@ export class CarModel extends THREE.Group {
     this.vis = vis; const s = sharedMats(), gv = grund(vis), own = this.spec.own ? ownBody(this.spec, gv, this.q) : null, B0 = own || bodyFor(this.spec, { vis: gv }, this.q), an = this.q ? anbau(this.spec, vis, B0, this.q) : null, B = this.data = an?.tips ? { ...B0, tips: an.tips } : B0;
     this.body.clear(); for (const w of this.wheels) this.remove(w); this.wheels = [];
     for (const m of [this.mPaint, this.mFase]) applyPaint(m, { ...vis, vinyl: own && vis.vinyl === 10 ? 0 : vis.vinyl, roof2: vis.roof2 && !own?.geos.dach ? this.spec.gh[1][1] - .13 : 0, roofM: vis.roof2 }); this.mRim.color.set(vis.rimCol); this.mCal.color.set(vis.caliper); this.mPlate.map = plateTex(vis.plate || 'DRIFT', vis.plst | 0); this.mPlate.needsUpdate = true;
+    // AMG GT: etwas breitere Klarlackreflexe auf den stark gerundeten Kanten.
+    if (this.spec.id === 'amggt') for (const m of [this.mPaint, this.mFase]) m.clearcoatRoughness = vis.finish === 4 ? .13 : .19;
     this.mLed.emissive.set(vis.headCol ?? 0xfff1d8);
     const mat = { ...s, paint: this.mPaint, paint2: this.mPaint, fase: this.mFase, led: this.mLed, ledw: this.mLedw, tail: this.mTail, tails: this.mTails, plate: this.mPlate };
     if (this.q) this.extra(vis, mat, an);
