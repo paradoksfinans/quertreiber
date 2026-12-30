@@ -564,3 +564,9 @@ export const SHAPES = {
   const V = SHAPES.elfer, kz = 4.5716 / V.len, st = L => L.map(([a, b, ...c]) => [a*kz, b, ...c]);
   SHAPES.elfer992 = { ...V, len: 4.5716, wid: 1.904, wb: 2.4555, fo: 1.0442, wr: .38783, wrR: .38783, rr: .856, rrR: .856, tw: [.33, .33], gc: .16, plan: V.plan.map(([a, b]) => [a*kz, b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a, ...c]) => [a*kz, ...c]), doors: V.doors.map(a => a.map(x => x*kz)), hood: V.hood.map(x => x*kz), rsp: null, deck: [4.1, 1.05], sp: 0 };
 }
+
+// Audi R8 V10: Modellmaße und Ersatzkarosserie bis zum Laden.
+{
+  const V = SHAPES.tauro, kz = 4.65000 / V.len, st = L => L.map(([a, b, ...c]) => [a*kz, b, ...c]);
+  SHAPES.audir8 = { ...V, len: 4.65000, wid: 2.0, wb: 2.71257, fo: 1.15905, wr: 0.36328, wrR: 0.37577, rr: 0.8, rrR: 0.8, tw: [0.285, 0.27], gc: 0.13, plan: V.plan.map(([a, b]) => [a*kz, b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a, ...c]) => [a*kz, ...c]), doors: V.doors.map(a => a.map(x => x*kz)), hood: V.hood.map(x => x*kz), rsp: null, deck: [4.43000, .95], sp: 0 };
+}

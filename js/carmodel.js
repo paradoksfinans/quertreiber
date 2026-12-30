@@ -64,6 +64,16 @@ export function sharedMats() {
     gloss: glowPatch(S({ color: 0x060607, roughness: .12, ...off }), '1.'), glass: glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x0a0e12, roughness: .03, metalness: .0, ior: 1.7, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.25, ...off, polygonOffsetFactor: -2 }), '1.'),
     svjglass: glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x0a0e12, roughness: .12, metalness: 0, ior: 1.7, clearcoat: 1, clearcoatRoughness: .13, envMapIntensity: 1.1 }), '0.7'),
     x6glassT: seeThrough(glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x05080a, roughness: .12, ior: 1.7, clearcoat: 1, clearcoatRoughness: .13, opacity: .72 }), '0.7')),
+    batchgrille: S({ color: 0x18191b, roughness: .82, metalness: .08, side: THREE.DoubleSide }),
+    batchcarbonplain: S({ color: 0x202124, roughness: .52, metalness: .18, side: THREE.DoubleSide }),
+    batchlamp: S({ color: 0xc4cad0, roughness: .34, metalness: .65, side: THREE.DoubleSide }),
+    batchtaildetail: S({ color: 0x480709, roughness: .36, metalness: .1, side: THREE.DoubleSide }),
+    batchdisc: S({ color: 0x85858a, roughness: .48, metalness: .55, side: THREE.DoubleSide }),
+    batchhub: S({ color: 0x292a2d, roughness: .42, metalness: .45, side: THREE.DoubleSide }),
+    batchtire: S({ color: 0x252527, roughness: .89, metalness: 0, side: THREE.DoubleSide }),
+    batchgold: S({ color: 0xc5a13c, roughness: .42, metalness: .65, side: THREE.DoubleSide }),
+    batchred: S({ color: 0xb21820, roughness: .4, metalness: .24, side: THREE.DoubleSide }),
+    batchbadge: S({ color: 0xc6c9cd, roughness: .35, metalness: .5, side: THREE.DoubleSide }),
     x6grille: S({ color: 0x202126, roughness: .68, metalness: .14, side: THREE.DoubleSide }), x6taildetail: S({ color: 0x41080b, roughness: .32, metalness: .12, side: THREE.DoubleSide }), x6lampc: S({ color: 0xc3c8d0, roughness: .33, metalness: .65, side: THREE.DoubleSide }),
     x6ruby: seeThrough(glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x4c0609, roughness: .15, clearcoat: 1, clearcoatRoughness: .12, opacity: .36 }), '0.7')),
     glassT: seeThrough(glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x05080a, roughness: .03, ior: 1.7, clearcoat: 1, clearcoatRoughness: .02, opacity: .62, ...off, polygonOffsetFactor: -2 }), '1.')),
@@ -250,7 +260,7 @@ export class CarModel extends THREE.Group {
   constructor(spec, vis = stockVis(spec), q = 1) {
     super(); this.spec = spec; this.q = q; this.body = new THREE.Group(); this.add(this.body); this.wheels = [];
     const s = sharedMats();
-    const clean = spec.id === 'aventadorsvj' || spec.id === 'brockenx6' || spec.id === 'elfer992'; this.mPaint = paintMat(clean); this.mFase = paintMat(clean); if (clean) this.mPaint.clearcoatRoughness = this.mFase.clearcoatRoughness = .13; Object.assign(this.mFase, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); this.mRim = glowPatch(new THREE.MeshStandardMaterial({ roughness: .25, metalness: .85 }), '1.'); this.mCal = new THREE.MeshStandardMaterial({ roughness: .4 });
+    const clean = spec.batch || spec.id === 'aventadorsvj' || spec.id === 'brockenx6' || spec.id === 'elfer992'; this.mPaint = paintMat(clean); this.mFase = paintMat(clean); if (clean) this.mPaint.clearcoatRoughness = this.mFase.clearcoatRoughness = .13; Object.assign(this.mFase, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); this.mRim = glowPatch(new THREE.MeshStandardMaterial({ roughness: .25, metalness: .85 }), '1.'); this.mCal = new THREE.MeshStandardMaterial({ roughness: .4 });
     this.mLed = new THREE.MeshStandardMaterial({ color: 0xe8edf2, roughness: .15, emissive: 0xffffff, emissiveIntensity: .3, polygonOffset: true, polygonOffsetFactor: -3 });
     this.mLedw = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: .3, emissive: 0xffffff, emissiveIntensity: .1, polygonOffset: true, polygonOffsetFactor: -3 });
     this.mTail = new THREE.MeshStandardMaterial({ color: 0xc0080c, map: tailTex(), emissiveMap: tailTex(), roughness: .14, emissive: 0xff0a0a, emissiveIntensity: .25, polygonOffset: true, polygonOffsetFactor: -2 });
@@ -283,10 +293,11 @@ export class CarModel extends THREE.Group {
       } }
     // Glatte Außenscheiben für SVJ und GT3 RS.
     if (own && (this.spec.id === 'aventadorsvj' || this.spec.id === 'elfer992')) mat.glass = s.svjglass;
+    if (own && this.spec.batch) { mat.glass = s.svjglass; mat.ruby = s.x6ruby; mat.lampc = s.x6lampc; }
     if (own && this.spec.id === 'elfer992') { mat.lampc = s.x6lampc; mat.ruby = s.x6ruby; }
     if (own && this.spec.id === 'brockenx6') { mat.glassT = vis.glas ? glasMat(vis.glas, true) : s.x6glassT; mat.lampc = s.x6lampc; mat.ruby = s.x6ruby; }
     const parts = Object.entries(B.geos); if (an) parts.push(...Object.entries(an.geos)); if (own) parts.push(...Object.entries(own.add), ...own.plates.map(g => ['plate', g]));
-    for (const [k, g] of parts) { const m = new THREE.Mesh(g, mat[k] || s.trim); m.castShadow = k === 'paint' || k === 'dach' || k === 'roof' || k === 'carbon'; const see = k === 'banner' || k === 'deko' || k === 'glassT' || k === 'clear' || k === 'cover' || k === 'ruby' || k === 'abz'; m.receiveShadow = this.q > 0 && !see; if (see) m.renderOrder = k === 'glassT' ? 1 : k === 'banner' || k === 'deko' ? 3 : 2; this.body.add(m); }
+    for (const [k, g] of parts) { const m = new THREE.Mesh(g, mat[k] || s.trim); m.castShadow = k === 'paint' || k === 'dach' || k === 'roof' || k === 'carbon' || k === 'batchcarbon' || k === 'batchcarbonplain'; const see = k === 'banner' || k === 'deko' || k === 'glassT' || k === 'clear' || k === 'cover' || k === 'ruby' || k === 'abz'; m.receiveShadow = this.q > 0 && !see; if (see) m.renderOrder = k === 'glassT' ? 1 : k === 'banner' || k === 'deko' ? 3 : 2; this.body.add(m); }
     if (this.q) { const E = marken(this.spec, B0, this.q); if (E?.flach) { const m = new THREE.Mesh(E.flach, markenMat()); m.renderOrder = 3; m.receiveShadow = true; this.body.add(m); } if (E?.stern) { const m = new THREE.Mesh(E.stern, s.chrome); m.castShadow = true; this.body.add(m); } }
     // Klappscheinwerfer
     if (this.spec.pop) { const [x, z, w] = this.spec.pop, y = this.spec.hl[1]; for (const e of [1, -1]) { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(w * .92, .125, .2), this.mPaint), l = new THREE.Mesh(new THREE.BoxGeometry(w * .82, .1, .01), s.lens), d = new THREE.Mesh(new THREE.BoxGeometry(w * .6, .07, .01), this.mLed); l.position.z = .1; d.position.z = .104; g.add(b, l, d); g.position.set(x * e, y, this.spec.len / 2 - z + .06); g.name = 'pop'; this.body.add(g); } }
@@ -295,11 +306,11 @@ export class CarModel extends THREE.Group {
     for (let i = 0; i < 4; i++) {
       const f = i < 2, sd = i % 2 ? -1 : 1, W = new THREE.Group(), spin = new THREE.Group(), hub = new THREE.Group();
       const R = RG[f ? 0 : 1], wr = f ? B.wr : B.wrR, wd = ((sp.tw || [.225, .245])[f ? 0 : 1] + .012) + (vis.kit ? .03 : 0), sc = wd / .7, dm = this.q && !orig && vis.disc ? discMat(vis.disc) : 0;
-      for (const k in R) { const m = new THREE.Mesh(R[k], k === 'rim' ? this.mRim : own?.mat?.[k] || own?.xmat?.[k] || k === 'disc' && dm || s[k] || s.trim); m.castShadow = k === 'tyre' || k === 'xtyre'; spin.add(m); }
+      for (const k in R) { const m = new THREE.Mesh(R[k], k === 'rim' ? this.mRim : own?.mat?.[k] || own?.xmat?.[k] || k === 'disc' && dm || s[k] || s.trim); m.castShadow = k === 'tyre' || k === 'xtyre' || k === 'batchtire' || k === 'batchtiretex'; spin.add(m); }
       for (const [k, m0, d] of RT) { const m = new THREE.Mesh(radTeil(k, orig ? .745 : rr[f ? 0 : 1], d), m0); if (orig) m.scale.set(sc, wr, wr); if (k === 'flanke') m.renderOrder = 1; spin.add(m); }
       if (this.q && (orig || vis.rim === sp.rim) && !(orig && own.xmat?.xhub) && vis.nuts !== 1) { const g = orig ? nabe(sp.id, own.nabe[f ? 0 : 1], .032) : nabe(sp.id, tief(rt) + (rt > 16 ? .1215 : .1165), rt > 16 ? .09 : rt === 11 ? .1 : .075); if (g) { const c = new THREE.Mesh(g, markenMat()); if (rt === 11) c.position.x = .05; c.renderOrder = 1; spin.add(c); } }
       if (!orig) spin.scale.set(sc, wr, wr); spin.rotation.order = 'YXZ'; if (sd < 0) hub.rotation.y = Math.PI;
-      hub.add(spin); if (orig && own.cal[f ? 0 : 1]) { const c = new THREE.Mesh(own.cal[f ? 0 : 1], this.mCal); c.scale.z = sd; hub.add(c); if (f && own.logo) { const l = new THREE.Mesh(own.logo, own.mat.mlogo); l.scale.z = sd; hub.add(l); } } else if (this.q && !orig) { const c = new THREE.Mesh(caliper(rr[f ? 0 : 1], tief(rt)), this.mCal); c.scale.set(sc, wr, wr); c.rotation.x = (f ? Math.PI : 0) + (f ? -.25 : .25) * sd; hub.add(c); }
+      hub.add(spin); if (orig && own.cal[f ? 0 : 1]) { const c = new THREE.Mesh(own.cal[f ? 0 : 1], this.mCal); c.scale.z = sd; hub.add(c); if (f && own.logo) { const l = new THREE.Mesh(own.logo, own.mat.mlogo); l.scale.z = sd; hub.add(l); } } else if (this.q && (!orig || this.spec.id === 'ferrari458')) { const c = new THREE.Mesh(caliper(rr[f ? 0 : 1], tief(rt)), this.mCal); c.scale.set(sc, wr, wr); c.rotation.x = (f ? Math.PI : 0) + (f ? -.25 : .25) * sd; hub.add(c); }
       W.add(hub); W.position.set(sd * ((f ? B.trackF : B.trackR) - wd / 2 + (vis.offset || 0) * .05 - .002), wr, f ? B.sf : B.sr); W.userData = { f, sd, spin, hub, x: W.position.x }; this.wheels.push(W); this.add(W);
     }
     this.traverse(m => { m.rang = -1; }); this.pose({});   // Autos zuerst zeichnen, siehe gfx.js
