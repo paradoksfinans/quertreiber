@@ -592,5 +592,6 @@ SHAPES.horizon34.sp = 0;
   SHAPES.ferrari458 = { ...V, len: 4.52700, wid: 1.94, wb: 2.64646, fo: 1.10985, wr: 0.35750, wrR: 0.35750, rr: 0.8, rrR: 0.8, tw: [0.245, 0.295], gc: 0.12, plan: V.plan.map(([a, b]) => [a*kz, b]), top: st(V.top), sh: st(V.sh), gh: st(V.gh), dlo: V.dlo.map(([a, ...c]) => [a*kz, ...c]), doors: V.doors.map(a => a.map(x => x*kz)), hood: V.hood.map(x => x*kz), rsp: null, deck: [4.30700, .95], sp: 0 };
 }
 
-// Separates Detailmodell des Macan Turbo; der bisherige Macan bleibt unverändert.
+// Beide Macan-IDs behalten ihre Spielstände und verwenden dasselbe Detailmodell.
 SHAPES.macanturbo = { ...SHAPES.tiger, wb: 2.82033, fo: .93443, wr: .38252, wrR: .38252, tw: [.26318, .26318], rr: .746, rrR: .746, rsp: null, sp: 0 };
+SHAPES.tiger = { ...SHAPES.macanturbo };

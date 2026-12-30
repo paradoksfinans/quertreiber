@@ -54,7 +54,7 @@ const M = {
   elfer: ['porsche', ['porsche', 'f', 0, .63, .06], ['t_porscheb', 'r', 0, .715, .42], ['t_gt3rs', 'r', 0, .78, .19], ['t_gt3rsd', 's', 2.3, .34, .8]],
   elferk: ['porsche', ['porsche', 'f', 0, .715, .06], ['t_porscheb', 'r', 0, .603, .44, 1], ['t_carrs', 'r', 0, .74, .24]],
   macanturbo: ['porsche'],
-  tiger: ['porsche', ['porsche', 'f', 0, .845, .065], ['t_porsche', 'r', 0, .925, .5], ['t_macan', 'r', 0, .825, .32]],
+  tiger: ['porsche'],
   quadra: ['audi', ['audi', 'f', 0, .64, .25, 1], ['audi', 'r', 0, .885, .15], ['t_audi', 'r', .53, .88, .13], ['t_quattro', 'r', -.53, .88, .16]],
   elk: ['volvo', ['volvo', 'f', 0, .69, .11, 1], ['t_volvo', 'r', .52, .925, .22], ['t_240', 'r', -.55, .92, .1]],
   bronco69: ['pony', ['pony', 'f', 0, .69, .2, 1], ['pony', 'r', 0, .74, .1, 1], ['t_mustang', 'r', -.45, .915, .2], ['t_boss', 's', 1.42, .72, .2]],

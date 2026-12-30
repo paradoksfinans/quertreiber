@@ -280,7 +280,7 @@ export class CarModel extends THREE.Group {
     this.body.clear(); for (const w of this.wheels) this.remove(w); this.wheels = [];
     for (const m of [this.mPaint, this.mFase]) applyPaint(m, { ...vis, vinyl: own && vis.vinyl === 10 ? 0 : vis.vinyl, roof2: vis.roof2 && !own?.geos.dach ? this.spec.gh[1][1] - .13 : 0, roofM: vis.roof2 }); this.mRim.color.set(vis.rimCol); this.mCal.color.set(vis.caliper); this.mPlate.map = plateTex(vis.plate || 'DRIFT', vis.plst | 0); this.mPlate.needsUpdate = true;
     // Macan: seidenmatter roter Folienlack statt spiegelglatter Lackierung.
-    if (this.spec.id === 'macanturbo' && vis.finish === 6) for (const m of [this.mPaint, this.mFase]) { m.metalness = .38; m.roughness = .41; m.clearcoat = .22; m.clearcoatRoughness = .3; }
+    if ((this.spec.id === 'macanturbo' || this.spec.id === 'tiger') && vis.finish === 6) for (const m of [this.mPaint, this.mFase]) { m.metalness = .38; m.roughness = .41; m.clearcoat = .22; m.clearcoatRoughness = .3; }
     // AMG GT: etwas breitere Klarlackreflexe auf den stark gerundeten Kanten.
     if (this.spec.id === 'amggt') for (const m of [this.mPaint, this.mFase]) m.clearcoatRoughness = vis.finish === 4 ? .13 : .19;
     this.mLed.emissive.set(vis.headCol ?? 0xfff1d8);
