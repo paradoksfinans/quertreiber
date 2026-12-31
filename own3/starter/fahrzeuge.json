@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "story": 3,
+  "purpose": "Reserve für künftigen Starterfahrzeugshop nach Grenzszene",
+  "enabled": false,
+  "currency": "TRY",
+  "pricingType": "fiktive Spielbalance, keine Marktpreise",
+  "startingCashTRY": 500000,
+  "sourceBudgetEUR": 10000,
+  "gameExchangeRateTRYPerEUR": 50,
+  "vehicles": [
+    {
+      "id": "renault-toros",
+      "name": "Renault Toros",
+      "priceTRY": 165000,
+      "enabled": false,
+      "sourceFile": "Renault Toros.glb",
+      "originalSHA256": "720f9a0ca350ac501b2d0c9e31cbe684c61e86dd5ea2c2f827b0e21054662c05",
+      "author": "solid3DDD (https://sketchfab.com/solid3ddd)",
+      "source": "https://sketchfab.com/3d-models/old-car-564fc37061494294889ef420bdade877",
+      "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+      "assetPath": null,
+      "status": "license_review",
+      "notes": "Lizenzfreigabe zur öffentlichen Weitergabe erforderlich"
+    },
+    {
+      "id": "dacia-logan-2008",
+      "name": "Dacia Logan (2008)",
+      "priceTRY": 255000,
+      "enabled": false,
+      "sourceFile": "dacia_logan_2008.glb",
+      "originalSHA256": "c3dbdd4fe3381dd7790c48ed7a30bc1c12440ddfc7bb0938feeffd5e6144444e",
+      "author": "Mihail (https://sketchfab.com/StefanovMihail)",
+      "source": "https://sketchfab.com/3d-models/dacia-logan-2008-9ccc192f859f43e3b6accbb30dcc79af",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "assetPath": "own3/starter/dacia-logan-2008.glb",
+      "status": "staged_repaired",
+      "notes": "Original unvollständig (GLB-Längenfeld größer als Datei). Beschädigte Reifen-Texturreferenzen entfernt, dunkler Ersatzmaterialwert gesetzt; Geometrie, übrige Texturen und Lizenz unverändert. Kein visueller oder Ingame-Test.",
+      "changes": [
+        "materials[22].normalTexture",
+        "materials[22].pbrMetallicRoughness.baseColorTexture"
+      ],
+      "assetSHA256": "e35287007eb8af559bc98a73cc3ef20aab85652a3f0eeef8b699869c7228151e"
+    },
+    {
+      "id": "renault-symbol-2006",
+      "name": "Renault Symbol / Thalia (2006)",
+      "priceTRY": 295000,
+      "enabled": false,
+      "sourceFile": "2006_renault_symbol_-_clio_sedan_-_thalia.glb",
+      "originalSHA256": "04d795d3b10d6f0562018e97bd71b0d092bb8b3918737b313964e18dd6c55318",
+      "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+      "source": "https://sketchfab.com/3d-models/2006-renault-symbol-clio-sedan-thalia-019225ce59964771902ada64fdf0d89b",
+      "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+      "assetPath": null,
+      "status": "license_review",
+      "notes": "CC BY-NC-SA: nur nichtkommerziell; kommerzielle Nutzung separat klären"
+    },
+    {
+      "id": "dacia-sandero-stepway-2008",
+      "name": "Dacia Sandero Stepway (2008)",
+      "priceTRY": 375000,
+      "enabled": false,
+      "sourceFile": "dacia_sandero_stepway_2008.glb",
+      "originalSHA256": "edc27fd24d31fe24001f1b4c4538a537d810998ddae98c4c709e43f54471bf71",
+      "author": "GARAGISTA (https://sketchfab.com/-garagista1753d1)",
+      "source": "https://sketchfab.com/3d-models/dacia-sandero-stepway-2008-486eb449d3b343a1ad86bdf3bfc9bcad",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "assetPath": "own3/starter/dacia-sandero-stepway-2008.glb",
+      "status": "staged_repaired",
+      "notes": "Original unvollständig (GLB-Längenfeld größer als Datei). Beschädigte Reifen-Texturreferenzen entfernt, dunkler Ersatzmaterialwert gesetzt; Geometrie, übrige Texturen und Lizenz unverändert. Kein visueller oder Ingame-Test.",
+      "changes": [
+        "materials[16].pbrMetallicRoughness.baseColorTexture"
+      ],
+      "assetSHA256": "e93c01093b75d08f70b52fd3273d2753d318afc60c4f91790fc0676e529e9cb6"
+    }
+  ]
+}
