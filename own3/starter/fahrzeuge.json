@@ -1,10 +1,10 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "story": 3,
   "purpose": "Reserve für künftigen Starterfahrzeugshop nach Grenzszene",
   "enabled": false,
   "currency": "TRY",
-  "pricingType": "fiktive Spielbalance, keine Marktpreise",
+  "pricingType": "Spielpreise anhand ausgewählter türkischer Gebrauchtwagen-Inserate (Angebotspreise, keine erzielten Verkaufspreise)",
   "startingCashTRY": 500000,
   "sourceBudgetEUR": 10000,
   "gameExchangeRateTRYPerEUR": 50,
@@ -12,7 +12,7 @@
     {
       "id": "renault-toros",
       "name": "Renault Toros",
-      "priceTRY": 165000,
+      "priceTRY": 220000,
       "enabled": false,
       "sourceFile": "Renault Toros.glb",
       "originalSHA256": "720f9a0ca350ac501b2d0c9e31cbe684c61e86dd5ea2c2f827b0e21054662c05",
@@ -21,12 +21,74 @@
       "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
       "assetPath": null,
       "status": "license_review",
-      "notes": "Lizenzfreigabe zur öffentlichen Weitergabe erforderlich"
+      "notes": "Lizenzfreigabe zur öffentlichen Weitergabe erforderlich",
+      "bodyType": "Limousine (Sedan), 1.4",
+      "modelYearRange": [
+        1992,
+        1999
+      ],
+      "cargoVolumeLiters": 420,
+      "cargoVolumeFoldedLiters": null,
+      "cargoVolumeSource": "https://www.otoplus.com/renault/12/12-tx-toros-5-vt/bilgi",
+      "cargoVolumeNote": "Türkische TX Toros Sedan-Spezifikation; hochgeladene Modellgeometrie zeigt Stufenheck. 420 l; LPG-Umbau kann das nutzbare Volumen reduzieren.",
+      "marketOfferExamples": [
+        {
+          "priceTRY": 160000,
+          "year": 1993,
+          "km": 250000,
+          "date": "2026-12-03",
+          "city": "Kocaeli"
+        },
+        {
+          "priceTRY": 210000,
+          "year": 1994,
+          "km": 300000,
+          "date": "2026-12-02",
+          "city": "Mersin"
+        },
+        {
+          "priceTRY": 275000,
+          "year": 1996,
+          "km": 350000,
+          "date": "2026-12-03",
+          "city": "Şanlıurfa"
+        },
+        {
+          "priceTRY": 200000,
+          "year": 1994,
+          "km": 98000,
+          "date": "2026-12-12",
+          "city": "Ordu"
+        },
+        {
+          "priceTRY": 235000,
+          "year": 1993,
+          "km": 200000,
+          "date": "2026-12-12",
+          "city": "Mersin"
+        },
+        {
+          "priceTRY": 270000,
+          "year": 1994,
+          "km": 117000,
+          "date": "2026-12-28",
+          "city": "Samsun"
+        }
+      ],
+      "marketOfferRangeTRY": {
+        "min": 160000,
+        "max": 275000
+      },
+      "marketPriceSources": [
+        "https://www.arabam.com/ikinci-el/otomobil/renault-r-12-sahibinden?minprice=21761",
+        "https://www.arabam.com/ikinci-el/otomobil/renault-r-12-sahibinden?arctp=3",
+        "https://www.arabam.com/ikinci-el/otomobil/renault-r-12-sahibinden?View=List"
+      ]
     },
     {
       "id": "dacia-logan-2008",
       "name": "Dacia Logan (2008)",
-      "priceTRY": 255000,
+      "priceTRY": 325000,
       "enabled": false,
       "sourceFile": "dacia_logan_2008.glb",
       "originalSHA256": "c3dbdd4fe3381dd7790c48ed7a30bc1c12440ddfc7bb0938feeffd5e6144444e",
@@ -40,12 +102,49 @@
         "materials[22].normalTexture",
         "materials[22].pbrMetallicRoughness.baseColorTexture"
       ],
-      "assetSHA256": "e35287007eb8af559bc98a73cc3ef20aab85652a3f0eeef8b699869c7228151e"
+      "assetSHA256": "e35287007eb8af559bc98a73cc3ef20aab85652a3f0eeef8b699869c7228151e",
+      "bodyType": "Limousine (Sedan), 1.4",
+      "modelYear": 2008,
+      "cargoVolumeLiters": 510,
+      "cargoVolumeFoldedLiters": null,
+      "cargoVolumeSource": "https://autocatalogarchive.com/wp-content/uploads/2025/04/Dacia-Logan-2008-TR.pdf#page=4",
+      "cargoVolumeNote": "Türkischer Dacia-Katalog 2008, Kofferraum bei aufgestellten Sitzen.",
+      "marketOfferExamples": [
+        {
+          "priceTRY": 170000,
+          "year": 2008,
+          "km": 304000,
+          "date": "2026-12-17",
+          "city": "İstanbul"
+        },
+        {
+          "priceTRY": 310000,
+          "year": 2008,
+          "km": 236000,
+          "date": "2026-12-16",
+          "city": "Muş"
+        },
+        {
+          "priceTRY": 385000,
+          "year": 2008,
+          "km": 174000,
+          "date": "2026-12-29",
+          "city": "Kırşehir"
+        }
+      ],
+      "marketOfferRangeTRY": {
+        "min": 170000,
+        "max": 385000
+      },
+      "marketPriceSources": [
+        "https://www.arabam.com/ikinci-el/otomobil/dacia-logan-1-4?vts=2",
+        "https://www.arabam.com/ikinci-el/otomobil/dacia-logan-sahibinden?_sgm_action=click&_sgm_campaign=scn_1506d4095cb1e000&_sgm_source=9981198"
+      ]
     },
     {
       "id": "renault-symbol-2006",
       "name": "Renault Symbol / Thalia (2006)",
-      "priceTRY": 295000,
+      "priceTRY": 385000,
       "enabled": false,
       "sourceFile": "2006_renault_symbol_-_clio_sedan_-_thalia.glb",
       "originalSHA256": "04d795d3b10d6f0562018e97bd71b0d092bb8b3918737b313964e18dd6c55318",
@@ -54,12 +153,57 @@
       "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
       "assetPath": null,
       "status": "license_review",
-      "notes": "CC BY-NC-SA: nur nichtkommerziell; kommerzielle Nutzung separat klären"
+      "notes": "CC BY-NC-SA: nur nichtkommerziell; kommerzielle Nutzung separat klären",
+      "bodyType": "Limousine (Sedan), 1.4",
+      "modelYear": 2006,
+      "cargoVolumeLiters": 510,
+      "cargoVolumeFoldedLiters": null,
+      "cargoVolumeSource": "https://www.auto-data.net/de/renault-symbol-i-facelift-2002-1.4-16v-98hp-10663",
+      "cargoVolumeNote": "Symbol I 1.4 16V (2002–2008); türkische Vergleichsdaten bestätigen 510 l.",
+      "marketOfferExamples": [
+        {
+          "priceTRY": 345000,
+          "year": 2006,
+          "km": 260000,
+          "date": "2026-12-15",
+          "city": "Malatya"
+        },
+        {
+          "priceTRY": 385000,
+          "year": 2006,
+          "km": 163000,
+          "date": "2026-12-27",
+          "city": "İstanbul"
+        },
+        {
+          "priceTRY": 390000,
+          "year": 2006,
+          "km": 275000,
+          "date": "2026-12-30",
+          "city": "Çorum"
+        },
+        {
+          "priceTRY": 499000,
+          "year": 2006,
+          "km": 94331,
+          "date": "2026-12-16",
+          "city": "İstanbul"
+        }
+      ],
+      "marketOfferRangeTRY": {
+        "min": 345000,
+        "max": 499000
+      },
+      "marketPriceSources": [
+        "https://www.arabam.com/ilan/galeriden-satilik-renault-clio-1-4-alize/2006-renault-clio-symbol-1-4-16v-alize-klima-benzin-163-000-km/46230311",
+        "https://www.arabam.com/ikinci-el/otomobil/renault-clio-1-4-alize?minprice=34850",
+        "https://www.arabam.com/ikinci-el/otomobil/renault-clio-1-4-alize?=%2A%2A%2A%2A"
+      ]
     },
     {
       "id": "dacia-sandero-stepway-2008",
-      "name": "Dacia Sandero Stepway (2008)",
-      "priceTRY": 375000,
+      "name": "Dacia Sandero Stepway (2009)",
+      "priceTRY": 450000,
       "enabled": false,
       "sourceFile": "dacia_sandero_stepway_2008.glb",
       "originalSHA256": "edc27fd24d31fe24001f1b4c4538a537d810998ddae98c4c709e43f54471bf71",
@@ -72,7 +216,61 @@
       "changes": [
         "materials[16].pbrMetallicRoughness.baseColorTexture"
       ],
-      "assetSHA256": "e93c01093b75d08f70b52fd3273d2753d318afc60c4f91790fc0676e529e9cb6"
+      "assetSHA256": "e93c01093b75d08f70b52fd3273d2753d318afc60c4f91790fc0676e529e9cb6",
+      "bodyType": "Hatchback (Stepway I)",
+      "modelYear": 2009,
+      "cargoVolumeLiters": 320,
+      "cargoVolumeFoldedLiters": 1200,
+      "cargoVolumeSource": "https://daciaclubnederland.nl/storage/downloads/germany/de-brochure-dacia-sandero-stepway-2009-07.pdf#page=6",
+      "cargoVolumeNote": "Stepway 2009, Herstellerprospekt: 320 l mit 5 Sitzen, 1.200 l mit umgeklappter Rückbank (2 Sitze). Asset-Dateiname/Jahr 2008 bleibt unverändert, Anzeige 2009 wegen Markteinführung 2009.",
+      "marketOfferExamples": [
+        {
+          "priceTRY": 355000,
+          "year": 2009,
+          "km": 473000,
+          "date": "2026-12-16",
+          "city": "Ankara"
+        },
+        {
+          "priceTRY": 529000,
+          "year": 2010,
+          "km": 200000,
+          "date": "2026-12-06",
+          "city": "İstanbul"
+        },
+        {
+          "priceTRY": 520000,
+          "year": 2010,
+          "km": 163000,
+          "date": "2026-12-15",
+          "city": "İstanbul"
+        },
+        {
+          "priceTRY": 665000,
+          "year": 2010,
+          "km": 130500,
+          "date": "2026-12-05",
+          "city": "Kocaeli"
+        }
+      ],
+      "marketOfferRangeTRY": {
+        "min": 355000,
+        "max": 665000
+      },
+      "marketPriceSources": [
+        "https://www.arabam.com/ikinci-el/otomobil/dacia-sandero?maxprice=500000&page=4",
+        "https://www.arabam.com/ikinci-el/otomobil/dacia-sandero?maxyear=2013&page=5",
+        "https://www.arabam.com/ikinci-el/otomobil/dacia-sandero-1-6-sahibinden?hp1=201"
+      ],
+      "modelYearSource": "https://www.otomobil.com.tr/dacia-sandero-stepway-hazir/"
     }
-  ]
+  ],
+  "marketResearchDate": "2026-12-31",
+  "transportCapacityPolicy": {
+    "unit": "Liter",
+    "standard": "Kofferraum bei aufgestellten Rücksitzen; maximaler Laderaum mit umgeklappter Rückbank nur wenn belegt.",
+    "unknownFoldedCapacity": "null: nicht verifiziert; keine erfundene Kapazität.",
+    "runtime": "Noch nicht integriert; Volumen in Litern ist unabhängig von zulässiger Zuladung in kg.",
+    "lpg": "Angaben ohne zusätzliche Beeinträchtigung durch einen LPG-Tank. In der Praxis können Umbauten Platz beanspruchen."
+  }
 }
