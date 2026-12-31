@@ -21,3 +21,4 @@ textarea{width:100%;font:16px/1.4 ui-monospace,monospace;background:#1c1a19;colo
 #lade{position:fixed;inset:0;background:var(--k);display:flex;flex-direction:column;justify-content:center;padding:0 max(24px,var(--l))}#lade h1{font-size:56px}#lade div{width:min(420px,100%)}
 @media(orientation:portrait){#pedale button{width:74px}#kmh{bottom:calc(var(--b) + 130px);left:var(--l);transform:none}#mess{top:calc(var(--t) + 60px);width:80vw}}
 @media(prefers-reduced-motion:reduce){#blende,#meld{transition:none}}
+.q{font-size:13px;opacity:.75}
