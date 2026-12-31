@@ -6,7 +6,7 @@ const at = (road, f, lat = 0) => ({ road, f, lat }), CO = 'Küstenautobahn', AU 
 const ev = (type, t, o) => [{ k: 'ev', t, e: { type, ...o } }];
 export const TITEL = 'Zehn Steine';
 export const FREMDE = {
-  schatten: { n: 'Der Schatten', r: 'Schwarzer Helm, kein Name', c: '#a58bff', art: 'helm' }, noa: { n: 'Hansi', r: 'Früher das kleinste Kind im Viertel', c: '#a58bff', art: 'noa' },
+  schatten: { n: 'Der Schatten', r: 'Schwarzer Helm, kein Name', c: '#a58bff', art: 'helm' }, noa: { n: 'Fatih', r: 'Früher das kleinste Kind im Viertel', c: '#a58bff', art: 'noa' },
   grade: { n: 'Direktor Grade', r: 'Geradeaus AG', c: '#cfd6dc', art: 'anzug' }, wache: { n: 'Werkschutz', r: 'Geradeaus AG', c: '#cfd6dc', art: 'kappe' },
 };
 export const KAPITEL = [
@@ -226,7 +226,7 @@ export const KAPITEL = [
       ['metehan', 'Vier Minuten. Es war das Auto. Es war die ganze Zeit das AUTO!', 0, 'wow'],
       ['samed', 'Nicht ausschalten, sonst wissen sie es. Im Tal gibt es ein Funkloch. Fahr es dorthin, ganz ruhig, als wäre nichts.']],
       steps: [{ k: 'deliver', from: [-60, 660], to: [[-60, 480], [60, 240], [60, 170], at('Nordwesttal', .9), at('Nordwesttal', .66), at('Nordwesttal', .45)], n: ['Unterstadt', 'Innenstadt Nord', 'Nordtor', 'Talausgang', 'Talsohle', 'Sameds Lauschplatz'], sec: 150, hits: 3, t: 'Die Wanze ins Funkloch bringen', late: 'Zu lange. Sie wundern sich schon, warum es so ruckelt. Noch einmal.', broke: 'Das hat man bis zu Grade gehört. Wir stellen sie zurück und versuchen es noch mal.' }],
-      out: [['samed', 'Still. Endlich ganz still.'], ['metehan', 'Ich möchte etwas sagen. Ich habe gerechnet, es sei einer von euch. Das war falsch, und es tut mir leid.', 0, 'schlecht'], ['emre', 'Bruder. Komm her. Du hast uns nicht verdächtigt, du hast uns ausgerechnet. Das ist was anderes.', 0, 'gut'], ['–', 'Auf dem Boden des kleinen Autos, unter dem Sender, ist etwas eingeritzt. Alt, krumm, mit einer Nadel vielleicht: ein großes H.'], ['gokhan', 'H?', 0, 'naja']] },
+      out: [['samed', 'Still. Endlich ganz still.'], ['metehan', 'Ich möchte etwas sagen. Ich habe gerechnet, es sei einer von euch. Das war falsch, und es tut mir leid.', 0, 'schlecht'], ['emre', 'Bruder. Komm her. Du hast uns nicht verdächtigt, du hast uns ausgerechnet. Das ist was anderes.', 0, 'gut'], ['–', 'Auf dem Boden des kleinen Autos, unter dem Sender, ist etwas eingeritzt. Alt, krumm, mit einer Nadel vielleicht: ein großes F.'], ['gokhan', 'F?', 0, 'naja']] },
   ] },
 
   { n: 'Das Haus am Hang', tag: 'Noch fünf Tage', wer: 'serdar', t: 'Die Werkstatt ist nicht mehr sicher. Aber einer aus der Familie hat ein Haus gebaut, und zwar mit eigenen Händen und eigenem Schaltplan.', m: [
@@ -243,7 +243,7 @@ export const KAPITEL = [
       ['serdar', 'Dann eben der lange Weg, aber schneller. Du nimmst den Wald, ich sperre ihnen vorne die Ampel. Sie ist seit eben rot. Und bleibt es auch.'],
       ['serdar', 'Fahr, {name}. Ich sag dir die Zeiten durch.']],
       steps: ev('time', 'Zeitfahrt durch den Kiefernwald', { road: 'Kiefernweg', f: [.95, .04], tod: 7.2, wet: .3, dif: 3.4, d: 'Vom Hafen durch den Wald nach oben, bevor es der Bautrupp schafft.', funk: [[.3, 'serdar', 'Die stehen immer noch an der Ampel. Einer ist ausgestiegen und drückt den Knopf.'], [.7, 'serdar', 'Jetzt schieben sie die Ampel weg. Ein bisschen beeilen, bitte!']] }),
-      out: [['–', 'Hinter einem losen Stein am Fuß der Wand liegt Nummer neun. Daneben, eingeritzt und kaum zu lesen: „H war auch hier.“'], ['selcuk', 'Hier oben? Wer ist das nur?', 0, 'naja'], ['serdar', 'Neun Steine, {name}. Neun! Jetzt fehlt nur noch der letzte.']] },
+      out: [['–', 'Hinter einem losen Stein am Fuß der Wand liegt Nummer neun. Daneben, eingeritzt und kaum zu lesen: „F war auch hier.“'], ['selcuk', 'Hier oben? Wer ist das nur?', 0, 'naja'], ['serdar', 'Neun Steine, {name}. Neun! Jetzt fehlt nur noch der letzte.']] },
     { n: 'Bergab ohne Bremslicht', by: 'selcuk', t: 'Häng den Bautrupp auf dem Drachenpass ab und bring Stein neun zum Haus.', in: [
       ['wache', 'Stehen bleiben! Dieser Berg wird begradigt!', 0, 'schlecht'],
       ['selcuk', 'Hast du das gehört? BEGRADIGT! 28 Kehren, {name}, und jede einzelne ist jetzt auf deiner Seite.'],
@@ -353,10 +353,10 @@ export const KAPITEL = [
       ['selcuk', 'Da war so ein Kleiner. Aus dem Hinterhaus. Der lief uns immer nach.'], ['kerim', 'Hat gepfiffen.'],
       ['gokhan', 'Es gab ein Foto von dem Tag. Meine Mutter hat es zerschnitten und verschenkt, jedem im Viertel ein Stück. Such die Teile, {name}. Ich muss wissen, wer am Rand steht.']],
       steps: [{ k: 'find', icon: 'karte', t: 'Fotostücke', pts: [{ x: -300, z: 480 }, { x: 60, z: 720 }, { x: 300, z: 600 }, { x: -180, z: 840 }], say: ['Das bin ich am Fenster! Schau, was für Haare!', 'Selçuk und Serdar unten. Und da fliegt der gelbe Bus!', 'Selim hat gleich drei gefangen und verhandelt schon.', 'Und das letzte Stück. Der Rand. … Da steht er.'] }],
-      out: [['–', 'Vier Stücke, ein Bild. Oben ein lachender Junge am Fenster. Unten ein Dutzend Kinder. Und ganz am Rand ein Junge, einen Kopf kleiner als alle anderen, mit leeren Händen.'], ['gokhan', 'Hansi. Er hieß Hansi.', 0, 'schlecht'], ['selcuk', 'H.'], ['gokhan', 'Ich hab an dem Tag noch ein letztes Auto geworfen. Ein rotes. Ich hab nie geschaut, wer es gefangen hat.', 0, 'naja']] },
+      out: [['–', 'Vier Stücke, ein Bild. Oben ein lachender Junge am Fenster. Unten ein Dutzend Kinder. Und ganz am Rand ein Junge, einen Kopf kleiner als alle anderen, mit leeren Händen.'], ['gokhan', 'Fatih. Er hieß Fatih.', 0, 'schlecht'], ['selcuk', 'F.'], ['gokhan', 'Ich hab an dem Tag noch ein letztes Auto geworfen. Ein rotes. Ich hab nie geschaut, wer es gefangen hat.', 0, 'naja']] },
     { n: 'Immer hinterher', by: 'selcuk', t: 'Folge dem schwarzen Wagen durch die Innenstadt. Diesmal will er gefunden werden.', in: [
       ['–', 'Kurz nach Mitternacht. Unter Gökhans altem Fenster steht der schwarze Wagen mit laufendem Motor.'],
-      ['gokhan', 'Hansi?', 0, 'naja'], ['–', 'Das Visier dreht sich zum Fenster. Dann geht das Rücklicht an, einmal, zweimal. Als würde jemand sagen: Kommt mit.'],
+      ['gokhan', 'Fatih?', 0, 'naja'], ['–', 'Das Visier dreht sich zum Fenster. Dann geht das Rücklicht an, einmal, zweimal. Als würde jemand sagen: Kommt mit.'],
       ['selcuk', 'Früher ist er uns hinterhergelaufen. Heute fahren wir mal ihm hinterher. Bleib nah dran, {name}. Er soll sehen, dass wir da sind.']],
       steps: ev('folge', 'Dem Schatten durch die Stadt folgen', { geg: ['schatten'], goal: [50, 70, 85], tempo: 26, city: [[3, 5], [3, 2], [5, 2], [5, 4], [6, 4], [6, 1], [2, 1], [2, 4], [1, 4], [1, 0], [4, 0]], tod: 0.3, wet: 1, over: .5, d: 'Bleib näher als 35 Meter dran. Diesmal darf er dich ruhig sehen.', funk: [[.15, 'gokhan', 'Hier war der Kiosk. Da hat Selim meine Autos weiterverkauft.'], [.45, 'selcuk', 'Der Hof. Hier haben wir jeden Tag Fußball gespielt. Mit zehn Leuten. Immer mit zehn.'], [.8, 'gokhan', 'Er fährt die alten Wege ab. Alle. Er kennt jeden einzelnen.']] }),
       out: [['schatten', 'Ihr habt mich nie gefragt, ob ich mitspielen will.'], ['selcuk', 'Wir haben dich nie gesehen.', 0, 'schlecht'], ['schatten', 'Ich weiß. Das war es ja.'], ['schatten', 'Morgen früh, Drachenpass. Du und ich, {name}. Gewinnst du, bekommst du den Stein. Und alles andere auch.']] },
@@ -365,19 +365,19 @@ export const KAPITEL = [
       ['schatten', 'Grade hat mir eine Straße versprochen, auf der nur ein Name steht. Meiner.'], ['du', 'Und mit wem fährst du dann?'],
       ['schatten', '… Fahr los, bevor ich es mir anders überlege.']],
       steps: ev('duel', 'Das letzte Duell mit dem Schatten', { geg: ['schatten'], stark: 1, road: 'Drachenpass', f: [.95, .04], tod: 5.3, dif: 4, d: 'Vom Gipfel bis zum Nordtor. Danach gibt es keine Masken mehr.', win: 'Ich glaube, ich wollte, dass du gewinnst.', funk: [[.2, 'schatten', 'Selçuk hat hier oben geübt, und ich saß auf der Leitplanke. Daher kenne ich seine Linie.'], [.5, 'selcuk', '{name}, sag ihm: Das ist nicht mehr meine Linie. Das ist seine. Und sie ist schöner.'], [.8, 'schatten', 'Hört auf, nett zu sein! Ich muss mich konzentrieren!']] }),
-      out: [['–', 'Am Nordtor stehen zwei Autos nebeneinander. Die Tür geht auf. Langsam nimmt der Schatten den Helm ab.'], ['noa', 'Ich bin Hansi. Aus dem Hinterhaus.'],
+      out: [['–', 'Am Nordtor stehen zwei Autos nebeneinander. Die Tür geht auf. Langsam nimmt der Schatten den Helm ab.'], ['noa', 'Ich bin Fatih. Aus dem Hinterhaus.'],
         ['noa', 'An dem Tag mit dem Fenster waren alle größer und schneller als ich. Ich hatte nichts. Und dann ging das Fenster noch mal auf, und ein rotes Auto fiel genau in meine Hände.'],
         ['noa', 'Ich hab mein halbes Leben gedacht, Gökhan hat es für mich geworfen. Extra für mich.'], ['–', 'Gökhan steht am Tor. Zum ersten Mal, seit du ihn kennst, weiß er nicht, was er sagen soll.'],
-        ['gokhan', 'Ich wusste nicht, wer da steht, Hansi. Ich lüg dich nicht an. Aber wenn ich dich gesehen hätte: Du hättest die ganze Kiste gekriegt.', 0, 'ruhig'],
+        ['gokhan', 'Ich wusste nicht, wer da steht, Fatih. Ich lüg dich nicht an. Aber wenn ich dich gesehen hätte: Du hättest die ganze Kiste gekriegt.', 0, 'ruhig'],
         ['noa', '… Das ist blöderweise genau das, was ich hören wollte.']] },
-    { n: 'Seitenwechsel', by: 'gokhan', t: 'Gewinne mit Hansi und Gökhan das Teamrennen gegen den Werkschutz.', in: [
+    { n: 'Seitenwechsel', by: 'gokhan', t: 'Gewinne mit Fatih und Gökhan das Teamrennen gegen den Werkschutz.', in: [
       ['noa', 'Hier ist Stein zwei. Und das müsst ihr wissen: Die Wanze war Grades Idee. Das Auto war meins. Ich hab gehofft, dass es einer von euch erkennt.'], ['gokhan', 'Hab ich. Nur viel zu langsam.', 0, 'naja'],
-      ['wache', 'Herr Hansi, der Direktor bittet Sie, sofort einzusteigen. Geradeaus. In den Wagen.'],
+      ['wache', 'Herr Fatih, der Direktor bittet Sie, sofort einzusteigen. Geradeaus. In den Wagen.'],
       ['noa', 'Ich kündige.'], ['emre', 'Darf ICH das Formular machen? BITTE?', 0, 'wow'],
-      ['gokhan', 'Hansi, du fährst bei uns. Links außen, da war immer frei. Wir hätten nur mal hinschauen müssen.', 0, 'gut']],
-      steps: ev('team', 'Das erste Rennen zu dritt', { geg: ['wache', 'noa', 'wache', 'gokhan', 'wache'], team: ['noa', 'gokhan'], city: [[0, 1], [4, 1], [4, 3], [7, 3], [7, 6], [2, 6], [2, 4], [0, 4]], loop: 1, laps: 2, tod: 7.4, wet: .6, dif: 4.5, d: 'Drei gegen drei, zwei Runden Innenstadt. Und zum ersten Mal ist Hansi nicht am Rand.', funk: [[.15, 'gokhan', 'Hansi, links! {name}, rechts! Und ich mach den Lärm!'], [.5, 'noa', 'Redet ihr beim Fahren IMMER so viel?'], [.55, 'gokhan', 'JA!'], [.88, 'noa', 'Ich … ich glaub, ich lache gerade.']] }),
-      out: [['gokhan', 'Drei Leute, ein Team, kein Kratzer! Hansi, du bist eingestellt!', 0, 'wow'], ['noa', 'Ich hab gerade erst gekündigt.'], ['gokhan', 'Umso besser, dann hast du ja Zeit!'], ['metehan', 'Zehn Steine. Alle zehn. Ich habe dreimal gezählt, und ich zähle gleich noch mal, weil es so schön ist.', 0, 'gut']] },
-    { n: 'Was Grade wirklich will', by: 'noa', t: 'Bring Hansis Unterlagen über den Kiefernweg zu Serdars Haus. Ein Rempler ist erlaubt.', in: [
+      ['gokhan', 'Fatih, du fährst bei uns. Links außen, da war immer frei. Wir hätten nur mal hinschauen müssen.', 0, 'gut']],
+      steps: ev('team', 'Das erste Rennen zu dritt', { geg: ['wache', 'noa', 'wache', 'gokhan', 'wache'], team: ['noa', 'gokhan'], city: [[0, 1], [4, 1], [4, 3], [7, 3], [7, 6], [2, 6], [2, 4], [0, 4]], loop: 1, laps: 2, tod: 7.4, wet: .6, dif: 4.5, d: 'Drei gegen drei, zwei Runden Innenstadt. Und zum ersten Mal ist Fatih nicht am Rand.', funk: [[.15, 'gokhan', 'Fatih, links! {name}, rechts! Und ich mach den Lärm!'], [.5, 'noa', 'Redet ihr beim Fahren IMMER so viel?'], [.55, 'gokhan', 'JA!'], [.88, 'noa', 'Ich … ich glaub, ich lache gerade.']] }),
+      out: [['gokhan', 'Drei Leute, ein Team, kein Kratzer! Fatih, du bist eingestellt!', 0, 'wow'], ['noa', 'Ich hab gerade erst gekündigt.'], ['gokhan', 'Umso besser, dann hast du ja Zeit!'], ['metehan', 'Zehn Steine. Alle zehn. Ich habe dreimal gezählt, und ich zähle gleich noch mal, weil es so schön ist.', 0, 'gut']] },
+    { n: 'Was Grade wirklich will', by: 'noa', t: 'Bring Fatihs Unterlagen über den Kiefernweg zu Serdars Haus. Ein Rempler ist erlaubt.', in: [
       ['noa', 'Freut euch nicht zu früh. Die Steine müssen übermorgen bei Sonnenaufgang wieder an ihren zehn Plätzen liegen. Alle. So steht es in Grades Akte.'],
       ['noa', 'Er weiß, dass ihr das versucht. Er sperrt morgen Nacht die ganze Stadt. Und er hat noch etwas: ein Auto. Es heißt Lineal. Nichts auf der Welt ist geradeaus schneller.'],
       ['serdar', 'Hast du Pläne davon?', 0, 'wow'], ['noa', 'Einen ganzen Ordner. Drüben im Hafen, unter der Kranbahn.'],
@@ -393,7 +393,7 @@ export const KAPITEL = [
       ['selcuk', 'Und jedes Mal, wenn es darauf ankam, war jemand da. Ein Vater, der Nein sagt. Eine Mama, die losfährt. Ein Bruder. Heute sind wir das.', 0, 'ruhig'],
       ['mertkaan', 'Ich habe einen Plan gemacht, mit Farben. {name} nimmt sechs Orte, die drei Brüderpaare die übrigen. Bitte seid pünktlich, und bitte esst vorher noch etwas.'],
       ['noa', 'Zwölf Leute an einem Tisch. … Und keiner fragt, warum ich hier sitze.'], ['kerim', 'Warum auch.']],
-      steps: [{ k: 'stop', t: 'Steine zurückbringen', pts: [{ x: 180, z: 480 }, { x: -60, z: 660 }, { x: 60, z: 170 }, at(AU, .02, 0), { x: 893, z: 890 }, at('Nordwesttal', .5, 2.6)], n: ['Emres Kreuzung', 'Werkstatt', 'Nordtor', 'Autodrom', 'Hafen', 'Tal der Echos'], say: ['Stein eins liegt. Emre hat jetzt einen neuen Türstopper. Er vermisst den alten.', 'Stein drei. Gökhan hat ihm zum Abschied noch einen Tee gekocht.', 'Stein zwei. Den hat Hansi dir mitgegeben. Danke fürs Zurückbringen, sagt er.', 'Stein vier, unter dem Podest. Diesmal schrauben wir es fest.', 'Stein sechs. Kerim meldet: Sieben liegt auch. Er hat gesagt: „Liegt.“', 'Stein acht. Und Metehan, Serdar und Selim melden sich gerade: Alle anderen auch! Fehlt nur noch der Gipfel!'] }],
+      steps: [{ k: 'stop', t: 'Steine zurückbringen', pts: [{ x: 180, z: 480 }, { x: -60, z: 660 }, { x: 60, z: 170 }, at(AU, .02, 0), { x: 893, z: 890 }, at('Nordwesttal', .5, 2.6)], n: ['Emres Kreuzung', 'Werkstatt', 'Nordtor', 'Autodrom', 'Hafen', 'Tal der Echos'], say: ['Stein eins liegt. Emre hat jetzt einen neuen Türstopper. Er vermisst den alten.', 'Stein drei. Gökhan hat ihm zum Abschied noch einen Tee gekocht.', 'Stein zwei. Den hat Fatih dir mitgegeben. Danke fürs Zurückbringen, sagt er.', 'Stein vier, unter dem Podest. Diesmal schrauben wir es fest.', 'Stein sechs. Kerim meldet: Sieben liegt auch. Er hat gesagt: „Liegt.“', 'Stein acht. Und Metehan, Serdar und Selim melden sich gerade: Alle anderen auch! Fehlt nur noch der Gipfel!'] }],
       out: [['mertkaan', 'Neun Steine liegen. Fehlt nur Stein neun, oben an der Wand. Es ist vier Uhr. Die Sonne kommt um sechs.'], ['–', 'In der ganzen Stadt gehen gleichzeitig die Laternen aus.'], ['grade', 'Guten Morgen. Ab jetzt sind alle Straßen gesperrt. Fast alle.', 0, 'ruhig']] },
     { n: 'Sperrstunde', by: 'noa', t: 'Brich durch Grades Sperren und entkomm bis zum Nordtor.', in: [
       ['noa', 'Er hat alles aufgeboten. Jeden Wagen, jeden Mann. Sie wollen nicht dich, sie wollen den Stein.'],
@@ -401,7 +401,7 @@ export const KAPITEL = [
       ['noa', 'Fahr die Ringallee. Ich sag dir, wo sie stehen. Ich hab den Sperrplan selbst gezeichnet, tut mir leid.']],
       steps: ev('flucht', 'Durch die gesperrte Stadt', { geg: ['bus', ...W3], road: 'Ringallee', f: [.2, 1.1], tod: 4.2, over: .6, wet: 1, dif: 4.6, d: 'Fast einmal um die ganze Stadt, ohne Licht, mit vier Wagen im Nacken.', funk: [[.12, 'noa', 'Lücke links hinter der Kurve! Die hab ich extra gelassen. Ich glaub, ich wusste es damals schon.'], [.35, 'selim', 'Ich verkauf denen am Strand gerade Regenschirme! Zwei Wagen weniger!'], [.6, 'samed', 'Hör auf den Motor hinter dir. Er wird müde.'], [.85, 'selcuk', 'Ich seh deine Lichter! Nordtor ist frei!']] }),
       out: [['selcuk', 'Du bist durch. Alle anderen stehen irgendwo in der Stadt und halten eine Straße offen. Für dich.'], ['–', 'Vor dem Nordtor warten drei schwarze Wagen und eine Reihe Scheinwerfer. Dahinter beginnt der Pass.']] },
-    { n: 'Die letzte Sperre', by: 'selcuk', t: 'Durchbrecht zu dritt die Sperre am Westhang. Selçuk und Hansi fahren mit dir.', in: [
+    { n: 'Die letzte Sperre', by: 'selcuk', t: 'Durchbrecht zu dritt die Sperre am Westhang. Selçuk und Fatih fahren mit dir.', in: [
       ['wache', 'Hier kommt keiner durch.'], ['selcuk', 'Drei von euch, drei von uns. Wer zuerst unten im Tal ist, dem gehört der Weg nach oben.'],
       ['noa', 'Selçuk. Ich hab dir als Kind tausendmal zugeschaut. Darf ich heute neben dir fahren?'],
       ['selcuk', 'Du fährst vor. Ich will auch mal zuschauen.', 0, 'gut']],
@@ -433,7 +433,7 @@ export const KAPITEL = [
         ['noa', 'Er hat sie gesehen.'],
         ['selcuk', 'Tarık, ich hab hier was für dich. Zum Abschied von meinem schlechten Gewissen. Ein Beşiktaş-Trikot. Neu. In deiner Größe.', 0, 'ruhig'], ['tarik', 'Selçuk … Ich kann gar nicht … Es passt!', 0, 'wow'], ['selcuk', 'Ja. Es passt. Schau mich dabei bitte nicht an.', 0, 'schlecht'],
         ['serdar', 'Kommt alle mit hoch zur Wand. Ich hab wieder Farbe dabei.'],
-        ['–', 'Unter die zehn Namen und deinen schreibt Hansi seinen eigenen. In runder Schrift. Daneben lässt er Platz. „Für alle, die noch kommen“, sagt er.'],
+        ['–', 'Unter die zehn Namen und deinen schreibt Fatih seinen eigenen. In runder Schrift. Daneben lässt er Platz. „Für alle, die noch kommen“, sagt er.'],
         ['gokhan', 'Ach so, {name}! Fast vergessen! Schau mal in den Hof. Ich hab da was gebaut. Klein, rot, eine Ecke abgebrochen. Nur eben … in groß.', 0, 'wow'],
         ['–', 'Da steht es. Das rote Auto. In echt.'],
         ['selcuk', 'Am ersten Abend hab ich dich gefragt, ob dein Auto gekauft oder gefunden ist. Das hier ist weder noch, {name}. Das hat dir jemand aus dem Fenster geworfen. Extra für dich.', 0, 'gut'],
