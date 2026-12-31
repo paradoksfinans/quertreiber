@@ -24,7 +24,7 @@ const $ = s => document.querySelector(s), nf = n => Math.round(n).toLocaleString
 const tm = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0').replace('.', ',')}`, st3 = n => '★'.repeat(n) + `<s>${'★'.repeat(3 - n)}</s>`, EC = { drift: '#ff4a12', free: '#ffc227', time: '#4bb9ff', race: '#57e08a', duel: '#ff3d68', battle: '#ff3d68', folge: '#57e08a', jagd: '#2fe0d0', flucht: '#ff3d68', fang: '#ffc227', team: '#57e08a', drag: '#ffe14a', quest: '#c9b6ff' };
 const face = w => WHO[w]?.art ? kopf(w) : WHO[w]?.r ? `<img class="fc" src="img/${w}_g.webp" alt="" width="80" height="80" style="--c:${WHO[w].c}">` : '', tip = (w, t, b = '', m = 'ruhig') => blase(w, WHO[w], m, t, { b, cls: 'in' }), bust = (w, m) => `<div class="pt">${WHO[w].art ? gestalt(w, 'fg') : fig(w, m, { name: WHO[w].n })}</div>`;
 // Markenfilter nur im Autohaus; die gespeicherten Fahrzeug-IDs bleiben unverändert.
-const automarke = c => c.n.startsWith('Mercedes-') ? 'Mercedes-Benz' : c.n.split(' ')[0];
+const automarke = c => c.n.startsWith('Mercedes-') ? 'Mercedes-Benz' : c.n.startsWith('Land Rover ') ? 'Land Rover' : c.n.split(' ')[0];
 const markenSort = (a, b) => a.localeCompare(b, 'de');
 const HPN = [130, 210, 270, 330, 390, 440, 500, 560, 560, 600, 600];
 // Die beiden Macan-IDs bleiben für Story und Spielstände erhalten, im Autohaus steht nur ein Modell.

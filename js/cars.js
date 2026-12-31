@@ -91,6 +91,10 @@ export const CARS = [
  { id: 'brockenx5g05', n: 'BMW X5 xDrive40i G05', k: 'Euro', y: 2024, hp: 381, kg: 2240, drive: 'AWD', price: 92000, col: 0xe2e1df, rim: 14, rimCol: 0x75787d, cal: 0xb71e25, snd: 6, mot: 'brocken82', own: 1, batch: 1, luxury: 1, d: 'Geräumiges SUV mit Reihensechszylinder und Allrad.' },
  { id: 'brockenm2g87', n: 'BMW M2 G87', k: 'Euro', y: 2023, hp: 460, kg: 1725, drive: 'RWD', price: 79000, col: 0xb82025, rim: 14, rimCol: 0x75787d, cal: 0xb71e25, snd: 6, mot: 'brocken82', own: 1, batch: 1, luxury: 1, d: 'Kompaktes M-Coupé mit Reihensechszylinder-Biturbo.' },
  { id: 'brockenx7g07', n: 'BMW X7 M60i G07', k: 'Euro', y: 2024, hp: 530, kg: 2675, drive: 'AWD', price: 145000, col: 0xc0c1c3, rim: 14, rimCol: 0x75787d, cal: 0xb71e25, snd: 8, mot: 'brocken8', own: 1, batch: 1, luxury: 1, d: 'Großes Luxus-SUV mit V8 und Allrad.' },
+ { id: 'rangesport', n: 'Land Rover Range Rover Sport', k: 'Euro', y: 2023, hp: 530, kg: 2430, drive: 'AWD', price: 129000, col: 0x8c1c24, rim: 14, rimCol: 0x75787d, cal: 0xb71e25, snd: 8, mot: 'brocken8', own: 1, batch: 1, luxury: 1, d: 'Luxuriöser Range Rover Sport mit kräftigem V8 und Allrad.' },
+ { id: 'audiq7v12', n: 'Audi Q7 V12 TDI', k: 'Euro', y: 2009, hp: 500, kg: 2605, drive: 'AWD', price: 65000, col: 0x303338, rim: 14, rimCol: 0x75787d, cal: 0xb71e25, snd: 12, mot: 'kanzler600', own: 1, batch: 1, luxury: 1, d: 'Großes quattro-SUV mit V12-Dieselmotor.' },
+ { id: 'audirsq8', n: 'Audi RS Q8', k: 'Euro', y: 2020, hp: 600, kg: 2315, drive: 'AWD', price: 139000, col: 0x277641, rim: 14, rimCol: 0x75787d, cal: 0xb71e25, snd: 8, mot: 'brocken8', own: 1, batch: 1, luxury: 1, d: 'Sportliches SUV-Coupé mit V8-Biturbo und quattro-Antrieb.' },
+ { id: 'brocken750', n: 'BMW 750Li xDrive G12', k: 'Euro', y: 2020, hp: 530, kg: 2070, drive: 'AWD', price: 85000, col: 0x555d50, rim: 14, rimCol: 0x75787d, cal: 0xb71e25, snd: 8, mot: 'brocken8', own: 1, batch: 1, luxury: 1, d: 'Lange Luxuslimousine mit V8-Biturbo und Allrad.' },
 ];
 for (const c of CARS) Object.assign(c, SHAPES[c.id]);
 export const byId = Object.fromEntries(CARS.map(c => [c.id, c]));
