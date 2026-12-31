@@ -1,0 +1,16 @@
+{
+  "hinweis": "Austausch gegen fertige Modelle: hier nur die Pfade ändern, der Code bleibt gleich.",
+  "figur": { "datei": "daten3/platzhalter/figur.glb", "tempo": { "walk": 1.45, "jog": 3.6 }, "lod": [9, 24] },
+  "haus": { "datei": "daten3/platzhalter/haus.glb", "form": "daten3/platzhalter/haus.json" },
+  "auto": "hase4",
+  "abschnitte": [
+    { "id": "dorf", "n": "Dorfplatz", "geo": [39.35543, 35.81873], "saat": 11, "groesse": 480, "huegel": 26, "zeit": 17.2, "boden": [["7f7446", 0.55], ["8f7c4e", 0.45]], "fels": "8d7f6c",
+      "strasse": { "breite": 6.5, "zu": true, "punkte": [[-120, -30], [-90, -100], [-10, -128], [80, -112], [128, -50], [120, 40], [70, 104], [-20, 118], [-96, 84], [-128, 28]] },
+      "haeuser": [["pilothaus", -98, -4, 90, "besetzt"], ["h2", -62, -78, 40, "besetzt"], ["h3", 40, -98, -8, "frei"], ["h4", 98, 18, -96, "besetzt"], ["h5", 22, 90, 172, "belebt"]],
+      "baeume": 150, "baum": "laub", "start": [-113, 4, 0], "auto": [-117, -12, -0.12], "tor": [-20, 118] },
+    { "id": "pass", "n": "Passstraße", "geo": [39.39, 35.86], "saat": 47, "groesse": 520, "huegel": 74, "zeit": 9.2, "boden": [["6d6c45", 0.5], ["7c7350", 0.5]], "fels": "857d74",
+      "strasse": { "breite": 7.5, "zu": true, "punkte": [[-170, 0], [-150, -90], [-70, -120], [-40, -50], [20, -30], [60, -100], [140, -120], [180, -30], [130, 40], [150, 120], [60, 160], [0, 90], [-70, 110], [-140, 80]] },
+      "haeuser": [["wacht", 92, 62, 200, "besetzt"]],
+      "baeume": 320, "baum": "kiefer", "start": [-163, 20, 0], "auto": [-168, 6, 0.1], "tor": [60, 160] }
+  ]
+}

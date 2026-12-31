@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Querlenker Story 3 Test</title>
+<meta name="claude:search" content="Technischer Test für das Browserspiel Querlenker. Eine Figur läuft zu Fuß, steigt in ein Auto, fährt und schaltet Häuser um. Eine Messung prüft Bildrate, Szenenwechsel und Spielstand auf dem Handy. Noch keine Handlung, die Modelle sind Platzhalter.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0c0c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Saira+Extra+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="style3.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body data-modus="fuss">
+<canvas id="view"></canvas>
+<div id="stick"><i></i></div>
+<div id="hud">
+  <div id="ort"><b></b><span id="fps"></span></div>
+  <button id="mbtn" data-t="menue">Menü</button>
+  <div id="kmh"><b>0</b> km/h</div>
+  <button id="aktion"></button>
+  <div id="pedale"><button data-in="hb">Hand&shy;bremse</button><button data-in="brk">Bremse</button><button data-in="gas">Gas</button></div>
+  <div id="meld" role="status"></div>
+</div>
+<div id="mess" hidden><b></b><div><i></i></div><button data-t="stopp">Abbrechen</button></div>
+<div id="blende"></div>
+<section class="blatt" id="start" hidden><div>
+  <h1>Test auf deinem iPhone</h1>
+  <p>Hier geht es nur um Technik: laufen, einsteigen, fahren. Figur und Haus sind Platzhalter, eine Handlung gibt es noch nicht.</p>
+  <p>Links ziehen: laufen oder lenken. Rechts ziehen: umsehen. Der orange Lichtring führt in den anderen Abschnitt.</p>
+  <button class="h" data-t="messen">Messung starten, etwa eine Minute</button><button data-t="los">Selbst ausprobieren</button>
+</div></section>
+<section class="blatt" id="menue" hidden><div>
+  <h1>Menü</h1>
+  <button class="h" data-t="los">Weiter</button><button data-t="messen">Messung starten</button><button data-t="wechsel">Abschnitt wechseln</button><button data-t="auto">Zurück zum Start</button><button data-t="stand">Spielstand</button>
+</div></section>
+<section class="blatt" id="stand" hidden><div>
+  <h1>Spielstand</h1><p>Dieser Code sichert nur den Test. Dein Spielstand im Hauptspiel bleibt davon getrennt.</p>
+  <textarea id="code" rows="4" aria-label="Code des Spielstands" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p id="hinweis" role="alert"></p>
+  <button class="h" data-t="kopiere">Code kopieren</button><button data-t="importiere">Code laden</button><button data-t="menue">Zurück</button>
+</div></section>
+<section class="blatt" id="bericht" hidden><div>
+  <h1 id="ergebnis"></h1><p id="kurz"></p><textarea id="text" rows="7" readonly aria-label="Bericht"></textarea>
+  <button class="h" data-t="kopiereB">Bericht kopieren</button><button data-t="los">Weiter ausprobieren</button>
+</div></section>
+<div id="lade"><h1>Querlenker</h1><span>Wird geladen</span><div><i></i></div></div>
+<script type="module" src="js/s3/main.js"></script>
+</body>
+</html>

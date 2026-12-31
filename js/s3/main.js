@@ -1,0 +1,85 @@
+// Story 3, Etappe 0: Testseite. Eigener Einstieg, eigener Spielstand; vom Hauptspiel nur Grafik, Fahrphysik und Autos
+import * as THREE from 'three';
+import { Gfx, gu } from '../gfx.js';
+import { CarSim } from '../physics.js';
+import { CarModel, stockVis, carU } from '../carmodel.js';
+import { byId } from '../cars.js';
+import { ladeAlle, ownReady } from '../ownbody.js';
+import * as stand from './stand.js';
+import { Figur, ladeHaus } from './modelle.js';
+import { Abschnitt } from './welt.js';
+import { Laeufer, platz } from './zufuss.js';
+import { Steuerung } from './steuerung.js';
+import { Messung, abbruch } from './messung.js';
+const $ = q => document.querySelector(q), V = THREE.Vector3, cl = (x, a, b) => x < a ? a : x > b ? b : x, wrap = a => ((a + Math.PI) % 6.283185307 + 6.283185307) % 6.283185307 - Math.PI, naechstes = () => new Promise(r => setTimeout(r, 30));
+const WAHL = { besetzt: 'Haus befreien', frei: 'Haus herrichten', belebt: 'Zurücksetzen' }, NAME = { besetzt: 'Besetzt', frei: 'Frei', belebt: 'Bewohnt' };
+class Spiel {
+  async start() {
+    this.def = await fetch('daten3/pilot.json').then(r => r.json()); const { s, art } = stand.laden(); this.s = s; this.ladeArt = art; this.touch = matchMedia('(pointer:coarse)').matches;
+    const q = new URLSearchParams(location.search).get('q'); this.gfx = new Gfx($('#view'), q || (this.touch ? 'med' : 'high'), this.touch); const gl = this.gfx.r.getContext(), d = gl.getExtension('WEBGL_debug_renderer_info'); if (!q && /swiftshader|llvmpipe|software/i.test(d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : '')) this.gfx.setQuality('low'); gl.canvas.addEventListener('webglcontextlost', () => this.melde('Grafik verloren. Bitte die Seite neu laden.', 1e6));
+    this.lade('Figur wird geladen', .2); const f = this.figur = await Figur.lade(this.def.figur); this.gfx.scene.add(f.root); this.l = new Laeufer(f); this.lade('Auto wird geladen', .4); this.spec = byId[this.def.auto]; await ladeAlle([this.def.auto], 20); this.autoFehlt = !ownReady(this.def.auto); this.sim = new CarSim(this.spec, {}); this.sim.auto = true; this.sim.help = 2; this.model = new CarModel(this.spec, stockVis(this.spec), 2); this.gfx.scene.add(this.model); this.L = this.model.data.L / 2; this.W = this.spec.wid / 2;
+    this.st = new Steuerung($('#view'), $('#stick')); this.st.aktion = () => this.aktion(); this.kam = { yaw: 0, hoch: .22, d: 4, ruhe: 9 }; this.mess = new Messung(this, (n, a) => { $('#mess b').textContent = n; $('#mess i').style.width = a * 100 + '%'; });
+    addEventListener('resize', () => this.gfx.resize()); this.lade('Welt wird gebaut', .7); await naechstes(); await this.wechsle(s.abschnitt in this.wo ? s.abschnitt : 'dorf', true); this.ui(); this.last = performance.now(); this.loop = this.loop.bind(this); requestAnimationFrame(this.loop); this.lade('', 1); $('#lade').hidden = true;
+    const ab = abbruch(); if (ab) { $('#bericht').hidden = false; $('#ergebnis').textContent = 'Die Seite wurde während der Messung neu geladen'; $('#text').value = `Querlenker, Story 3, Etappe 0\nNeu geladen bei: ${ab.phase}${ab.wechsel ? ', Wechsel ' + ab.wechsel : ''}\n${navigator.userAgent}`; } else $('#start').hidden = false; window.bereit = 1;
+  }
+  get wo() { return Object.fromEntries(this.def.abschnitte.map(a => [a.id, a])); }
+  lade(t, a) { $('#lade span').textContent = t; $('#lade i').style.width = a * 100 + '%'; }
+  melde(t, ms = 2600) { const e = $('#meld'); e.textContent = t; e.classList.add('an'); clearTimeout(this.mt); this.mt = setTimeout(() => e.classList.remove('an'), ms); }
+  // Abschnitt wechseln: altes Gelände und Hausmodell ganz freigeben, dann das neue bauen. ort = gespeicherte Plätze verwenden
+  async wechsle(id, ort) {
+    if (this.tausch) return; this.tausch = 1; this.st?.los(); $('#blende').classList.add('an'); await new Promise(r => setTimeout(r, this.welt ? 260 : 0));
+    try {
+      if (!ort && this.welt) this.merke(); this.welt?.weg(); this.haus?.weg(); this.welt = null; this.haus = await ladeHaus(this.def.haus); const D = this.wo[id]; this.welt = new Abschnitt(this.gfx, D, this.haus); this.s.abschnitt = id; this.welt.zeige(this.s.haus); this.gfx.setTime(D.zeit, 0, true); carU.uNight.value = gu.uNight.value;
+      const zahl = p => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite), a = ort && zahl(this.s.auto[id]) ? this.s.auto[id] : D.auto, o = ort && zahl(this.s.ort[id]) ? this.s.ort[id] : D.start; this.sim.place(a[0], a[1], a[2], this.gr = (x, z) => this.welt.boden(x, z)); this.stelle(1); this.akt = null; if (this.s.modus === 'auto') this.insAuto(); else { this.figur.root.visible = true; this.l.setze(o[0], o[1], o[2], this.welt); } this.kam.yaw = this.s.modus === 'auto' ? this.sim.yaw : this.l.yaw; this.kam.hoch = .22; this.kam.dd = null; this.warTor = 1; $('#ort b').textContent = D.n; this.kamera(1); this.gfx.render(this.fokus(), 0); this.sichere();
+    } finally { this.tausch = 0; $('#blende').classList.remove('an'); this.last = performance.now(); }
+  }
+  merke() { const s = this.s, r = x => Math.round(x * 100) / 100, S = this.sim; if (!this.welt) return; s.auto[s.abschnitt] = [r(S.x), r(S.z), r(S.yaw)]; if (s.modus === 'fuss') s.ort[s.abschnitt] = [r(this.l.x), r(this.l.z), r(this.l.yaw)]; }
+  sichere() { if (this.gesperrt) return; this.merke(); if (!stand.sichern(this.s)) this.melde('Speichern geht hier nicht.'); }
+  fokus() { return this.s.modus === 'auto' ? new V(this.sim.x, this.sim.y, this.sim.z) : new V(this.l.x, this.l.y, this.l.z); }
+  insAuto() { this.s.modus = 'auto'; this.figur.root.visible = false; document.body.dataset.modus = 'auto'; }
+  tuer(seite) { const S = this.sim, s = Math.sin(S.yaw), c = Math.cos(S.yaw), u = (this.W + .55) * seite; return [S.x + c * u + s * .1, S.z - s * u + c * .1]; }
+  // Was der große Knopf gerade tut
+  moegl() {
+    if (this.akt || this.tausch) return null; const S = this.sim; if (this.s.modus === 'auto') return S.speed < 1.2 ? { t: 'Aussteigen', f: () => this.aus() } : null; const h = this.welt.plaetze.find(h => Math.hypot(h.tuer.x - this.l.x, h.tuer.z - this.l.z) < 1.7); if (h) return { t: WAHL[this.welt.zustand(h, this.s.haus)], f: () => this.anHaus(h) };
+    const dx = this.l.x - S.x, dz = this.l.z - S.z, u = Math.abs(dx * Math.cos(S.yaw) - dz * Math.sin(S.yaw)) - this.W, v = Math.abs(dx * Math.sin(S.yaw) + dz * Math.cos(S.yaw)) - this.L; return Math.max(u, v) < 1.5 ? { t: 'Einsteigen', f: () => this.ein() } : null;
+  }
+  aktion() { this.moegl()?.f(); }
+  ein() { const [x, z] = this.tuer(1), l = this.l, x0 = l.x, z0 = l.z, y0 = l.yaw, w = Math.hypot(x - x0, z - z0) / 3, um = Math.max(.15, Math.min(1.2, w)), ziel = this.sim.yaw - Math.PI / 2; let los = 0; this.akt = { t: 0, f: t => { const k = cl(t / um, 0, 1); if (k < 1) { l.x = x0 + (x - x0) * k; l.z = z0 + (z - z0) * k; l.yaw = y0 + wrap(ziel - y0) * k; l.frei(this.welt, this.kiste()); } else { if (!los) { los = 1; this.figur.spiele('enter'); } l.yaw = ziel; } l.y = this.welt.tritt(l.x, l.z); l.zeichne(); if (t > um + this.figur.dauer.enter * .92) { this.akt = null; this.insAuto(); this.sichere(); } }, v: () => los ? 0 : 2 }; }
+  aus() {
+    const S = this.sim, seite = [1, -1].find(s => platz(this.welt, ...this.tuer(s))); if (!seite) return this.melde('Hier ist kein Platz zum Aussteigen.'); const [x, z] = this.tuer(seite); S.place(S.x, S.z, S.yaw, this.gr); this.s.modus = 'fuss'; document.body.dataset.modus = 'fuss'; this.figur.root.visible = true; this.l.setze(x, z, S.yaw + seite * Math.PI / 2, this.welt); this.figur.spiele('exit'); this.akt = { f: t => { if (t > this.figur.dauer.exit) { this.akt = null; this.sichere(); } }, v: () => 0 };
+  }
+  anHaus(h) { const l = this.l, y0 = l.yaw; let um = 0; l.v = 0; this.figur.spiele('interact'); this.akt = { f: t => { l.yaw = y0 + wrap(h.tuer.yaw - y0) * cl(t / .25, 0, 1); l.zeichne(); if (!um && t > .75) { um = 1; const n = this.welt.weiter(this.welt.zustand(h, this.s.haus)); this.s.haus[h.id] = n; this.welt.zeige(this.s.haus); this.melde('Haus: ' + NAME[n]); } if (t > this.figur.dauer.interact) { this.akt = null; this.sichere(); } }, v: () => 0 }; }
+  kiste() { const S = this.sim; return { x: S.x, z: S.z, yaw: S.yaw, L: this.L, W: this.W }; }
+  stelle(dt) { const m = this.model, S = this.sim, g = S.g || this.gr(S.x, S.z), n = m.un ??= new V(0, 1, 0); n.lerp(S.air ? new V(0, 1, 0) : new V(-g.gx, 1, -g.gz).normalize(), Math.min(1, dt * 10)).normalize(); const f = new V(Math.sin(S.yaw), 0, Math.cos(S.yaw)); f.addScaledVector(n, -f.dot(n)).normalize(); m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new V().crossVectors(n, f), n, f)); m.position.set(S.x, S.y + .02, S.z); m.pose({ steer: S.steer, spinF: S.spinF, spinR: S.spinR, roll: S.roll, pitch: S.pitch, heave: S.heave }); }
+  fahre(dt, inp) {
+    const S = this.sim; S.step(dt, inp, this.gr); const r = this.W * .92, off = this.L - r, s = Math.sin(S.yaw), c = Math.cos(S.yaw); for (const o of [off, 0, -off]) for (const [nx, nz, p] of this.welt.stoss(S.x + s * o, S.z + c * o, r, S.y)) S.collide(nx, nz, p, s * o - nx * r, c * o - nz * r); const R = this.welt.R * 1.22, l = Math.hypot(S.x, S.z); if (l > R) { S.x *= R / l; S.z *= R / l; S.vx *= .5; S.vz *= .5; } if (!Number.isFinite(S.x + S.z + S.yaw + S.y)) { const a = this.welt.def.auto; S.place(a[0], a[1], a[2], this.gr); } this.model.lights(false, inp.brk > .1 || S.rev);
+  }
+  // Der Autopilot fährt oder läuft für die Messung die Straße entlang
+  autopilot(art) { this.pilot = art; this.akt = null; const w = this.welt; if (!art) return; const p = w.str.bei(w.str.nah(...(art === 'fuss' ? w.def.start : w.def.auto)).s); if (art === 'auto') { this.sim.place(p.x, p.z, p.yaw, this.gr); this.insAuto(); } else { this.s.modus = 'fuss'; document.body.dataset.modus = 'fuss'; this.figur.root.visible = true; this.l.setze(p.x + p.tz * 1.6, p.z - p.tx * 1.6, p.yaw, w); } this.kam.yaw = p.yaw; }
+  lenke(x, z, yaw, vor) { const S = this.welt.str, p = S.bei((S.nah(x, z)?.s ?? 0) + vor); return wrap(Math.atan2(p.x - x, p.z - z) - yaw); }
+  frame(dt) {
+    if (!this.welt || this.tausch) return; const s = this.s, S = this.sim, [bx, by] = this.st.blick(), k = this.kam; if (bx || by) { k.yaw -= bx * .0052; k.hoch = cl(k.hoch + by * .004, -.12, 1.1); k.ruhe = 0; } else k.ruhe += dt;
+    if (s.modus === 'auto') { let inp = this.zu ? { steer: 0, thr: 0, brk: 0, hb: true, nos: false } : this.st.fahren(); if (this.pilot) { const a = this.lenke(S.x, S.z, S.yaw, 7 + S.speed * .7), v = 17 - Math.min(9, Math.abs(this.lenke(S.x, S.z, S.yaw, 12 + S.speed * 1.5)) * 14); inp = { steer: cl(a * 2.2, -1, 1), thr: S.speed < v ? .7 : 0, brk: S.speed > v + 2 ? .6 : 0, hb: false, nos: false }; } this.fahre(dt, inp); this.stelle(dt); }
+    else if (this.akt) { const a = this.akt; a.t = (a.t || 0) + dt; this.figur.takt(dt, a.v()); a.f(a.t); }
+    else { let { x, y } = this.zu ? { x: 0, y: 0 } : this.st.achsen(), b = k.yaw; if (this.pilot) { b = this.l.yaw + this.lenke(this.l.x, this.l.z, this.l.yaw, 5); x = 0; y = 1; k.yaw += wrap(b - k.yaw) * dt * 2; } this.l.schritt(dt, x, y, b, this.welt, this.kiste()); }
+    const p = this.fokus(), T = this.welt.torP, im = Math.hypot(p.x - T.x, p.z - T.z) < 2.8; if (im && !this.warTor && !this.pilot && !this.akt) { this.wechsle(s.abschnitt === 'dorf' ? 'pass' : 'dorf'); return; } this.warTor = im; this.welt.torM.material.opacity = .24 + .08 * Math.sin(performance.now() / 400);
+    this.kamera(dt); this.gfx.speed = s.modus === 'auto' ? cl((S.speed - 14) / 55, 0, 1) : 0; this.gfx.render(p, dt); s.zeit += dt; if ((this.sz = (this.sz || 0) + dt) > 10) { this.sz = 0; this.sichere(); } this.anzeige();
+  }
+  kamera(dt) {
+    const c = this.gfx.cam, k = this.kam, auto = this.s.modus === 'auto', S = this.sim, hoch = innerHeight > innerWidth, p = this.fokus(); if (auto && k.ruhe > 1.2) k.yaw += wrap(S.yaw + (S.u > 0 ? cl(S.beta, -1, 1) * .6 : 0) - k.yaw) * Math.min(1, dt * 4.5); if (auto && k.ruhe > 1.2) k.hoch += (.2 - k.hoch) * Math.min(1, dt * 3);
+    const d = auto ? (hoch ? 7 : 5.8) + S.speed * .015 : hoch ? 4.6 : 3.7, y = auto ? 1.05 : 1.4, s = Math.sin(k.yaw), co = Math.cos(k.yaw), ch = Math.cos(k.hoch), sh = Math.sin(k.hoch), rx = auto ? 0 : -co * .35, rz = auto ? 0 : s * .35; let dd = d; for (let i = 1; i <= 8; i++) { const w = d * i / 8, X = p.x + rx - s * ch * w, Z = p.z + rz - co * ch * w; let zu = 0; for (const _ of this.welt.stoss(X, Z, .22, p.y + y + sh * w)) zu = 1; if (zu) { dd = Math.max(1.1, w - d / 8); break; } } k.dd = k.dd == null ? dd : k.dd + (dd - k.dd) * Math.min(1, dt * (dd < k.dd ? 16 : 4)); k.y = k.y == null || Math.abs(k.y - p.y) > 2 ? p.y : k.y + (p.y - k.y) * Math.min(1, dt * 12);
+    const X = p.x + rx - s * ch * k.dd, Z = p.z + rz - co * ch * k.dd; c.position.set(X, Math.max(this.welt.sicht(X, Z) + .3, k.y + y + sh * k.dd), Z); c.lookAt(p.x + rx, k.y + y, p.z + rz); const fov = (hoch ? 72 : 58) + (auto ? Math.min(14, S.speed * .3) : 0); if (Math.abs(c.fov - fov) > .1) { c.fov = fov; c.updateProjectionMatrix(); } c.updateMatrixWorld(); this.figur.stufe(this.s.modus === 'auto' ? 99 : c.position.distanceTo(p));
+  }
+  anzeige() { const m = this.pilot ? null : this.moegl(), t = m?.t || '', e = $('#aktion'); if (this.at !== t) { this.at = t; if (t) e.textContent = t; e.classList.toggle('an', !!t); } const v = Math.round(this.sim.speed * 3.6); if (this.vt !== v) { this.vt = v; $('#kmh b').textContent = v; } const n = performance.now(); if (n - (this.ft || 0) > 500) { $('#fps').textContent = Math.round((this.fn || 0) * 1000 / (n - (this.ft || n - 500))) + ' Bilder/s'; this.ft = n; this.fn = 0; } }
+  loop(now) {
+    requestAnimationFrame(this.loop); if (this.halt || document.hidden || this.tausch) { this.vor = 0; this.last = now; return; } if (now - this.last < 1000 / 60 - 3) return; const dt = cl((now - this.last) / 1000, .001, .05); if (this.vor && this.mess.bild) this.mess.bild.push(now - this.vor); this.vor = now; this.last = now; const t = performance.now(); this.frame(dt); this.mess.cpu?.push(performance.now() - t); this.fn = (this.fn || 0) + 1;
+  }
+  ui() {
+    const zu = id => { for (const e of document.querySelectorAll('.blatt')) e.hidden = e.id !== id; this.zu = !!id; this.st.los(); }; this.blatt = zu; document.body.dataset.modus = this.s.modus; this.zu = true; $('#aktion').addEventListener('click', () => this.aktion());
+    const T = { los: () => zu(null), menue: () => zu('menue'), wechsel: () => { zu(null); this.wechsle(this.s.abschnitt === 'dorf' ? 'pass' : 'dorf'); }, auto: () => { zu(null); if (this.akt) return; const a = this.welt.def.auto; this.sim.place(a[0], a[1], a[2], this.gr); this.stelle(1); if (this.s.modus === 'fuss') { const o = this.welt.def.start; this.l.setze(o[0], o[1], o[2], this.welt); } this.kam.yaw = a[2]; this.kam.dd = null; }, stand: () => { this.merke(); $('#code').value = stand.alsCode(this.s); $('#hinweis').textContent = ''; zu('stand'); }, kopiere: e => this.kopiere($('#code'), e), kopiereB: e => this.kopiere($('#text'), e), importiere: async () => { try { const s = stand.ausCode($('#code').value); if (!this.wo[s.abschnitt]) throw new Error('Der Code passt nicht zu dieser Fassung.'); this.s = s; document.body.dataset.modus = s.modus; zu(null); this.figur.root.visible = s.modus === 'fuss'; await this.wechsle(s.abschnitt, true); this.melde('Spielstand geladen'); } catch (e) { $('#hinweis').textContent = e.message; } }, messen: () => this.messen(), stopp: () => { this.mess.stopp = true; } };
+    for (const b of document.querySelectorAll('[data-t]')) b.addEventListener('click', e => T[b.dataset.t](e.currentTarget)); document.addEventListener('visibilitychange', () => { if (document.hidden) { this.st.los(); this.sichere(); if (this.mess.bild) this.mess.stopp = true; } }); addEventListener('pagehide', () => this.sichere());
+  }
+  async kopiere(feld, b) { const t = b.textContent; try { await navigator.clipboard.writeText(feld.value); b.textContent = 'Kopiert'; } catch { feld.focus(); feld.select(); b.textContent = 'Markiert, jetzt kopieren'; } setTimeout(() => b.textContent = t, 1800); }
+  async messen(o) { if (this.akt || this.pilot || this.tausch) return; this.blatt(null); this.merke(); $('#mess').hidden = false; document.body.classList.add('misst'); const R = await this.mess.lauf(o); document.body.classList.remove('misst'); $('#mess').hidden = true; document.body.dataset.modus = this.s.modus; const w = [['Zu Fuß', R.fuss], ['Im Auto', R.auto]].filter(x => x[1]?.fps).map(([n, x]) => `${n} ${Math.round(x.fps)} Bilder/s`).join(', '); $('#ergebnis').textContent = this.mess.bestanden(R) ? 'Bestanden' : R.fertig ? 'Nicht bestanden' : 'Messung abgebrochen'; $('#kurz').textContent = w + (this.mess.gebremst(R) ? '. Der Stromsparmodus ist vermutlich an, bitte ausschalten und noch einmal messen.' : ''); $('#text').value = this.mess.bericht(R); this.blatt('bericht'); return R; }
+}
+const g = window.S3 = new Spiel(); g.start().catch(e => { console.error(e); $('#lade').hidden = false; $('#lade span').textContent = 'Start fehlgeschlagen: ' + e.message; });
