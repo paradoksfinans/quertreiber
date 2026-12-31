@@ -3,23 +3,30 @@
 // Achsen wie in carbody.js: x = seitlich, y = hoch, z = nach vorn, s = Abstand von der vorderen Stoßstange.
 import * as THREE from 'three';
 import { Mesher } from './carbody.js';
+import { PASSFORM } from './passform.js';
+import { HAND } from './teilhand.js';
+import { alt3d } from './anbau3d.js';
 
 // Ab welcher Nummer ein altes Teil hier statt in carbody.js gebaut wird
-const AB = { spoiler: 7, lip: 4, skirt: 3, diff: 3, hood: 5, exhaust: 5 }, NUR = ['rfl', 'vent', 'fin', 'bull', 'tow', 'flap', 'pins', 'cage', 'banner', 'deko'];
+const ALT = { spoiler: 7, lip: 4, skirt: 3, diff: 3, hood: 5, exhaust: 5 }, NUR = ['rfl', 'vent', 'fin', 'bull', 'tow', 'flap', 'pins', 'cage', 'banner', 'deko'];
+const passId = id => id === 'tiger' ? 'macanturbo' : id;
+export const passform = id => PASSFORM[passId(id)];
 export function grund(v) {                               // Optik ohne die Teile, die hier entstehen
-  const o = { ...v }; for (const k in AB) if ((v[k] | 0) >= AB[k]) o[k] = k === 'exhaust' ? -1 : 0; o.ohneAnt = v.fin ? 1 : 0; return o;
+  const o = { ...v }; for (const k in ALT) if ((v[k] | 0) >= ALT[k]) o[k] = k === 'exhaust' ? -1 : 0; o.ohneAnt = v.fin ? 1 : 0; return o;
 }
 const lerp = (a, b, t) => a + (b - a) * t, V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // Außenhaut mit schnellem Nachschlagen: äußerster Treffer in einer Ansicht (t = oben, s = Seite, f = vorn, r = hinten)
 const AX = { t: [0, 2, 1, 1], s: [2, 1, 0, 1], f: [0, 1, 2, 1], r: [0, 1, 2, -1] }, HAUT = /^(paint|roof|gloss|glass|glassT|trim|grille|chrome|carbon|tail|tails|clear|cover|ruby|piano|satin|edge|titan|alu|stripe|garnet|refl|lens|paint2|silver|dach|leuchte|wabe)$/, C = .08;
+const INNEN = /^(inner|seat|innen|leder2?|fuge|abz|xlogo|mlogo|m5dash|bolinside|bolbelt|macaninside|macanstripe|.*badge.*|m4bmw|seam|plate)$/;   // fertige 3D-Modelle: alles andere gehört zur Außenhaut
 export class Haut {
-  constructor(L) { this.G = L.filter(([k]) => HAUT.test(k)).map(([, g]) => [g.attributes.position.array, g.attributes.normal.array, g.index.array]); this.v = {}; }
+  // alles = true für fertige 3D-Modelle: jede Außenfläche zählt, auch wenn ihre Normale nach innen zeigt
+  constructor(L, alles) { L = L.filter(([k]) => alles ? !INNEN.test(k) : HAUT.test(k)); this.K = L.map(([k]) => k); this.alles = alles; this.G = L.map(([, g]) => [g.attributes.position.array, g.attributes.normal.array, g.index.array]); this.v = {}; }
   bau(n) {
-    const [a, b, d, sg] = AX[n], m = new Map(), T = [];
+    const [a, b, d, sg] = AX[n], m = new Map(), T = [], nk = this.alles ? Math.abs : x => x * sg;
     this.G.forEach(([P, N, I], gi) => {
       for (let i = 0; i < I.length; i += 3) {
-        const p = I[i] * 3, q = I[i + 1] * 3, r = I[i + 2] * 3; if (N[p + d] * sg < .04 && N[q + d] * sg < .04 || n === 's' && P[p] < 0 && P[q] < 0) continue; if (n !== 't' && P[p + d] * sg < 0) continue;
+        const p = I[i] * 3, q = I[i + 1] * 3, r = I[i + 2] * 3; if (nk(N[p + d]) < .04 && nk(N[q + d]) < .04 || n === 's' && P[p] < 0 && P[q] < 0) continue; if (n !== 't' && P[p + d] * sg < 0) continue;
         const id = T.push(gi, p, q, r) - 4, f = (h, o) => Math.floor(h(P[p + o], P[q + o], P[r + o]) / C), x1 = f(Math.max, a), y1 = f(Math.max, b);
         for (let x = f(Math.min, a); x <= x1; x++) for (let y = f(Math.min, b); y <= y1; y++) { const k = x * 1000 + y, l = m.get(k); if (l) l.push(id); else m.set(k, [id]); }
       }
@@ -31,20 +38,56 @@ export class Haut {
     for (const t of m.get(Math.floor(u / C) * 1000 + Math.floor(w / C)) || []) {
       const [P, N] = this.G[T[t]], p = T[t + 1], q = T[t + 2], r = T[t + 3], D = (P[q + b] - P[r + b]) * (P[p + a] - P[r + a]) + (P[r + a] - P[q + a]) * (P[p + b] - P[r + b]); if (Math.abs(D) < 1e-10) continue;
       const i = ((P[q + b] - P[r + b]) * (u - P[r + a]) + (P[r + a] - P[q + a]) * (w - P[r + b])) / D, j = ((P[r + b] - P[p + b]) * (u - P[r + a]) + (P[p + a] - P[r + a]) * (w - P[r + b])) / D, k = 1 - i - j; if (i < -.001 || j < -.001 || k < -.001) continue;
-      const h = (i * P[p + d] + j * P[q + d] + k * P[r + d]) * sg; if (h <= max && (!best || h > best.d)) best = { d: h, n: [0, 1, 2].map(o => i * N[p + o] + j * N[q + o] + k * N[r + o]) };
+      const h = (i * P[p + d] + j * P[q + d] + k * P[r + d]) * sg; if (h <= max && (!best || h > best.d)) best = { d: h, k: this.K[T[t]], n: [0, 1, 2].map(o => i * N[p + o] + j * N[q + o] + k * N[r + o]) };
     }
+    if (best && best.n[d] * sg < 0) best.n = best.n.map(x => -x);
     return best;
   }
+}
+// Serienflügel ausblenden: zusammenhängende Stücke, die ganz in einem der Kästen [zMax, yMin, xMin, xMax] liegen, entfallen. Was mit der Karosserie verbunden ist, bleibt
+export function ohneFluegel(k, P, I, B) {
+  for (const [z, y, x0 = 0, x1 = 9] of B) {
+    const d = i => P[i * 3 + 2] < z && P[i * 3 + 1] > y && Math.abs(P[i * 3]) >= x0 && Math.abs(P[i * 3]) <= x1, w = new Map(), v = [], f = a => { while (v[a] !== a) a = v[a] = v[v[a]]; return a; }, T = [], fest = [];
+    const nr = i => { const s = Math.round(P[i * 3] * 4e3) + ',' + Math.round(P[i * 3 + 1] * 4e3) + ',' + Math.round(P[i * 3 + 2] * 4e3); let n = w.get(s); if (n === undefined) { w.set(s, n = v.length); v.push(n); } return n; };
+    for (let i = 0; i < I.length; i += 3) { const t = [I[i], I[i + 1], I[i + 2]].filter(d); if (!t.length) continue; const n = t.map(nr); for (const o of n) v[f(o)] = f(n[0]); if (t.length < 3) fest.push(n[0]); else T.push([i, n[0]]); }
+    if (!T.length) continue; const F = new Set(fest.map(f)), weg = new Set(T.filter(([, n]) => !F.has(f(n))).map(([i]) => i)); if (!weg.size) continue; const o = []; for (let i = 0; i < I.length; i += 3) if (!weg.has(i)) o.push(I[i], I[i + 1], I[i + 2]); I = new I.constructor(o);
+  }
+  return I;
+}
+// Fertige 3D-Modelle: gewählte Teile verdrängen Serienflügel und Serien-Endrohre, Spiegelkappen bekommen eine eigene Farbe.
+// Liefert die Karosserie mit gekürzten Dreieckslisten; die Punkte selbst bleiben gemeinsam
+const KAPPE = /^(paint|paint2|trim|carbon|piano|gloss|batchcarbon|batchcarbonplain|detail_trim\d*|polotrim)$/;
+export function spiegel(id, m, G) {                      // je Material: Nummern der Dreiecke, die zur Spiegelkappe gehören
+  const x0 = m.ghw[0] + .05, y0 = m.belt - .09, L = m.deck && m.gh, z1 = -m.gh[0][0] + .15, z0 = z1 - 1.1, o = {}, le = m.L / 2;
+  for (const [k, g] of Object.entries(G)) { if (!KAPPE.test(k)) continue; const P = g.attributes.position.array, I = g.index.array, drin = i => { const x = Math.abs(P[i * 3]), y = P[i * 3 + 1], z = P[i * 3 + 2] - le; return x > x0 && y > y0 && y < y0 + .42 && z > z0 && z < z1; };
+    const w = new Map(), nr = i => { const s = Math.round(P[i * 3] * 3e3) + ',' + Math.round(P[i * 3 + 1] * 3e3) + ',' + Math.round(P[i * 3 + 2] * 3e3); let v = w.get(s); if (v === undefined) w.set(s, v = w.size); return v; }, T = []; for (let i = 0; i < I.length; i += 3) if (drin(I[i]) && drin(I[i + 1]) && drin(I[i + 2])) T.push([i, nr(I[i]), nr(I[i + 1]), nr(I[i + 2])]);
+    const v = [...Array(w.size).keys()], f = a => { while (v[a] !== a) a = v[a] = v[v[a]]; return a; }; for (const [, a, b, c] of T) { v[f(a)] = f(b); v[f(c)] = f(b); } const M = {};   // zusammenhängende Stücke, die weit genug abstehen
+    for (const [i, a] of T) { const e = M[f(a)] ??= [0, 0, 9, []]; for (let j = 0; j < 3; j++) { const q = I[i + j] * 3; e[0] = Math.max(e[0], Math.abs(P[q])); e[1] = Math.max(e[1], P[q + 1]); e[2] = Math.min(e[2], P[q + 1]); } e[3].push(i); }
+    const l = Object.values(M).filter(e => e[0] > m.ghw[0] + .13 && e[1] > m.belt + .02).flatMap(e => e[3]); if (l.length) o[k] = l; }
+  if (o.paint?.length > 30) return { paint: o.paint, ...(o.paint2 ? { paint2: o.paint2 } : {}) }; return o;
+}
+export function koerper(id, v, G, L) {
+  id = passId(id); const m = PASSFORM[id], h = HAND[id] || {}; if (!m) return G; const fl = v.spoiler && h.fluegel, ex = v.exhaust && h.aus && !h.frei, sp = v.mirror && m.spiegel; if (!fl && !ex && !sp) return G;
+  const o = {}, [x, y, b, hh] = h.aus || [], S = sp ? spiegel(id, { ...m, L }, G) : {}, ab = (g, I) => { const n = new THREE.BufferGeometry(); for (const k in g.attributes) n.setAttribute(k, g.attributes[k]); n.setIndex(new THREE.BufferAttribute(I, 1)); n.eigen = 1; return n; };
+  for (const [k, g] of Object.entries(G)) { let I = g.index.array; const P = g.attributes.position.array, n0 = I.length;
+    if (S[k]) { const s = new Set(S[k]), a = [], r = []; for (let i = 0; i < I.length; i += 3) (s.has(i) ? a : r).push(I[i], I[i + 1], I[i + 2]); o['kappe_' + k] = ab(g, new I.constructor(a)); I = new I.constructor(r); }
+    if (fl) I = ohneFluegel(k, P, I, fl);
+    if (ex) { const d = i => { const X = P[i * 3]; return (h.eins ? Math.abs(X - x) : Math.abs(Math.abs(X) - x)) < b + .012 && Math.abs(P[i * 3 + 1] - y) < hh + .012 && P[i * 3 + 2] < -L / 2 + .5; }, r = []; for (let i = 0; i < I.length; i += 3) if (!(d(I[i]) && d(I[i + 1]) && d(I[i + 2]))) r.push(I[i], I[i + 1], I[i + 2]); if (r.length < I.length) I = new I.constructor(r); }
+    o[k] = I.length === n0 && !S[k] ? g : ab(g, I); }
+  return o;
 }
 const PF = [[-.5, 0], [-.36, .045], [-.05, .06], [.3, .035], [.5, .004], [.2, -.012], [-.2, -.03], [-.42, -.025], [-.5, 0]];
 
 /** Liefert { geos, tips } für die Teile aus vis oder null. B = fertige Karosserie (geos, sf, sr, wr ...), wird zum Zwischenspeichern benutzt. */
 export function anbau(S, v, B, q) {
-  const n = k => (v[k] | 0) >= (AB[k] || 1) ? v[k] | 0 : 0, key = [...Object.keys(AB), ...NUR].map(n).join(); if (!/[1-9]/.test(key)) return null;
-  const A = B.anbau ??= new Map(); if (A.has(key)) return A.get(key); B.haut ??= new Haut([...Object.entries(B.geos), ...Object.entries(B.add || {})]);
-  const H = B.haut, M = new Mesher(), L = S.len, W = S.wid / 2, gc = S.gc ?? .17, zOf = s => L / 2 - s, gh = S.gh, wT = S.ghw?.[1] ?? .55, wB = S.ghw?.[0] ?? .72, out = {};
+  const P3 = S.own && passform(S.id), AB = P3 ? {} : ALT; if (P3) S = { ...S, wid: P3.W * 2, gc: P3.gc, rkF: P3.yf - P3.gc, rkR: (P3.yl - P3.gc) / .8, gh: P3.gh, ghw: P3.ghw, hood: P3.hood, deck: P3.deck, spW: P3.spW, det: [], fl: .02, hl: [.6, S.hl?.[1] ?? .62], seat: null };
+  const n = k => (v[k] | 0) >= (AB[k] || 1) ? v[k] | 0 : 0, key = ['kit', ...Object.keys(ALT), ...NUR].map(n).join(); if (!/[1-9]/.test(P3 ? key : key.slice(key.indexOf(',')))) return null;
+  const A = B.anbau ??= new Map(); if (A.has(key)) return A.get(key); const H = B.haut3 ??= new Haut([...Object.entries(B.geos), ...(P3 ? [] : Object.entries(B.add || {}))], !!P3);
+  const M = new Mesher(), L = S.len, W = S.wid / 2, gc = S.gc ?? .17, zOf = s => L / 2 - s, gh = S.gh, wT = S.ghw?.[1] ?? .55, wB = S.ghw?.[0] ?? .72, out = {};
   const RF = B.wr + .05, RR = B.wrR + .05, s0 = gh[0][0], zW = zOf(s0), zD = zOf(gh[1][0]), zR = zOf(gh[gh.length - 2][0]), zE = zOf(gh[gh.length - 1][0]);
-  const T = (x, z, f = .8) => { if (Math.abs(x) < .045) x = .045;   /* neben Antenne und Finne messen */ for (let k = 0; k < 5; k++) { const h = H.hit('t', x * (1 - k * .012) + 1e-4, z + 1e-4); if (h) return h.d; } return f; };
+  // 3D-Modelle haben offene Fugen: dort gilt der mittlere von fünf Messpunkten
+  const T3 = (x, z, f) => { const a = [[0, 0], [0, .015], [0, -.015], [.012, .03], [.012, -.03]].map(([p, q]) => H.hit('t', x + (x < 0 ? -p : p) + 1e-4, z + q + 1e-4)?.d).filter(d => d !== undefined).sort((p, q) => p - q); return a.length ? a[a.length >> 1] : f; };
+  const T = (x, z, f = .8) => { if (P3) return T3(Math.abs(x) < .045 ? .045 : x, z, f); if (Math.abs(x) < .045) x = .045;   /* neben Antenne und Finne messen */ for (let k = 0; k < 5; k++) { const h = H.hit('t', x * (1 - k * .012) + 1e-4, z + 1e-4); if (h) return h.d; } return f; };
   const F = (x, y) => { let m = -9; for (const o of [0, -.03, .03, .06, -.06]) m = Math.max(m, H.hit('f', x + 1e-4, y + o)?.d ?? -9); return m > 0 ? m : L / 2 - .15; }, R = (x, y) => { let m = -9; for (const o of [0, -.03, .03, .06, -.06]) m = Math.max(m, H.hit('r', x + 1e-4, y + o)?.d ?? -9); return m > 0 ? -m : -L / 2 + .15; };
   const X = (z, y, lim = W + .12) => H.hit('s', z + 1e-4, y, lim)?.d ?? null, seg = q > 1 ? 1 : .6;
   const rohr = (mat, P, r, k = .12, sg = 8) => { const c = new THREE.CatmullRomCurve3(P.map(p => V(...p)), false, 'catmullrom', k); M.geo(mat, new THREE.TubeGeometry(c, Math.max(2, Math.round((P.length - 1) * (P.length > 2 ? 7 : 1) * seg)), r, sg)); };
@@ -60,6 +103,7 @@ export function anbau(S, v, B, q) {
   const hutze = (mat, x, w, h, zf, zb) => { for (const e of x ? [1, -1] : [1]) { const P = [], nx = 10; for (let i = 0; i <= nx; i++) { const u = i / nx * 2 - 1, k = 1 - Math.abs(u) ** 5, l = zf - zb, p = (b, dz, hh, o = 0) => { const X0 = (x + u * w * b) * e, z = zf - dz; return [X0, T(X0, z) + hh * k + o, z]; }; P.push([p(1, 0, 0, -.015), p(.97, .015, h), p(.95, l * .25, h * 1.06), p(.9, l * .6, h * .72), p(.8, l, 0, -.006)]); } M.grid(mat, P, [0, 1, .2], false); maul(P); } };
   const maul = P => M.grid('seam', P.slice(1, -1).map(r => [.1, .84].map(t => [lerp(r[0][0], r[1][0], t), lerp(r[0][1], r[1][1], t), lerp(r[0][2], r[1][2], t) + .004])), [0, 0, 1], false);   // dunkle Öffnung einer Hutze
 
+  if (P3) { const t = alt3d({ M, H, T, F, R, X, auf, foil, rohr, beide, zyl, hutze, V, lerp }, S, P3, HAND[passId(S.id)] || {}, v, B); if (t) out.tips = t; }
   // ---- Heck ----
   const dk = S.deck || [L - .12, 0], zd = zOf(dk[0]), sw = S.spW ?? W * .8, yd = T(sw * .5, zd, dk[1] || .9), sp = n('spoiler');
   if (sp === 7) { const y = yd + .33, z = zd - .06; foil('carbon', y, z, sw * 1.14, .3, .16, .015); M.box2('carbon', sw * 1.145, y - .02, z, .012, .2, .36); for (const e of [1, -1]) for (const o of [-.012, .012]) rohr('trim', [[(sw * .46 + o) * e, T(sw * .46, zd + .16) - .01, zd + .16], [(sw * .46 + o) * e, y - .02, zd + .2], [(sw * .46 + o) * e, y + .09, zd + .1], [(sw * .46 + o) * e, y + .02, zd - .03]], .011, .5); }
@@ -70,19 +114,19 @@ export function anbau(S, v, B, q) {
   if (rf === 2) { const y = T(0, zR) + .075, z = zR - .06; foil('carbon', y, z, xr, .2, .1, .012); M.box2('carbon', xr + .003, y - .012, z, .009, .075, .21); for (const x of [.3, .8]) M.box2('trim', xr * x, lerp(T(xr * x, zR + .03), y, .5) - .01, zR + .015, .012, y - T(xr * x, zR + .03) + .03, .1); }
   if (rf === 3) { const N = 7, w = i => lerp(wT * .84, wB * .74, i / N), z = i => lerp(zR - .06, zE + .07, i / N); for (let i = 0; i < N; i++) { const P = [], st = Math.hypot(z(1) - z(0), T(0, z(1)) - T(0, z(0))); for (let k = 0; k <= 10; k++) { const u = k / 5 - 1, x = u * w(i), y = T(x, z(i)) + .012, y2 = T(x, z(i) - st * .55) + .05; P.push([[x, y, z(i)], [x, Math.max(y2, y - st * .22), z(i) - st * .8], [x, Math.max(y2, y - st * .22) - .012, z(i) - st * .8]]); } M.grid('satin', P, [0, 1, .1], false); } for (const e of [1, -1]) M.grid('satin', Array.from({ length: N + 1 }, (_, i) => { const x = w(i), y = T(x * e, z(i)); return [[x * e, y + .002, z(i)], [x * e, y + .05, z(i) - .02], [(x + .012) * e, y + .05, z(i) - .02], [(x + .012) * e, y + .002, z(i)]]; }), [e, .3, 0], false); }
   const df = n('diff'), yl = gc + (S.rkR || 0) * .8;
-  if (df) { const zr = R(.2, yl + .12), za = zr + .34, ze = zr - .1, w = W * .7, P = []; for (const [x, y] of [[0, 0], [w * .55, 0], [w, .012]]) P.push([[x, gc - .02 + y, za], [x, lerp(gc, yl, .5) + y, zr + .1], [x, yl + .035 + y, ze]]); M.grid('carbon', P, [0, -1, 0]); M.grid('carbon', P.map(r => r.map(([x, y, z]) => [x, y + .012, z])), [0, 1, 0]); M.box('carbon', 0, yl + .042, ze, w * 2, .02, .012); for (let i = -3; i <= 3; i++) { const g = new THREE.BoxGeometry(.01, .13, .42), p = g.attributes.position; for (let k = 0; k < p.count; k++) if (p.getY(k) < 0 && p.getZ(k) < 0) p.setZ(k, p.getZ(k) + .07); M.geo('carbon', g, new THREE.Matrix4().setPosition(i * w * .32, yl - .02, zr + .1)); } M.box('trim', 0, yl + .075, ze + .035, .1, .06, .06); M.box('tails', 0, yl + .075, ze + .002, .08, .042, .01); }
+  if (df > 2 || df && !P3) { const zr = R(.2, yl + .12), za = zr + .34, ze = zr - .1, w = W * .7, P = []; for (const [x, y] of [[0, 0], [w * .55, 0], [w, .012]]) P.push([[x, gc - .02 + y, za], [x, lerp(gc, yl, .5) + y, zr + .1], [x, yl + .035 + y, ze]]); M.grid('carbon', P, [0, -1, 0]); M.grid('carbon', P.map(r => r.map(([x, y, z]) => [x, y + .012, z])), [0, 1, 0]); M.box('carbon', 0, yl + .042, ze, w * 2, .02, .012); for (let i = -3; i <= 3; i++) { const g = new THREE.BoxGeometry(.01, .13, .42), p = g.attributes.position; for (let k = 0; k < p.count; k++) if (p.getY(k) < 0 && p.getZ(k) < 0) p.setZ(k, p.getZ(k) + .07); M.geo('carbon', g, new THREE.Matrix4().setPosition(i * w * .32, yl - .02, zr + .1)); } if (!P3 || v.exhaust !== 3) M.box('trim', 0, yl + .075, ze + .035, .1, .06, .06); if (!P3 || v.exhaust !== 3) M.box('tails', 0, yl + .075, ze + .002, .08, .042, .01); }
 
   // ---- Front ----
   const lp = n('lip'), yf = gc + (S.rkF || 0);
   if (lp === 4) { const w = W * .97, P = []; for (let i = 0; i <= 24; i++) { const u = i / 12 - 1, x = u * w, z = F(Math.min(Math.abs(x), W * .86) * Math.sign(x || 1), yf + .08) + .1 - .06 * u ** 8, y = yf - .02; P.push([[x, y + .014, z - .55], [x, y + .014, z], [x, y, z], [x, y, z - .55]]); } M.grid('carbon', P, [0, 0, 1], false); M.grid('carbon', P.map(r => [r[0], r[1]]), [0, 1, 0], false); M.grid('carbon', P.map(r => [r[2], r[3]]), [0, -1, 0], false); for (const x of [W * .3, W * .62]) beide('chrome', [[x, yf, F(x, yf + .08) + .06], [x, yf + .2, F(x, yf + .2) - .01]], .006, 0, 6); M.box2('carbon', w, yf + .05, F(W * .86, yf + .08) - .1, .01, .12, .26); }
   if (lp === 5) { for (const [y0, l, o] of [[yf + .1, .34, .075], [yf + .25, .3, .062]]) { const z0 = F(W * .8, y0) + .01, P = []; for (let i = 0; i <= 8; i++) { const t = i / 8, z = z0 - l * t, y = y0 + .07 * t * t, x = X(z, y); if (x === null) continue; const e = o * Math.sin(Math.min(1, t * 1.5 + .12) * Math.PI / 2); P.push([[x - .02, y, z], [x + e, y + .008, z - .02], [x + e, y - .002, z - .02], [x - .02, y - .01, z]]); } if (P.length > 2) { M.grid('carbon', P.map(p => p.slice(0, 2)), [0, 1, 0]); M.grid('carbon', P.map(p => p.slice(1, 3)), [1, 0, 0]); M.grid('carbon', P.map(p => p.slice(2)), [0, -1, 0]); } } const P = []; for (let i = 0; i <= 24; i++) { const u = i / 12 - 1, x = u * W * .92, z = F(Math.min(Math.abs(x), W * .84) * Math.sign(x || 1), yf + .05) + .035 - .05 * u ** 8; P.push([[x, yf + .012, z - .15], [x, yf + .012, z], [x, yf - .022, z - .01], [x, yf - .022, z - .15]]); } M.grid('akzent', P, [0, 0, 1], false); }
-  const bu = n('bull'), yh = S.hl?.[1] ?? .62;
-  if (bu & 1) { const y0 = yf + .06, y1 = Math.min(yh - .04, y0 + .36), w = W * .5, zm = x => Math.max(F(x, y0 + .03), F(x, (y0 + y1) / 2), F(x, y1)) + .055; beide('trim', [[0, y0, zm(0)], [w * .85, y0, zm(w)], [w, y0 + .06, zm(w)], [w * .94, y1 - .05, zm(w)], [w * .78, y1, zm(w * .8)], [0, y1, zm(0)]], .02, .5, 10); beide('trim', [[w * .4, y0, zm(w * .4)], [w * .4, y1, zm(w * .4)]], .015, 0); beide('trim', [[w * .9, (y0 + y1) / 2, zm(w) - .02], [w * .9, (y0 + y1) / 2, F(w * .9, (y0 + y1) / 2) - .06]], .016, 0); }
-  if (bu > 1) { const r = Math.min(.09, W * .098), y = yh + (bu === 3 ? .02 : -.01), z = x => Math.max(F(x, y), F(x, y - r)) + .05; for (const x of [W * .17, W * .43]) for (const e of [1, -1]) { zyl('trim', x * e, y, z(x) - .01, r, r * .72, .07, 'z'); zyl('chrome', x * e, y, z(x) + .027, r * 1.03, r * 1.03, .012, 'z', 20); zyl('ledw', x * e, y, z(x) + .031, r * .9, r * .9, .01, 'z', 20); M.box('trim', x * e, y, z(x) + .037, .008, r * 1.8, .004); } beide('trim', [[0, y - r - .012, z(0) - .02], [W * .55, y - r - .012, z(W * .5) - .02]], .012, 0); beide('trim', [[W * .3, y - r - .012, z(W * .3) - .02], [W * .3, y - r - .03, F(W * .3, y - r) - .08]], .012, 0); }
+  const Fb = P3 ? (x, y) => Math.max(F(x, y), F(W * .55, y), F(W * .3, y)) - (Math.abs(x) > W * .4 ? .02 : 0) : F, bu = n('bull'), yh = S.hl?.[1] ?? .62;
+  if (bu & 1) { const y0 = yf + .06, y1 = Math.min(yh - .04, y0 + .36), w = W * .5, zm = x => Math.max(Fb(x, y0 + .03), Fb(x, (y0 + y1) / 2), Fb(x, y1)) + .055; beide('trim', [[0, y0, zm(0)], [w * .85, y0, zm(w)], [w, y0 + .06, zm(w)], [w * .94, y1 - .05, zm(w)], [w * .78, y1, zm(w * .8)], [0, y1, zm(0)]], .02, .5, 10); beide('trim', [[w * .4, y0, zm(w * .4)], [w * .4, y1, zm(w * .4)]], .015, 0); beide('trim', [[w * .9, (y0 + y1) / 2, zm(w) - .02], [w * .9, (y0 + y1) / 2, Fb(w * .9, (y0 + y1) / 2) - .06]], .016, 0); }
+  if (bu > 1) { const r = Math.min(.09, W * .098), y = yh + (bu === 3 ? .02 : -.01), z = x => Math.max(Fb(x, y), Fb(x, y - r)) + .05; for (const x of [W * .17, W * .43]) for (const e of [1, -1]) { zyl('trim', x * e, y, z(x) - .01, r, r * .72, .07, 'z'); zyl('chrome', x * e, y, z(x) + .027, r * 1.03, r * 1.03, .012, 'z', 20); zyl('ledw', x * e, y, z(x) + .031, r * .9, r * .9, .01, 'z', 20); M.box('trim', x * e, y, z(x) + .037, .008, r * 1.8, .004); } beide('trim', [[0, y - r - .012, z(0) - .02], [W * .55, y - r - .012, z(W * .5) - .02]], .012, 0); beide('trim', [[W * .3, y - r - .012, z(W * .3) - .02], [W * .3, y - r - .03, Fb(W * .3, y - r) - .08]], .012, 0); }
   const tw = n('tow'); if (tw) for (const f of [1, -1]) if (tw & (f > 0 ? 1 : 2)) { const x = f > 0 ? -W * .42 : W * .42, y = f > 0 ? yf + .13 : yl + .15, z = (f > 0 ? F : R)(x, y); zyl('trim', x, y, z, .011, .011, .05, 'z', 8); const P = []; for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI * 2; const r = [.034, .042], c = [Math.sin(a), 1 - Math.cos(a)]; P.push([[x - .017, y - c[1] * .012 + c[0] * r[0] * .55, z + f * (.012 + c[1] * .042)], [x + .017, y - c[1] * .012 + c[0] * r[0] * .55, z + f * (.012 + c[1] * .042)]]); } M.grid('akzent2', P, [0, 1, 0], false); }
 
   // ---- Seite ----
-  const sk = n('skirt'), z1 = B.sf - RF - .03, z2 = B.sr + RR + .03, wx = [0, .05, .06, .075, .06][v.kit | 0] || 0;
+  const sk = n('skirt'), z1 = P3?.z1 ?? B.sf - RF - .03, z2 = P3?.z2 ?? B.sr + RR + .03, wx = [0, .05, .06, .075, .06][v.kit | 0] || 0;
   if (sk === 3) { const xo = W + .05 + wx; M.box2('carbon', xo - .1, gc - .008, (z1 + z2) / 2, .2, .014, z1 - z2); M.box2('carbon', xo - .005, gc + .035, z2 + .12, .01, .1, .24); for (const t of [.2, .5, .8]) { const z = lerp(z1, z2, t); beide('chrome', [[xo - .03, gc, z], [(X(z, gc + .15) ?? W) - .008, gc + .15, z]], .006, 0, 6); } }
   if (sk === 4) { const P = []; for (let i = 0; i <= 12; i++) { const t = i / 12, z = lerp(z1 + .01, z2 - .01, t), x = X(z, gc + .11) ?? W, e = .032 + .02 * t + wx * .5 * Math.abs(2 * t - 1) ** 3; P.push([[x - .004, gc + .115, z], [x + e * .75, gc + .07, z], [x + e, gc + .02, z], [x + e * .85, gc - .045, z], [x - .1, gc - .045, z]]); } M.grid('paint', P, [1, 0, 0]); for (const r of [P[0], P[12]]) M.grid('paint', [r, r.map(p => [r[0][0] - .1, Math.min(p[1], gc + .05), p[2]])], [0, 0, r === P[0] ? 1 : -1]); }
   const fl = n('flap'); if (fl) for (const [z, tr, w] of [[B.sf - RF - .015, B.trackF, .22], [B.sr - RR - .015, B.trackR, .25]]) { const y1 = B.wr * .95, y0 = .07, m = fl === 2 ? 'akzent2' : 'trim'; M.box2(m, tr - w / 2 + .01, (y0 + y1) / 2, z, w, y1 - y0, .009, .1); M.box2('trim', tr - w / 2 + .01, y1, z + .012, w, .025, .02); }
@@ -103,12 +147,12 @@ export function anbau(S, v, B, q) {
   if (pn === 2) { const z0 = L / 2 - .1; auf('t', 'leder', (u, t) => [W * .42 + (u - .5) * .042, lerp(z0, zW + .06, t)], .006, true, 1, 14); for (const e of [1, -1]) M.box('chrome', W * .42 * e, T(W * .42 * e, zp) + .009, zp, .058, .008, .045); }
 
   // ---- Auspuff ----
-  const ex = n('exhaust'), tips = [], ey = S.exY ?? gc + (S.rkR || 0) * .8 + .05;
+  const ex = P3 && n('exhaust') !== 5 && n('exhaust') !== 8 ? 0 : n('exhaust'), tips = [], ey = P3 ? HAND[passId(S.id)]?.aus?.[1] ?? P3.yl + .05 : S.exY ?? gc + (S.rkR || 0) * .8 + .05;
   const topf = (mat, x, y, z, r, l, ri = .87) => { const g = new THREE.LatheGeometry([[r * ri, l * .8], [r * ri, .004], [r * .94, 0], [r, .007], [r, l]].map(p => new THREE.Vector2(...p)), 22).rotateX(Math.PI / 2); M.geo(mat, g, new THREE.Matrix4().setPosition(x, y, z)); M.geo('seam', new THREE.CircleGeometry(r * ri, 18).rotateY(Math.PI), new THREE.Matrix4().setPosition(x, y, z + .05)); };
   if (ex === 5) { const x = W + .02 + wx, y = gc + .015, zb = z2 + .1; for (const e of [1, -1]) { rohr('chrome', [[(x - .2) * e, y, z1 - .02], [(x - .06) * e, y, z1 - .1], [(x - .03) * e, y, z1 - .24], [(x - .03) * e, y, zb]], .036, .5, 12); M.box('seam', (x - .03) * e, y, zb - .001, .046, .046, .004); M.soft('titan', (x - .03) * e, y, (z1 + z2) / 2 - .05, .1, .09, (z1 - z2) * .5, .35); tips.push([(x - .03) * e, y, zb - .04]); } }
   if (ex === 6) for (const e of [1, -1]) for (const o of [0, .115]) { const x = (W * .56 + o) * e, z = R(x, ey) - .035; topf('titan', x, ey, z + .055, .052, .16); topf('blau', x, ey, z, .0525, .06); tips.push([x, ey, z - .04]); }
   if (ex === 7) { const x = -W * .55, z = R(x, ey) - .13, m = new THREE.Matrix4().makeRotationY(.12).premultiply(new THREE.Matrix4().makeRotationX(.1)).setPosition(x, ey + .01, z), a = (mat, P) => M.geo(mat, new THREE.LatheGeometry(P.map(p => new THREE.Vector2(...p)), 24).rotateX(Math.PI / 2), m); a('alu', [[.05, .1], [.05, .004], [.056, 0], [.06, .006], [.062, .05], [.085, .07], [.088, .09], [.088, .4]]); a('blau', [[.0625, .012], [.0632, .04]]); M.geo('seam', new THREE.CircleGeometry(.05, 18).rotateY(Math.PI).translate(0, 0, .06), m); tips.push([x, ey, z - .05]); }
-  if (ex === 8) for (const e of [1, -1]) for (const [o, h] of [[0, .28], [.075, .14]]) { const x = (W * .6 + o) * e, z = R(x, ey) + .02, yt = T(0, zR, 1.3) + h, P = [[x, ey, z + .1], [x, ey, z - .1], [x, ey + .1, z - .17], [x, yt, z - .2 - (yt - ey) * .26]]; rohr('chrome', P, .024, .5, 10); const d = V(0, yt - ey - .1, -.03 - (yt - ey) * .26).normalize(), g = new THREE.CylinderGeometry(.034, .024, .08, 12, 1, true); M.geo('chrome', g, new THREE.Matrix4().compose(V(x, yt, P[3][2]), new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d), V(1, 1, 1))); if (!o) tips.push([x, yt + .04, P[3][2] - .02]); }
+  if (ex === 8) for (const e of [1, -1]) for (const [o, h] of [[0, .28], [.075, .14]]) { const xa = P3 ? HAND[passId(S.id)]?.aus?.[0] ?? W * .6 : W * .6, x = (Math.max(xa, W * .45) + o) * e, z = (P3 ? Math.min(...Array.from({ length: 12 }, (_, i) => R(x, ey + i * .06)), ...Array.from({ length: 6 }, (_, i) => R(x * .8, ey + i * .08))) : R(x, ey)) + .02, yt = T(0, zR, 1.3) + h, P = [[x, ey, z + .1], [x, ey, z - .1], [x, ey + .1, z - .17], [x, yt, z - .2 - (yt - ey) * .26]]; rohr('chrome', P, .024, .5, 10); const d = V(0, yt - ey - .1, -.03 - (yt - ey) * .26).normalize(), g = new THREE.CylinderGeometry(.034, .024, .08, 12, 1, true); M.geo('chrome', g, new THREE.Matrix4().compose(V(x, yt, P[3][2]), new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d), V(1, 1, 1))); if (!o) tips.push([x, yt + .04, P[3][2] - .02]); }
   if (tips.length) out.tips = tips;
 
   // ---- Dach ----
@@ -136,6 +180,6 @@ export function anbau(S, v, B, q) {
 
   // ---- Beklebung ----
   if (n('banner')) { const za = lerp(zD, zW, .03), zb = lerp(zD, zW, .25), wx0 = wT * .9, w1 = lerp(wT, wB, .25) * .9; auf('t', 'banner', (u, t) => [(u * 2 - 1) * lerp(wx0, w1, t), lerp(za, zb, t)], .006, false, 20, 4, (u, t) => [u, 1 - t]); out.ba = 2 * wx0 / Math.hypot(za - zb, T(0, za) - T(0, zb)); }
-  if (n('deko')) { const y0 = gc + .1, y1 = gh[0][1] - .15, a = z1 - .02 - (S.fl ?? .02), b = Math.max(z2 + .03, ...(S.det || []).filter(d => d[0] === 's' && d[1] === 'HOLE').map(d => zOf(Math.min(...d[2].map(p => p[0]))) + .03).filter(z => z < a - .55)), P = [], N = []; for (let i = 0; i <= 26; i++) { const r = [], m = []; for (let j = 0; j <= 8; j++) { const z = lerp(b, a, i / 26), y = lerp(y0, y1, j / 8), t = H.hit('s', z + 1e-4, y, W + .05); r.push([(t?.d ?? W) + .0045, y, z]); m.push(t ? t.n : [1, 0, 0]); } P.push(r); N.push(m); } M.grid('deko', P, [1, 0, 0], true, (u, t, p, e) => [e > 0 ? 1 - u : u, t], N); out.da = (a - b) / (y1 - y0); }
-  out.geos = M.build(); if (A.size > 10) { const [k, o] = A.entries().next().value; for (const g of Object.values(o.geos)) g.dispose(); A.delete(k); } A.set(key, out); return out;
+  if (n('deko')) { const y0 = gc + .1, y1 = gh[0][1] - .15, a = z1 - .02 - (S.fl ?? .02), b = Math.max(z2 + .03, ...(S.det || []).filter(d => d[0] === 's' && d[1] === 'HOLE').map(d => zOf(Math.min(...d[2].map(p => p[0]))) + .03).filter(z => z < a - .55), P3 && S.mid ? a - 1.35 : -9), P = [], N = []; for (let i = 0; i <= 26; i++) { const r = [], m = []; for (let j = 0; j <= 8; j++) { const z = lerp(b, a, i / 26), y = lerp(y0, y1, j / 8), t = H.hit('s', z + 1e-4, y, W + .05); r.push([(t?.d ?? W) + .0045, y, z]); m.push(t ? t.n : [1, 0, 0]); } P.push(r); N.push(m); } M.grid('deko', P, [1, 0, 0], true, (u, t, p, e) => [e > 0 ? 1 - u : u, t], N); out.da = (a - b) / (y1 - y0); }
+  out.geos = M.build(); if (P3 && out.geos.paint) { out.geos.lack = out.geos.paint; delete out.geos.paint; } if (A.size > 10) { const [k, o] = A.entries().next().value; for (const g of Object.values(o.geos)) g.dispose(); A.delete(k); } A.set(key, out); return out;
 }

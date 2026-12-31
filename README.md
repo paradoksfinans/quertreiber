@@ -30,3 +30,5 @@ Die Modelle liegen in `own/*.bin`. Jedes Auto wird erst geladen, wenn es zu sehe
 
 - Nach jeder Änderung an einer `.bin` einmal `node werkzeug/autostand.mjs` ausführen und die neue `js/autostand.js` mit hochladen. Sonst sehen Spieler weiter das alte Modell.
 - `own/*.bin` **nicht** in die Liste `FILES` in `sw.js` eintragen, sonst lädt jedes Update wieder alle Autos.
+- Anbauteile (Spoiler, Stoßfänger, Hauben, Auspuff und so weiter) werden an jedem 3D-Auto an der echten Karosserie vermessen. Nach jeder neuen oder geänderten `.bin` deshalb auch `node werkzeug/passform.mjs` ausführen und die neue `js/passform.js` mit hochladen. Ohne Eintrag dort bekommt ein Auto keine Anbauteile.
+- Ein neues Auto braucht in `js/teilhand.js` die Lage der Serien-Endrohre (`aus`). Dort stehen auch Handkorrekturen und Teile, die an einem Auto nicht passen (`nicht`).

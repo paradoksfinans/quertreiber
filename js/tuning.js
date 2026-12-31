@@ -2,6 +2,8 @@
 // Gebaut wird in carbody.js (alte Teile), anbau.js (neue Teile) und carmodel.js (Lack, Glas, Räder).
 // Schlüssel dürfen nicht auf eine Ziffer enden (Ausnahme roof2): im Spielstand steht Schlüssel + Nummer.
 import { OWN } from './ownbody.js';
+import { passform } from './anbau.js';
+import { HAND } from './teilhand.js';
 
 export const PARTS = {
   // Karosserie
@@ -52,13 +54,25 @@ export const TABS = {
 };
 // Welche Auswahl an welchem Auto Sinn ergibt
 export function passt(sp, k, i) {
-  if (!i) return true; const o = sp.own && OWN[sp.id].parts[k]; if (o) return o.includes(i);
-  if (k === 'mirror' || k === 'brow') { if (sp.own) return false; }
+  if (!i) return true;
+  if (sp.own) {                                          // fertige 3D-Modelle: gemessen in passform.js, Sonderfälle in teilhand.js
+    const o = OWN[sp.id].parts?.[k], P = passform(sp.id), D = HAND[sp.id === 'tiger' ? 'macanturbo' : sp.id] || {}; if (o) return o.includes(i);
+    if (['kit', 'lip', 'skirt', 'diff', 'spoiler', 'rfl', 'hood', 'vent', 'exhaust', 'fin', 'bull', 'tow', 'flap', 'pins', 'mirror', 'cage'].includes(k) && !P || k === 'brow') return false;
+    const x = D.nicht?.[k]; if (x && (x === 1 || x.includes(i))) return false;
+    if (D.offen && (k === 'rfl' || k === 'fin' || k === 'cage')) return false;
+    if (k === 'mirror') return !!P.spiegel; if (k === 'rfl' && i === 3) return !!P.glasH && !sp.mid; if (k === 'exhaust' && !D.aus) return false;
+    if (k === 'vent' && i === 3) return P.gh[0][0] - sp.fo > .15;
+  }
   if (k === 'brow') return !sp.pop && (sp.det || []).some(d => d[0] === 'f' && d[1] === 'LAMP');
   if (k === 'hood' && i < 5) return !sp.mid;
   if (k === 'rfl' && i === 3) return !sp.noRear && !sp.soft;
   if (k === 'vent' && i === 3) return sp.gh[0][0] - sp.fo > .15;          // Platz zwischen Rad und Frontscheibe
   return true;
+}
+// 3D-Autos in alten Spielständen: gesperrte Teile nicht bauen, der Spielstand selbst bleibt unverändert
+export function erlaubt(sp, v) {
+  let o = v; for (const k of ['kit', 'lip', 'skirt', 'diff', 'spoiler', 'rfl', 'hood', 'vent', 'exhaust', 'fin', 'bull', 'tow', 'flap', 'pins', 'mirror', 'cage', 'banner']) if (v[k] && !passt(sp, k, v[k])) { if (o === v) o = { ...v }; o[k] = 0; }
+  return o;
 }
 export const wahl = (sp, k) => PARTS[k][1].map((_, i) => i).filter(i => passt(sp, k, i));
 // Grundwerte der neuen Teile, für alte und neue Spielstände gleich

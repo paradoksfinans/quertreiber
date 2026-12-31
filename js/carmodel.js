@@ -3,8 +3,8 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildBody, Mesher } from './carbody.js';
 import { ownBody, loadOwn, ownReady, ownNutzer, RIM_ORIG } from './ownbody.js';
-import { anbau, grund } from './anbau.js';
-import { NEU } from './tuning.js';
+import { anbau, grund, passform } from './anbau.js';
+import { NEU, erlaubt } from './tuning.js';
 import { bannerMat, dekoMat, plateTex, schildMat, flankeMat, discMat, fest } from './optik.js';
 import { marken, markenMat, nabe } from './marken.js';
 export { plateTex };
@@ -278,9 +278,9 @@ export class CarModel extends THREE.Group {
   setVis(vis) {
     // Modell noch nicht da: erst die gebaute Form zeigen, danach tauschen
     if (this.spec.own && !this.laedt && !ownReady(this.spec.id)) { this.laedt = 1; loadOwn(this.spec.id).then(() => { this.laedt = 0; if (!this.gone && ownReady(this.spec.id)) { this.setVis(this.vis); this.pose(this.last); if (this.lit !== undefined) this.lights(this.lit, false); } }); }
-    this.vis = vis; const s = sharedMats(), gv = grund(vis), own = this.spec.own ? ownBody(this.spec, gv, this.q) : null, B0 = own || bodyFor(this.spec, { vis: gv }, this.q), an = this.q ? anbau(this.spec, vis, B0, this.q) : null, B = this.data = an?.tips ? { ...B0, tips: an.tips } : B0;
+    this.vis = vis; if (this.spec.own && ownReady(this.spec.id)) vis = erlaubt(this.spec, vis); const s = sharedMats(), own = this.spec.own ? ownBody(this.spec, vis, this.q) : null, B0 = own || bodyFor(this.spec, { vis: grund(vis) }, this.q), an = this.q ? anbau(this.spec, vis, B0, this.q) : null, B = this.data = an?.tips ? { ...B0, tips: an.tips } : B0;
     this.body.clear(); for (const w of this.wheels) this.remove(w); this.wheels = [];
-    for (const m of [this.mPaint, this.mFase]) applyPaint(m, { ...vis, vinyl: own && vis.vinyl === 10 ? 0 : vis.vinyl, roof2: vis.roof2 && !own?.geos.dach ? this.spec.gh[1][1] - .13 : 0, roofM: vis.roof2 }); this.mRim.color.set(vis.rimCol); this.mCal.color.set(vis.caliper); this.mPlate.map = plateTex(vis.plate || 'DRIFT', vis.plst | 0); this.mPlate.needsUpdate = true;
+    for (const m of [this.mPaint, this.mFase]) applyPaint(m, { ...vis, vinyl: own && vis.vinyl === 10 ? 0 : vis.vinyl, roof2: vis.roof2 && !own?.geos.dach ? (own && passform(this.spec.id) ? Math.min(passform(this.spec.id).gh[1][1], passform(this.spec.id).gh[3][1]) - .1 : this.spec.gh[1][1] - .13) : 0, roofM: vis.roof2 }); this.mRim.color.set(vis.rimCol); this.mCal.color.set(vis.caliper); this.mPlate.map = plateTex(vis.plate || 'DRIFT', vis.plst | 0); this.mPlate.needsUpdate = true;
     // Macan: seidenmatter roter Folienlack statt spiegelglatter Lackierung.
     if ((this.spec.id === 'macanturbo' || this.spec.id === 'tiger') && vis.finish === 6) for (const m of [this.mPaint, this.mFase]) { m.metalness = .38; m.roughness = .41; m.clearcoat = .22; m.clearcoatRoughness = .3; }
     // Detailmodelle: etwas breitere Klarlackreflexe auf den stark gerundeten Kanten.
@@ -289,13 +289,14 @@ export class CarModel extends THREE.Group {
     if ((this.spec.luxury || ['brocken30','golf7gti'].includes(this.spec.id)) && vis.finish !== 4) for (const m of [this.mPaint, this.mFase]) { m.roughness = Math.max(m.roughness, .40); m.clearcoatRoughness = .29; }
     this.mLed.emissive.set(vis.headCol ?? 0xfff1d8);
     const mat = { ...s, paint: this.mPaint, paint2: this.mPaint, fase: this.mFase, led: this.mLed, ledw: this.mLedw, tail: this.mTail, tails: this.mTails, plate: this.mPlate };
-    if (this.q) this.extra(vis, mat, an);
+    if (this.q) this.extra(vis, mat, an); mat.lack = this.mPaint;
     if (own) { Object.assign(mat, { edge: this.mEdge, stripe: this.mStripe }); this.mEdge.color.set(vis.color).multiplyScalar(.25); this.mStripe.color.set(vis.color2 ?? 0x0c0c0e); if (own.mat) this.bildMat(vis, mat, own.mat); if (own.xmat) {
         Object.assign(mat, own.xmat);
         if (own.xmat.detail_paint && !this.mPaint.map) { this.mPaint.map = own.xmat.detail_paint.map; this.mPaint.needsUpdate = true; }
         if (own.xmat.detail_lamp) mat.detail_lamp = this.mDetailLamp ??= own.xmat.detail_lamp.clone();
         if (own.xmat.detail_tail) mat.detail_tail = this.mDetailTail ??= own.xmat.detail_tail.clone();
         if (this.spec.luxury) for (const [k, x] of Object.entries(own.xmat)) if (/^detail_(lamp|tail)\d+$/.test(k)) mat[k] = (this.mLuxLights ??= {})[k] ??= x.clone();
+        if (this.mPaint.map && !vis.vinyl || this.spec.id === 'hase4') { const m = mat.lack = this.mLack ??= paintMat(); applyPaint(m, { ...vis, vinyl: 0, roof2: 0 }); m.map = null; m.clearcoatRoughness = this.mPaint.clearcoatRoughness; m.roughness = this.mPaint.roughness; m.metalness = this.mPaint.metalness; }   // Anbauteile haben keine Bildkoordinaten
         if (this.spec.id === 'hase4' && !this.mPaint.map) { this.mPaint.map = own.xmat.g4detail.map; this.mPaint.needsUpdate = true; }
         if (own.xmat.dach && vis.roof2 !== 2) {
           const m = this.mDach ??= paintMat(); applyPaint(m, { ...vis, vinyl: 0, color: vis.roof2 === 3 ? 0x050506 : vis.roof2 === 1 ? vis.color2 : vis.color }); mat.dach = m;
@@ -313,8 +314,8 @@ export class CarModel extends THREE.Group {
     if (own && this.spec.id === 'golf7gti') mat.glass = this.mGolf7Glass ??= glowPatch(new THREE.MeshPhysicalMaterial({ color: 0x0a0e12, roughness: .25, metalness: 0, ior: 1.55, clearcoat: .65, clearcoatRoughness: .28, envMapIntensity: .8 }), '0.5');
     if (own && this.spec.id === 'elfer992') { mat.lampc = s.x6lampc; mat.ruby = s.x6ruby; }
     if (own && this.spec.id === 'brockenx6') { mat.glassT = vis.glas ? glasMat(vis.glas, true) : s.x6glassT; mat.lampc = s.x6lampc; mat.ruby = s.x6ruby; }
-    const parts = Object.entries(B.geos); if (an) parts.push(...Object.entries(an.geos)); if (own) parts.push(...Object.entries(own.add), ...own.plates.map(g => ['plate', g]));
-    for (const [k, g] of parts) { const m = new THREE.Mesh(g, mat[k] || s.trim); m.castShadow = k === 'paint' || k === 'dach' || k === 'roof' || k === 'carbon' || k === 'batchcarbon' || k === 'batchcarbonplain' || k === 'macanstripe'; const see = k === 'banner' || k === 'deko' || k === 'glassT' || k === 'clear' || k === 'cover' || k === 'ruby' || k === 'abz' || k === 'macanbadge'; m.receiveShadow = this.q > 0 && !see; if (see) m.renderOrder = k === 'glassT' ? 1 : k === 'banner' || k === 'deko' ? 3 : 2; this.body.add(m); }
+    const parts = Object.entries(B.geos); if (an) parts.push(...Object.entries(an.geos)); if (own) parts.push(...own.plates.map(g => ['plate', g]));
+    for (const [k, g] of parts) { const m = new THREE.Mesh(g, k.startsWith('kappe_') ? mat[['trim', 'carbon', 'chrom2', 'akzent3', 'gloss'][vis.mirror | 0]] || s.trim : mat[k] || s.trim); m.castShadow = k === 'paint' || k === 'lack' || k === 'dach' || k === 'roof' || k === 'carbon' || k === 'batchcarbon' || k === 'batchcarbonplain' || k === 'macanstripe'; const see = k === 'banner' || k === 'deko' || k === 'glassT' || k === 'clear' || k === 'cover' || k === 'ruby' || k === 'abz' || k === 'macanbadge'; m.receiveShadow = this.q > 0 && !see; if (see) m.renderOrder = k === 'glassT' ? 1 : k === 'banner' || k === 'deko' ? 3 : 2; this.body.add(m); }
     if (this.q) { const E = marken(this.spec, B0, this.q); if (E?.flach) { const m = new THREE.Mesh(E.flach, markenMat()); m.renderOrder = 3; m.receiveShadow = true; this.body.add(m); } if (E?.stern) { const m = new THREE.Mesh(E.stern, s.chrome); m.castShadow = true; this.body.add(m); } }
     // Klappscheinwerfer
     if (this.spec.pop) { const [x, z, w] = this.spec.pop, y = this.spec.hl[1]; for (const e of [1, -1]) { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(w * .92, .125, .2), this.mPaint), l = new THREE.Mesh(new THREE.BoxGeometry(w * .82, .1, .01), s.lens), d = new THREE.Mesh(new THREE.BoxGeometry(w * .6, .07, .01), this.mLed); l.position.z = .1; d.position.z = .104; g.add(b, l, d); g.position.set(x * e, y, this.spec.len / 2 - z + .06); g.name = 'pop'; this.body.add(g); } }

@@ -96,7 +96,7 @@ const uv = (n, u, v) => { const [x, y, w, h] = ATLAS.t[n]; return [(x + u * w) /
 /** Alle Embleme eines Autos als ein Netz (null = keine) und dazu der stehende Stern. B = fertige Karosserie, dient als Zwischenspeicher */
 export function marken(S, B, q = 1) {
   if (B.marken !== undefined) return B.marken; const L = M[S.id]; if (!L) return B.marken = null;
-  B.haut ??= new Haut([...Object.entries(B.geos), ...Object.entries(B.add || {})]);
+  B.haut ??= new Haut(Object.entries(B.geos));
   const H = B.haut, G = new Mesher(), hoch = S.len / 2;
   for (const [n, view, x, y, w0, flach] of L.slice(1)) {
     if (n === '*') { G.geo('stern', stern(), new THREE.Matrix4().setPosition(...sternOrt(H, hoch, S.stern))); continue; }
