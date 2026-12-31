@@ -23,3 +23,10 @@ Steuerung am PC: WASD, Leertaste Handbremse, Umschalt Lachgas, C Kamera, M Karte
 Nutzt [three.js](https://threejs.org) 0.170 (MIT, siehe `lib/LICENSE`).
 
 **3D-Modell des Lamborghini Aventador SVJ:** „[Lamborghini Aventador SVJ SDC ( FREE )](https://sketchfab.com/3d-models/lamborghini-aventador-svj-sdc-free-784e4656aca649cca55d6b18740a19b2)“ von [SDC PERFORMANCE™️](https://sketchfab.com/Lambo_SC04), Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Für das Spiel verändert: zwei Detailstufen, komprimierte Carbon-Textur, getrennte Räder und Bremssättel, angepasste Materialien und Leuchten.
+
+## Eigene 3D-Autos ändern
+
+Die Modelle liegen in `own/*.bin`. Jedes Auto wird erst geladen, wenn es zu sehen ist, und bleibt dann auf dem Gerät gespeichert. Deshalb gilt:
+
+- Nach jeder Änderung an einer `.bin` einmal `node werkzeug/autostand.mjs` ausführen und die neue `js/autostand.js` mit hochladen. Sonst sehen Spieler weiter das alte Modell.
+- `own/*.bin` **nicht** in die Liste `FILES` in `sw.js` eintragen, sonst lädt jedes Update wieder alle Autos.

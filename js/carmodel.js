@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildBody, Mesher } from './carbody.js';
-import { ownBody, loadOwn, ownReady, RIM_ORIG } from './ownbody.js';
+import { ownBody, loadOwn, ownReady, ownNutzer, RIM_ORIG } from './ownbody.js';
 import { anbau, grund } from './anbau.js';
 import { NEU } from './tuning.js';
 import { bannerMat, dekoMat, plateTex, schildMat, flankeMat, discMat, fest } from './optik.js';
@@ -271,11 +271,13 @@ export class CarModel extends THREE.Group {
     this.blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex(), color: 0, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); this.blob.renderOrder = 1; this.blob.position.y = .025; this.add(this.blob);
     if (spec.own) {
       this.mTail.map = this.mTail.emissiveMap = null; this.mEdge = new THREE.MeshStandardMaterial({ roughness: .37, metalness: .32 }); this.mStripe = new THREE.MeshStandardMaterial({ roughness: .4, metalness: .3, polygonOffset: true, polygonOffsetFactor: -1 });
-      if (!ownReady(spec.id)) loadOwn(spec.id).then(() => { if (!this.gone && ownReady(spec.id)) { this.setVis(this.vis); this.pose(this.last); } });
+      ownNutzer(spec.id, 1);
     }
     this.setVis(vis);
   }
   setVis(vis) {
+    // Modell noch nicht da: erst die gebaute Form zeigen, danach tauschen
+    if (this.spec.own && !this.laedt && !ownReady(this.spec.id)) { this.laedt = 1; loadOwn(this.spec.id).then(() => { this.laedt = 0; if (!this.gone && ownReady(this.spec.id)) { this.setVis(this.vis); this.pose(this.last); if (this.lit !== undefined) this.lights(this.lit, false); } }); }
     this.vis = vis; const s = sharedMats(), gv = grund(vis), own = this.spec.own ? ownBody(this.spec, gv, this.q) : null, B0 = own || bodyFor(this.spec, { vis: gv }, this.q), an = this.q ? anbau(this.spec, vis, B0, this.q) : null, B = this.data = an?.tips ? { ...B0, tips: an.tips } : B0;
     this.body.clear(); for (const w of this.wheels) this.remove(w); this.wheels = [];
     for (const m of [this.mPaint, this.mFase]) applyPaint(m, { ...vis, vinyl: own && vis.vinyl === 10 ? 0 : vis.vinyl, roof2: vis.roof2 && !own?.geos.dach ? this.spec.gh[1][1] - .13 : 0, roofM: vis.roof2 }); this.mRim.color.set(vis.rimCol); this.mCal.color.set(vis.caliper); this.mPlate.map = plateTex(vis.plate || 'DRIFT', vis.plst | 0); this.mPlate.needsUpdate = true;
@@ -362,5 +364,5 @@ export class CarModel extends THREE.Group {
     this.wheels.forEach((W, i) => { const u = W.userData; W.rotation.y = u.f ? steer : 0; W.position.y = (u.f ? this.data.wr : this.data.wrR) + (comp ? comp[i] : 0); u.spin.rotation.x = (u.f ? spinF : spinR) * u.sd; u.hub.rotation.z = -(v.camber || 0) * (u.f ? .14 : .09) * u.sd * (u.sd < 0 ? -1 : 1) * (u.sd > 0 ? -1 : -1); });
   }
   lights(on, brake) { this.mLed.emissiveIntensity = on ? 7 : .35; this.mLedw.emissiveIntensity = on ? 3 : .08; this.mTail.emissiveIntensity = this.mTails.emissiveIntensity = (brake ? 6 : on ? 1.6 : .22) * (this.tk || 1) * (this.spec.id === 'brockenx6' ? .7 : 1); this.lit = on; for (const [k, m] of Object.entries(this.mLuxLights || {})) m.emissiveIntensity = k.startsWith('detail_tail') ? brake ? 2.4 : on ? .75 : .12 : on ? 1.6 : .12; if (this.mDetailLamp) this.mDetailLamp.emissiveIntensity = on ? 1.6 : .12; if (this.mDetailTail) this.mDetailTail.emissiveIntensity = brake ? 2.4 : on ? .75 : .12; if (this.mG4Rear) { this.mG4Rear.emissiveIntensity = brake ? 2 : on ? .65 : .16; this.mG4Lamp.emissiveIntensity = on ? 1.8 : .12; } if (this.m5tail) this.m5tail.emissiveIntensity = brake ? 4 : on ? 1.3 : .2; if (this.mBolHead) { this.mBolHead.emissiveIntensity = on ? 6 : .12; this.mBolTail.emissiveIntensity = brake ? 5 : on ? 1.7 : .2; } if (this.mBild) { const L = this.mBild; L.ledT.emissiveIntensity = on ? 8 : 1.1; L.linse.emissiveIntensity = on ? 16 : 0; L.blau.emissiveIntensity = on ? 2.4 : .25; } if (this.mX?.ring) this.mX.ring.emissiveIntensity = on ? 2.2 : 1; for (const c of this.body.children) if (c.name === 'pop') c.visible = on; }
-  dispose() { this.gone = 1; for (const k in this.mX) this.mX[k].dispose(); for (const k in this.mBild) this.mBild[k].dispose(); this.mEdge?.dispose(); this.mStripe?.dispose(); this.mDach?.dispose(); this.m5tail?.dispose(); this.mG4Rear?.dispose(); this.mDetailLamp?.dispose(); this.mDetailTail?.dispose(); for (const m of Object.values(this.mLuxLights || {})) m.dispose(); this.mG4Lamp?.dispose(); this.mBolHead?.dispose(); this.mBolTail?.dispose(); for (const m of [this.mPaint, this.mFase, this.mRim, this.mCal, this.mLed, this.mLedw, this.mTail, this.mTails, this.mPlate]) m.dispose(); }
+  dispose() { if (this.spec.own && !this.gone) ownNutzer(this.spec.id, -1); this.gone = 1; for (const k in this.mX) this.mX[k].dispose(); for (const k in this.mBild) this.mBild[k].dispose(); this.mEdge?.dispose(); this.mStripe?.dispose(); this.mDach?.dispose(); this.m5tail?.dispose(); this.mG4Rear?.dispose(); this.mDetailLamp?.dispose(); this.mDetailTail?.dispose(); for (const m of Object.values(this.mLuxLights || {})) m.dispose(); this.mG4Lamp?.dispose(); this.mBolHead?.dispose(); this.mBolTail?.dispose(); for (const m of [this.mPaint, this.mFase, this.mRim, this.mCal, this.mLed, this.mLedw, this.mTail, this.mTails, this.mPlate]) m.dispose(); }
 }

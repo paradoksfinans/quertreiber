@@ -4,7 +4,7 @@ import { CHAPTERS } from './career.js';
 import { WHO } from './story.js';
 import { CarModel, stockVis } from './carmodel.js';
 import { byId } from './cars.js';
-import { loadOwn } from './ownbody.js';
+import { ladeAlle } from './ownbody.js';
 import { fernGeo } from './traffic.js';
 // Startplätze von vorn nach hinten, der Spieler steht dahinter: [Figur, Können, Kraft]
 export const FELD = [['selcuk', .005, 1.03], ['gokhan', -.003, 1.03], ['selim', -.010, 1.04], ['serdar', -.020, 1], ['kerim', -.035, .99], ['samed', -.045, .98], ['tarik', -.060, .97], ['metehan', -.075, .95], ['mertkaan', -.090, .94], ['emre', -.105, .93]];
@@ -26,7 +26,7 @@ export class Cousengs {
   constructor(g) { this.g = g; this.t = 0; this.pause = 9; this.nr = 0; this.vorn = new Set(); }
   // Autos nacheinander bauen, damit das Handy dabei nicht hängt
   async laden() {
-    await Promise.race([loadOwn('tiger'), new Promise(r => setTimeout(r, 6000))]); this.autos = [];
+    await ladeAlle(FELD.map(([w]) => bossOf(w).car), 10); this.autos = [];
     for (const [w] of FELD) {
       const b = bossOf(w), s = byId[b.car], vis = { ...stockVis(s), ...this.g.bossVis(b), plate: b.n.toLocaleUpperCase('tr') }, model = new CarModel(s, vis, 1), G = fernGeo(s.id);
       const lack = new THREE.MeshStandardMaterial({ color: vis.color, roughness: .28, metalness: .35, side: 2 }), fern = new THREE.Group(); fern.add(new THREE.Mesh(G.p, lack), new THREE.Mesh(G.r, this.g.traffic.rest)); fern.children[0].castShadow = true;

@@ -6,7 +6,7 @@ import { rng } from './map.js';
 import { CARS, byId } from './cars.js';
 import { CarModel, stockVis } from './carmodel.js';
 import { CarSim, carStats } from './physics.js';
-import { loadOwn } from './ownbody.js';
+import { ladeAlle } from './ownbody.js';
 import { CHAPTERS, EVENTS, Route, DRAG, PAY, dif } from './career.js';
 import { WHO } from './story.js';
 import { fig } from './figur.js';
@@ -84,7 +84,7 @@ export class Drag {
   // ---- Gegner und Aufstellung ----
   async lauf(nr) {
     const g = this.g, e = this.ev.e; this.nr = nr; for (const a of g.ai) { g.gfx.scene.remove(a.model); a.model.dispose(); } g.ai = [];
-    const w = e.vs?.[nr], b = w && CHAPTERS.find(c => c.boss.who === w).boss, R = Math.random, my = carStats(g.spec, g.car), lvl = dif(e) ?? 4; if (b?.car === 'tiger') await Promise.race([loadOwn('tiger'), new Promise(r => setTimeout(r, 6000))]); if (g.ev !== this.ev) return;
+    const w = e.vs?.[nr], b = w && CHAPTERS.find(c => c.boss.who === w).boss, R = Math.random, my = carStats(g.spec, g.car), lvl = dif(e) ?? 4; if (b) await ladeAlle([b.car]); if (g.ev !== this.ev) return;
     const pool = CARS.filter(c => !c.only && c.id !== g.car.id && Math.abs(c.hp / c.kg - my.hp / my.kg) < .12), spec = b ? byId[b.car] : (pool.length ? pool : CARS.filter(c => !c.only))[R() * (pool.length || 30) | 0], up = b ? Math.min(3, b.up || Math.floor(lvl)) : 0, tune = { upg: b ? Object.fromEntries('eng tur gea dif tyr sus wgt'.split(' ').map(k => [k, up])) : {} };
     const vis = { ...stockVis(spec), ...(b ? { plate: b.n.toLocaleUpperCase('tr'), ...g.bossVis(b) } : { color: FARB[R() * 7 | 0], plate: 'RIVALE', kit: R() < .4 ? 1 : 0, lip: 2 }) }, sim = new CarSim(spec, tune), model = new CarModel(spec, vis, 1); sim.help = 2; g.gfx.scene.add(model);
     this.w = w; this.name = b ? b.n : NAMEN[R() * NAMEN.length | 0]; this.a = { sim, model, n: this.name, w, t: { i: 0, s: 0 }, in: { steer: 0, thr: 0, brk: 0 }, lat: 0 }; g.ai.push(this.a);
