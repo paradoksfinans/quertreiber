@@ -1,5 +1,5 @@
 // Offline-Betrieb: erst Netz, sonst Zwischenspeicher. So kommen Updates sofort an.
-const CACHE = 'quertreiber-v93';
+const CACHE = 'quertreiber-v94';
 const FILES = ['./', 'style.css', 'manifest.webmanifest', 'lib/three.module.js', 'lib/addons/utils/BufferGeometryUtils.js', 'img/start.webp', 'icons/icon-180.png', 'icons/icon-192.png', 'img/marken.webp', 'snd/effekte.mp3',
   ...'anbau anbau3d audio autostand carbody career carmodel cars cloud config cousengs drag effects estate estate3d estateui figur garage gfx insel kurven main map marken markenatlas meet meetstory meinung missions musik motoren nav optik ownbody passform physics rang saga sagatext save shapes story teilhand traffic titel tuning ui world'.split(' ').map(n => `js/${n}.js`),
   ...'emre mertkaan metehan tarik samed kerim serdar selcuk gokhan selim'.split(' ').flatMap(n => [`img/${n}.webp`, `img/${n}_g.webp`])];
