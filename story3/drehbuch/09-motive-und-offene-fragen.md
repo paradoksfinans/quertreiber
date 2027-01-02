@@ -1,0 +1,30 @@
+# Was sich durch die ganze Geschichte zieht
+
+| Motiv | Anfang | Mitte | Ende |
+|---|---|---|---|
+| Opas Anrufe | 2.3, beide Hände voller Geld | 3.3, in den Schüssen, und 4.9, in der Kurve | 7.4, drei verpasste Anrufe |
+| Die Briefe | 1.1, kein Absender | 5.4, Barans Hand | 5.5, warum er schrieb |
+| Der Stift | 2.3, in Vartans Brusttasche | 4.7, er streicht seine Rechnung durch | 7.2, er gibt das Dorf zurück |
+| „Bir imza yeter“ | 2.3, Vartan sagt es zu uns | 3.4, Hamdis Traktor | 7.2, Selçuk sagt es zu ihm |
+| Die Männer hinter dem Stuhl | 2.3, Rückblende | 5.5, einer war Baran | 7.2, alle sitzen und trinken Tee |
+| Der lose Knoten | 2.2, sieht aus wie Pech | 5.4, Baran hilft uns | 7.1, derselbe Knoten am letzten Banner |
+| „Hoş geldiniz“ | 2.2, keiner antwortet | 4.5, Yusuf: „Hoş bulduk“ | 7.3, alle sind da |
+| Die Nägel | 3.8, ein Schlüssel | Für jedes freie Haus einer mehr | 7.4, einer bleibt leer |
+| Das leere Glas | 4.6, „Für den, der noch fehlt“ | 6.2, am Stein | 7.4, für Opa, ohne dass es jemand sagt |
+| Die Schulglocke | 3.5, rettet die Nacht | 4.9, ärgert Dijwar | „Devam et“ |
+| „Ben size kurtarın demedim“ | 3.6, Dijwar zu Samed | 5.2, seine Art, es zurückzuzahlen | 6.4, Samed zu Dijwar |
+| Das Tesbih | 2.2, es klickt | 5.2, ein Korn bleibt liegen | 7.2, auf dem Stein |
+| Das Feuer | 3.8, es brennt leer | 4.8, das Gift brennt | |
+| „Köklerimizi çaldınız“ | 2.1, klingt wie eine Drohung | 6.3, wir lassen es stehen | 7.2, ein Wort auf dem Stein |
+
+# Was bewusst offen bleibt
+
+- Ob die Tür damals aufging oder zublieb.
+- Wer die Frau getötet hat und wie sie hieß.
+- Ob wir mit Vartan und Dijwar verwandt sind.
+- Warum unser Stammbaum in derselben Zeit endet.
+- Was es mit Haus 130 auf sich hat.
+- Wer der Mann über der Brücke in Istanbul ist.
+- Was Opa sagen wollte.
+
+Niemand im Team legt heimlich eine Lösung fest. Diese Fragen gehören Story 4.

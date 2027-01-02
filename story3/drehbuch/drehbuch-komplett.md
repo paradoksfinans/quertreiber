@@ -1,0 +1,1826 @@
+# SELVİLER: Der Weg nach Hause
+
+Das komplette Drehbuch von Story 3, vom ersten Brief bis zum letzten Bild.
+
+Stand: 2. Januar 2027. Entwurf zum Lesen und Besprechen, noch keine Freigabe zum Bauen.
+
+> **Hinweis, der auch im Spiel steht:** Diese Geschichte ist erfunden. Die Besetzung, die Verbrechen, die Bewohner, die Beamten und die alte Geschichte des Dorfes haben nichts mit dem echten Ort oder echten Menschen dort zu tun. Die Herkunft einer Figur erklärt nie ein Verbrechen.
+
+## Worum es geht
+
+Zehn Cousengs bekommen zehn Briefe ohne Absender. In ihrem Haus im Dorf brennt kein Licht mehr. Als sie ankommen, gehört das ganze Dorf den Köksüzler, auch ihr eigenes Haus. Sie kaufen es zurück, arbeiten die Schuld ab und holen danach Haus für Haus das Dorf heim. Am Ende haben sie alles zurück, nur eine Antwort fehlt. Die hätte Opa gehabt. Er hat dreimal angerufen.
+
+| Kapitel | Was passiert | Gefühl |
+|---|---|---|
+| 1. Der Weg nach Hause | Briefe, Reise, Grenze, die Autos sind weg | Aufbruch, dann Schock |
+| 2. Sie haben gewartet | Das besetzte Dorf, das Banner, der Vertrag | Demütigung und Trotz |
+| 3. Die Schuld | Acht Missionen im Dienst der Köksüzler | Scham, Angst, Stolz |
+| 4. Jede Straße | Rückeroberung bis zur Hälfte des Dorfes | Freude, die immer größer wird |
+| 5. Zehn Sekunden | Dijwar nimmt zwei Cousengs | Der tiefste Punkt |
+| 6. Der Name | Die zweite Hälfte und die Geschichte einer Frau | Zweifel und Mitgefühl |
+| 7. Wurzeln | Die letzte Straße, der Abschied, Opa | Triumph, dann Stille |
+
+## Die Figuren
+
+**Die zehn Cousengs.** Man spielt einen von ihnen und hat die anderen dabei.
+
+- **Selçuk** führt. Er spricht wenig, und wenn, dann sitzt es. Großer Bruder von Serdar.
+- **Serdar** hat ein Haus gebaut und weiß, was eines wert ist.
+- **Selim** verkauft Autos und kennt das Dorf von früher. Großer Bruder von Samed.
+- **Samed** sagt laut, was alle denken.
+- **Gökhan** ist zwei Meter groß und weicht keinem aus.
+- **Kerim** macht Witze, wenn es ernst wird. Großer Bruder von Tarık.
+- **Tarık** liebt seinen schwarzen Scénic.
+- **Metehan** studiert und liest jedes Papier zweimal.
+- **Mert Kaan** ist der Anständigste. Wenn er etwas sagt, hören alle zu.
+- **Emre** fragt das, was sich sonst keiner zu fragen traut.
+
+**Die Köksüzler.** Ihr Zeichen ist ein Baum ohne Wurzeln.
+
+- **Vartan** ist groß, elegant, trägt Brille und Mantel. Er wird nie laut. Er sagt die schlimmsten Dinge freundlich und lässt sich dabei Zeit.
+- **Dijwar** ist kräftig, trägt Vollbart, Weste und Schultertuch, über dem rechten Auge eine Narbe. Erst wird er ganz leise, dann explodiert er.
+- Beide sind zusammen aufgewachsen. Keiner steht über dem anderen.
+- **Baran** gehört zu ihnen und hat ein Gewissen.
+- **Şero** ist ein junger Fahrer, nach dessen Namen nie jemand gefragt hat.
+
+**Im Dorf:** Hamdi, Mehmet, Kemal, Osman und Cemal, Yusuf, Hasan und viele andere Rückkehrer. Alle sind erfunden.
+
+**Opa** sieht und hört man nie. Er ist nur ein Name auf einem Handy.
+
+## So wird erzählt
+
+- **Wie eine türkische Serie:** lange Blicke, Pausen, Nahaufnahmen. Jede große Szene endet mit einem Satz oder einem Bild, das sitzt. Dann Standbild und Musik.
+- **Sprache:** Mit den Köksüzler wird Türkisch gesprochen, mit deutschen Untertiteln. Unter sich reden die Cousengs meist Deutsch.
+- **Vor, mitten in und nach einer Mission** gibt es Filmszenen, alle direkt in der 3D-Welt. Jede lässt sich überspringen und später in der Filmbibliothek ansehen. Das Überspringen hält vor jeder Entscheidung an.
+- **Kampf:** aus der Deckung zielen, Stellung wechseln, sich gegenseitig schützen. Getroffene Gegner geben auf oder fliehen. Blut sieht man nicht.
+- **Musik:** Die Nummern gehören zu Selcuks Musikliste. 1 Heimat, 2 Köksüzler, 3 Das besetzte Dorf, 4 Familie, 5 Abschied, 6 Auftrag in der Nacht, 7 Verfolgung, 8 Jetzt holen wir es zurück.
+
+# Kapitel 1: Der Weg nach Hause
+
+## 1.1 Der Brief
+
+**Aufgabe:** nachts durch die Stadt zum Treffpunkt fahren. **Gefühl:** Neugier, dann Entschlossenheit. **Musik:** 1, nur ein Instrument.
+
+**Davor. Zehn Orte, ein Abend.** Zehn Briefkästen klappen auf. Immer derselbe Umschlag, kein Absender, nur ein türkischer Stempel. Serdar liest im Stehen. Metehan zwischen zwei Büchern. Selim auf dem Hof zwischen den Autos. Auf jedem Blatt steht derselbe Satz, mit der Hand geschrieben:
+
+> „Evinizde ışık yanmıyor. Gelin.“ *(In eurem Haus brennt kein Licht. Kommt.)*
+
+Zehn Handys klingeln gleichzeitig. Alle sind besetzt, weil jeder jeden anruft.
+
+**Mittendrin. Die Fahrt durch die Nacht.** An jeder Kreuzung kommt ein weiterer Wagen dazu. Keiner hat einen Treffpunkt genannt. Trotzdem fahren alle denselben Weg.
+
+**Danach. Ein leerer Parkplatz.** Zehn Autos im Halbkreis, zehn Briefe auf einer Motorhaube.
+
+**METEHAN:** „Gleiche Schrift. Gleicher Stift. Kein Name.“
+
+**SAMED:** „Und wenn es eine Falle ist?“
+
+**KERIM:** „Dann hat sich jemand sehr viel Mühe mit dem Porto gemacht.“
+
+Keiner lacht richtig. Selçuk sieht den Satz lange an.
+
+**SELÇUK:** „Wann war der Letzte von uns dort?“
+
+Stille. Jeder rechnet. Keiner sagt die Zahl.
+
+**SERDAR:** „Weiß Opa, dass wir fahren?“
+
+**SELÇUK:** „Ich rufe ihn von unterwegs an.“
+
+**Letztes Bild:** zehn Motoren springen an, einer nach dem anderen.
+
+**Wer überspringt, liest:** „Jemand hat uns allen denselben Brief geschickt: In unserem Haus im Dorf brennt kein Licht mehr. Wir fahren hin.“
+
+## 1.2 Zehn Autos
+
+**Aufgabe:** den Konvoi von Stuttgart bis an die türkische Grenze führen, in kurzen Abschnitten durch sieben Länder. **Gefühl:** Freiheit. **Musik:** 4.
+
+**Davor. Morgengrauen, Stuttgart.** Alle stehen vor ihren Autos und packen. Selim sieht, was Tarık in den Scénic lädt.
+
+**SELIM:** „Drei Kühltaschen? Für zwei Tage?“
+
+**TARIK:** „Eine ist für euch.“
+
+**SELIM:** „Und die anderen?“
+
+**TARIK:** „Für die Fahrt.“
+
+**Mittendrin. Kurze Momente am Funk.** Österreich: Alle singen falsch. Kroatien: Gökhan muss auf einem Rastplatz aussteigen und sich strecken, drei Jungen fragen, ob er Basketball spielt. Serbien: Regen, einer fährt zu dicht auf. Bulgarien: Niemand redet mehr, alle sind müde, und jeder fährt ein bisschen schneller.
+
+**EMRE (über Funk):** „Riecht ihr das?“
+
+**KERIM:** „Das ist Tarıks zweite Kühltasche.“
+
+**EMRE:** „Nein. Es riecht nach Zuhause.“
+
+Keiner macht einen Witz darüber.
+
+**Danach. Die letzte Rast vor der Grenze.** Sonnenaufgang. Zehn Autos nebeneinander, staubig, mit Kennzeichen aus Deutschland. Die Cousengs sitzen auf den Motorhauben. Selçuk hat das Handy in der Hand. Da ruft Gökhan, dass die Schranke aufgeht. Selçuk steckt es wieder ein.
+
+**Letztes Bild:** die zehn Autos in der Morgensonne. So vollständig sehen wir sie lange nicht wieder.
+
+**Wer überspringt, liest:** „Zehn Cousengs, zehn Autos, sieben Länder. Hinter der nächsten Schranke liegt die Türkei.“
+
+## 1.3 Die Schranke
+
+**Aufgabe:** in der Schlange vorrücken und den Wagen in die Halle fahren. Es ist die letzte Fahrt mit dem eigenen Auto. **Gefühl:** Schock. **Musik:** 3, dann nichts.
+
+**Davor. Eine erfundene Grenzstelle.** Ein Beamter sieht sich die Papiere an. Er lächelt, das beunruhigt alle. Er blättert vor, blättert zurück.
+
+**BEAMTER:** „Hepiniz aynı köye mi?“ *(Alle in dasselbe Dorf?)*
+
+**SELÇUK:** „Hepimiz aynı eve.“ *(Alle in dasselbe Haus.)*
+
+Der Beamte hört auf zu blättern.
+
+**Mittendrin. Die Halle.** Einer nach dem anderen fährt hinein. Hinter dem letzten Wagen senkt sich das Tor. Ein Stempel knallt auf Papier. Zehnmal. Ganz klein sieht man auf dem Stempel einen Baum.
+
+**SELIM:** „Was heißt beschlagnahmt? Mit welcher Begründung?“
+
+**BEAMTER:** „Evrak eksik.“ *(Ein Papier fehlt.)*
+
+**METEHAN:** „Hangi evrak?“ *(Welches Papier?)*
+
+**BEAMTER:** „O da yazmıyor.“ *(Das steht da auch nicht.)*
+
+**Danach. Vor dem Zaun.** Zehn Cousengs mit ihren Taschen in der Hand. Hinter dem Gitter stehen ihre Autos. Ein Mann legt Planen darüber. Tarık sieht zu, bis der Scénic verschwunden ist.
+
+**TARIK:** „Ich habe ihm nicht mal Tschüss gesagt.“
+
+Kerim will einen Witz machen. Er sieht seinen Bruder an und legt ihm stattdessen den Arm um die Schulter.
+
+**MERT KAAN:** „Der Brief war auch ohne Auto richtig.“
+
+Selçuk hebt seine Tasche auf und geht los. Zu Fuß. Die anderen folgen ihm.
+
+**Letztes Bild:** zehn Rücken, zehn Taschen, eine endlose Straße.
+
+**Wer überspringt, liest:** „An der Grenze wurden alle zehn Autos beschlagnahmt. Einen Grund gibt es nicht. Wir gehen trotzdem weiter.“
+
+## 1.4 Zehn Cousengs, vier Wagen
+
+**Aufgabe:** mit alten Ersatzwagen durch Istanbul und über Land bis nach Çayıralan fahren. **Gefühl:** Galgenhumor, dann Ahnung. **Musik:** 1.
+
+**Davor. Ein staubiger Autohof.** Der Händler schlägt stolz auf ein Dach. Der Außenspiegel fällt ab. Er hängt ihn wieder ein, ohne hinzusehen.
+
+**HÄNDLER:** „Dedemden kalma. Hiç yolda bırakmadı.“ *(Von meinem Großvater. Hat ihn nie im Stich gelassen.)*
+
+**SELIM:** „Dedeniz uzağa gitti mi?“ *(Ist Ihr Großvater denn weit gefahren?)*
+
+**HÄNDLER:** „Hayır.“ *(Nein.)*
+
+**Mittendrin. Istanbul bei Nacht.** Die vier alten Wagen rollen über die Brücke, unter ihnen das Meer voller Lichter. Emre hält die Hand aus dem Fenster. Hoch über der Stadt steht ein Mann mit dem Rücken zu uns an einer Glasscheibe. Man sieht nur seine Hand mit dem Telefon.
+
+**STIMME:** „Köprüden geçtiler.“ *(Sie sind über die Brücke.)*
+
+Er legt auf. Wer er ist, erfahren wir in dieser Geschichte nicht.
+
+**Danach. Çayıralan, früher Abend.** An einer Haltestelle sitzen alte Männer. Sie sehen die Cousengs aussteigen und hören auf zu reden. Einer steht auf, als wollte er etwas sagen. Ein anderer zieht ihn am Ärmel zurück.
+
+**EMRE:** „Kennen die uns?“
+
+**SELIM:** „Die kennen uns. Sie schauen nur, als wäre jemand gestorben.“
+
+**Letztes Bild:** das Ortsschild von Avşaralanı in der Ferne. Im letzten Licht sieht man etwas Weißes darauf. Noch kann man es nicht erkennen.
+
+**Wer überspringt, liest:** „Mit vier alten Wagen sind wir fast am Ziel. In Çayıralan erkennen uns die Leute, aber keiner sagt etwas.“
+
+# Kapitel 2: Sie haben gewartet
+
+## 2.1 Die letzte Kurve
+
+**Aufgabe:** die Cousengs ins Dorf fahren. **Gefühl:** Vorfreude, dann Stille. **Musik:** 4, dann 3.
+
+**Davor. Landstraße hinter Çayıralan.** Alte Ersatzwagen fahren hintereinander. Unsere eigenen Autos stehen noch an der Grenze. Das Radio läuft.
+
+**TARIK:** „Einen Porsche beschlagnahmen, das verstehe ich. Aber wer beschlagnahmt einen Scénic?“
+
+**KERIM:** „Jemand mit Familie.“
+
+Alle lachen. Selim schaut aus dem Fenster, er kennt hier jeden Hügel.
+
+**SELIM:** „Noch eine Kurve. Dann seht ihr es.“
+
+**Mittendrin. Die Kurve.** An einer Mauer klebt ein weißes Zeichen: ein Baum ohne Wurzeln. Dann am nächsten Haus. Dann an jedem. Über eine ganze Wand hat jemand geschrieben: **„Köklerimizi çaldınız.“** *(Ihr habt unsere Wurzeln gestohlen.)* Selim dreht das Radio leiser. Keiner fragt, warum.
+
+Ab hier fährt man Schritttempo. Überall stehen Männer in Schwarz: an jeder Ecke, vor jeder Haustür, an jeder Straße, auf den Dächern. Schwarze Anzüge, schwarze Hemden, die Hände vor dem Bauch gefaltet. Keiner sagt etwas. Nur die Köpfe drehen sich mit, wenn wir vorbeifahren.
+
+**EMRE (leise):** „Wie viele sind das?“
+
+**GÖKHAN:** „Hör auf zu zählen.“
+
+Einer tritt auf die Straße. Wir müssen anhalten. Er beugt sich herunter, sieht jedem von uns ins Gesicht und geht ganz langsam zur Seite.
+
+Von den Nachbarn ist keiner da. Hamdis Traktor steht quer in einer Sperre. Kemals Ladenschild hängt schief. Vor dem Teehaus sitzen sie auf Hasans Stühlen. Am Straßenrand hebt einer ein Funkgerät.
+
+**MANN:** „Geldiler.“ *(Sie sind da.)*
+
+**Danach. In unserer Gasse.** Alle steigen aus. Vor uns steht unser Haus. Kein Zeichen, kein Banner, und vor der Tür steht niemand.
+
+**EMRE:** „Unseres haben sie vergessen.“
+
+**GÖKHAN:** „So etwas vergisst man nicht.“
+
+Hinter der Mauer taucht das obere Ende einer Leiter auf.
+
+**Letztes Bild:** die Leiter, die sich langsam an unser Haus lehnt.
+
+**Wer überspringt, liest:** „Das ganze Dorf ist voll mit den Männern und Zeichen der Köksüzler. Nur unser Haus noch nicht.“
+
+## 2.2 Die Leiter
+
+**Aufgabe:** durch die Gasse in den Hof fahren und den Wagen mit einem Drift genau vor die Leiter stellen. **Gefühl:** lustig, dann bedrohlich. **Musik:** 2.
+
+**Davor. Die Gasse.** Zwei Männer rollen ein schwarzes Banner aus. Ein dritter steigt auf die Leiter.
+
+**SELÇUK:** „Einsteigen.“
+
+**Mittendrin. Der Wagen steht quer, Staub.** Der Mann auf der Leiter schaut nach unten. Zwischen ihm und dem Boden steht jetzt unser Auto.
+
+**MANN AUF DER LEITER:** „Arabayı çeker misiniz?“ *(Könnten Sie den Wagen wegfahren?)*
+
+**GÖKHAN:** „Nein.“
+
+Stille. Der Mann schaut auf das Banner in seiner Hand, dann wieder auf uns.
+
+**SAMED:** „Wir haben Zeit. Und du?“
+
+Das Banner rutscht ihm aus der Hand und fällt in den Staub. Es sieht aus wie Pech.
+
+*Für das Team: Der Mann ist Baran, und er hat den Knoten nie zugezogen. Die Kamera zeigt es nicht extra.*
+
+**Danach. Der Auftritt.** Zwei schwarze Wagen rollen in die Gasse und halten. Der Motor läuft, niemand steigt aus. Lange nicht. Die Männer an der Mauer knöpfen ihre Jacken zu und senken den Blick.
+
+Die erste Tür geht auf. Dijwar. In seiner Hand klickt ein Tesbih. Er geht langsam an jedem von uns vorbei, bleibt vor dem Banner stehen und sieht es lange an.
+
+**DIJWAR (ganz leise):** „Kim düşürdü bunu?“ *(Wer hat das fallen lassen?)*
+
+Keiner antwortet. Baran schaut auf den Boden.
+
+**DIJWAR (brüllt):** „Kim düşürdü lan bunu!“ *(Wer das fallen lassen hat!)*
+
+**GÖKHAN:** „Rüzgâr.“ *(Der Wind.)*
+
+Dijwar lacht. Seine Männer lachen mit. Er hört auf, und alle hören auf. Er tritt so nah an Gökhan heran, dass sich fast die Stirnen berühren.
+
+**DIJWAR:** „Bak delikanlı. Bu köyde rüzgâr bile bizden izin alır, öyle eser.“ *(Pass auf, junger Mann. In diesem Dorf fragt sogar der Wind uns um Erlaubnis, bevor er weht.)*
+
+Selçuk schiebt sich ruhig dazwischen.
+
+**SELÇUK:** „Bugün sormamış demek ki.“ *(Dann hat er heute wohl nicht gefragt.)*
+
+Das Tesbih bleibt stehen. Da öffnet sich die zweite Tür. Vartan steigt aus, richtet seinen Mantel und putzt in aller Ruhe seine Brille.
+
+**VARTAN:** „Dijwar. Misafire böyle davranılmaz.“ *(Dijwar. So behandelt man keine Gäste.)*
+
+**DIJWAR:** „Misafir davet edilir. Bunlar kendi geldi.“ *(Gäste werden eingeladen. Die da sind von selbst gekommen.)*
+
+**VARTAN:** „Yanılıyorsun. Biz bunları bekliyorduk.“ *(Du irrst dich. Auf die haben wir gewartet.)*
+
+Er setzt die Brille auf und sieht uns zum ersten Mal an.
+
+**VARTAN:** „Hoş geldiniz.“ *(Willkommen.)*
+
+Jeder von uns kennt die Antwort darauf. Keiner gibt sie.
+
+**VARTAN:** „Cevap yok. Almanya'da unutmuşlar herhalde.“ *(Keine Antwort. Das haben sie in Deutschland wohl verlernt.)*
+
+**SELÇUK:** „Unutmadık. Ama o cevap ev sahibine verilir.“ *(Verlernt nicht. Aber diese Antwort gibt man dem Hausherrn.)*
+
+Vartan lächelt. Darauf hat er gewartet. Er zieht ein gefaltetes Blatt aus dem Mantel und hält es hoch.
+
+**VARTAN:** „Ben de onu diyorum. Ev sahibi biziz.“ *(Genau das meine ich. Die Hausherren sind wir.)*
+
+**Letztes Bild:** das Blatt ganz nah. Unser Haus, ein fremder Name, ein roter Stempel. Standbild, Musik.
+
+**Wer überspringt, liest:** „Das Banner hängt nicht. Aber Vartan und Dijwar haben Papiere, nach denen unser Haus ihnen gehört.“
+
+## 2.3 Der Preis
+
+**Aufgabe:** zu Fuß durch den Hof gehen und von jedem Couseng seinen Anteil holen. **Gefühl:** Demütigung, dann Zusammenhalt. **Musik:** 3, am Ende 2.
+
+**Davor. Die Mappe.** Ein Tisch in unserem Hof, zwei Stühle. Vartan und Dijwar sitzen, wir stehen. Einer bringt zwei Gläser Tee, für uns keinen. Vartan rührt um. Man hört nur den Löffel. Dann öffnet er eine dicke Mappe.
+
+**VARTAN:** „Yüz yirmi dokuz ev. Yüz yirmi dokuz tapu.“ *(Einhundertneunundzwanzig Häuser. Einhundertneunundzwanzig Grundbuchblätter.)*
+
+Er legt Blatt für Blatt auf den Tisch, wie Spielkarten.
+
+**VARTAN:** „Hamdi'nin evi. Kemal'in dükkânı. Hasan'ın çayhanesi. Bu sokak. Bu duvar. Şu an bastığınız toprak.“ *(Hamdis Haus. Kemals Laden. Hasans Teehaus. Diese Straße. Diese Mauer. Die Erde, auf der ihr gerade steht.)*
+
+**METEHAN:** „Koca köy satın alınmaz.“ *(Ein ganzes Dorf kann man nicht kaufen.)*
+
+**VARTAN:** „Alınmaz, doğru. Ama ev ev alınır.“ *(Nein, das stimmt. Aber Haus für Haus geht es.)*
+
+**KERIM:** „Hamdi amca evini size kendi isteğiyle mi verdi?“ *(Onkel Hamdi hat euch sein Haus freiwillig gegeben?)*
+
+**DIJWAR:** „Kendi isteğiyle. Sadece eli biraz titriyordu.“ *(Freiwillig. Nur seine Hand hat ein bisschen gezittert.)*
+
+**Rückblende, ohne Ton.** Eine alte Hand mit einem Stift, sie zittert. Zwei Männer stehen hinter dem Stuhl. Ein Koffer auf einem Lkw. Ein Beamter stempelt, ohne hinzusehen, und schiebt einen Umschlag in seine Schublade.
+
+**VARTAN:** „Memur yazdı, müdür imzaladı, mühür vuruldu. Hepsi yasal.“ *(Der Beamte hat es eingetragen, sein Chef hat unterschrieben, der Stempel ist drauf. Alles legal.)*
+
+**DIJWAR (reibt Daumen und Zeigefinger):** „Memur bey çok anlayışlıydı.“ *(Der Herr Beamte war sehr verständnisvoll.)*
+
+**SERDAR:** „Biz hiçbir şey imzalamadık.“ *(Wir haben nie etwas unterschrieben.)*
+
+**VARTAN:** „Size üç mektup yolladık.“ *(Wir haben euch drei Briefe geschickt.)*
+
+**SERDAR:** „Nereye?“ *(Wohin?)*
+
+Vartan zeigt mit dem Teelöffel auf unsere Haustür. Serdar öffnet den Briefkasten. Drei vergilbte Umschläge fallen heraus, alle ungeöffnet.
+
+**VARTAN:** „Cevap gelmeyince memur tek kelime yazdı: Sahipsiz.“ *(Als keine Antwort kam, schrieb der Beamte ein einziges Wort: herrenlos.)*
+
+**SELÇUK:** „Biz Almanya'daydık!“ *(Wir waren in Deutschland!)*
+
+**VARTAN:** „Biliyorduk. O yüzden buraya yolladık.“ *(Das wussten wir. Deshalb haben wir sie hierher geschickt.)*
+
+Niemand sagt etwas. Dijwar steht auf und schlägt mit der flachen Hand auf die Mappe. Die Teegläser springen.
+
+**DIJWAR:** „Kâğıt bizde. Mühür bizde. Köy bizde!“ *(Wir haben das Papier. Wir haben den Stempel. Wir haben das Dorf!)*
+
+**EMRE:** „Neden bizim köyümüz?“ *(Warum gerade unser Dorf?)*
+
+Das Tesbih bleibt stehen. Zum ersten Mal sehen sich die beiden an. Einen Moment zu lang.
+
+**VARTAN:** „Manzarası güzel.“ *(Die Aussicht ist schön.)*
+
+**SAMED:** „Madem hepsi sizin, bu evi neden satıyorsunuz?“ *(Wenn euch alles gehört, warum verkauft ihr dann dieses Haus?)*
+
+**VARTAN:** „Kendi toprağınıza para öderken yüzünüzü görmek istiyorum.“ *(Ich will euer Gesicht sehen, wenn ihr für eure eigene Erde bezahlt.)*
+
+Er schreibt eine Zahl auf und dreht das Blatt um. Wir sehen nur die Gesichter. Selim verkauft Autos. Er weiß, wie man handelt.
+
+**SELIM:** „Duvarda çatlak var.“ *(Da ist ein Riss in der Wand.)*
+
+Vartan streicht die Zahl durch und schreibt eine höhere.
+
+**VARTAN:** „Çatlak da dahil.“ *(Der Riss ist inklusive.)*
+
+Selim macht den Mund auf. Samed legt ihm die Hand auf die Schulter.
+
+**SAMED:** „Hör auf. Sonst gehört uns bald nicht mal der Riss.“
+
+**Mittendrin. Man geht von einem zum anderen.**
+
+**METEHAN (liest den Vertrag):** „Haus und Grundstück. Steht wirklich drin. Ich lese es noch einmal.“
+
+**SERDAR:** „Ich habe ein Haus gebaut. Ich weiß, was eins wert ist. Dieses hier kann man nicht bauen.“
+
+**KERIM:** „Tarıks Anteil und meiner. Große Brüder zählen nicht nach.“
+
+**TARIK:** „Das war, um den Scénic auszulösen.“ Er sieht zum Haus. „Der versteht das.“
+
+**MERT KAAN** gibt alles, was er hat, und sagt nichts.
+
+Ein Handy brummt. Auf dem Bildschirm steht „Opa“. Selçuk hat beide Hände voller Geld.
+
+**SELÇUK:** „Ich rufe ihn später zurück.“
+
+**Danach. Das Geld liegt auf dem Tisch.** Vartan zählt. Es dauert lange. Dann schiebt er die Münzen zurück.
+
+**VARTAN:** „Bozuk para almıyoruz.“ *(Kleingeld nehmen wir nicht.)*
+
+**EMRE:** „Reicht es?“
+
+Dijwar lacht so laut, dass die Vögel vom Dach auffliegen.
+
+**DIJWAR:** „Çalışacaksınız. Bizim için.“ *(Ihr werdet arbeiten. Für uns.)*
+
+**VARTAN:** „Bu ev ne zamandan beri sizin?“ *(Seit wann gehört euch das Haus eigentlich?)*
+
+Wir sehen uns an. Keiner weiß es. Vartan lächelt, als hätte er nichts anderes erwartet, und hält uns den Stift hin.
+
+**VARTAN:** „Bir imza yeter.“ *(Eine Unterschrift genügt.)*
+
+**SELÇUK:** „Bizde yetmez.“ *(Bei uns nicht.)*
+
+Einer nach dem anderen unterschreibt. Für die zehnte Unterschrift ist kaum noch Platz. Selçuk ist der Letzte. Er gibt den Stift nicht zurück, er hält ihn Vartan vor das Gesicht.
+
+**SELÇUK:** „Kalemi iyi sakla. Bir gün sen de bir şey imzalayacaksın.“ *(Heb den Stift gut auf. Eines Tages wirst auch du etwas unterschreiben.)*
+
+Vartan nimmt den Stift, betrachtet ihn und steckt ihn in die Brusttasche.
+
+**VARTAN:** „Merakla bekliyorum.“ *(Ich bin gespannt.)*
+
+**Letztes Bild:** der Stift in Vartans Brusttasche, direkt über dem Herzen. Standbild, Musik.
+
+**Wer überspringt, liest:** „Die Köksüzler haben sich das Dorf Haus für Haus überschreiben lassen, mit Drohungen und einem bestochenen Beamten. Wir kaufen unser Haus zurück und müssen den Rest für sie abarbeiten.“
+
+## Die erste Nacht
+
+Eine kurze Szene ohne Aufgabe. **Gefühl:** Wärme.
+
+Im Haus geht kein Licht. Draußen lassen wir einen Wagen laufen, die Scheinwerfer leuchten durch das Fenster. Zehn Cousengs, drei Decken.
+
+**METEHAN:** „Wer schnarcht, schläft im Auto.“
+
+**KERIM:** „Dann steht das Haus leer.“
+
+Gelächter. Dann wird es still.
+
+**MERT KAAN:** „Hört ihr das?“
+
+**EMRE:** „Was?“
+
+**MERT KAAN:** „Kein Hund, kein Nachbar. Nur die da draußen.“ Vor dem Fenster glimmen Zigaretten, an jeder Ecke eine.
+
+**Letztes Bild:** das Dorf von oben, schwarz und rot. Daraus wird langsam die holografische Karte. Ein einziger Punkt leuchtet grün.
+
+# Kapitel 3: Die Schuld
+
+Jede erledigte Mission streicht Zeilen aus dem Vertrag. Dazwischen liegen kleinere freie Aufträge mit kurzem Abschluss.
+
+## Regeln für die geliehenen Waffen
+
+- **Geliehen, nie geschenkt:** Die Köksüzler geben uns die Waffen vor der Mission und nehmen sie danach sofort wieder ab. Jede Patrone steht im Vertrag.
+- **Die Gegner:** eine fremde Bande, die den Köksüzler die Straßen abnehmen will. Sie trägt graue Tücher vor dem Gesicht. Wer sie schickt, erfahren wir erst in Kapitel 6.
+- **So wird gekämpft:** aus der Deckung, kurz zielen, Stellung wechseln. Getroffene Gegner geben auf oder fliehen. Blut sieht man nicht.
+- **Warum wir nicht auf die Bosse zielen:** Am Übergabeort stehen immer mehr Männer in Schwarz als wir, und das Dorf wäre in ihrer Hand.
+
+## 3.1 Unter ihrem Zeichen
+
+**Aufgabe:** Autoersatzteile aus dem Dorf nach Çayıralan bringen. **Gefühl:** Wut, dann Wärme. **Musik:** 2, am Abend 4.
+
+**Davor. Morgen, die Straße.** Dijwar wirft uns einen Schlüssel vor die Füße. Auf der Tür des Transporters prangt der Baum ohne Wurzeln.
+
+**TARIK:** „Damit fahre ich nicht durch Çayıralan.“
+
+Kerim klemmt seine Jacke ins Fenster, sodass sie über das Zeichen hängt.
+
+**KERIM:** „Doch. Elegant.“
+
+In der ersten Kurve fliegt die Jacke weg.
+
+**Mittendrin. Die Werkstatt in Çayıralan.** Scheinwerfer, Stoßstangen, Spiegel. Saubere Ware. Metehan hält den Lieferschein, stutzt und zieht ein gefaltetes Blatt aus der Tasche: das Papier von der Grenze. Er legt beide nebeneinander. Derselbe Stempel, derselbe Baum.
+
+**METEHAN:** „Sie haben uns die Autos weggenommen.“
+
+**GÖKHAN:** „Damit wir ihre fahren.“
+
+**Danach. Zurück im Dorf.** Dijwar lehnt an einer Mauer. Über seinem Arm hängt Kerims Jacke.
+
+**DIJWAR:** „Bu kimin?“ *(Wem gehört die?)*
+
+**KERIM:** „Benim.“ *(Mir.)*
+
+Dijwar legt sie ihm um die Schultern, fast väterlich, und klopft den Staub ab. Ein Schlag zu fest.
+
+**DIJWAR (leise):** „Üşütürsün. Bizim işaretimizden utanan, bizim arabamıza binmez. Yürür.“ *(Du erkältest dich noch. Wer sich für unser Zeichen schämt, steigt nicht in unseren Wagen. Der läuft.)*
+
+Kerim sieht ihn an und drückt ihm den Schlüssel in die Hand.
+
+**KERIM:** „Yürürüm.“ *(Dann laufe ich.)*
+
+**TARIK:** „Ben de.“ *(Ich auch.)*
+
+Einer nach dem anderen stellt sich dazu. Zehn Cousengs gehen nebeneinander mitten durch das Dorf, an den Männern in Schwarz vorbei. Einer nach dem anderen macht Platz. Musik. Dijwar schaut ihnen nach. Zum ersten Mal fällt ihm nichts ein, was er brüllen könnte.
+
+In unserem Hof sitzt Vartan und streicht im Vertrag eine einzige Zeile durch.
+
+**VARTAN:** „Bir satır. Acele etmeyin, defter kalın.“ *(Eine Zeile. Lasst euch Zeit, das Heft ist dick.)*
+
+**Am Abend, unser Hof.** Der Boden ist kalt. Serdar holt das Banner aus dem Staub, schüttelt es aus und breitet es auf der Erde aus, mit dem Zeichen nach unten. Alle setzen sich darauf, jemand gießt Tee ein.
+
+**SERDAR:** „Guter Stoff.“
+
+**Letztes Bild:** zehn Cousengs auf dem Banner der Köksüzler, beim Tee.
+
+**Wer überspringt, liest:** „Die erste Lieferung ist erledigt. Auf dem Lieferschein ist derselbe Stempel wie auf den Papieren von der Grenze.“
+
+## 3.2 Der Umzug
+
+**Aufgabe:** Kartons nach Çayıralan fahren, ohne dass etwas zerbricht. **Gefühl:** Scham und Trauer. **Musik:** 5.
+
+**Davor. Ein Haus im Dorf, früher Morgen.** Die Tür steht offen. Davor stapeln sich Kartons, beschriftet mit zittriger Schrift: Küche. Winter. Vorsicht, Glas.
+
+**DIJWAR:** „Bir ev taşınacak. Soru yok.“ *(Ein Umzug. Keine Fragen.)*
+
+**EMRE:** „Kim taşınıyor?“ *(Wer zieht aus?)*
+
+Ein Mann in Schwarz zuckt mit den Schultern.
+
+**MANN:** „Kimse. Burada zaten kimse yoktu.“ *(Niemand. Hier war nie jemand.)*
+
+**Mittendrin. Die Fahrt.** Hinten klirrt leise Glas. Je härter man fährt, desto lauter. Kerim hält eine alte Holzleiste fest, die aus einem Karton ragt. Darauf sind Striche, jeder etwas höher als der davor. Neben jedem steht ein Jahr.
+
+**KERIM:** „Da ist jemand gewachsen.“
+
+Danach redet keiner mehr.
+
+**Danach. Eine kleine Wohnung in Çayıralan.** Ein alter Mann öffnet. Er sieht die Kartons, dann uns. Er erkennt uns sofort. Hinter uns steigt Dijwar aus dem Wagen. Dafür ist er extra mitgekommen.
+
+**DIJWAR:** „Bak Yusuf amca! Köyünün çocukları sana hamallık yapıyor!“ *(Schau, Onkel Yusuf! Die Kinder deines Dorfes schleppen für dich!)*
+
+Er lacht und fährt weg. Stille. Selçuk kann dem alten Mann nicht in die Augen sehen.
+
+**SELÇUK:** „Yusuf amca. Bilmiyorduk.“ *(Onkel Yusuf. Wir wussten es nicht.)*
+
+**YUSUF:** „Biliyorum oğlum. Bilseydiniz getirmezdiniz.“ *(Ich weiß, mein Junge. Sonst hättet ihr sie nicht gebracht.)*
+
+Er schaut auf den kleinen Stapel im Flur.
+
+**YUSUF:** „Tuhaf. İnsan kırk yıl bir yerde yaşıyor. Sonra hepsi bir kamyona sığıyor.“ *(Komisch. Man lebt vierzig Jahre an einem Ort. Und dann passt alles auf einen Lkw.)*
+
+Keiner weiß, was er sagen soll. Yusuf räuspert sich und hebt den Karton mit den Gläsern hoch.
+
+**YUSUF:** „Çay koyayım mı?“ *(Soll ich Tee machen?)*
+
+Sie haben ihm alles genommen. Und er fragt uns, ob wir Tee möchten.
+
+**Letztes Bild:** die leere Ladefläche. Darauf liegt ein alter Schlüssel. Eine Hand nimmt ihn und schließt sich.
+
+**Wer überspringt, liest:** „Wir haben unwissend Yusuf aus seinem Dorf gefahren. Sein Hausschlüssel lag noch auf der Ladefläche.“
+
+## 3.3 Die Bergung
+
+**Aufgabe:** nachts bei Regen eine Bande vom Hang vertreiben, den Fahrer retten und den Lkw hochziehen. **Gefühl:** Angst, dann Mut. **Musik:** 6, dann Stille.
+
+**Davor. Eine Bergstraße, Regen.** Ein Mann in Schwarz klappt eine Kiste auf. Darin liegen Gewehre, jedes mit einem Papierschild. Vartan sitzt trocken im Wagen und lässt das Fenster einen Spalt herunter.
+
+**VARTAN:** „Ödünç. Mermiler sayılı.“ *(Geliehen. Die Patronen sind gezählt.)*
+
+**EMRE:** „Kaç tane?“ *(Wie viele denn?)*
+
+**VARTAN:** „Korktuğunuzdan az.“ *(Weniger, als ihr Angst habt.)*
+
+Das Fenster geht wieder hoch. Mert Kaan hält sein Gewehr, als gehöre es jemand anderem.
+
+**Mittendrin. Die Kante.** Ein Lkw hängt halb über dem Abgrund. Gökhan leuchtet in die Kabine. Ein junges, kreidebleiches Gesicht schaut zurück. Dann gehen am Hang Lichter an. Männer mit grauen Tüchern. Der erste Schuss zerreißt den Regen.
+
+**GÖKHAN (ins Funkgerät):** „İçinde adam var!“ *(Da sitzt jemand drin!)*
+
+**DIJWAR (über Funk):** „Önce mal.“ *(Zuerst die Ware.)*
+
+**GÖKHAN:** „Adam var diyorum!“ *(Da ist ein Mensch drin, sage ich!)*
+
+**DIJWAR (leise):** „Önce. Mal.“ *(Zuerst. Die Ware.)*
+
+Gökhan sieht das Funkgerät an. Dann schaltet er es aus.
+
+**GÖKHAN:** „Gebt mir Deckung.“
+
+Jetzt kämpft der Spieler. Hinter Felsen und Leitplanken halten wir die Bande fern, während Gökhan zur Kabine kriecht. Auf einer Motorhaube liegt Selçuks Jacke, darin leuchtet sein Handy: „Opa“. Das Klingeln geht in den Schüssen unter. Nur die Kamera sieht es.
+
+Gökhan reißt die Tür auf und zieht den Fahrer heraus. Einen Atemzug später gibt die Kante nach. Das Seil hält. Die Lichter am Hang verschwinden. Plötzlich hört man nur noch den Regen.
+
+**Danach. Am Straßenrand.** Der Junge zittert. Kerim legt ihm seine Jacke um.
+
+**KERIM:** „Die hat schon Schlimmeres erlebt.“
+
+Keiner lacht. Dann lacht der Junge, und auf einmal lachen alle, viel zu laut, weil sie noch leben.
+
+**GÖKHAN:** „Adın ne?“ *(Wie heißt du?)*
+
+Der Junge schaut ihn an, als hätte er die Frage nicht verstanden.
+
+**ŞERO:** „Şero.“ Pause. „Bir senedir buradayım. Adımı ilk siz sordunuz.“ *(Ich bin seit einem Jahr hier. Ihr seid die Ersten, die nach meinem Namen fragen.)*
+
+Scheinwerfer. Dijwar steigt aus, geht an Şero vorbei, ohne ihn anzusehen, und prüft das Siegel am Lkw.
+
+**DIJWAR:** „Mal sağlam.“ *(Der Ware fehlt nichts.)*
+
+**GÖKHAN:** „Adamın da sağlam. Belki sorarsın.“ *(Deinem Mann auch nicht. Falls du mal fragen willst.)*
+
+Die Männer in Schwarz sammeln die Gewehre ein. Einer zählt die Patronen laut nach. Baran bleibt einen Moment stehen. Er sieht Şero an, dann uns. Ein kaum sichtbares Nicken.
+
+**Letztes Bild:** Şero allein im Regen. Dann hält unser Wagen neben ihm, und die Tür geht auf.
+
+**Wer überspringt, liest:** „Die Köksüzler haben uns Waffen geliehen, um ihre Ware zu retten. Wir haben zuerst den Fahrer gerettet. Er heißt Şero.“
+
+## 3.4 Die zweite Unterschrift
+
+**Aufgabe:** Hamdi ein Papier bringen. Am Ende hält man den Knopf gedrückt und zerreißt es. **Gefühl:** Liebe und Opfer. **Musik:** 1, ganz leise.
+
+**Davor. Vartan hält uns einen Umschlag hin.**
+
+**VARTAN:** „Küçük bir imza. Bize kapıyı açmıyor. Size açar.“ *(Nur eine kleine Unterschrift. Uns macht er die Tür nicht auf. Euch schon.)*
+
+**Mittendrin. Hamdis Zimmer in Çayıralan.** Hamdi strahlt. Er hat lange keinen Besuch gehabt. Er rückt Stühle, die nicht zusammenpassen, und wischt den Tisch ab, der schon sauber ist.
+
+**HAMDI:** „Büyümüşsünüz. Hepiniz büyümüşsünüz.“ *(Groß seid ihr geworden. Alle seid ihr groß geworden.)*
+
+Er nimmt das Papier und sucht nach einem Stift, ohne zu lesen.
+
+**METEHAN:** „Okumayacak mısın, amca?“ *(Willst du es nicht lesen, Onkel?)*
+
+**HAMDI:** „Siz getirdiyseniz doğrudur.“ *(Wenn ihr es bringt, wird es schon stimmen.)*
+
+Metehan liest für ihn. Sein Gesicht wird hart. Auf dem Papier steht das Letzte, was Hamdi noch gehört: sein Traktor. Der Stift berührt schon das Blatt. Jetzt hält der Spieler den Knopf gedrückt. Das Papier reißt.
+
+**METEHAN:** „Yanlış adres, amca.“ *(Falsche Adresse, Onkel.)*
+
+Hamdi nickt langsam. Er begleitet uns zur Tür. Dort sagt er, ganz leise:
+
+**HAMDI:** „Traktör müydü?“ *(War es der Traktor?)*
+
+Keiner antwortet.
+
+**HAMDI:** „Biliyordum. Borcunuz azalsın diye imzalayacaktım.“ *(Ich wusste es. Ich hätte unterschrieben, damit eure Schulden kleiner werden.)*
+
+Selçuk nimmt ihn in den Arm. Lange.
+
+**Danach. Unser Hof.** Die Papierfetzen liegen vor Vartan auf dem Tisch. Er schiebt sie mit dem Stift zusammen, ganz ordentlich.
+
+**VARTAN:** „Merhamet. Güzel şey. Ama pahalı.“ *(Mitleid. Etwas Schönes. Aber teuer.)*
+
+Er schreibt zehn neue Zeilen in den Vertrag.
+
+**SELÇUK:** „Yirmi yaz.“ *(Schreib zwanzig.)*
+
+Vartan schaut auf. Zum ersten Mal versteht er uns nicht.
+
+**Letztes Bild:** Selçuks Gesicht. Keine Wut, nur Ruhe. Standbild, Musik.
+
+**Wer überspringt, liest:** „Vartan wollte Hamdis Traktor. Wir haben das Papier zerrissen und zahlen dafür länger.“
+
+## 3.5 Die Nachtwache
+
+**Aufgabe:** das Lager der Köksüzler eine Nacht lang gegen die Bande halten. **Gefühl:** Heimweh, dann Kampf. **Musik:** 1, dann 7.
+
+**Davor. Ein altes Gebäude am Dorfrand.** Über der Tür hängt das Banner mit dem Baum ohne Wurzeln. Dijwar drückt jedem ein Gewehr gegen die Brust.
+
+**DIJWAR:** „Sabaha kadar kimse girmeyecek. Burası benim depom.“ *(Bis morgen früh kommt keiner rein. Das hier ist mein Lager.)*
+
+Er geht. Selçuk leuchtet hinein. Zwischen den Kisten stehen kleine Holzbänke. An der Wand hängt eine Tafel.
+
+**SELÇUK:** „Das ist kein Lager. Das ist die Schule.“
+
+**Mittendrin. Die Stille vor dem Angriff.** Tarık wischt Staub von einer Bank. Darunter sind Buchstaben ins Holz geritzt, krumm und tief. Er streicht mit dem Daumen darüber und sagt nichts. Selçuk beugt sich darüber.
+
+**SELÇUK:** „Opas Schrift.“
+
+Alle kommen näher. Jeder legt kurz die Hand auf das Holz. Serdar setzt sich auf die Bank. Die Knie stoßen ihm fast ans Kinn.
+
+**SERDAR:** „Er war mal so klein.“
+
+Draußen knirscht Kies. Dann noch einmal. Tarık schiebt die Bank ganz nach hinten in die sicherste Ecke.
+
+**TARIK:** „An die kommt keiner ran.“
+
+Jetzt kämpft der Spieler. Die Bande kommt von drei Seiten, durch die Fenster sieht man nur Taschenlampen. Wir wechseln von Klassenzimmer zu Klassenzimmer, laden im Schutz der Kisten nach und rufen uns zu, wo der Nächste steht. Am Ende hat Emre keine Patrone mehr. Er greift zur Schulglocke und läutet mit aller Kraft. In den Häusern geht ein Licht an, dann zehn. Die Bande glaubt, das ganze Dorf sei wach, und läuft.
+
+**Danach. Morgengrauen.** Dijwar zählt seine Kisten. Keine fehlt.
+
+**DIJWAR:** „İyi. Köpek gibi beklemişsiniz.“ *(Gut. Ihr habt gewacht wie die Hunde.)*
+
+Er reißt Tarık das Gewehr aus der Hand. Tarık lässt es los und lächelt.
+
+**DIJWAR:** „Ne gülüyorsun?“ *(Was grinst du?)*
+
+**TARIK:** „Hiç. Güzel okulmuş.“ *(Nichts. War eine schöne Schule.)*
+
+**Letztes Bild:** Die Bank mit Opas Buchstaben im ersten Sonnenlicht. Daneben, frisch geritzt, zehn kleine Striche.
+
+**Wer überspringt, liest:** „Das Lager der Köksüzler ist die alte Dorfschule. Wir haben sie verteidigt, aber nicht für die Köksüzler. Opa saß dort auf der Schulbank.“
+
+## Die schlechteste Nacht
+
+Eine Szene ohne Aufgabe. **Gefühl:** Streit, dann Versöhnung.
+
+Die Nacht danach, Küche. Alle sind müde. Emres Hände zittern noch. Der Vertrag liegt auf dem Tisch, dicker als vorher. Vartan hat jede verschossene Patrone eingetragen.
+
+**SAMED:** „Wir halten den Kopf hin für die Leute, die uns bestohlen haben. Und bezahlen auch noch die Patronen. Merkt das keiner außer mir?“
+
+**SELIM:** „Was willst du tun? Gehen?“
+
+**SAMED:** „Vielleicht.“
+
+**SELIM:** „Dann geh.“
+
+Niemand atmet. Samed nimmt seine Jacke. Die Tür fällt zu. Selim steht da und sieht die Tür an. Er will etwas rufen. Er tut es nicht.
+
+Die Stunden vergehen. Einer nach dem anderen schläft ein. Nur Selim sitzt noch am Tisch, das Gesicht zur Tür.
+
+Morgenlicht. Die Tür geht auf. Samed steht da, durchgefroren, im Arm zehn warme Brote. Er legt sie auf den Tisch und sieht seinen Bruder nicht an.
+
+**SAMED:** „Der Bäcker macht um fünf auf.“
+
+Selim bricht ein Brot durch. Die größere Hälfte schiebt er Samed hin.
+
+**Letztes Bild:** zwei Hälften Brot, zwei Brüder. Keiner entschuldigt sich. Das müssen sie nicht.
+
+## 3.6 Der Hinterhalt
+
+**Aufgabe:** auf der Passstraße einen Überfall abwehren und Dijwar herausholen. **Gefühl:** Wut, dann Anstand. **Musik:** 7, dann Stille.
+
+**Davor. Die Passstraße.** Dijwar fährt selbst voraus. Wir sollen seinen Transport begleiten. Ein Mann in Schwarz verteilt die Gewehre durch das offene Fenster.
+
+**DIJWAR:** „Arkamda durun. Yolumdan çekilin.“ *(Bleibt hinter mir. Und mir aus dem Weg.)*
+
+**Mittendrin. Die enge Kurve.** Felsbrocken auf der Straße. Dijwars Wagen rutscht in den Graben. Von oben fallen Schüsse. Seine eigenen Männer laufen davon, einer nach dem anderen. Er liegt allein hinter der Autotür, das Gewehr ist leer. Neben uns ist die Straße frei.
+
+**SAMED:** „Fahr weiter.“
+
+Keiner antwortet.
+
+**SAMED:** „Wir müssen gar nichts tun. Nur weiterfahren. Dann ist es vorbei.“
+
+Der Motor läuft. Durch die Scheibe sieht man Dijwar. Er sieht uns auch. Er ruft nicht um Hilfe. Mert Kaan, der nie laut wird, öffnet die Tür.
+
+**MERT KAAN:** „Dann sind wir wie sie.“
+
+Samed schließt die Augen. Dann nimmt er sein Gewehr und steigt als Zweiter aus.
+
+Jetzt kämpft der Spieler. Die einen halten die Felsen unter Feuer, die anderen arbeiten sich von Deckung zu Deckung vor. Am Ende packt Samed selbst Dijwar am Kragen und zieht ihn hinter unseren Wagen.
+
+**Danach. Stille.** Rauch zieht über die Straße. Dijwar klopft sich den Staub von der Weste. Er wartet darauf, dass jemand etwas sagt. Keiner sagt etwas.
+
+**DIJWAR:** „Ben size kurtarın demedim.“ *(Ich habe euch nicht um Hilfe gebeten.)*
+
+**SAMED:** „Biliyorum.“ *(Ich weiß.)*
+
+**DIJWAR:** „Borcunuzdan bir kuruş düşmem.“ *(Von eurer Schuld streiche ich keinen Kuruş.)*
+
+**SAMED:** „Onu da biliyorum.“ *(Das weiß ich auch.)*
+
+Er hält Dijwar das Gewehr hin, den Griff voran. Dijwar starrt darauf. Dann brüllt er los, weil er nicht weiß, was er sonst tun soll.
+
+**DIJWAR:** „Ne bakıyorsunuz?! Yolu açın!“ *(Was glotzt ihr so?! Räumt die Straße!)*
+
+Selim geht an seinem Bruder vorbei und legt ihm kurz die Hand in den Nacken. Mehr nicht.
+
+**Letztes Bild:** zehn Gewehre ordentlich nebeneinander auf der Motorhaube. In einem steckt noch eine Patrone. Samed hat sie drin gelassen.
+
+**Wer überspringt, liest:** „Wir hätten Dijwar im Hinterhalt zurücklassen können. Wir haben ihn herausgeholt, weil wir nicht werden wollen wie er. Gedankt hat er es uns nicht.“
+
+## 3.7 Der Beifahrer
+
+**Aufgabe:** Vartan über die Bergstraße fahren, so weich, dass er hinten schreiben kann. **Gefühl:** Demütigung und Unruhe. **Musik:** 3.
+
+**Davor. Der schwarze Wagen.** Vartan wartet vor der hinteren Tür, bis sie ihm jemand öffnet. Er steigt ein und legt den Vertrag auf die Knie.
+
+**VARTAN:** „Yumuşak sür. Yazım bozulmasın.“ *(Fahr weich. Meine Schrift soll nicht leiden.)*
+
+**Mittendrin. Man sieht ihn nur im Rückspiegel.** Bei jeder harten Kurve hält er inne und seufzt. Dann schaut er aus dem Fenster und redet, als wäre ihm langweilig.
+
+**VARTAN:** „Dedeni tanır mısın?“ *(Kennst du deinen Großvater?)*
+
+**COUSENG:** „Tabii.“ *(Natürlich.)*
+
+**VARTAN:** „Ya onun babasını?“ *(Und dessen Vater?)*
+
+Der Couseng öffnet den Mund. Es kommt nichts.
+
+**VARTAN:** „Gördün mü? Üç adım geriye gidince herkes köksüz.“ *(Siehst du? Drei Schritte zurück, und jeder ist wurzellos.)*
+
+Er schreibt weiter.
+
+**VARTAN:** „Ama siz yine de ‚bizim toprağımız‘ deyin. Kulağa hoş geliyor.“ *(Aber sagt ruhig weiter „unsere Erde“. Es klingt so hübsch.)*
+
+**Danach. Die Kuppe über dem Dorf.** Er lässt anhalten und steigt aus. Lange steht er mit dem Rücken zu uns und schaut hinunter. Der Wind zieht an seinem Mantel. Man sieht sein Gesicht nicht.
+
+**VARTAN:** „Buradan ne kadar küçük görünüyor.“ *(Wie klein es von hier aussieht.)*
+
+Dann dreht er sich um, und alles ist wie immer.
+
+**VARTAN:** „Kapı.“ *(Die Tür.)*
+
+**Letztes Bild:** der Vertrag auf dem Rücksitz. Es ist nur noch eine Zeile übrig.
+
+**Wer überspringt, liest:** „Vartan hat uns gefragt, was wir über unsere Familie wissen. Wir hatten keine Antwort. Es bleibt eine letzte Lieferung.“
+
+## 3.8 Die letzte Zeile
+
+**Aufgabe:** verschlossene Kisten aus dem Lager holen und am Dorfplatz abliefern, umringt von Männern in Schwarz. **Gefühl:** Triumph und Tränen. **Musik:** 2, dann 8.
+
+**Davor. Das Lager.** Zwölf Kisten, zugenagelt, ohne Aufschrift. Beim Tragen klirrt etwas. Serdar bleibt stehen. Er kennt das Geräusch. Durch einen Spalt sieht er ein Teeglas mit einem goldenen Rand.
+
+**SERDAR:** „Das sind unsere.“
+
+**Mittendrin. Der Dorfplatz.** In der Mitte brennt ein großes Feuer. Jetzt verstehen wir, wohin die Kisten sollen. Dijwar breitet die Arme aus.
+
+**DIJWAR:** „Son iş! Hepsini ateşe atın, borcunuz bitsin!“ *(Der letzte Auftrag! Werft alles ins Feuer, und eure Schuld ist beglichen!)*
+
+Tarık macht einen Schritt nach vorn. Kerim hält ihn fest. Selçuk hebt die Hand.
+
+**SELÇUK:** „Önce çiz.“ *(Zuerst streichst du durch.)*
+
+**VARTAN:** „Efendim?“ *(Wie bitte?)*
+
+**SELÇUK:** „Mal teslim edildi. Son satırı çiz.“ *(Die Ware ist geliefert. Streich die letzte Zeile durch.)*
+
+Vartan zuckt mit den Schultern und zieht den Strich. Die letzte Zeile ist weg. Da tritt Metehan vor und legt den Finger auf die erste Seite, auf den Satz, den er damals zweimal gelesen hat.
+
+**METEHAN:** „‚Ev, arsa ve içindeki her şey.‘ Bu kutular bizim evden çıktı.“ *(„Haus, Grundstück und alles, was darin ist.“ Diese Kisten stammen aus unserem Haus.)*
+
+Nur das Feuer knistert.
+
+**METEHAN:** „İmza sizin. Mühür sizin.“ Er sieht Vartan an. „Hepsi yasal.“ *(Eure Unterschrift. Euer Stempel. Alles legal.)*
+
+Dijwar reißt Vartan den Vertrag aus der Hand, liest, läuft rot an. Vartan rührt sich nicht. Dann lächelt er, aber nur mit dem Mund.
+
+**VARTAN:** „Borcunuz bitti.“ *(Eure Schuld ist beglichen.)*
+
+**SELÇUK:** „Ev bizim. Ama köy daha bizim değil.“ *(Das Haus gehört uns. Aber das Dorf noch nicht.)*
+
+Ein Raunen geht durch die Männer in Schwarz. Dijwar kommt ganz nah.
+
+**DIJWAR (leise):** „O zaman dinle. Bu köyde kim para kazanırsa, yarısı bizim.“ *(Dann hör zu. Wer in diesem Dorf Geld verdient, gibt uns die Hälfte.)*
+
+**VARTAN:** „Köy size o evden çok daha pahalıya patlar.“ *(Das Dorf wird euch viel mehr kosten als dieses Haus.)*
+
+Wir heben die Kisten auf und gehen. Hinter uns brennt ein Feuer, in dem nichts liegt.
+
+**Danach. Zu Hause.** Die Kisten sind offen. Decken, Töpfe, Teegläser mit goldenem Rand. Einer nach dem anderen nimmt etwas in die Hand und sagt nichts. Mert Kaan hat den ganzen Weg über geschwiegen. Jetzt dreht er sich zur Wand, damit es keiner sieht. Emre stellt sich neben ihn und dreht sich auch zur Wand.
+
+Draußen wird es dunkel. Serdar schlägt neben der Haustür einen Nagel in die Wand. Selçuk hängt Yusufs Schlüssel daran.
+
+Serdar setzt den nächsten Nagel an. Und den nächsten.
+
+**EMRE:** „Kaç tane daha?“ *(Wie viele noch?)*
+
+**SERDAR:** „Yüz yirmi yedi.“ *(Einhundertsiebenundzwanzig.)*
+
+Die Hammerschläge hallen durch das Dorf. An jeder Ecke drehen sich Männer in Schwarz um.
+
+**Letztes Bild:** eine Wand voller Nägel. Daran hängt ein einziger Schlüssel. Standbild, Musik.
+
+**Wer überspringt, liest:** „Unsere Schuld ist bezahlt, und unsere Sachen sind wieder zu Hause. Ab jetzt wollen die Köksüzler die Hälfte von allem, was wir verdienen. Und wir wollen das Dorf zurück.“
+
+# Kapitel 4: Jede Straße
+
+Ab jetzt nehmen die Köksüzler die Hälfte von allem, was die Familie verdient. Mit jedem freien Haus sinkt die Abgabe. Gehört uns das halbe Dorf, fällt sie für immer weg. Was frei ist, bleibt frei.
+
+## Die Kiste
+
+Eine Szene ohne Aufgabe. **Gefühl:** Vertrauen. **Musik:** 6, dann 8.
+
+Nacht. Es klopft, dreimal, ganz leise. Alle springen auf. Gökhan öffnet. Vor der Tür steht Şero, durchnässt, neben ihm eine lange Kiste.
+
+**ŞERO:** „Bunlar geri verilmeyecek.“ *(Die hier müsst ihr nicht zurückgeben.)*
+
+Er klappt den Deckel auf. Diesmal hängt an keinem Gewehr ein Papierschild.
+
+**SELÇUK:** „Warum tust du das?“
+
+Şero sieht einen nach dem anderen an. Er zeigt auf jeden und sagt den Namen.
+
+**ŞERO:** „Selçuk. Serdar. Selim. Samed. Gökhan. Kerim. Tarık. Metehan. Mert Kaan. Emre.“ Pause. „Ben de sizinkileri öğrendim.“ *(Ich habe mir eure auch gemerkt.)*
+
+Er dreht sich um und will in den Regen zurück.
+
+**GÖKHAN:** „Şero. İçeride yer var.“ *(Şero. Drinnen ist noch Platz.)*
+
+**Letztes Bild:** elf Paar Schuhe vor der Haustür.
+
+**Wer überspringt, liest:** „Şero hat uns eigene Waffen gebracht. Er bleibt bei uns.“
+
+## Die erste Straße
+
+Sechs Häuser. Hamdi kommt zuerst, Hasan zuletzt. Die vier dazwischen wählt der Spieler selbst.
+
+## 4.1 Hamdi, der Bauer
+
+**Aufgabe:** einen Traktor nachts aus der Straßensperre ziehen. **Gefühl:** zum Lachen. **Musik:** 4.
+
+**Davor. Çayıralan, vor einem Laden.** Hamdi zählt an den Fingern auf.
+
+**HAMDI:** „Das Haus haben sie genommen. Den Garten. Den Hühnerstall.“
+
+Er stockt. Seine Stimme bricht.
+
+**HAMDI:** „Das Papier für den Traktor habt ihr zerrissen. Und sie? Nehmen ihn trotzdem!“
+
+**COUSENG:** „Amca, zuerst holen wir dein Haus zurück.“
+
+**HAMDI:** „Das Haus läuft nicht weg.“
+
+**Mittendrin. Nacht, das Seil ist gespannt.** Ein sanfter Ruck. Das Radio des Traktors springt an, volle Lautstärke. Alle erstarren.
+
+**COUSENG** *(flüstert)***:** „Mach das aus!“
+
+**ZWEITER COUSENG** *(flüstert)***:** „Da ist kein Knopf!“
+
+Oben an der Mauer steht Baran. Er sieht uns direkt an. Langsam hebt er das Funkgerät.
+
+**BARAN:** „Burada bir şey yok.“ *(Hier ist nichts.)*
+
+Er dreht sich um und geht. Das Radio spielt weiter.
+
+**Danach. Morgen.** Der Traktor steht vor dem Haus. Hamdi sitzt darauf und streichelt das Lenkrad.
+
+**COUSENG:** „Willst du nicht reingehen?“
+
+**HAMDI:** „Gleich. Wir haben uns lange nicht gesehen.“
+
+**Letztes Bild:** Hamdi auf dem Traktor, hinter ihm die offene Haustür.
+
+## 4.2 Mehmet, der Lkw-Fahrer
+
+**Aufgabe:** ihn und seine Sachen nach Hause fahren. **Gefühl:** Sehnsucht. **Musik:** 1.
+
+**Davor. Eine Haltestelle.** Mehmet hält ein altes Foto seines Hauses.
+
+**MEHMET:** „Ich brauche keine neue Heimat. Ich will meine alte wiederhaben.“
+
+**Mittendrin. Die letzte Kurve vor dem Dorf.** Mehmet war die ganze Fahrt still.
+
+**MEHMET:** „Hier musst du schalten.“
+
+**COUSENG:** „Woher weißt du das?“
+
+**MEHMET:** „Dreißig Jahre.“
+
+**Danach. Abend.** Mehmet steht im dunklen Haus. Ein Klick. Das Fenster leuchtet, das erste in der ganzen Straße. Er kommt heraus, sieht den Autoschlüssel in unserer Hand und streckt wortlos seine Hand aus.
+
+**Letztes Bild:** ein einziges helles Fenster.
+
+## 4.3 Kemal, der Händler
+
+**Aufgabe:** ein Rennen gegen einen Fahrer der Köksüzler, mit Kemals Lieferung an Bord. **Gefühl:** Stolz. **Musik:** 7.
+
+**Davor. Ein Tisch, ein alter Stempel.**
+
+**KEMAL:** „Das war mein Name auf den Rechnungen. Jetzt steht da ein Baum.“
+
+**Mittendrin. Der Gegner kommt über Funk.**
+
+**GEGNER:** „Mit Ladung willst du gegen mich fahren?“
+
+**COUSENG:** „Die Ladung muss pünktlich sein. Du nicht.“
+
+**Danach. Vor dem Laden.** Kemal wischt mit dem Ärmel über ein Schild, bis sein Name zu lesen ist. Er hängt es auf. Es hängt schief.
+
+**COUSENG:** „Links höher.“
+
+**KEMAL:** „Nein. So hing es immer.“
+
+**Letztes Bild:** das schiefe Schild mit seinem Namen.
+
+## 4.4 Osman und Cemal, die Brüder
+
+**Aufgabe:** herausfinden, wem das Haus gehört. **Gefühl:** still, mit trockenem Humor. **Musik:** 5, sehr leise.
+
+**Davor. Die Brüder stehen zwei Meter auseinander und sehen nur uns an.**
+
+**OSMAN:** „Sag ihm, er lügt.“
+
+**CEMAL:** „Sag ihm, ich höre ihn.“
+
+**OSMAN:** „Sag ihm, das freut mich.“
+
+**Mittendrin. Im Haus.** Ein Foto, eine Inschrift über der Tür, zwei verschiedene Schlösser. Draußen lehnt Vartan am Tor.
+
+**VARTAN:** „İki kardeş, bir ev. Bana gerek bile yok.“ *(Zwei Brüder, ein Haus. Mich braucht es dafür gar nicht.)*
+
+**Danach. Die Haustür.** Beide Papiere sind echt. Der Vater hat das Haus geteilt, und die Tür geht nur mit beiden Schlüsseln auf. Zwei Hände, zwei Schlösser, ein Geräusch. Drinnen steht ein Tisch mit einem Stuhl. Osman holt einen zweiten und stellt ihn hin. Keiner sagt etwas.
+
+**Letztes Bild:** zwei Stühle an einem Tisch.
+
+## 4.5 Yusuf, der Nachbar
+
+**Aufgabe:** sein Haus in einer Schießerei befreien. **Gefühl:** Spannung, dann Erleichterung. **Musik:** 7, dann 1.
+
+**Davor. Unsere Hauswand.** Der Couseng nimmt Yusufs Schlüssel vom Nagel. Er sieht ihn an, dann das Haus am Ende der Straße.
+
+**COUSENG:** „Das hier geht nicht ums Dorf. Das hier schulde ich jemandem.“
+
+**Mittendrin. Kurz vor dem Ende wird es plötzlich still.** Dijwar über Funk, ganz nah am Mikrofon.
+
+**DIJWAR:** „Bir ev. Bir ev için mi?“ *(Ein Haus. Für ein einziges Haus?)*
+
+**Danach. Abend, nur Wind.** Yusuf steht vor seinem Haus. Der Couseng öffnet die Hand.
+
+**YUSUF:** „Ihr habt ihn noch?“
+
+Der Schlüssel dreht sich. Auf der Mauer neben der Tür lehnt schon die Holzleiste mit den Strichen. Die Tür geht langsam auf. Drinnen ist niemand. Yusuf nickt trotzdem, als hätte ihn jemand begrüßt.
+
+**YUSUF:** „Hoş bulduk.“ *(So antwortet man, wenn man willkommen geheißen wird.)*
+
+**Letztes Bild:** der alte Schlüssel im Schloss.
+
+## 4.6 Hasan, der Wirt
+
+**Aufgabe:** Tee durch das ganze Dorf fahren, ohne dass er überschwappt. **Gefühl:** Bedrohung, dann Wärme. **Musik:** 3, dann 4.
+
+**Davor. Vier Uhr morgens.** Hasan stellt ein Tablett mit sieben vollen Gläsern auf den Beifahrersitz und schnallt es an.
+
+**COUSENG:** „Du schnallst den Tee an. Und ich?“
+
+**HASAN:** „Du schwappst nicht über.“
+
+**Mittendrin. Gasse, kurz vor Sonnenaufgang.** Ein Wagen steht quer. Dijwar steigt aus, ohne Eile, und klopft ans Fenster. Er nimmt ein Glas, hält es ins Licht und riecht daran.
+
+**DIJWAR:** „Demli.“ *(Gut gezogen.)*
+
+Er gießt es langsam auf das Pflaster. Dampf steigt zwischen den Steinen auf.
+
+**DIJWAR:** „Burada artık kimse çay içmez.“ *(Hier trinkt keiner mehr Tee.)*
+
+Er stellt das leere Glas fast sorgfältig zurück und gibt den Weg frei.
+
+**Danach. Vor dem Teehaus, die Sonne kommt.** Mehmet, Kemal, Yusuf und die Brüder sitzen schon. Hamdi kommt mit dem Traktor. Sein Haus ist gegenüber. Hasan verteilt sechs volle Gläser. Das siebte, leere, stellt er auf den freien Platz.
+
+**KEMAL:** „Für wen ist das?“
+
+**HASAN:** „Für den, der noch fehlt.“
+
+Die Kamera steigt über die Dächer: eine Straße mit Licht, dahinter ein ganzes dunkles Dorf.
+
+**Letztes Bild:** das leere Glas.
+
+## 4.7 Die Rechnung
+
+Beginnt bei 25 % des Dorfes. **Aufgabe:** zehn Lieferungen vor Sonnenuntergang, mit allen Rückkehrern als Konvoi. **Gefühl:** Trotz, dann Jubel. **Musik:** 3, dann 8.
+
+**Davor. Hasans Teehaus.** Vartan sitzt schon da, als wir kommen. Allein, an unserem Tisch. Er hat ein Blatt voller Zahlen vor sich.
+
+**VARTAN:** „Yüzde yirmi beş. Tebrik ederim. Oturup hesapladım.“ *(Fünfundzwanzig Prozent. Gratuliere. Ich habe mich hingesetzt und gerechnet.)*
+
+Er dreht das Blatt zu uns.
+
+**VARTAN:** „Bu hızla köyünüzü geri alırsınız. Torunlarınız görür.“ *(In diesem Tempo bekommt ihr euer Dorf zurück. Eure Enkel werden es erleben.)*
+
+**METEHAN:** „Hesapta bir şey eksik.“ *(In der Rechnung fehlt etwas.)*
+
+**VARTAN:** „Ne eksik?“ *(Was denn?)*
+
+Hinter Vartan hupt es. Mehmets Lkw. Dann Kemals Lieferwagen. Dann der Traktor.
+
+**METEHAN:** „Onlar.“ *(Die da.)*
+
+**Mittendrin. Die Kolonne.** Der Spieler fährt vorn. Aus jeder freien Gasse kommt ein weiterer Wagen dazu. Mehmet hupt Kemal, Kemal hupt zurück, Hamdi hat keine Hupe und winkt mit dem Hut. Über Funk reden alle durcheinander.
+
+**CEMAL:** „Sag Osman, er soll schneller fahren.“
+
+**OSMAN:** „Ich sitze neben dir.“
+
+**Danach. Sonnenuntergang.** Die zehnte Lieferung ist da. Vartan sitzt noch immer am selben Tisch. Er betrachtet sein Blatt, nimmt den Stift aus der Brusttasche und streicht die ganze Rechnung durch. Dann faltet er sie und lässt sie liegen.
+
+**VARTAN:** „Kalabalıksınız.“ *(Ihr seid viele.)*
+
+Es klingt nicht wie Spott. Er merkt es selbst und fügt hinzu:
+
+**VARTAN:** „Gürültü de öyle.“ *(Und laut noch dazu.)*
+
+**Letztes Bild:** das durchgestrichene Blatt. Hasan stellt ein Teeglas darauf.
+
+**Wer überspringt, liest:** „Vartan hat uns vorgerechnet, warum wir scheitern. Er hat vergessen, die Nachbarn mitzuzählen.“
+
+## 4.8 Die Schule
+
+**Aufgabe:** leise zur Schule vordringen, die Wachen vertreiben und das Lager räumen. Wird man entdeckt, folgt eine **Schießerei**. **Gefühl:** Entsetzen, dann Entschlossenheit. **Musik:** 6, dann 7.
+
+**Davor. Die Mauer hinter der Schule.** Emre trägt die Glocke in einem Tuch. Er hat sie nach der Nachtwache mitgenommen.
+
+**SERDAR:** „Du hast die Glocke geklaut?“
+
+**EMRE:** „Geliehen.“
+
+**Mittendrin. Der Klassenraum.** Die Wachen sind weg. Gökhan hebelt zum ersten Mal eine der Kisten auf. Wir sehen nicht, was darin liegt. Wir sehen nur sein Gesicht.
+
+**KERIM:** „Was ist es?“
+
+Gökhan klappt den Deckel langsam wieder zu.
+
+**GÖKHAN:** „Gift.“
+
+Jeder begreift es im selben Moment. Eine ganze Nacht lang haben sie diese Kisten verteidigt.
+
+**TARIK:** „Wir haben das bewacht.“
+
+**MERT KAAN:** „Wir wussten es nicht.“
+
+**TARIK:** „Die anderen auch nicht. Die, bei denen es ankommt.“
+
+Draußen kommen Motoren näher. Dijwars Männer. Jetzt kämpft der Spieler, und diesmal verteidigen wir wirklich die Schule.
+
+**Danach. Der Schulhof, Nacht.** Ein großes Feuer, genau wie damals auf dem Dorfplatz. Kiste für Kiste fliegt hinein. Keine einzige geht weiter. Dijwar steht am Zaun, das Licht flackert auf seinem Gesicht.
+
+**DIJWAR:** „Siz neyi yaktığınızı biliyor musunuz?!“ *(Wisst ihr überhaupt, was ihr da verbrennt?!)*
+
+**MERT KAAN:** „Evet. Artık biliyoruz.“ *(Ja. Jetzt wissen wir es.)*
+
+**Letztes Bild:** Morgen. Die Bank mit Opas Buchstaben steht wieder am Fenster. Emre hängt die Glocke auf.
+
+**Wer überspringt, liest:** „In der Schule lagen Drogen. Wir haben alles verbrannt. Die Schule gehört wieder dem Dorf.“
+
+## 4.9 Die Jagd
+
+Beginnt bei 40 % des Dorfes. **Aufgabe:** Dijwar durch die Gassen abhängen. **Gefühl:** erst Lachen, dann Gänsehaut. **Musik:** 7.
+
+**Davor. Sechs Uhr morgens.** Emre läutet die Schulglocke. Jeden Tag, seit einer Woche, direkt unter Dijwars Fenster. Diesmal geht das Fenster auf.
+
+**DIJWAR:** „Bir daha çal!“ *(Läute noch einmal!)*
+
+Emre sieht Tarık an. Tarık sieht Emre an.
+
+**TARIK:** „Er hat gesagt, du sollst.“
+
+Emre läutet. Drei Sekunden lang passiert nichts. Dann fliegt unten die Haustür auf.
+
+**Mittendrin. Die Gassen.** Dijwar fährt selbst, und er fährt gut. Quer durch Höfe, über den Platz, haarscharf an Mauern vorbei. In der engsten Kurve rutscht Selçuks Handy, das er im Wagen vergessen hat, über das Armaturenbrett. Auf dem Bildschirm steht „Opa“. Es fällt zwischen die Sitze und brummt dort weiter.
+
+**EMRE:** „Da hat was geklingelt!“
+
+**TARIK:** „Das bin ich! Ich schreie!“
+
+Hinter der letzten Ecke zieht Hamdi mit dem Traktor auf die Straße. Langsam. Sehr langsam. Wir kommen gerade noch vorbei. Dijwar nicht.
+
+**HAMDI:** „Sabah sabah bu acele ne?“ *(So früh am Morgen schon so eilig?)*
+
+**Danach. Die Gasse ist still.** Aus jedem Fenster schaut jemand. Einer fängt an zu lachen, dann lachen alle. Dijwar steigt aus. Er brüllt nicht. Er richtet sein Schultertuch und geht ganz ruhig auf uns zu. Das Lachen hört auf.
+
+**DIJWAR (leise):** „Gülün. Bu günü unutmayın. Son güldüğünüz gün olacak.“ *(Lacht nur. Merkt euch diesen Tag. Es wird der letzte sein, an dem ihr lacht.)*
+
+Hinter ihm steht Baran. Er sieht zu Boden.
+
+**Letztes Bild:** das Handy zwischen den Sitzen. Der Bildschirm wird dunkel.
+
+**Wer überspringt, liest:** „Dijwar hat uns durch das ganze Dorf gejagt und sich blamiert. Er hat uns gedroht, und diesmal war er dabei ganz leise.“
+
+## 4.10 Die Hälfte
+
+Beginnt, sobald uns zum ersten Mal das halbe Dorf gehört. Die Szene startet erst bei der nächsten Rückkehr nach Hause. **Gefühl:** reines Glück. **Musik:** 4.
+
+**Unser Hof, Abend.** Auf der Karte kippt die Farbe. Grün ist jetzt größer als Rot. Die Abgabe springt auf null. Einen Moment lang sagt keiner etwas. Dann brüllen alle gleichzeitig.
+
+Tische stehen in der Gasse. Hamdi tanzt, ohne dass Musik läuft. Osman und Cemal streiten sich, wer das Brot schneidet, und schneiden es am Ende zusammen. Mehmet hat in jedes Fenster eine Lampe gestellt.
+
+**SELIM:** „Was macht man eigentlich mit hundert Prozent von seinem Geld?“
+
+**KERIM:** „Tarık kauft Kühltaschen.“
+
+Zwei Cousengs stehen etwas abseits. Es ist ein warmer Abend, trotzdem tragen beide dicke Jacken. Einer schaut auf die Uhr.
+
+**EINER DER BEIDEN:** „Wir holen noch Tee.“
+
+**DU:** „Hasan hat genug Tee.“
+
+**DER ANDERE:** „Dann holen wir mehr.“
+
+Er bleibt vor dir stehen und drückt dir die Schulter. Ein bisschen zu lange.
+
+**DER ANDERE:** „Schöner Abend. Merk ihn dir.“
+
+Sie gehen durch das Tor. Die Musik spielt weiter. Irgendwann steht ihr Tee auf dem Tisch und ist kalt.
+
+**Letztes Bild:** zwei leere Stühle mitten im Fest.
+
+**Wer überspringt, liest:** „Das halbe Dorf gehört wieder uns, die Abgabe ist weg. Zwei Cousengs wollten nur Tee holen. Sie sind nicht zurückgekommen.“
+
+## Die anderen Häuser
+
+Das Dorf hat 129 Häuser. Viele brauchen nur eine kurze Szene. Hier sind Vorlagen, jede mit eigener Aufgabe und eigenem letzten Bild. Die Bewohner sind erfunden.
+
+| Bewohner | Aufgabe | Die Szene in einem Satz | Letztes Bild |
+|---|---|---|---|
+| Halil, Imker | Bienenkästen bergauf fahren, ohne zu bremsen | „Nicht anhalten. Wenn ihr anhaltet, steigen sie aus.“ | Eine Biene auf dem Lenkrad |
+| Necati, Schneider | Rennen gegen die Uhr | Er hat zehn Anzüge genäht, nach Augenmaß. Gökhans endet am Ellbogen | Gökhan im zu kleinen Anzug, sehr stolz |
+| Rıza, Musiker | Seine Saz aus einem bewachten Haus holen | Er stimmt sie lange. Dann spielt er nur einen Ton und legt sie weg: „Morgen mehr.“ | Seine Hand auf den Saiten |
+| İsmail, Schäfer | Die Herde durch das Dorf führen | 84 Schafe laufen an 20 Männern in Schwarz vorbei. Keiner weiß, was er tun soll | Ein Schaf frisst am Banner |
+| Veli, Bäcker | **Schießerei**, den Ofen verteidigen | Mitten im Kampf schaut er auf die Uhr: „Das Brot muss raus.“ | Mehl auf allen Gesichtern |
+| Sadık, Uhrmacher | Eine Verfolgung, genau vier Minuten | Alle Uhren im Haus stehen auf dem Tag, an dem er gehen musste | Der erste Zeiger bewegt sich |
+| Ali und sein Sohn Deniz | Umzug nach Hause | Deniz kennt das Dorf nur aus Erzählungen und weiß trotzdem den Weg | Deniz schläft auf der Türschwelle ein |
+| Rasim, früher Busfahrer | Seinen alten Bus bergen | Er macht für jeden Rückkehrer eine Durchsage: „Endstation. Bitte alle aussteigen.“ | Der Bus, voll bis auf den letzten Platz |
+| Bekir, Einzelgänger | Gespräch, kein Kampf | Er will gar nicht zurück. Ihn hat nie jemand besucht. Am Abend klopfen zehn Cousengs | Elf Gläser Tee |
+| Fikret, Fotograf | Negative aus einem Keller holen | Auf einem alten Bild steht das ganze Dorf. Ein Gesicht ist herausgekratzt | Das Loch im Bild |
+| Celal, Gärtner | Junge Bäume liefern | „Die tragen in sieben Jahren.“ „So lange willst du warten?“ „Ich habe schon länger gewartet.“ | Ein Setzling, kaum zu sehen |
+| Turan, Koch | Zutaten in der richtigen Reihenfolge holen | Er kocht für fünfzig Leute. Es kommen neun. Er deckt trotzdem für fünfzig | Fünfzig Teller |
+| Ömer, Hirte | **Schießerei** an der Brücke | Sein Hund läuft voraus und setzt sich vor die richtige Tür | Der Hund vor dem Haus |
+| İlyas, Briefträger | Alle liegen gebliebenen Briefe austragen | Ein Brief ist vierzig Jahre alt. Der Empfänger liest ihn und lächelt | Eine leere Posttasche |
+| Hikmet und Salih, Rivalen | Zwei Rennen am selben Tag | Jeder will vor dem anderen zu Hause sein. Sie kommen gleichzeitig an | Zwei Autos, Stoßstange an Stoßstange |
+| Şaban, Totengräber | Ein Tor öffnen | „Ich habe alle Namen im Kopf. Alle bis auf einen.“ | Sein Blick auf den Hügel |
+
+**Routineaufträge** enden mit einem ganz kurzen Bild: Mehmet hupt im Vorbeifahren. Hamdi überholt niemanden. Cemal meldet etwas an Osman, der neben ihm sitzt.
+
+# Kapitel 5: Zehn Sekunden
+
+Die zwei Geiseln stehen beim Start fest und können in jedem Spielstand andere sein. Die eigene Figur ist es nie. Hier heißen sie **Links** und **Rechts**, die eigene Figur heißt **Du**. Ist ein Couseng, der hier mit Namen spricht, selbst Geisel oder die eigene Figur, übernimmt ein anderer seinen Satz.
+
+## 5.1 Kein Empfang
+
+**Aufgabe:** die beiden suchen, erst im Dorf, dann auf der Bergstraße. **Gefühl:** wachsende Angst. **Musik:** keine, nur der Motor.
+
+**Davor. Der Hof, spät.** Das Fest ist vorbei. Selim wählt zum fünften Mal dieselbe Nummer. Dann knackt das Funkgerät auf dem Tisch. Man hört das Klicken eines Tesbih.
+
+**DIJWAR (über Funk):** „Kutlama bitti mi?“ *(Ist die Feier vorbei?)*
+
+Keiner bewegt sich.
+
+**DIJWAR:** „İki sandalyeniz boş. Biri gelsin. Tek başına.“ *(Zwei Stühle sind leer bei euch. Einer soll kommen. Allein.)*
+
+Alle greifen gleichzeitig nach dem Autoschlüssel. Du hast ihn schon.
+
+**Mittendrin. Die Bergstraße.** Am Straßenrand liegt eine Jacke. Ein Stück weiter ein Teeglas, unversehrt, aufrecht mitten auf der Straße. Jemand hat es mit Absicht dort hingestellt.
+
+**Letztes Bild:** ein verlassener Steinbruch. Ein Kreis aus Scheinwerfern.
+
+**Wer überspringt, liest:** „Dijwar hat zwei Cousengs. Er will, dass du allein kommst.“
+
+## 5.2 Zehn Sekunden
+
+**Aufgabe:** eine einzige Entscheidung. **Gefühl:** Ohnmacht. **Musik:** nur ein Herzschlag.
+
+**Davor. Der Steinbruch.** Links und Rechts knien im Licht, die Hände auf dem Rücken. Hinter ihnen steht Baran, kreidebleich, mit einer Waffe. Dijwar geht langsam um sie herum. Er trägt keine Wut im Gesicht. Das ist das Schlimmste.
+
+**DIJWAR:** „Aile senin için her şey, öyle mi?“ *(Familie bedeutet dir alles, nicht wahr?)*
+
+Du machst einen Schritt. Zwanzig Männer machen auch einen.
+
+**DIJWAR:** „O yolda beni kurtardınız. Ben kimseye borçlu kalmam.“ *(Auf dieser Passstraße habt ihr mich gerettet. Ich bleibe niemandem etwas schuldig.)*
+
+Er hebt einen Finger.
+
+**DIJWAR:** „Bir can aldım sizden. Bir can veriyorum. Biri gidebilir. Hangisi?“ *(Ein Leben habe ich von euch bekommen. Ein Leben gebe ich zurück. Einer darf gehen. Welcher?)*
+
+**LINKS:** „Hör nicht auf ihn.“
+
+**RECHTS (zu Dijwar):** „Gib ihm wenigstens zehn Sekunden.“
+
+Dijwar lächelt.
+
+**DIJWAR:** „On saniye. Cömert günümdeyim.“ *(Zehn Sekunden. Ich habe heute einen großzügigen Tag.)*
+
+**Die Entscheidung.** Überspringen hält hier an. Drei Knöpfe: **Links retten. Rechts retten. Keinen wählen.** Dijwar zählt selbst.
+
+**DIJWAR:** „On. Dokuz. Sekiz.“ *(Zehn. Neun. Acht.)*
+
+Links sieht dich an und schüttelt kaum merklich den Kopf: Nicht mich.
+
+**DIJWAR:** „Yedi. Altı. Beş.“ *(Sieben. Sechs. Fünf.)*
+
+Rechts sieht dich an und macht genau dasselbe.
+
+**DIJWAR:** „Dört. Üç. İki.“ *(Vier. Drei. Zwei.)*
+
+Barans Hand zittert.
+
+**DIJWAR:** „Bir.“ *(Eins.)*
+
+- **Links oder Rechts gewählt:** Zwei Männer zerren den Geretteten in einen Wagen. Er ruft deinen Namen, bis die Tür zufällt. Dijwar nickt Baran zu. Das Bild wird schwarz. Ein Schuss.
+- **Keinen gewählt oder die Zeit ist um:** Dijwar wartet noch einen Atemzug. „Demek hiçbirine kıyamadın.“ *(Du hast es also bei keinem übers Herz gebracht.)* Das Bild wird schwarz. Zwei Schüsse.
+
+**Danach. Schwarz.** Nur der Herzschlag. Dann Dijwars Stimme am Funkgerät, ganz ruhig.
+
+**DIJWAR:** „Vartan. Bitti. Evrakları getir.“ *(Vartan. Es ist vorbei. Bring die Papiere.)*
+
+Als das Bild zurückkommt, ist der Steinbruch leer. Auf dem Boden liegt ein Tesbih-Korn. Auf der Karte steht bei beiden Namen: **Kein Kontakt.**
+
+**Letztes Bild:** du allein im Kreis der Reifenspuren.
+
+**Wer überspringt, liest:** „Kein Kontakt.“
+
+## 5.3 Zwei Stühle
+
+**Aufgabe:** nach Hause fahren und es den anderen sagen. Danach den Papieren nach. **Gefühl:** Trauer. **Musik:** 5.
+
+**Davor. Die Rückfahrt.** Man kann fahren, so schnell man will. Die Straße ist leer. Auf dem Beifahrersitz liegt die Jacke.
+
+**Mittendrin. Der Hof.** Die Lampen vom Fest brennen noch. Sieben Cousengs und Şero stehen auf, als du durch das Tor kommst. Sie schauen an dir vorbei. Da ist niemand.
+
+Du öffnest den Mund. Es kommt nichts.
+
+Keiner schreit. Gökhan setzt sich auf den Boden, einfach so, mitten in den Hof. Hasan nimmt die zwei kalten Gläser vom Tisch. Er will sie ausgießen. Er stellt sie wieder hin.
+
+**MERT KAAN:** „Was hat er gesagt? Ganz genau.“
+
+Du wiederholst jedes Wort. Beim letzten Satz hebt Metehan den Kopf.
+
+**METEHAN:** „Welche Papiere?“
+
+**Danach. Die Autos.** Niemand gibt ein Kommando. Einer nach dem anderen steigt ein. Hamdi klopft ans Fenster.
+
+**HAMDI:** „Wir passen auf das Dorf auf. Fahrt.“
+
+**Letztes Bild:** die zwei Stühle. Jemand hat über jede Lehne eine Jacke gehängt, damit sie nicht kalt werden.
+
+**Wer überspringt, liest:** „Zu beiden gibt es keinen Kontakt. Aber Dijwar hat sich verraten: Heute Nacht bringt Vartan alle Papiere des Dorfes ins Freie.“
+
+## 5.4 Der Abschleppwagen
+
+**Aufgabe:** Vartans Kolonne verfolgen und den Wagen mit den Papieren stoppen. **Schießerei** aus der Deckung am Ende. **Gefühl:** Wut, dann ein Wunder. **Musik:** 7, dann 4.
+
+**Davor. Eine dunkle Landstraße.** Drei schwarze Wagen. Im mittleren brennt Leselicht. Vartan sitzt darin, die dicke Mappe auf den Knien.
+
+**Mittendrin. Die Verfolgung.** Einer nach dem anderen von uns wird abgedrängt. Am Ende bist du allein hinter dem mittleren Wagen. Er wird schneller. Du verlierst ihn. Noch hundert Meter, dann ist er auf der großen Straße und für immer weg.
+
+Ein alter Abschleppwagen schiebt sich aus einem Feldweg und stellt sich quer. Alle bremsen. Staub. Die Scheibe geht langsam herunter.
+
+**LINKS:** „Entschuldigung. Brauchst du Hilfe?“
+
+Neben ihm sitzt Rechts und winkt.
+
+Die Musik hört auf. Du stehst auf der Straße und kannst dich nicht bewegen.
+
+**Rückblende, fast ohne Ton.** Zwei Nächte vorher, hinter Hasans Teehaus. Baran steht im Dunkeln, die Mütze in den Händen.
+
+**BARAN:** „Dijwar iki kişi istiyor. Ben durduramam.“ *(Dijwar will zwei von euch. Ich kann ihn nicht aufhalten.)*
+
+Er legt zwei Westen auf den Tisch.
+
+**BARAN:** „Ama ateş edecek olan benim.“ *(Aber der, der schießen muss, bin ich.)*
+
+Links und Rechts sehen sich an. Sie könnten weglaufen. Dann holt er zwei andere.
+
+**RECHTS:** „Wie lange brauchst du?“
+
+**BARAN:** „On saniye.“ *(Zehn Sekunden.)*
+
+Noch ein Bild: Ein Mann wird weit draußen aus einem Wagen gestoßen, ohne Telefon. Kurz darauf hält neben ihm ein Abschleppwagen. Am Steuer sitzt Baran. *(Wurde keiner gewählt, holt Baran beide.)*
+
+Und noch ein Bild: der Briefkasten in Çayıralan. Barans Hand schiebt zehn gleiche Umschläge hinein.
+
+**Zurück auf der Straße.** Vartan ist ausgestiegen. Er sieht Links an, dann Rechts, dann die Mappe in unserer Hand. Zum ersten Mal sucht er nach einem Wort und findet keines. Er setzt sich in seinen Wagen und lässt uns stehen.
+
+**Danach. Am Straßenrand.** Du gehst auf die beiden zu. Sie lächeln. Du nicht.
+
+**DU:** „Ich dachte, ihr seid tot.“
+
+Das Lächeln verschwindet.
+
+**LINKS:** „Dein Gesicht musste echt sein. Dijwar hat nur auf dein Gesicht geschaut.“
+
+**DU:** „Ich musste es den anderen sagen.“
+
+Lange Stille.
+
+**RECHTS:** „Das war falsch von uns. Der Plan war richtig. Aber das war falsch.“
+
+Du schlägst ihm gegen die Brust, auf die Weste. Dann hältst du ihn fest. Dann beide. Hinter euch kommen die anderen Wagen an, Türen fliegen auf, und jemand fängt an zu weinen, ohne dass man sieht, wer.
+
+**Erst viel später, im Abschleppwagen, zu dritt auf zwei Sitzen:**
+
+- **Hast du Links gerettet:** Rechts: „Ich will nur sagen: Ich habe es gehört. Sehr deutlich.“
+- **Hast du Rechts gerettet:** Links: „Zehn Sekunden hattest du. Und dir fällt SEIN Name ein.“
+- **Hast du keinen gewählt:** Links: „Keinen! Er hätte einen haben können!“ Rechts: „Ich fand es höflich.“
+- **Ist die Zeit abgelaufen:** Rechts: „Du brauchst sonst zehn Minuten für eine Speisekarte. Ich war vorbereitet.“
+
+**Letztes Bild:** die zwei Jacken im Hof, und zwei Hände, die sie von den Stühlen nehmen.
+
+**Wer überspringt, liest:** „Beide leben. Baran hat ihnen geholfen, und er war es auch, der uns die Briefe geschickt hat. Wir haben die Papiere des Dorfes.“
+
+## 5.5 Der Mann hinter dem Stuhl
+
+Eine Szene ohne Aufgabe. **Gefühl:** Schuld und Vergebung. **Musik:** 1, sehr leise.
+
+Morgen, unsere Küche. Baran sitzt am Tisch und rührt seinen Tee nicht an. Alle Rückkehrer stehen an den Wänden.
+
+**SELÇUK:** „Warum hast du uns geschrieben?“
+
+**BARAN:** „Hamdi amca imzalarken arkasında iki adam vardı.“ *(Als Onkel Hamdi unterschrieben hat, standen zwei Männer hinter ihm.)*
+
+Er sieht Hamdi an. Er zwingt sich dazu.
+
+**BARAN:** „Biri bendim.“ *(Einer davon war ich.)*
+
+Kein Laut. Hamdi geht langsam um den Tisch. Er bleibt genau dort stehen, wo Baran damals stand: hinter dem Stuhl. Er hebt die Hand. Baran schließt die Augen.
+
+Die Hand legt sich auf seine Schulter.
+
+**HAMDI:** „Elin titriyordu. Benimki kadar. Fark ettim.“ *(Deine Hand hat gezittert. Genauso wie meine. Ich habe es gesehen.)*
+
+Er schiebt ihm das Teeglas hin.
+
+**HAMDI:** „İç. Soğuyor.“ *(Trink. Er wird kalt.)*
+
+**Letztes Bild:** zwei alte Hände und eine junge um ein Teeglas.
+
+**Wer überspringt, liest:** „Baran war dabei, als man Hamdi sein Haus nahm. Seitdem wollte er es wiedergutmachen. Hamdi hat ihm Tee hingestellt.“
+
+# Kapitel 6: Der Name
+
+Dijwar weiß jetzt, dass beide leben und dass Baran bei uns ist. Die zweite Hälfte des Dorfes wird härter verteidigt als die erste. Aber ab hier geht es nicht mehr nur um Häuser. Zum ersten Mal fragen wir uns: Warum gerade dieses Dorf?
+
+**Wichtig:** Jeder Hinweis in diesem Kapitel lässt mehrere Antworten zu. Keiner beweist etwas. So soll es bleiben.
+
+## 6.1 Die fehlende Seite
+
+Beginnt bei 60 % des Dorfes. **Aufgabe:** in der alten Mühle das Dorfbuch suchen und mit den Papieren aus der Mappe vergleichen. **Gefühl:** Neugier, dann ein kaltes Gefühl. **Musik:** 3, sehr leise.
+
+**Davor. Unsere Küche, Nacht.** Metehan hat die 129 Grundbuchblätter sortiert. Auf jedem steht klein eine alte Nummer.
+
+**METEHAN:** „Die Nummern verweisen auf ein Buch. Und die Nummern gehen bis einhundertdreißig.“
+
+**EMRE:** „Es gibt aber nur einhundertneunundzwanzig Häuser.“
+
+**METEHAN:** „Eben.“
+
+**Mittendrin. Die Mühle.** Unter den Dielen liegt ein Buch, in Wachstuch gewickelt. Daneben ein frischer Fußabdruck. Jemand war vor uns hier. Metehan blättert bis zur letzten Nummer. Dort fehlt eine Seite. Der Rand ist alt und braun.
+
+**SAMED:** „Rausgerissen.“
+
+**METEHAN:** „Oder verbrannt. Oder nass geworden. Ich weiß es nicht.“
+
+**Danach. Vor der Mühle.** Vartan steht im Hof, allein, ohne Männer, ohne Wagen. Er ist zu Fuß gekommen. Er schaut nicht uns an, sondern das Buch.
+
+**VARTAN:** „Sayfa sizde de yok.“ *(Ihr habt die Seite also auch nicht.)*
+
+Es ist das erste Mal, dass er etwas sagt, ohne jemanden treffen zu wollen. Er wartet auf eine Antwort. Dann knöpft er den Mantel zu und geht den Weg zurück, den er gekommen ist.
+
+**EMRE:** „Der hat sie auch gesucht.“
+
+**Letztes Bild:** der braune Rand, wo die Seite war.
+
+**Wer überspringt, liest:** „Im alten Dorfbuch fehlt eine Seite, die zu Haus 130. Vartan sucht sie auch.“
+
+## 6.2 Der Stein ohne Namen
+
+Beginnt bei 70 % des Dorfes. **Aufgabe:** nachts leise über den Hügel, ohne entdeckt zu werden. **Gefühl:** Stille. **Musik:** keine.
+
+**Davor. Der Hügel hinter dem Dorf.** Wir wollen die Wachen auf der anderen Seite umgehen. Kerim hebt die Hand. Alle bleiben stehen.
+
+**Mittendrin. Der Stein.** Im Mondlicht steht ein grauer Stein, hüfthoch, ohne Schrift. Davor sitzt ein kräftiger Mann auf der Erde, das Schultertuch um sich gezogen. Dijwar.
+
+Kein Tesbih. Kein Funkgerät. Kein Wort. Neben ihm steht ein leeres Teeglas.
+
+Er streicht mit der Hand über den Stein, ganz langsam, als würde er Staub von einem Gesicht wischen. Er bemerkt uns nicht.
+
+Gökhan hat ihn genau vor sich. Ein Schritt, und alles wäre vorbei. Er sieht die anderen an. Keiner nickt. Gökhan geht rückwärts, einen Schritt, noch einen.
+
+**Danach. Weit unten am Weg.** Lange redet niemand.
+
+**KERIM:** „Ich wüsste jetzt gern einen Witz.“
+
+**Letztes Bild:** der Hügel von Weitem. Ein kleiner dunkler Punkt neben einem Stein.
+
+**Wer überspringt, liest:** „Dijwar sitzt nachts allein an einem Stein ohne Namen. Wir sind leise wieder gegangen.“
+
+## 6.3 Zwei alte Männer
+
+Beginnt bei 80 % des Dorfes. **Aufgabe:** Şaban und Halil nach Kayseri und zurück fahren, auf langen Kurven, während sie erzählen. **Gefühl:** Streit, der plötzlich ernst wird. **Musik:** 5.
+
+**Davor. Das Teehaus.** Şaban, der Totengräber, kennt alle Namen im Dorf bis auf einen. Halil sagt, er kenne die Geschichte dazu. Şaban sagt, Halil kenne überhaupt nichts.
+
+**DU:** „Steigt ein. Alle beide.“
+
+**Mittendrin. Die Fahrt.** Sie sitzen hinten und reden gegeneinander an. Dann werden sie langsamer.
+
+**HALIL:** „Es war eine Frau. Vor hundert Jahren. Mein Großvater hat es mir erzählt.“
+
+**ŞABAN:** „Meiner auch. Aber anders.“
+
+**HALIL:** „Sie haben sie getötet, weil sie Armenierin war.“
+
+**ŞABAN:** „Das hat er gleich erzählt.“
+
+Nur noch der Motor. Auch der Spieler fährt jetzt von selbst langsamer.
+
+**HALIL:** „In der Nacht ist sie an eine Tür gegangen und hat geklopft. Mit zwei kleinen Kindern an der Hand. Und die Tür ging auf.“
+
+**ŞABAN:** „Die Tür blieb zu.“
+
+**HALIL:** „Sie ging auf! Man hat die Kinder hineingeholt. Nur für sie war es zu spät.“
+
+**ŞABAN:** „Sie blieb zu, Halil. Die Kinder hat man am Morgen auf dem Feld gefunden.“
+
+**DU:** „Was wurde aus den Kindern?“
+
+Darin sind sich beide einig. Das eine kam zu einer armenischen Familie, das andere zu einer kurdischen. Beide weit weg. Keiner hat ihnen gesagt, wie ihre Mutter hieß.
+
+**ŞABAN:** „Vor ein paar Jahren kamen zwei Männer und haben nach ihr gefragt. Ein großer mit Brille. Und ein lauter. Ihre Urenkel.“
+
+Du siehst in den Rückspiegel. Halil nickt.
+
+**DU:** „Welche Tür war das?“
+
+Die zwei alten Männer sehen sich an. Keiner will es sagen.
+
+**ŞABAN:** „Man erzählt ja viel.“
+
+**DU:** „Welche Tür?“
+
+**HALIL:** „Eure.“
+
+**Danach. Unsere Haustür.** Du stehst davor, den Schlüssel in der Hand. Du hast sie hundertmal geöffnet. Jetzt hebst du die Hand und klopfst. Ganz leise, nur um zu hören, wie es klingt.
+
+**Letztes Bild:** die geschlossene Tür.
+
+**Wer überspringt, liest:** „Vor hundert Jahren wurde hier eine armenische Frau ermordet. Vorher klopfte sie an unsere Tür. Der eine sagt, sie ging auf. Der andere sagt, sie blieb zu. Vartan und Dijwar stammen von ihren Kindern ab.“
+
+## Und wenn wir es waren?
+
+Eine Szene ohne Aufgabe, direkt danach. **Gefühl:** Scham und Zweifel. **Musik:** keine.
+
+Nacht, unsere Küche. Metehan hat unseren Stammbaum aufgezeichnet, auf der Rückseite eines alten Vertrags. Söhne, Väter, Großväter. Die Linie geht hinauf und hört auf.
+
+**SELIM:** „Warum endet das da?“
+
+**METEHAN:** „Weil ich nichts mehr finde. In derselben Zeit.“
+
+**SAMED:** „Das ist Zufall.“
+
+**METEHAN:** „Vielleicht.“
+
+**EMRE:** „Und wenn sie geklopft hat, und wir haben nicht aufgemacht?“
+
+Keiner kann ihn ansehen.
+
+**SAMED:** „Das waren nicht wir. Das war vor hundert Jahren.“
+
+**EMRE:** „Und warum wird mir dann schlecht?“
+
+Mert Kaan steht auf. Er nimmt ein Tuch und geht hinaus. Auf der Mauer gegenüber steht noch das Graffiti vom ersten Tag: **„Köklerimizi çaldınız.“** *(Ihr habt unsere Wurzeln gestohlen.)* Wir wollten es morgen überstreichen. Mert Kaan wischt den Staub davon ab, bis man jeden Buchstaben gut lesen kann.
+
+**MERT KAAN:** „Das bleibt.“
+
+**Letztes Bild:** zehn Cousengs vor der Mauer. Zum ersten Mal lesen sie den Satz wirklich.
+
+## 6.4 Die grauen Tücher
+
+Beginnt bei 90 % des Dorfes. **Aufgabe:** das Dorf eine Nacht lang gegen die Bande verteidigen. Die größte **Schießerei** der Geschichte, zu Fuß und im Auto. **Gefühl:** Angst um alle, dann ein unerwarteter Moment. **Musik:** 7.
+
+**Davor. Der Dorfplatz.** Emres Glocke läutet, aber Emre steht neben uns. Auf der Straße von Çayıralan kommen Lichter. Zwanzig, dreißig. Graue Tücher.
+
+**BARAN:** „Onları İstanbul gönderdi. Köyü kaybedeni İstanbul siler.“ *(Die schickt Istanbul. Wer das Dorf verliert, den löscht Istanbul aus.)*
+
+Sie kommen nicht wegen uns. Sie kommen wegen Vartan und Dijwar. Aber das Dorf steht dazwischen.
+
+**Mittendrin. Die Nacht.** Der Spieler wechselt zwischen drei Stellen: Serdar und Gökhan am Tor, Tarık am Steuer zwischen den Gassen, Mert Kaan vor der Schule, in der die Jüngsten sitzen. Die Nachbarn helfen mit allem, was sie haben. Hamdis Traktor wird zur Sperre. Diesmal freiwillig.
+
+Am Platz wird es eng. Die Patronen gehen zu Ende. Dann fallen Schüsse aus einer Richtung, aus der wir keine Hilfe erwarten. Dijwar steht auf der Mauer des letzten roten Hauses.
+
+**DIJWAR:** „Bu köye kimse dokunamaz!“ *(Dieses Dorf rührt keiner an!)*
+
+Er brüllt es, wie er immer brüllt. Aber jeder hört, dass es diesmal etwas anderes heißt.
+
+**Danach. Morgengrauen.** Die Bande ist fort. Kein Haus ist verloren. Auf dem Platz stehen wir auf der einen Seite und die Köksüzler auf der anderen. Keiner hebt die Waffe. Keiner sagt danke.
+
+**SAMED:** „Biz size kurtarın demedik.“ *(Wir haben euch nicht um Hilfe gebeten.)*
+
+Dijwar sieht ihn an. Er erkennt seinen eigenen Satz wieder.
+
+**DIJWAR:** „Biliyorum.“ *(Ich weiß.)*
+
+**Letztes Bild:** zwei Reihen von Männern, dazwischen der leere Platz.
+
+**Wer überspringt, liest:** „Istanbul hat die Köksüzler fallen lassen und eine Bande geschickt. In dieser Nacht haben beide Seiten dasselbe Dorf verteidigt.“
+
+## Ohne Publikum
+
+Eine Szene ohne Aufgabe. Die Cousengs sind nicht dabei. **Gefühl:** Nähe zwischen zwei Menschen, die niemandem trauen. **Musik:** 2, nur ein Instrument.
+
+Das letzte rote Haus. Ein leeres Zimmer, zwei Stühle. Vartan hat seine Brille abgenommen. Ohne sie sieht er müde aus. Dijwar sitzt vornübergebeugt und reibt sich die Hände.
+
+**DIJWAR:** „Çocukken bana demiştin ki: Bir gün orayı buluruz.“ *(Als Kind hast du zu mir gesagt: Eines Tages finden wir den Ort.)*
+
+**VARTAN:** „Bulduk.“ *(Wir haben ihn gefunden.)*
+
+**DIJWAR:** „Ben sandım ki gelince geçer.“ *(Ich dachte, wenn wir hier sind, hört es auf.)*
+
+Vartan antwortet lange nicht.
+
+**VARTAN:** „Ben de.“ *(Ich auch.)*
+
+Dijwar lacht kurz, ohne Freude.
+
+**DIJWAR:** „Koca köyü aldık. Bir isim bulamadık.“ *(Ein ganzes Dorf haben wir genommen. Und keinen einzigen Namen gefunden.)*
+
+Vartan zieht den Stift aus der Brusttasche und dreht ihn zwischen den Fingern.
+
+**VARTAN:** „Yarın gelecekler.“ *(Morgen kommen sie.)*
+
+**DIJWAR:** „Kaçalım mı?“ *(Laufen wir weg?)*
+
+**VARTAN:** „Biz hiç kaçmadık.“ *(Wir sind nie weggelaufen.)*
+
+Dijwar steht auf und legt ihm im Vorbeigehen kurz die Hand auf die Schulter, so wie ein Bruder es tut.
+
+**Letztes Bild:** zwei leere Stühle, sehr nah beieinander.
+
+**Wer überspringt, liest:** „Vartan und Dijwar haben das Dorf genommen, um einen Namen zu finden. Sie haben ihn nicht gefunden.“
+
+# Kapitel 7: Wurzeln
+
+## 7.1 Die letzte Straße
+
+**Aufgabe:** die letzte Straße des Dorfes befreien. Der Spieler wechselt dreimal die Figur: einmal fahren, einmal schleichen, einmal zu Fuß bis vor die Tür. **Gefühl:** alles, was wir gelernt haben, in einer Nacht. **Musik:** 8.
+
+**Davor. Unser Hof, vor Sonnenaufgang.** An der Wand hängen die Schlüssel, Reihe um Reihe. Nur wenige Nägel sind noch leer. Zehn Cousengs stehen im Kreis. Keiner hält eine Rede.
+
+**SELÇUK:** „Wer fährt?“
+
+Zehn Hände gehen hoch. Hinter ihnen noch eine. Hamdi.
+
+**Mittendrin. Zehn Wege.** Jeder Couseng nimmt eine andere Gasse. Über Funk hört man sie alle.
+
+- **Fahren:** Der Spieler durchbricht die Sperre am Ende der Straße. Mehmets Lkw deckt ihn, Rasims Bus blockiert die zweite Gasse.
+- **Schleichen:** Der Spieler nimmt das letzte große Banner vom Dach, ehe es hell wird. Als er es löst, sieht er, wie der Knoten gebunden ist: genauso lose wie am ersten Tag. Baran war schon hier.
+- **Zu Fuß:** Die Männer in Schwarz stehen Schulter an Schulter vor dem letzten Haus. Wir gehen auf sie zu, nebeneinander, so wie am Tag mit Kerims Jacke. Hinter uns gehen die Nachbarn. Alle.
+
+Einer der Männer knöpft seine schwarze Jacke auf, legt sie auf die Mauer und geht nach Hause. Dann der nächste. Es fällt kein Schuss.
+
+**Danach. Die letzte Tür.** Sie steht offen.
+
+**Letztes Bild:** eine Mauer voller schwarzer Jacken.
+
+**Wer überspringt, liest:** „Die letzte Straße ist frei. In der letzten Tür warten Vartan und Dijwar.“
+
+## 7.2 Der Stift
+
+**Aufgabe:** die Papiere auf den Tisch legen. **Gefühl:** Gerechtigkeit, dann Mitgefühl. **Musik:** 2, dann 1.
+
+**Davor. Ein Tisch, zwei Stühle.** Genau wie am Anfang, nur sitzen diesmal Selçuk und Metehan, und die Bosse stehen. Hasan kommt herein. Er bringt Tee. Er stellt ein Glas vor Vartan und eines vor Dijwar.
+
+Die beiden sehen die Gläser an. Am Anfang gab es für uns keinen Tee.
+
+**Mittendrin. Die Unterschrift.** Metehan legt ein Blatt auf den Tisch. Alle 129 Häuser, alle alten Namen.
+
+**SELÇUK:** „Bir imza yeter.“ *(Eine Unterschrift genügt.)*
+
+Vartan greift in seine Brusttasche, über dem Herzen. Der Stift. Er betrachtet ihn, und jetzt fällt ihm ein, was Selçuk damals gesagt hat.
+
+**VARTAN:** „İyi sakladım.“ *(Ich habe ihn gut aufgehoben.)*
+
+Er unterschreibt. Dann hält er den Stift Dijwar hin.
+
+**VARTAN:** „Bizde de yetmez.“ *(Bei uns genügt eine auch nicht.)*
+
+Dijwar unterschreibt so fest, dass das Papier fast reißt.
+
+**DIJWAR:** „Kazandınız mı şimdi?“ *(Habt ihr jetzt gewonnen?)*
+
+**HAMDI:** „Kimse kazanmadı oğlum. Biz eve döndük.“ *(Keiner hat gewonnen, mein Junge. Wir sind nach Hause gekommen.)*
+
+Stille. Da legt Mert Kaan ein zweites Blatt auf den Tisch. Es ist leer.
+
+**MERT KAAN:** „Tepede bir taş var. Üstünde isim yok.“ *(Auf dem Hügel steht ein Stein. Es steht kein Name darauf.)*
+
+Dijwar fährt herum. Einen Moment lang glaubt man, er schlägt zu. Dann sieht er Mert Kaans Gesicht, und seine Hand sinkt.
+
+**DIJWAR (kaum hörbar):** „İsmini bilmiyoruz.“ *(Wir kennen ihren Namen nicht.)*
+
+Keiner weiß, was man darauf sagen soll. Vartan nimmt noch einmal den Stift. Er schreibt ein einziges Wort auf das leere Blatt und dreht es um.
+
+Darauf steht: **„Anne.“** *(Mutter.)*
+
+**Danach. Der Hügel, derselbe Abend.** Şaban meißelt das Wort in den Stein. Alle stehen dabei, das ganze Dorf, die zehn Cousengs, die beiden Bosse ein Stück abseits. Man hört nur den Hammer. Dijwar nimmt sein Tesbih, an dem ein Korn fehlt, und legt es auf den Stein. Aus unserer Reihe tritt jemand vor und legt das fehlende Korn daneben. Du hattest es seit dem Steinbruch in der Tasche.
+
+**Letztes Bild:** ein Wort auf einem Stein, der hundert Jahre lang leer war.
+
+**Wer überspringt, liest:** „Vartan und Dijwar haben das Dorf zurückgegeben. Auf dem Stein ihrer Vorfahrin steht jetzt ein Wort: Mutter.“
+
+## Der Abschied
+
+Eine Szene ohne Aufgabe. **Gefühl:** offen. **Musik:** 2.
+
+Zwei schwarze Wagen am Ortsausgang, die Motoren laufen. Dijwar steigt ein, ohne sich umzudrehen. Dann lässt er doch die Scheibe herunter.
+
+**DIJWAR:** „O çanı çalan kimdi?“ *(Wer hat eigentlich immer diese Glocke geläutet?)*
+
+Emre hebt vorsichtig die Hand. Dijwar sieht ihn lange an.
+
+**DIJWAR:** „Devam et.“ *(Mach weiter.)*
+
+Die Scheibe geht hoch. Vartan steht noch draußen und richtet seinen Mantel. Er sieht am Dorf hinauf, diesmal von unten.
+
+**VARTAN:** „Köyünüzü geri aldınız.“ *(Ihr habt euer Dorf zurück.)*
+
+Er geht zum Wagen und bleibt noch einmal stehen.
+
+**VARTAN:** „Ama hâlâ kim olduğunuzu bilmiyorsunuz.“ *(Aber ihr wisst immer noch nicht, wer ihr seid.)*
+
+Kein Spott. Fast klingt es wie ein Rat. Die Wagen fahren los, beide in dieselbe Richtung.
+
+**Letztes Bild:** zwei Rücklichter nebeneinander, bis der Hügel sie verschluckt.
+
+## 7.3 Alle Fenster
+
+**Aufgabe:** dieselbe Strecke wie am ersten Tag fahren, von Çayıralan ins Dorf. Diesmal führt man den Konvoi aller Heimkehrer an. **Gefühl:** das größte Glück der Geschichte. **Musik:** 1, zum ersten Mal mit allen Instrumenten.
+
+**Davor. Çayıralan, früher Abend.** Dieselbe Haltestelle. Die alten Männer stehen auf. Diesmal zieht keiner den anderen am Ärmel zurück. Sie haben ihre Koffer dabei.
+
+**Mittendrin. Dieselbe Kurve.** Dieselbe Kamera, dieselbe Uhrzeit wie bei der Ankunft.
+
+**SELIM:** „Noch eine Kurve. Dann seht ihr es.“
+
+Wo an jeder Ecke ein Mann in Schwarz stand, steht jetzt ein Nachbar. Kemals Schild hängt schief, wie immer. Hasans Stühle sind voll. Rasim macht über den Lautsprecher seines Busses eine Durchsage.
+
+**RASIM:** „Endstation. Bitte alle aussteigen.“ Seine Stimme bricht. „Wir sind zu Hause.“
+
+Ein Fenster geht an. Dann das nächste. Dann alle.
+
+Am Straßenrand hebt Baran ein Funkgerät. Genau wie der Mann am ersten Tag.
+
+**BARAN:** „Geldiler.“ *(Sie sind da.)*
+
+**Danach. Unsere Gasse.** Ein Transporter wartet dort, mit einem jungen Beamten, den wir nicht kennen. Auf der Ladefläche unter einer Plane steht etwas Schwarzes. Tarık wird ganz still.
+
+**BEAMTER:** „Evrak tamam.“ *(Die Papiere sind vollständig.)*
+
+Die Plane fällt. Der Scénic. Tarık legt die Stirn auf das Dach. Kerim dreht sich weg und tut so, als müsste er niesen.
+
+**KERIM:** „Er hat abgenommen.“
+
+**TARIK:** „Er war im Gefängnis.“
+
+Hinter dem Transporter kommen die anderen neun Autos um die Kurve.
+
+**Letztes Bild:** das Dorf von oben, wie in der ersten Nacht. Damals leuchtete ein einziger grüner Punkt. Jetzt leuchten alle Fenster, und niemand braucht mehr eine Karte.
+
+**Wer überspringt, liest:** „Alle sind zu Hause. Auch unsere zehn Autos sind zurück.“
+
+## 7.4 Drei Anrufe
+
+Die letzte Szene. Keine Aufgabe. **Gefühl:** erst Frieden, dann ein Stich. **Musik:** 1, ein einziges Instrument, am Ende nichts.
+
+Späte Nacht. Ein Tisch in unserem Hof. Alle sind satt und müde. Hasan stellt Teegläser hin. Eines bleibt leer, und er stellt es auf den freien Platz.
+
+**KEMAL:** „Für wen ist das denn jetzt noch? Es sind doch alle da.“
+
+Hasan zuckt mit den Schultern.
+
+**HASAN:** „Ich weiß nicht. Meine Hand hat es hingestellt.“
+
+Serdar hängt den letzten Schlüssel an die Wand und tritt einen Schritt zurück. Er runzelt die Stirn. Ein Nagel ist übrig.
+
+**EMRE:** „Verzählt?“
+
+**SERDAR:** „Ich verzähle mich nicht.“
+
+Metehan sieht auf. Haus 130. Auf dem Tisch liegt noch der Stammbaum mit dem Ende, das keiner versteht.
+
+**SELIM:** „Wahrscheinlich fehlen nur Unterlagen.“
+
+**GÖKHAN:** „Und wenn nicht?“
+
+Der Wind bewegt das Blatt. Irgendwo bellt ein Hund. Das Dorf hat wieder Geräusche.
+
+**MERT KAAN:** „Haben wir eigentlich jemals Opa danach gefragt?“
+
+Keiner antwortet. Man sieht in zehn Gesichtern denselben Gedanken ankommen. Selçuk greift langsam nach seinem Handy. Er hat es lange nicht mehr richtig angesehen. Er dreht es um.
+
+**Drei verpasste Anrufe. Opa.**
+
+Die Kamera gleitet vom Handy weg, über den Tisch, am leeren Glas vorbei zur Wand und bleibt auf dem einen leeren Nagel.
+
+Schwarz.
+
+**„Bazı sırlar mezara gitmez.“** *(Manche Geheimnisse gehen nicht mit ins Grab.)*
+
+Ende von Story 3.
+
+# Nach dem Ende
+
+Das Dorf bleibt offen. Man kann weiter fahren, arbeiten, Rennen gewinnen und alle Filme wieder ansehen.
+
+**Das erste deutsche Auto kommt heim.** Dieselbe Grenze, dieselbe Schranke. Derselbe junge Beamte. Er stempelt einmal, sieht das Auto an und pfeift leise. „Yolunuz açık olsun.“ *(Gute Fahrt.)* **Letztes Bild:** die Schranke, die aufgeht und offen bleibt.
+
+**Die Verwertungswerkstatt.** Ein dunkler Hof in Çayıralan. Der Besitzer geht um ein teures deutsches Auto herum, schüttelt den Kopf und nennt einen lächerlich niedrigen Preis. Selim fasst sich ans Herz. „Çatlak da dahil mi?“ *(Ist der Riss inklusive?)* **Letztes Bild:** Selims Gesicht.
+
+**Emre läutet.** Jeden Morgen um sechs. Niemand hat ihn mehr darum gebeten. Niemand sagt ihm, dass er aufhören soll.
+
+# Die zweite Geschichte: Das eigene Schild
+
+Sie läuft in Çayıralan neben der Hauptgeschichte her, mit eigenem Konto. Man kann sie jederzeit anfangen und liegen lassen. Die Familie wartet.
+
+## Die Rennen
+
+Sechs Klassen, in jeder wartet ein Rivale. Wer ihn schlägt, darf die nächsten Autos kaufen. Alle sind erfunden.
+
+| Klasse | Rivale | Davor | Danach |
+|---|---|---|---|
+| F | **Cihan**, sehr jung, sehr laut | „Ich fahre, seit ich laufen kann!“ „Also seit gestern?“ | Er fragt, ob man ihm das Bremsen beibringt |
+| E | **Levent**, fährt nur nach Gehör | Er schließt vor dem Start die Augen und hört dem Motor zu | „Dein dritter Gang lügt.“ Er hat recht |
+| D | **Tuncay**, hat nie verloren, weil er nie gegen Gute fährt | Er will absagen. Sein Vater schaut zu | Er verliert und strahlt: „Endlich ein richtiges Rennen.“ |
+| C | **Die Zwillinge Kaya und Koray** | Man weiß nie, gegen wen man gerade fährt | „Du hast Kaya geschlagen.“ „Ich bin Kaya.“ „Dann Koray.“ |
+| B | **Zinar**, fährt für die Köksüzler | „Du fährst, um zu gewinnen. Ich fahre, damit ich nach Hause darf.“ | Er gibt uns den Schlüssel und geht zu Fuß. Am nächsten Tag sitzt er bei Hasan |
+| A | **Nuri Usta**, siebzig, Legende | Er fährt einen alten, serienmäßigen Wagen und trinkt am Start noch Tee | Im Ziel sagt er nur: „Jetzt du.“ Er schenkt uns sein Lenkrad |
+
+## Der eigene Betrieb
+
+Vier Missionen vom ersten Auftrag bis zum eigenen Hallentor.
+
+**1. Die letzte Kiste. Gefühl: Vertrauen.** Ein kleiner Handwerker wartet auf ein einziges Teil. Ein anderer Kunde zahlt für denselben Abend dreimal so viel. Man entscheidet selbst, wer warten muss. **Letztes Bild:** ein Licht in einer Werkstatt, das endlich ausgehen darf.
+
+**2. Mein erster Schlüssel. Gefühl: Stolz.** Der erste eigene Transporter, entweder schnell oder groß. Der Verkäufer hält den Schlüssel fest: „Der hat meine Kinder großgezogen.“ **Letztes Bild:** Man sitzt noch lange im geparkten Wagen und stellt zum dritten Mal den Spiegel ein.
+
+**3. Zwei Fahrer, drei Kunden. Gefühl: Verantwortung.** Der erste Mitarbeiter verfährt sich und traut sich nicht anzurufen. Man findet ihn nachts am Straßenrand. „Schimpfst du jetzt?“ „Rutsch rüber. Ich zeige dir den Weg.“ **Letztes Bild:** zwei Köpfe über einer Karte im Innenlicht.
+
+**4. Der beste Kunde. Gefühl: Versuchung.** Ein Vertrag, der alle Sorgen beendet. Auf dem letzten Blatt ein kleiner Baum ohne Wurzeln. Vartan steht im Tor: „Özel hayatınıza karışmam. Sadece satın alırım.“ *(In Ihr Privatleben mische ich mich nicht ein. Ich kaufe es nur.)*
+- **Annehmen:** sofort mehr Geld, dafür drei Gefallen. Beim dritten steigt man aus und verliert den Gewinn wieder.
+- **Ablehnen:** ein mageres Jahr. Dann kommen die kleinen Kunden, einer nach dem anderen, jeder mit einem Auftrag.
+
+**Das Finale. Das eigene Schild.** Alle früheren Kunden brauchen am selben Tag Hilfe, und der Betrieb schafft es. Am Abend zieht man das Tuch vom Hallentor. Darunter steht der eigene Name. Er hängt schief. Kemal, der geholfen hat, sagt: „So gehört sich das.“
+
+# Was sich durch die ganze Geschichte zieht
+
+| Motiv | Anfang | Mitte | Ende |
+|---|---|---|---|
+| Opas Anrufe | 2.3, beide Hände voller Geld | 3.3, in den Schüssen, und 4.9, in der Kurve | 7.4, drei verpasste Anrufe |
+| Die Briefe | 1.1, kein Absender | 5.4, Barans Hand | 5.5, warum er schrieb |
+| Der Stift | 2.3, in Vartans Brusttasche | 4.7, er streicht seine Rechnung durch | 7.2, er gibt das Dorf zurück |
+| „Bir imza yeter“ | 2.3, Vartan sagt es zu uns | 3.4, Hamdis Traktor | 7.2, Selçuk sagt es zu ihm |
+| Die Männer hinter dem Stuhl | 2.3, Rückblende | 5.5, einer war Baran | 7.2, alle sitzen und trinken Tee |
+| Der lose Knoten | 2.2, sieht aus wie Pech | 5.4, Baran hilft uns | 7.1, derselbe Knoten am letzten Banner |
+| „Hoş geldiniz“ | 2.2, keiner antwortet | 4.5, Yusuf: „Hoş bulduk“ | 7.3, alle sind da |
+| Die Nägel | 3.8, ein Schlüssel | Für jedes freie Haus einer mehr | 7.4, einer bleibt leer |
+| Das leere Glas | 4.6, „Für den, der noch fehlt“ | 6.2, am Stein | 7.4, für Opa, ohne dass es jemand sagt |
+| Die Schulglocke | 3.5, rettet die Nacht | 4.9, ärgert Dijwar | „Devam et“ |
+| „Ben size kurtarın demedim“ | 3.6, Dijwar zu Samed | 5.2, seine Art, es zurückzuzahlen | 6.4, Samed zu Dijwar |
+| Das Tesbih | 2.2, es klickt | 5.2, ein Korn bleibt liegen | 7.2, auf dem Stein |
+| Das Feuer | 3.8, es brennt leer | 4.8, das Gift brennt | |
+| „Köklerimizi çaldınız“ | 2.1, klingt wie eine Drohung | 6.3, wir lassen es stehen | 7.2, ein Wort auf dem Stein |
+
+# Was bewusst offen bleibt
+
+- Ob die Tür damals aufging oder zublieb.
+- Wer die Frau getötet hat und wie sie hieß.
+- Ob wir mit Vartan und Dijwar verwandt sind.
+- Warum unser Stammbaum in derselben Zeit endet.
+- Was es mit Haus 130 auf sich hat.
+- Wer der Mann über der Brücke in Istanbul ist.
+- Was Opa sagen wollte.
+
+Niemand im Team legt heimlich eine Lösung fest. Diese Fragen gehören Story 4.
