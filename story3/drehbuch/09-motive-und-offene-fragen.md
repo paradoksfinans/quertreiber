@@ -22,6 +22,9 @@
 | Namen statt Nummern | 2.3, „Sahipsiz“, ein Wort im Register | „Nummer null“ und „Regen“ | 7.2, ein Wort auf dem Stein |
 | Rasims Endstation | Haus 26, er sagt sie noch nicht | 7.1, sein Bus hilft | 7.3, „Wir sind zu Hause“ |
 | Samed, Selim und das Brot | „Die schlechteste Nacht“ | Haus 14, der Bäcker kommt heim | |
+| Der Baum ohne Wurzeln | 2.1, ihr Zeichen an jeder Wand | „Der Nussbaum“, aus den Stümpfen wächst etwas | 7.2, ein Wort auf dem Stein |
+| Einer von uns | „Setz dich“, zehn Namen an der Tafel | „Die Linie“, das Tesbih klickt zehnmal | 5.2, „Zehn Sekunden“ |
+| Duman bellt nicht | „Die erste Nacht“, kein Hund | Haus 53, er macht das Maul auf und bleibt still | 7.4, irgendwo bellt ein Hund |
 | Die Stille | „Die erste Nacht“, kein Hund, kein Nachbar | „Drei Uhr“, die Gasse klingt wieder | 7.4, das Dorf hat wieder Geräusche |
 | Ihr Lied | 6.3, am Brunnen | | 7.2, ein einziger Ton |
 
@@ -34,7 +37,6 @@
 - Warum unser Stammbaum in derselben Zeit endet.
 - Was es mit Haus 130 auf sich hat.
 - Woher die achte Tür kommt und wer sie weggebracht hat (Haus 21).
-- Wohin Erols schwarzer Schlüssel gehört (Haus 32).
 - Ob in der Lücke auf der langen Mauer je ein Name stand.
 - Wer hinter Istanbul steht, wie groß die Organisation ist und wer vor Vartan und Dijwar auf dem leeren Stuhl saß.
 - Wer der Mann über der Brücke in Istanbul ist.

@@ -594,7 +594,7 @@ Er setzt es. Dann gibt er das Blatt zurück.
 
 **Letztes Bild:** das Blatt an der Wand des Teehauses, mit einer Bremsspur aus Tinte.
 
-**Wer überspringt, liest:** „Nazım hat sein Gedicht fertig. Drei Wörter darin sind von dir.“ Übersprungene Wörter wählt der Spieler später am Blatt im Teehaus selbst.
+**Wer überspringt, liest:** „Nazım hat sein Gedicht fertig. Drei Wörter darin sind von dir.“ Das Überspringen hält vor jeder der drei Wahlen an. Die gewählten Wörter bleiben für immer so stehen, auch in der Filmbibliothek.
 
 ## Haus 17: Remzi, der Ofensetzer
 
@@ -716,7 +716,7 @@ Eine ganz einfache Frage. Alte Männer stellen sie jedem. Aber Vartans Gesicht b
 
 **Letztes Bild:** das Brot ohne Zahl, allein auf dem Stein. Eine Taube kommt näher.
 
-**Wer überspringt, liest:** „In der Gasse am Waschplatz haben wieder alle einen Namen. Nur auf eine einfache Frage von Abidin wusste Vartan keine Antwort.“
+**Wer überspringt, liest:** „In der Gasse am Waschplatz haben wieder alle einen Namen. Abidin hat Vartan nach seinem eigenen Namen gefragt. Vartan hat darauf seltsam reagiert.“
 
 **Das bringt die Straße:** Auf der holografischen Karte steht ab jetzt über jedem freien Haus der Name statt der Nummer, im ganzen Dorf.
 
@@ -884,6 +884,8 @@ Ali versteht nicht. Serdar steckt unauffällig einen Hammer weg. Kerim hat noch 
 
 **Wer überspringt, liest:** „Deniz war noch nie im Dorf und kannte trotzdem jeden Weg. Nur die Schaukel gab es nicht. Jetzt gibt es sie.“
 
+*Für das Team: Dijwars Einschüchterung gilt nur den Erwachsenen. Deniz wird nie bedroht und kommt in keiner Kampf- oder Verfolgungsaufgabe vor.*
+
 ## Haus 24: Tevfik, der Messerschleifer
 
 **Aufgabe:** nachts einen quietschenden Schleifstein an den Wachen vorbeirollen, genau im Takt ihrer Schritte. **Gefühl:** gespannte Komik. **Musik:** keine. Der Takt ist die Musik.
@@ -931,6 +933,8 @@ Dijwar geht zwischen den beiden Autos hindurch und streicht über unsere alte Mo
 **HAYDAR:** „Nicht drängen. Lass ihn laufen. Er kommt von selbst.“
 
 Irgendwann begreift man, dass er nicht vom Auto spricht.
+
+*Wer verliert:* Dijwar hält das Feuerzeug unter das Leder, sieht Haydar an und klappt es wieder zu. „Yarın.“ *(Morgen.)* Er will, dass wir wiederkommen. Das Halfter bleibt heil, und das Rennen lässt sich so oft fahren, wie man will.
 
 **Danach. Das Ziel.** Der junge Fahrer knotet das Halfter selbst los. Er hält es unsicher in den Händen. Er hat nie gewusst, was das ist.
 
@@ -1038,7 +1042,7 @@ Er schaut in seinen Eimer. Er ist bis zum Rand voll.
 
 **NIHAT:** „Heute gebe ich sie zurück. Ihr müsst nichts tun. Nur nicht gehen.“
 
-**Mittendrin. Vor Vartans Tor.** Männer in Schwarz kommen näher. Einer nach dem anderen stellt sich dicht vor uns. Der Spieler hält die Taste und bleibt stehen. Jedes Mal, wenn man glaubt, es nicht mehr auszuhalten, stellt sich noch ein Couseng dazu.
+**Mittendrin. Vor Vartans Tor.** Männer in Schwarz kommen näher. Einer nach dem anderen stellt sich dicht vor uns. Der Spieler bleibt einfach stehen. Einmal tippen genügt, niemand muss den Finger gedrückt halten. Jedes Mal, wenn man glaubt, es nicht mehr auszuhalten, stellt sich noch ein Couseng dazu.
 
 Vartan kommt heraus, in frisch geputzten Schuhen.
 
@@ -1128,6 +1132,8 @@ Dann nur noch Rauschen. Vedat nimmt langsam die Hand vom Regler.
 
 **Wer überspringt, liest:** „Vedats Antenne steht wieder. Wir können die Wachen hören. Und einmal, ganz kurz, jemand anderen.“
 
+*Für das Team: Die Stimme bleibt überall anonym, auch in Untertiteln, Missionsliste, Filmbibliothek und Dateinamen. Im Untertitel steht nur „Stimme“.*
+
 ## Haus 30: Sami, der Glasbläser
 
 **Aufgabe:** frisches, noch heißes Glas in fünf Minuten nach Hause bringen. Danach eine Minute lang gar nichts tun. **Gefühl:** Hetze, dann tiefe Ruhe. **Musik:** 7, dann Stille.
@@ -1194,7 +1200,7 @@ Faruk sieht ihn an, als hätte er etwas in einer fremden Sprache gesagt. Dann dr
 
 ## Haus 32: Erol, der Pförtner
 
-**Aufgabe:** leise durch fünf verschlossene Höfe. Erol hat für jede Tür den richtigen Schlüssel. Er weiß nur nicht, welcher es ist. **Gefühl:** stilles Lachen, dann Geheimnis. **Musik:** 6.
+**Aufgabe:** leise durch fünf verschlossene Höfe. Erol hat für jede Tür den richtigen Schlüssel. Er weiß nur nicht, welcher es ist. **Gefühl:** stilles Lachen, dann ein kleines Glück. **Musik:** 6.
 
 **Davor. Erols Zimmer.** Er hebt einen Schlüsselbund hoch, so groß wie ein Brot.
 
@@ -1208,9 +1214,9 @@ Faruk sieht ihn an, als hätte er etwas in einer fremden Sprache gesagt. Dann dr
 
 **EROL (flüstert):** „Der ist es. Nein. Der. Nein. Doch, der erste.“
 
-**Danach. Erols Haus.** Er legt zweihundertdreizehn Schlüssel vor sich auf den Tisch und verteilt sie in Gedanken. Zu jedem fällt ihm eine Tür ein. Einen hält er noch in der Hand. Er ist schwarz und viel älter als die anderen.
+**Danach. Erols Haus.** Er legt zweihundertdreizehn Schlüssel vor sich auf den Tisch und verteilt sie in Gedanken. Zu jedem fällt ihm eine Tür ein. Einen hält er noch in der Hand, klein und ein bisschen verbogen.
 
-**EROL:** „Der war schon da, als ich angefangen habe. Er passt nirgends.“
+**EROL:** „Der passt nirgends. Ich habe alles versucht.“
 
 **SERDAR:** „Dann wirf ihn weg.“
 
@@ -1218,9 +1224,13 @@ Erol sieht ihn erschrocken an.
 
 **EROL:** „Einen Schlüssel wirft man nicht weg. Irgendwo wartet die Tür.“
 
-**Letztes Bild:** der schwarze Schlüssel, allein an einem eigenen Haken. Auf der weißen Mauer hat Erol mit einem anderen ganz klein seinen Namen eingeritzt.
+Kerim hat sich inzwischen auf den Küchenstuhl gesetzt. Hinter ihm an der Wand hängt ein kleiner Blechkasten. Erol sieht den Kasten an. Dann den Schlüssel. Er passt. In dem Kasten sind zweihundertdreizehn leere Haken, jeder mit einem Namen darunter, in Erols eigener Handschrift.
 
-**Wer überspringt, liest:** „Erol hat 214 Schlüssel. Für 213 weiß er wieder die Tür.“
+**EROL:** „Ach.“ Pause. „Den habe ich abgeschlossen, damit keiner was durcheinanderbringt.“
+
+**Letztes Bild:** alle Haken sind voll. Auf der weißen Mauer hat Erol mit einem anderen ganz klein seinen Namen eingeritzt.
+
+**Wer überspringt, liest:** „Erol hat 214 Schlüssel und weiß wieder für jeden die Tür. Der letzte gehörte zu seinem eigenen Schlüsselkasten.“
 
 ## Haus 33: Ergün, der Langschläfer
 
@@ -1234,11 +1244,11 @@ Ein Schnarchen.
 
 **GÖKHAN:** „Dann nehmen wir ihn eben so.“
 
-**Mittendrin. Die Fahrt.** Das Sofa steht auf der Ladefläche, Ergün darauf, zugedeckt. Aus einem Seitenweg kommen zwei schwarze Wagen, Schüsse in die Luft, Reifen quietschen. Der Spieler fährt ausweichend und trotzdem weich. Gökhan liegt halb über dem Sofa und hält Ergün das Kissen unter den Kopf.
+**Mittendrin. Die Fahrt.** Das Sofa steht auf der Ladefläche, Ergün darauf, zugedeckt. Aus einem Seitenweg kommen zwei schwarze Wagen. Ihre Männer schießen in die Luft, um uns anzuhalten. Dass auf der Ladefläche jemand schläft, wissen sie nicht. Der Spieler fährt ausweichend und trotzdem weich. Gökhan liegt halb über dem Sofa und hält Ergün das Kissen unter den Kopf.
 
 **KERIM (flüstert über Funk):** „Könnt ihr bitte leiser schießen?!“
 
-Ein Spiegel fliegt ab. Ergün dreht sich auf die andere Seite.
+Gökhan lacht nicht. Er hat sich so hingelegt, dass von der Straße her nur er zu sehen ist. Ergün dreht sich auf die andere Seite.
 
 **Danach. Sein Wohnzimmer.** Das Sofa steht wieder unter dem Fenster. Ergün schlägt die Augen auf.
 
@@ -1270,7 +1280,7 @@ Es regnet. Die weiße Farbe wird weich und läuft an der langen Mauer herunter w
 
 Ganz am Ende der Mauer, wo niemand wohnt, steht Vartan unter einem schwarzen Schirm. Er bemerkt uns nicht. Zwischen zwei Namen ist dort eine Lücke. Sie ist genau so breit wie ein Wort. Vielleicht ist die Farbe abgeblättert. Vielleicht stand dort nie etwas.
 
-Er hebt die Hand und berührt beinahe die Wand. Dann hört er unsere Schritte.
+Er sieht kaum zwei Sekunden hin. Dann hört er unsere Schritte.
 
 **VARTAN:** „Kötü boya.“ *(Schlechte Farbe.)*
 
@@ -1278,7 +1288,9 @@ Er geht, ohne uns anzusehen.
 
 **Letztes Bild:** die Lücke zwischen den Namen. Das Wasser läuft darüber. Sie bleibt leer.
 
-**Wer überspringt, liest:** „Der Regen hat die Namen auf der langen Mauer freigewaschen. An einer Stelle ist eine Lücke. Vartan stand lange davor.“
+**Wer überspringt, liest:** „Der Regen hat die Namen auf der langen Mauer freigewaschen. An einer Stelle ist eine Lücke. Vartan nennt das schlechte Farbe.“
+
+*Für das Team: Keine Nahaufnahme auf Vartans Gesicht, keine traurige Musik. Die Namen auf der Mauer sind erfunden und beweisen im Spiel keinen Besitz. Sie zeigen nur, wer wieder zu Hause ist.*
 
 **Das bringt die Straße:** Auf der Mauer erscheint ab jetzt jeder Rückkehrer aus dem ganzen Dorf. Wer daran vorbeifährt, sieht, wie weit wir sind.
 
@@ -1327,6 +1339,494 @@ Es klingt nicht wie Spott. Er merkt es selbst und fügt hinzu:
 **Letztes Bild:** das durchgestrichene Blatt. Hasan stellt ein Teeglas darauf.
 
 **Wer überspringt, liest:** „Vartan hat uns vorgerechnet, warum wir scheitern. Er hat vergessen, die Nachbarn mitzuzählen.“
+
+## Die sechste Straße: Die Gasse hinter dem Teehaus
+
+Sechs Häuser, freie Reihenfolge. Hier herrscht Dijwar. An einem Mast hängt ein Lautsprecher, und aus ihm kommt den ganzen Tag seine Stimme. Er sagt, wer stehen bleiben soll, wer schneller gehen soll, wann das Licht ausgeht. Die Leute in dieser Gasse haben sich angewöhnt, den Mund zu halten, weil ohnehin immer schon jemand spricht.
+
+Hier bekommt jeder mit seinem Haus auch seine eigene Stimme zurück. Bei manchen ist es gar keine Stimme, sondern ein Instrument.
+
+## Haus 34: Rıza, der Musiker
+
+**Aufgabe:** nachts leise eine Saz aus einem bewachten Haus holen. Jede Berührung lässt eine Saite klingen. **Gefühl:** Spannung, dann ein Ton, der alles sagt. **Musik:** keine, bis auf diesen einen Ton.
+
+**Davor. Çayıralan, eine Bank.** Rızas Finger bewegen sich auf seinem Knie. Er merkt es nicht.
+
+**EMRE:** „Was spielst du?“
+
+**RIZA:** „Nichts. Ich passe nur auf, dass sie es nicht vergessen.“
+
+**Mittendrin. Das Haus.** Die Saz hängt an der Wand, direkt über einem schlafenden Wächter. Kerim hebt sie vom Nagel. Eine Saite schwingt. Ganz leise. Der Wächter bewegt sich. Er lächelt im Schlaf.
+
+**SAMED (flüstert):** „Mach das noch mal. Der schläft davon besser.“
+
+Draußen knackt der Lautsprecher.
+
+**DIJWAR (aus dem Lautsprecher):** „Uyuyan varsa uyandırırım.“ *(Wenn da einer schläft, wecke ich ihn.)*
+
+Kerim legt die flache Hand auf alle Saiten. So geht er durch das ganze Haus.
+
+**Danach. Rızas Zimmer.** Er stimmt. Sehr lange. Zehn Cousengs sitzen auf dem Boden und warten. Dann spielt er einen einzigen Ton und lässt ihn stehen, bis er von selbst aufhört.
+
+Er hängt die Saz an die Wand.
+
+**TARIK:** „Das war alles?“
+
+**RIZA:** „Morgen mehr.“ Er sieht auf seine Hände. „Ich wollte nur wissen, ob sie mir noch antwortet.“
+
+**Letztes Bild:** seine Hand auf den Saiten.
+
+**Wer überspringt, liest:** „Rıza hat seine Saz zurück. Er hat einen einzigen Ton gespielt. Morgen spielt er mehr.“
+
+## Haus 35: Bilal, der Trommler
+
+**Aufgabe:** fünf Wagen im Takt einer Trommel durch drei Sperren führen. Solange alle im Takt bleiben, fällt niemandem auf, dass wir nicht dazugehören. **Gefühl:** Übermut. **Musik:** nur die Trommel.
+
+**Davor. Ein Parkplatz.** Bilal geht an unseren Wagen entlang und klopft auf jede Motorhaube, als würde er Melonen prüfen.
+
+**BILAL:** „Der hier ist ein bisschen zu hoch. Aber ehrlich.“
+
+**SELIM:** „Das ist ein Transporter.“
+
+**BILAL:** „Sag ich ja.“
+
+**Mittendrin. Die Sperren.** Dijwars Männer fahren hier immer in Kolonne, immer im selben Abstand. Bilal hat es sich gemerkt. *Dum. Tek. Dum.* Wir fahren genau so. An der ersten Sperre hebt der Wächter die Schranke, ohne hinzusehen. An der zweiten wippt sein Fuß mit.
+
+An der dritten steht Dijwar. Er sieht nicht auf die Wagen. Er hört zu.
+
+**DIJWAR:** „Benim adamlarım bu kadar düzgün gitmez.“ *(So ordentlich fahren meine Männer nicht.)*
+
+*Dum.* Bilal hört auf zu schlagen. Für einen Herzschlag ist alles still. Dann schlägt er einen Wirbel, und fünf Wagen schießen gleichzeitig los.
+
+**Danach. Bilals Hof.** Er hält die Trommel im Arm und lacht Tränen. Dann legt er das Ohr an das Fell.
+
+**BILAL:** „Sie schlägt noch nach.“
+
+**METEHAN:** „Das ist dein Herz.“
+
+**BILAL:** „Weiß ich. Das war immer schon dasselbe.“
+
+**Letztes Bild:** ein Wächter allein an der Schranke. Sein Finger klopft auf das Lenkrad. *Dum. Tek. Dum.* Er merkt es und hält den Finger fest.
+
+**Wer überspringt, liest:** „Bilal hat uns im Takt durch drei Sperren getrommelt. Dijwar hat es gehört, aber zu spät.“
+
+## Haus 36: Yakup, der Koffermacher
+
+**Aufgabe:** unter zehn gleichen Koffern den richtigen finden. Gewicht, Kratzer und Geräusche helfen. **Gefühl:** Neugier, dann eine Erkenntnis. **Musik:** 4.
+
+**Davor. Ein Bahnhofskeller.** Zehn braune Koffer, alle von Yakup, alle gleich.
+
+**YAKUP:** „Als wir gehen mussten, hatten alle es eilig. Jeder hat bei mir einen gekauft. In zehn Minuten war der Laden leer.“ Er streicht über das Leder. „Das beste Geschäft meines Lebens. Ich habe mich nie so geschämt.“
+
+In einem liegt sein eigener Hausschlüssel. Er weiß nicht mehr, in welchem.
+
+**Mittendrin. Die Suche.** Im ersten Koffer liegt ein Wintermantel. Im zweiten eine Türklinke. Im dritten nur Erde, in ein Tuch gewickelt. Keiner macht einen Witz darüber. Der siebte miaut.
+
+**KERIM:** „Sag mir, dass der nicht dir gehört.“
+
+Die Katze steigt heraus, sieht jeden einmal an und legt sich auf Yakups Schuhe.
+
+Im zehnten liegt der Schlüssel. Sonst nichts.
+
+**SERDAR:** „Du hast einen ganzen Koffer für einen Schlüssel genommen?“
+
+**YAKUP:** „Ich habe Koffer verkauft. Ich wusste, was die Leute einpacken. Alles, was sie für unterwegs brauchen. Ich wollte nur das, was ich für die Rückkehr brauche.“
+
+**Danach. Yakups Laden.** Er stellt die neun anderen Koffer ins Schaufenster, offen. An jeden hängt er einen Zettel: „Wird abgeholt.“
+
+**Letztes Bild:** eine Katze, schlafend im siebten Koffer.
+
+**Wer überspringt, liest:** „Yakup hat allen die Koffer verkauft, mit denen sie gehen mussten. Jetzt bewahrt er sie auf, bis ihre Besitzer heimkommen.“
+
+## Haus 37: Davut, der Lokführer
+
+**Aufgabe:** nach Davuts Fahrplan ins Dorf fahren. Nicht zu spät und **nicht zu früh**. Jede Sperre ist nur wenige Sekunden unbesetzt. **Gefühl:** Präzision, dann ein Riss. **Musik:** 7, im Takt einer Taschenuhr.
+
+**Davor. Eine Bushaltestelle.** Davut klappt seine Taschenuhr auf.
+
+**DAVUT:** „Ihr seid vierzig Sekunden zu früh. Das ist auch unpünktlich.“
+
+**Mittendrin. Die Fahrt.** Er hat eine Woche lang die Wachablösungen aufgeschrieben. Auf seinen Knien liegt ein handgemalter Fahrplan.
+
+**DAVUT:** „Kreuzung, sechs Uhr zwölf. Langsamer. Noch langsamer. Jetzt.“
+
+Genau in diesem Moment geht ein Wächter um die Ecke, und der nächste ist noch nicht da. Achtmal. Jedes Mal passen wir genau dazwischen.
+
+Dann knackt der Lautsprecher.
+
+**DIJWAR (aus dem Lautsprecher):** „Nöbet değişti. Herkes yerinde kalsın.“ *(Keine Ablösung. Alle bleiben, wo sie sind.)*
+
+Davut starrt auf seinen Plan. Er stimmt nicht mehr. Seine Hände werden unruhig.
+
+**SELÇUK:** „Davut. Was macht ein Lokführer, wenn das Signal falsch steht?“
+
+**DAVUT:** „Er …“ Er klappt die Uhr zu. „Er schaut aus dem Fenster.“
+
+Die letzten zwei Kreuzungen fährt der Spieler ohne Plan, nur nach Gefühl. Davut hält die geschlossene Uhr mit beiden Händen fest.
+
+**Danach. Vor seinem Haus.** Er will nachsehen, wie spät es ist. Er lässt die Uhr in der Tasche.
+
+**DAVUT:** „Vierzig Jahre war ich nie zu spät. Nur hier. Zwei Jahre Verspätung.“
+
+**SAMED:** „Dafür entschuldigt sich die Bahn bei uns nicht mal.“
+
+Davut muss lachen. Man merkt, dass er das lange nicht getan hat.
+
+**Letztes Bild:** die Taschenuhr an einem Nagel neben der Tür. Darunter steht mit Bleistift: „Angekommen.“
+
+**Wer überspringt, liest:** „Davut hat uns auf die Sekunde genau ins Dorf gebracht. Nur die letzten Meter musste er ohne Uhr schaffen.“
+
+## Haus 38: Recep, der Fahrlehrer
+
+**Aufgabe:** eine Fahrprüfung, während man verfolgt wird. Zwei Kurven müssen quer genommen werden, aber bitte mit Blinker. **Gefühl:** reine Komik. **Musik:** 7.
+
+**Davor. Vor seinem alten Schulauto.** Recep setzt sich auf den Beifahrersitz, zieht ein Klemmbrett hervor und wartet.
+
+**DU:** „Können wir?“
+
+**RECEP:** „Spiegel.“
+
+**Mittendrin. Die Verfolgung.** Zwei schwarze Wagen hinter uns. Recep schaut kein einziges Mal nach hinten.
+
+**RECEP:** „Hände auf zehn und zwei.“
+
+**DU:** „Die wollen uns rammen!“
+
+**RECEP:** „Dann erst recht.“
+
+Der Wagen geht quer durch die erste Kurve. Recep macht einen Strich.
+
+**RECEP:** „Zu viel Gegenlenkung. Und Sie haben nicht geblinkt.“
+
+In der zweiten Kurve blinkt der Spieler. Links. Dann rutscht er links. Einer der Verfolger glaubt dem Blinker nicht, zieht nach rechts und landet sanft in einem Heuhaufen.
+
+**RECEP:** „Sehen Sie? Blinken hilft.“
+
+**Danach. Receps Hof.** Er rechnet lange. Dijwar fährt langsam am Tor vorbei, das Fenster offen. Recep hebt nicht den Kopf.
+
+**RECEP:** „Emniyet kemeri.“ *(Anschnallen.)*
+
+Dijwar sieht ihn an. Lange. Dann fährt er weiter, ohne Gurt. Recep schreibt etwas auf einen zweiten Zettel.
+
+**GÖKHAN:** „Was hast du ihm gegeben?“
+
+**RECEP:** „Dasselbe wie vor dreißig Jahren jedem, der meinte, er braucht keine Regeln. Durchgefallen.“
+
+Seine Hand zittert ein wenig, als er den Stift weglegt. Erst jetzt sieht man, wie viel Mut das war.
+
+**Letztes Bild:** ein Zettel mit einem sehr kleinen Plus.
+
+**Wer überspringt, liest:** „Recep hat uns mitten in einer Verfolgung geprüft. Bestanden, aber knapp. Dijwar ist durchgefallen.“
+
+## Haus 39: Durmuş, der seinen Satz zu Ende sagt
+
+**Aufgabe:** zuhören. Der Spieler hält mit kurzen Blicken jeden Couseng zurück, der Durmuş helfen will. **Gefühl:** Ungeduld, die zu Respekt wird. **Musik:** keine.
+
+**Davor. Auf dem Weg.** Durmuş stottert. Er hat uns aufgeschrieben, was er sagen will, und hält den Zettel hoch.
+
+**MERT KAAN (liest):** „‚Ich möchte selbst mit ihm reden. Bitte redet nicht für mich.‘“
+
+**Mittendrin. Vor seiner Tür.** Ein Wächter versperrt den Weg.
+
+**DURMUŞ:** „Bu… bu… bu ev…“ *(Di… di… dieses Haus …)*
+
+**WÄCHTER (äfft ihn nach):** „Bu bu bu!“
+
+Zwei andere lachen. Selim holt Luft. Der Spieler sieht ihn an. Selim schließt den Mund. Gökhan macht einen Schritt. Der Spieler sieht ihn an. Gökhan bleibt stehen.
+
+Durmuş fängt von vorn an. Er wird nicht lauter. Er wird nicht schneller. Es dauert. Die zwei anderen hören auf zu lachen. Irgendwann sieht einer auf seine Schuhe.
+
+**DURMUŞ:** „Bu ev … be… benim. Çe… çekil.“ *(Dieses Haus … ge… gehört mir. Ge… geh zur Seite.)*
+
+Es ist ganz still. Der Wächter hat plötzlich keinen Spruch mehr.
+
+Der Lautsprecher knackt.
+
+**DIJWAR (aus dem Lautsprecher):** „Ne dedi o?“ *(Was hat er gesagt?)*
+
+Der Wächter drückt auf sein Funkgerät. Er öffnet den Mund. Es kommt nichts.
+
+**DURMUŞ:** „Söy… söyle ona.“ *(Sag … sag es ihm.)*
+
+Der Wächter nimmt die Mütze ab und geht zur Seite.
+
+**Danach. Hinter der Tür.** Durmuş lehnt sich an die Wand und rutscht langsam daran herunter.
+
+**SELIM:** „Ich wollte dir helfen.“
+
+**DURMUŞ:** „Ha… hast du. Du hast ge… gewartet.“
+
+**Letztes Bild:** die Mütze des Wächters auf der Mauer.
+
+**Wer überspringt, liest:** „Durmuş hat sein Haus mit einem einzigen Satz zurückgeholt. Keiner hat ihn unterbrochen.“
+
+## Der Straßenabschluss: Auf Sendung
+
+Ein kleiner spielbarer Moment ohne Zeitdruck, danach ein Film. **Gefühl:** diebische Freude, dann wird es kalt. **Musik:** ein Ton von Rıza, ein Schlag von Bilal.
+
+**Der Mast, kurz vor Mitternacht.** Kerim hat das Kabel gefunden. Es führt von Dijwars Zimmer quer über die Dächer bis zum Lautsprecher. Der Spieler folgt ihm mit der Taschenlampe, zieht einen Stecker und steckt einen anderen hinein. Am anderen Ende steht jetzt unser Mikrofon.
+
+**KERIM:** „Und was sagen wir?“
+
+Alle haben Ideen. Keine davon kann man vor älteren Herren aussprechen. Da geht Durmuş an ihnen vorbei und nimmt das Mikrofon.
+
+**DURMUŞ:** „Ho… hoş …“
+
+Im ganzen Dorf bleiben die Wachen stehen. Aus dem Lautsprecher, der sonst nur brüllt, kommt eine Stimme, die Zeit braucht.
+
+**DURMUŞ:** „… geldiniz.“ *(Will… kommen.)*
+
+Hinter den dunklen Fenstern der Gasse antwortet es. Leise, aus sechs Häusern.
+
+**DIE GASSE:** „Hoş bulduk.“ *(Schön, hier zu sein.)*
+
+Am nächsten Morgen ist der Lautsprecher weg. Alle atmen auf. Dann merken sie, dass unter dem Mast jemand sitzt. Dijwar. Seit wann, weiß keiner. Er spricht so leise, dass die ganze Gasse näher kommen muss, um ihn zu verstehen. Und alle kommen näher.
+
+**DIJWAR:** „Kabloyu kestiniz. Bakın, yine beni dinliyorsunuz.“ *(Ihr habt das Kabel durchgeschnitten. Und seht ihr? Ihr hört mir schon wieder zu.)*
+
+Durmuş dreht ihm als Erster den Rücken zu. Dann Bilal. Dann alle. Dijwar sitzt allein unter dem Mast und lächelt nicht.
+
+**Letztes Bild:** der leere Mast. Darauf die Katze aus dem siebten Koffer.
+
+**Wer überspringt, liest:** „Durmuş hat über Dijwars eigenen Lautsprecher das ganze Dorf begrüßt. Dijwar braucht keinen Lautsprecher, um gehört zu werden. Die Gasse hat sich trotzdem umgedreht.“
+
+**Das bringt die Straße:** Auf dem Dorfplatz gibt es ab jetzt ein eigenes Dorfradio. Nachbarn erzählen dort in zwei Sätzen, was seit der letzten Fahrt passiert ist.
+
+**Abhängigkeiten in dieser Straße**
+
+| Was | Braucht man | Hilft, ist aber nicht nötig |
+|---|---|---|
+| Jedes der sechs Häuser | „Die Rechnung“ ist gespielt | Davut zuerst: Seine Zeiten zeigen, wann Sperren kurz leer sind |
+| Auf Sendung | alle sechs Häuser | |
+| Später | Rıza für 7.2 | Rıza feiert in 4.10 sichtbar mit, Bilal hält Konvois zusammen |
+
+## Die siebte Straße: Die Gasse der alten Bäume
+
+Sechs Häuser, freie Reihenfolge. Hier herrscht Vartan. Er lässt die alten Bäume fällen, einen nach dem anderen. Nicht aus Wut. Er sagt, man sehe dann besser, wem welches Haus gehört. Von fünf alten Bäumen steht nur noch der Nussbaum am Ende der Gasse.
+
+**VARTAN:** „Gölge de bir mülktür. Sahibi yoksa kaldırırız.“ *(Auch Schatten ist Eigentum. Hat er keinen Besitzer, entfernen wir ihn.)*
+
+In dieser Straße geht es um Dinge, die langsam wachsen und schnell weg sind.
+
+## Haus 40: İsmail, der Schäfer
+
+**Aufgabe:** 84 Schafe als Konvoi mitten durch das Dorf führen. Vorn der Schäfer, hinten wir, dazwischen Chaos. **Gefühl:** großes Vergnügen. **Musik:** 4.
+
+**Davor. Eine Weide.** İsmail zeigt mit dem Stock auf einzelne Tiere.
+
+**İSMAIL:** „Die da ist klug. Die da ist schnell. Der da ist Bürgermeister.“
+
+**EMRE:** „Und der da hinten, der gegen den Zaun läuft?“
+
+**İSMAIL:** „Der ist glücklich.“
+
+**Mittendrin. Die Gasse.** Zwanzig Männer in Schwarz stehen Schulter an Schulter. Die Herde läuft auf sie zu. Keiner hat ihnen gesagt, was man in so einem Fall tut. Schafe fließen links vorbei, rechts vorbei, zwischen den Beinen hindurch. Ein Wächter hebt eines auf, weil er nicht weiß, wohin damit. Es blökt ihn an. Er entschuldigt sich.
+
+Vartan steht auf einer Treppe, einen Schritt über allem. Er zählt mit.
+
+**VARTAN:** „Seksen dört. Geçiş ücreti baş başına alınır.“ *(Vierundachtzig. Die Wegegebühr wird pro Kopf berechnet.)*
+
+**İSMAIL:** „Başları say. Bacakları ben hediye ederim.“ *(Dann zähl die Köpfe. Die Beine schenke ich dir.)*
+
+Das glückliche Schaf ist inzwischen die Treppe hinaufgelaufen. Es nimmt das Papier aus Vartans Hand und kaut. Vartan sieht ihm dabei zu, ohne sich zu bewegen.
+
+**VARTAN:** „Seksen üç.“ *(Dreiundachtzig.)*
+
+Er meint es ernst. İsmail pfeift, und das Schaf kommt. Er stellt es für den Rest des Weges zwischen seine Knie.
+
+**Danach. Der Stall.** İsmail zählt beim Hineinlaufen. Bei vierundachtzig klopft er an den Türrahmen und bleibt noch einen Moment draußen stehen, weil er sein Gesicht erst wieder in Ordnung bringen muss.
+
+**Letztes Bild:** ein Schaf frisst am schwarzen Banner.
+
+**Wer überspringt, liest:** „84 Schafe sind an zwanzig Wachen vorbeigelaufen. Keiner wusste, was man dagegen tut.“
+
+## Haus 41: Niyazi, der Förster
+
+**Aufgabe:** zwei Lastwagen mit gefällten Stämmen einholen und zum Umkehren bringen, ohne dass die Ladung rutscht. **Gefühl:** Wut, dann Trauer, dann Trotz. **Musik:** 7, am Ende 5.
+
+**Davor. Der Waldrand.** Niyazi steht vor einem frischen Stumpf und legt den Finger in die Mitte.
+
+**NIYAZI:** „Hier war er so groß wie ein Kind. Hier kam der harte Winter. Hier bin ich geboren.“ Sein Finger ist noch nicht einmal bei der Hälfte.
+
+**Mittendrin. Die Forststraße.** Der Spieler muss vor die Lastwagen kommen und sie sanft abbremsen. Niyazi schaut die ganze Zeit auf die Stämme.
+
+**NIYAZI:** „Der dritte von links. Unter dem habe ich lesen gelernt.“
+
+Die Lastwagen halten. Die Fahrer steigen aus, heben die Hände. Aus dem zweiten Wagen klingt ein Funkgerät.
+
+**VARTAN (über Funk):** „Bırakın alsınlar. Ölü odun.“ *(Lasst sie nur. Es ist totes Holz.)*
+
+**Danach. Niyazis Hof.** Die Stämme liegen nebeneinander. İdris ist gekommen, wenn er schon zu Hause ist, und streicht über das Holz. Keiner weiß, was man damit machen soll. Man kann keinen Baum zurückstellen.
+
+**NIYAZI:** „Bretter will ich nicht. Noch nicht.“
+
+Er setzt sich auf den dicksten Stamm. Nach einer Weile setzen sich alle dazu. Es ist genug Platz für das halbe Dorf.
+
+**NIYAZI:** „Na gut. Dann eben eine Bank.“
+
+**Letztes Bild:** seine Hand zählt Ringe. Bei einem bleibt sie liegen.
+
+**Wer überspringt, liest:** „Niyazis Bäume sind zurück, aber sie stehen nicht mehr. Aus dem größten ist eine Bank für das halbe Dorf geworden.“
+
+## Haus 42: Şevket, der Brunnenbauer
+
+**Aufgabe:** mit Şevket langsam über die Felder fahren und auf den Klang des Motors hören. Wo er hohler wird, liegt der alte Brunnen seines Hauses. **Gefühl:** Geduld, dann Tiefe. **Musik:** keine, nur Motor, Wind und Boden.
+
+**Davor. Ein Feld.** Vartans Männer haben den Brunnen zugeschüttet und mit Gras bedeckt. Ohne Wasser will Şevket nicht zurück.
+
+**ŞEVKET:** „Ein Haus ohne Brunnen ist ein Zelt.“
+
+**Mittendrin. Kreise im Gras.** Der Spieler fährt im ersten Gang. Alle müssen still sein.
+
+**KERIM:** „Da!“
+
+**ŞEVKET:** „Das war dein Magen.“
+
+Zweimal finden sie nur einen alten Keller und ein Rohr. Beim dritten Mal wird der Motor für einen Moment dunkler. Şevket steigt aus, legt sich flach auf die Erde und klopft. Dreimal. Er lächelt mit geschlossenen Augen.
+
+Sie graben, bis es dunkel ist. Als der letzte Stein weg ist, steht ein Mann mit Aktentasche am Feldrand.
+
+**MANN:** „Vartan Bey soruyor: Su ruhsatınız var mı?“ *(Herr Vartan lässt fragen: Haben Sie eine Genehmigung für das Wasser?)*
+
+Şevket hält ihm einen nassen Eimer hin.
+
+**ŞEVKET:** „Suya sorsun.“ *(Er soll das Wasser fragen.)*
+
+**Danach. Am Brunnen.** Er lässt einen Kiesel fallen. Alle beugen sich vor. Es dauert. Es dauert so lange, dass Tarık den Mund aufmacht, um etwas zu sagen.
+
+*Plopp.*
+
+**ŞEVKET:** „Mein Großvater hat gesagt: Wer wissen will, wie tief etwas ist, muss die Stille aushalten.“
+
+**Letztes Bild:** zehn Gesichter über einem Brunnenrand, von unten gesehen. Dahinter die Sterne.
+
+**Wer überspringt, liest:** „Şevket hat seinen zugeschütteten Brunnen am Klang wiedergefunden. Er ist sehr tief.“
+
+## Haus 43: Ferit, der Drachenbauer
+
+**Aufgabe:** einen sechs Meter breiten Drachen auf dem Dach ins Dorf bringen, solange der Wind hält. Er zieht in jeder Kurve in eine andere Richtung. **Gefühl:** kindliches Glück, dann Sehnsucht. **Musik:** 1.
+
+**Davor. Ein Flachdach in Çayıralan.** Ferit hält einen nassen Finger in die Luft. Neben ihm sitzt sein älterer Bruder in einem Sessel, eine Decke über den Knien. Er kann das Haus schon lange nicht mehr verlassen.
+
+**FERIT:** „Eine Stunde. Dann schläft der Wind ein.“ Zu seinem Bruder: „Schau nach Osten. Wenn er rot ist, bin ich da.“
+
+**DER BRUDER:** „Und wenn ich nichts sehe?“
+
+**FERIT:** „Dann schau weiter.“
+
+**Mittendrin. Die Fahrt.** Der Drachen will fliegen. Auf der Kuppe hebt der Wagen beinahe mit ab. Gökhan hängt sich hinten an die Stoßstange.
+
+**GÖKHAN:** „Ich bin das Gewicht! Fahr!“
+
+**Danach. Ferits Dach.** Ein Wächter zielt auf die Schnur. Sein Kamerad drückt den Lauf herunter.
+
+**KAMERAD:** „Bırak. Uçurtma bu.“ *(Lass. Das ist ein Drachen.)*
+
+Ferit gibt Leine. Der Drachen steigt, rot, riesig. Und dann wartet er auf ein Zeichen, von dem er weiß, dass es eigentlich nicht kommen kann.
+
+Ganz weit weg, auf einem Dach in Çayıralan, blinkt etwas. Ein Spiegel in der Sonne. Einmal. Zweimal.
+
+Ferit sagt nichts. Er hält nur die Schnur fester.
+
+**Letztes Bild:** ein roter Drachen über dem Dorf, vom Sessel des Bruders aus gesehen.
+
+**Wer überspringt, liest:** „Ferits Drachen steht über dem Dorf. Sein Bruder hat ihn von Çayıralan aus gesehen und mit einem Spiegel geantwortet.“
+
+## Haus 44: Galip, der Spieler
+
+**Aufgabe:** ein Rennen gegen den Mann, der Galip beim Kartenspiel das Haus abgenommen hat. **Gefühl:** Scham, dann Vergebung. **Musik:** 7, dann nichts.
+
+**Davor. Ein parkendes Auto.** Galip sitzt hinten und will nicht aussteigen.
+
+**GALIP:** „Die anderen hat man vertrieben. Mich nicht. Ich habe meins verspielt. An einem einzigen Abend.“ Er dreht eine Karte zwischen den Fingern. „Ich habe allen gesagt, sie hätten es mir auch weggenommen. Ihr seid die Ersten, denen ich es sage.“
+
+Keiner antwortet sofort. Das hört er genau.
+
+**Mittendrin. Das Rennen.** Sein Gegner ist höflich und fährt schmutzig. Kurz vor dem Ziel liegt eine Abkürzung offen.
+
+**GALIP:** „Nein. Die ist zu schön. So hat er mich damals auch gekriegt.“
+
+Wer trotzdem abbiegt, landet im Schlamm und muss neu aufholen. Wer auf Galip hört, sieht im Rückspiegel, wie der Gegner selbst hineinfährt.
+
+**Danach. Galips Haus.** Ein Zettel klebt an der Tür, in Vartans Handschrift: „İsterseniz bir el daha?“ *(Noch eine Runde, wenn Sie mögen?)* Daneben liegt ein neues Kartenspiel, noch in Folie.
+
+Galip nimmt es in die Hand. Man sieht, wie gern er es aufmachen würde. Draußen warten seine alten Nachbarn.
+
+**GALIP (laut, damit alle es hören):** „Mir hat es keiner weggenommen. Ich habe es verspielt.“
+
+Stille. Dann hält ihm Yusuf, der allererste Nachbar, der vertrieben wurde, einen Stuhl hin.
+
+**YUSUF:** „Setz dich. Gespielt wird hier nur um Nüsse.“
+
+**Letztes Bild:** ein Kartenspiel in der Mülltonne, die Folie noch dran.
+
+**Wer überspringt, liest:** „Galip hatte sein Haus beim Kartenspiel verloren. Er hat es allen gesagt. Sie haben ihm einen Stuhl hingestellt.“
+
+## Haus 45: Hulusi, der Bibliothekar
+
+**Aufgabe:** vierhundert Bücher aus einer Straßensperre holen und heil nach Hause fahren. Vartans Männer haben sie als Sandsäcke benutzt. **Gefühl:** Empörung, dann Zärtlichkeit. **Musik:** 1, ein Klavier.
+
+**Davor. Vor der Sperre.** Eine Mauer, brusthoch, aus Büchern. Hulusi nimmt die Brille ab, putzt sie und setzt sie wieder auf. Es ist noch immer eine Mauer aus Büchern.
+
+**HULUSI:** „Gedichte unten. Die tragen am meisten.“ Er schluckt. „Immerhin haben sie das gemerkt.“
+
+**Mittendrin. Die Mauer abbauen.** Für jedes Buch, das der Spieler herauszieht, schiebt Gökhan einen echten Sandsack hinein, damit der Wächter auf der anderen Seite nichts merkt. Das geht lange gut. Dann bleibt ein Loch. Durch das Loch schaut ein junger Wächter.
+
+Er hält selbst ein Buch in der Hand. Er hat offenbar darin gelesen.
+
+**WÄCHTER (flüstert):** „Sonunu bilmiyorum daha.“ *(Ich kenne das Ende noch nicht.)*
+
+Hulusi überlegt. Dann zieht er eine Karte aus der Tasche und schiebt sie durch das Loch.
+
+**HULUSI:** „On dört gün. Gecikirse ceza yazarım.“ *(Vierzehn Tage. Bei Verspätung gibt es eine Mahnung.)*
+
+**Danach. Die Regale.** Dreihundertneunundneunzig Bücher stehen wieder. Eines hat ein rundes Loch, mitten durch. Samed hält es gegen das Licht.
+
+**SAMED:** „Das ist hin.“
+
+**HULUSI:** „Wieso? Es fehlt auf jeder Seite nur ein Wort.“ Er schlägt es auf. „Da muss man eben mitdenken.“
+
+Elf Tage später klopft es spätabends. Vor der Tür liegt ein Buch. Drei Tage zu früh. Kein Mensch ist zu sehen.
+
+**Letztes Bild:** das vierhundertste Buch im Regal. Die Lücke ist zu.
+
+**Wer überspringt, liest:** „Hulusis Bücher waren eine Straßensperre. Jetzt sind sie wieder eine Bibliothek. Ein Wächter hat eines ausgeliehen und zurückgebracht.“
+
+## Der Straßenabschluss: Der Nussbaum
+
+Ein Film mit einem einzigen Gespräch, unter einer Minute. **Gefühl:** Ruhe gegen Kälte. **Musik:** 1, ganz leise, bricht ab.
+
+**Das Ende der Gasse, Nachmittag.** Zwei Männer mit einer Säge stehen vor dem Nussbaum. Sie kommen nicht heran. Unter dem Baum sitzen sechs Nachbarn auf Niyazis Bank und tun gar nichts. Hulusi liest vor. Ein Schaf schläft. Galip spielt um Nüsse und verliert.
+
+Vartan kommt zu Fuß. Er legt die Hand an den Stamm, als würde er einen Preis schätzen.
+
+**VARTAN:** „Kaç yaşında?“ *(Wie alt ist er?)*
+
+**NIYAZI:** „Kesersen öğrenirsin. Kesmezsen torunun sorar.“ *(Wenn du ihn fällst, erfährst du es. Wenn nicht, kann dein Enkel noch fragen.)*
+
+Vartan sieht die Gasse hinunter. Vier Stümpfe. Dann schaut er genauer hin. Aus dem ersten kommt ein grüner Trieb, so lang wie ein Finger. Aus dem zweiten auch.
+
+**NIYAZI:** „Gövdeyi kestin. Kök duruyor.“ *(Den Stamm hast du gefällt. Die Wurzel ist noch da.)*
+
+Auf Vartans Mantelknopf ist ihr Zeichen zu sehen. Ein Baum ohne Wurzeln. Er schließt den Knopf.
+
+**VARTAN:** „O zaman bir dahaki sefere kökünden başlarız.“ *(Dann fangen wir beim nächsten Mal mit der Wurzel an.)*
+
+Er nickt den Männern zu. Sie nehmen die Säge und gehen mit ihm. Der Baum steht. Keiner auf der Bank hat sich bewegt. Erst als der Wagen weg ist, lässt Galip die Nüsse los, die er die ganze Zeit in der Faust hatte.
+
+**Letztes Bild:** ein grüner Trieb auf einem alten Stumpf.
+
+**Wer überspringt, liest:** „Der letzte alte Baum steht noch, weil sechs Nachbarn einfach daruntersaßen. Und aus den Stümpfen wächst etwas.“
+
+**Das bringt die Straße:** Neben jedem freien Haus im Dorf wächst ab jetzt ein kleiner Baum. Er wird mit jeder Straße ein Stück größer.
+
+**Abhängigkeiten in dieser Straße**
+
+| Was | Braucht man | Hilft, ist aber nicht nötig |
+|---|---|---|
+| Jedes der sechs Häuser | „Die Rechnung“ ist gespielt | İdris (21) ist bei Niyazi nur zu sehen, wenn er schon zu Hause ist |
+| Der Nussbaum | alle sechs Häuser | |
+| Später | niemand ist Bedingung | Hulusi liest in 6.1 die alte Schrift schneller |
 
 ## 4.8 Die Schule
 
@@ -1402,6 +1902,504 @@ Vartan schlägt das Heft auf und streicht ein Wort durch. Man kann es gerade noc
 
 **Wer überspringt, liest:** „Istanbul hat vom Feuer erfahren. Vartan und Dijwar stehen unter Druck. Das macht sie gefährlicher.“
 
+## Die achte Straße: Die Straße zur Schule
+
+Sechs Häuser, freie Reihenfolge. Hier herrscht Dijwar. Seit das Lager in der Schule verbrannt ist, stehen hier doppelt so viele Männer wie anderswo. Wer vorher in diese Straße kommt, findet die Schule noch besetzt. Die Häuser sind in beiden Fällen dieselben.
+
+Alle, die hier wohnen, haben früher etwas beigebracht. Oder sie haben hier etwas gelernt, das sie nie vergessen haben.
+
+## Haus 46: Kazım, der Hausmeister
+
+**Aufgabe:** durch einen alten Kohlengang unter der Straße hindurch in Kazıms Keller. Der Spieler löscht hinter sich jede Spur. **Gefühl:** Spannung mit Besen. **Musik:** 6.
+
+**Davor. Eine Klappe hinter einer Hecke.** Kazım hat einen Besen dabei. Er hat immer einen Besen dabei.
+
+**KAZIM:** „Dreißig Winter habe ich hier Kohle geschippt. Da unten kenne ich jeden Stein. Oben kenne ich nur die Flecken.“
+
+**Mittendrin. Der Gang.** Über uns hört man Stiefel. Kohlenstaub rieselt. Kazım geht voran, ohne Lampe. Hinter uns fegt er die Fußspuren weg.
+
+**METEHAN (flüstert):** „Kazım Amca, hier unten sieht das doch keiner.“
+
+**KAZIM (flüstert):** „Ich sehe es.“
+
+Dann bleibt er stehen. Über uns sind die Stiefel auch stehen geblieben. Genau über uns.
+
+**DIJWAR (gedämpft, von oben):** „Burada biri var mı?“ *(Ist hier jemand?)*
+
+Kazım hebt den Besenstiel und klopft an ein Rohr. *Tock. Tock-tock.* So klang die alte Heizung jeden Morgen.
+
+Oben atmet jemand aus.
+
+**EIN WÄCHTER:** „Borular, abi.“ *(Die Rohre, Chef.)*
+
+**Danach. Kazıms Keller.** Zehn Cousengs kommen schwarz wie Schornsteinfeger aus der Klappe. Kazım sieht auf seinen Boden. Dann auf ihre Schuhe. Er zieht schweigend zehn Paar Hausschuhe aus dem Schrank. Alle haben dieselbe Größe.
+
+**KAZIM:** „Die waren für die Schüler. Für alle, die nasse Füße hatten.“
+
+**Letztes Bild:** zwei schwarze Fußabdrücke auf einem sauberen Boden. Es sind Kazıms eigene. Er lässt sie.
+
+**Wer überspringt, liest:** „Kazım hat uns durch den alten Kohlengang geführt. Dijwar stand genau über uns und hat uns für die Heizung gehalten.“
+
+## Haus 47: Latif, der Fußballtrainer
+
+**Aufgabe:** ein Rennen im überladenen Kleinbus gegen Dijwars schnellsten Mann. Der Einsatz ist der Fußballplatz. **Gefühl:** Stolz der Verlierer. **Musik:** 7, dann 8.
+
+**Davor. Eine Umkleide.** Elf alte Männer in zu engen Trikots sitzen auf einer Bank.
+
+**LATIF:** „Das ist die beste Mannschaft, die dieses Dorf je hatte.“
+
+**SAMED:** „Wie viele Spiele habt ihr gewonnen?“
+
+**LATIF:** „Eines.“ Alle elf nicken feierlich. „Aber was für eines.“
+
+**Mittendrin. Das Rennen.** Elf Männer verlagern auf Kommando ihr Gewicht.
+
+**LATIF:** „Links! Alle links! Nuri, das andere Links!“
+
+Der Bus ist langsam, aber in jeder Kurve legen sich elf Spieler hinein, und er klebt auf der Straße. Auf der Geraden verlieren wir, in den Kurven holen wir auf.
+
+**Danach. Der Platz.** Auf dem Spielfeld parken schwarze Wagen, in zwei ordentlichen Reihen. Dijwars Fahrer hat verloren und bleibt trotzdem stehen. Dijwar lehnt am Torpfosten. Er stellt den Fuß auf einen alten Ball.
+
+**DIJWAR:** „Alan sizin. Arabalar benim. Çekin de görelim.“ *(Der Platz gehört euch. Die Wagen gehören mir. Dann schiebt sie mal weg.)*
+
+Elf alte Männer krempeln die Ärmel hoch. Sie schieben. Einen Wagen nach dem anderen. Nach dem dritten helfen die Cousengs. Nach dem siebten rollt der letzte vom Rasen. Dijwar steht noch immer da, den Fuß auf dem Ball. Latif geht hin und wartet, ganz nah, bis der Fuß sich hebt.
+
+**Letztes Bild:** ein Ball rollt sehr langsam über die Linie. Elf alte Männer reißen die Arme hoch. Das zweite Spiel.
+
+**Wer überspringt, liest:** „Latifs Mannschaft hat den Fußballplatz zurück. Es war ihr zweiter Sieg überhaupt.“
+
+## Haus 48: Sadık, der Uhrmacher
+
+**Aufgabe:** einen Dieb einholen, der mit dem Pendel von Sadıks großer Uhr flieht. Sadık gibt uns genau vier Minuten. **Gefühl:** Eile, dann Stillstand. **Musik:** 7, im Takt eines Pendels.
+
+**Davor. Sadıks Haus.** Vierzig Uhren an den Wänden. Alle stehen auf zehn nach vier.
+
+**EMRE:** „Sind die kaputt?“
+
+**SADIK:** „Nein. Ich habe sie angehalten. An dem Tag, als wir gehen mussten. Um zehn nach vier.“ Er streicht einem Gehäuse über das Glas. „Ich wollte nicht, dass hier ohne mich Zeit vergeht.“
+
+Nur das Pendel der größten Uhr fehlt. Draußen heult ein Motor auf.
+
+**Mittendrin. Vier Minuten.** Ein Wagen, zwei Brücken, ein Markt. Sadık sitzt hinten und zählt nicht die Sekunden, sondern was man in ihnen tun kann.
+
+**SADIK:** „Noch drei Minuten. In drei Minuten kann man sich entschuldigen.“ Eine Kurve. „Noch eine. In einer Minute kann man Nein sagen.“
+
+In letzter Sekunde wirft der Fahrer das Pendel aus dem Fenster. Tarık fängt es mit beiden Händen und fällt dabei rückwärts auf Kerim.
+
+**Danach. Das Zimmer.** Sadık hängt das Pendel ein. Er hält es fest. Er lässt es nicht los.
+
+**SADIK:** „Wenn ich loslasse, sind zwei Jahre vorbei.“
+
+**SERDAR:** „Die sind schon vorbei, Amca.“
+
+Sadık nickt. Dann nimmt er die Hand weg.
+
+**Letztes Bild:** der erste Zeiger springt um eine Minute weiter. Elf nach vier.
+
+**Wer überspringt, liest:** „Sadık hatte alle Uhren angehalten, als er gehen musste. Jetzt gehen sie wieder.“
+
+## Haus 49: Nevzat, der Schulfreund
+
+**Aufgabe:** Nevzat nach Hause begleiten und ihm Fragen über Opa stellen. Er beantwortet jede. Nur nicht die, auf die es ankommt. **Gefühl:** Wärme und ein kleines Ziehen. **Musik:** 1.
+
+**Davor. Ein Café in Çayıralan.** Nevzat sieht uns alle zehn der Reihe nach an.
+
+**NEVZAT:** „Die Ohren. Ihr habt alle seine Ohren.“
+
+Zehn Cousengs fassen sich gleichzeitig an die Ohren.
+
+**Mittendrin. Die Schulstraße.** Er zeigt auf ein Fenster im ersten Stock.
+
+**NEVZAT:** „Da ist er raus. Mitten in der Stunde. Der Lehrer dreht sich zur Tafel, dein Opa steht auf, macht das Fenster auf und springt.“
+
+**EMRE:** „Warum?“
+
+**NEVZAT:** „Das habe ich ihn auch gefragt. Sechzig Jahre lang.“ Er lacht. „Er hat immer gesagt: ‚Weil die Tür zu war.‘“
+
+**KERIM:** „War sie zu?“
+
+**NEVZAT:** „Nein.“
+
+Man kann ihn vieles fragen: was Opa gern gegessen hat, ob er gut war in der Schule, in wen er verliebt war. Auf das Letzte legt er den Finger an die Lippen und grinst.
+
+Dijwars Wagen rollt langsam neben uns her, der Motor läuft. Das Fenster ist einen Spalt offen. Nevzat bleibt stehen, hört auf zu erzählen und redet ganz laut über das Wetter. Erst als der Wagen vorbei ist, zwinkert er.
+
+**Danach. Nevzats Fenster.** Im Holz des Rahmens stecken zwei eingeritzte Buchstaben. Einer ist ein N. Der andere ist Opas.
+
+**NEVZAT:** „Ruft ihn mal an. Sagt ihm, ich bin wieder da. Er soll die Tür nehmen.“
+
+Selçuk holt sein Handy heraus. Da ruft Nevzat von drinnen, der Tee sei fertig.
+
+**SELÇUK:** „Nachher.“
+
+Er steckt das Handy wieder ein.
+
+**Letztes Bild:** zwei Buchstaben in einem Fensterrahmen.
+
+**Wer überspringt, liest:** „Nevzat ging mit Opa zur Schule. Opa ist einmal mitten im Unterricht aus dem Fenster gesprungen. Warum, hat er ihm nie gesagt.“
+
+## Haus 50: Ramazan, der Trommler der Nacht
+
+**Aufgabe:** **Schießerei.** Dijwars Männer kommen im Morgengrauen. Ramazan weckt mit seiner Trommel die Nachbarn, und aus jedem freien Haus bekommt der Spieler Deckung. **Gefühl:** Gänsehaut. **Musik:** nur die Trommel, dann 8.
+
+**Davor. Ramazans Treppe, halb vier.** In den Fastennächten ist er immer durch die Gassen gegangen und hat alle geweckt, damit keiner das Essen verschläft.
+
+**RAMAZAN:** „Alle haben geschimpft. Jede Nacht. Und wenn ich krank war, haben sie gefragt, wo ich bleibe.“
+
+Oben an der Straße gehen Scheinwerfer an. Viele.
+
+**Mittendrin. Die Straße.** Dijwar hat niemanden gewarnt. Seine Männer sind schon auf halbem Weg. Wir sind zu wenige. Ramazan hängt sich die Trommel um.
+
+*Bum. Bum. Bum.*
+
+Ein Fenster geht auf. Dann noch eines. Hamdi steht im Nachthemd auf seinem Traktor und schaltet das Fernlicht ein. Mehmet stellt den Lkw quer. Aus jedem freien Haus kommt Licht und genau dahinter Deckung. Der Spieler arbeitet sich von Haus zu Haus vor.
+
+Ein Schuss geht durch die Trommel. Ramazan sieht auf das Loch. Er sieht auf seinen Schlägel.
+
+**RAMAZAN:** „Ist ja nur ein Loch.“
+
+Er schlägt weiter. Sie klingt jetzt tiefer.
+
+**Danach. Sonnenaufgang.** Die Straße ist voller Nachbarn in Schlafanzügen. Dijwar steht oben, allein auf der Kuppe, und hat alles gesehen. Nicht uns. Die Fenster. Er zählt sie.
+
+**Letztes Bild:** eine Trommel mit einem Loch. Durch das Loch scheint die Sonne.
+
+**Wer überspringt, liest:** „Ramazan hat das Dorf geweckt, als Dijwars Männer kamen. Jeder Nachbar hat Licht gemacht. Zu uns gehören jetzt viele Fenster.“
+
+## Haus 51: Selami, der Eisverkäufer
+
+**Aufgabe:** sechs Kübel Eis bei größter Hitze ins Dorf bringen, bevor sie geschmolzen sind. Jede Minute wird eine Sorte flüssig. **Gefühl:** Albernheit, dann ein einfaches Glück. **Musik:** 4.
+
+**Davor. Eine Landstraße, das Kühlgerät ist ausgefallen.** Selami schaut in den ersten Kübel.
+
+**SELAMI:** „Vanille hat noch zwölf Minuten. Pistazie acht. Die Zitrone hat schon aufgegeben.“
+
+Langsam drehen sich alle zu Tarık um. Tarık hat seit Stuttgart auf diesen Moment gewartet. Er öffnet den Kofferraum. Drei nagelneue Kühltaschen.
+
+**TARIK:** „Sagt es.“
+
+**KERIM:** „Nein.“
+
+**TARIK:** „Dann schmilzt die Pistazie.“
+
+**KERIM (sehr leise):** „Du hattest recht.“
+
+**Mittendrin. Die Fahrt.** Mit offenen Fenstern, auf Schattenseiten, durch jede Furt im Bach. An der Sperre ist es so heiß, dass der Asphalt flimmert. Die Wachen in ihren schwarzen Jacken sehen aus wie gekochter Kaffee. Selami steigt aus und stellt ihnen zwei Waffeln auf die Schranke.
+
+**SELAMI:** „Erimeden.“ *(Bevor es schmilzt.)*
+
+Sie sehen sich um. Sie nehmen sie. Sie müssen die Schranke loslassen, um beide Hände zu haben.
+
+**Danach. Die Schulmauer.** Auf einmal stehen alle an. Hamdi vor Osman, Osman vor Cemal, der sich beschwert. Deniz, wenn er schon zu Hause ist, bekommt die erste Kugel. Jeder isst sein Eis, als hätte er es eilig, und keiner hat es eilig.
+
+Dann hört man ein Tesbih. Dijwar steht am Ende der Schlange. Er hat sich nicht angestellt. Aber er steht dort. Die Männer vor ihm hören auf zu essen. Selami füllt eine Waffel, wischt den Rand ab und hält sie ihm hin. Dijwar sieht sie an, bis das Eis über Selamis Finger läuft. Dann geht er.
+
+**SELAMI:** „Zitrone. Die war sowieso hin.“
+
+Niemand lacht, bis Dijwar um die Ecke ist. Dann lachen alle zu laut.
+
+**Letztes Bild:** Tarık neben seinen Kühltaschen, wie neben einem Denkmal.
+
+**Wer überspringt, liest:** „Selamis Eis ist angekommen. Tarıks Kühltaschen haben den Tag gerettet. Kerim musste es zugeben.“
+
+## Der Straßenabschluss: Setz dich
+
+Ein Film ohne Aufgabe, knapp eine Minute. Beginnt erst, wenn die Schule schon frei ist. **Gefühl:** nackte Angst. **Musik:** keine. Nur eine Kreide.
+
+**Das Klassenzimmer, Nacht.** Emre will nur nachsehen, ob die Glocke richtig hängt. Er drückt auf den Lichtschalter. Nichts. Im Dunkeln sitzt jemand in der letzten Reihe.
+
+**DIJWAR:** „Otur.“ *(Setz dich.)*
+
+Emre setzt sich. Mondlicht fällt auf die Tafel. Jemand hat mit Kreide zehn Namen untereinandergeschrieben. Es sind unsere.
+
+Dijwar steht auf und geht langsam nach vorn. Man hört jeden Schritt auf den Dielen. Er legt einen Schwamm vor Emre auf den Tisch.
+
+**DIJWAR:** „Birini sil.“ *(Lösch einen aus.)*
+
+Emre sieht den Schwamm an. Er versteht nicht, was das soll. Dann versteht er es.
+
+**EMRE:** „Hayır.“ *(Nein.)*
+
+**DIJWAR:** „Sadece tebeşir.“ *(Es ist nur Kreide.)*
+
+**EMRE:** „O zaman sen sil.“ *(Dann mach du es.)*
+
+Dijwar lächelt nicht. Er nimmt den Schwamm und geht zur Tafel. Er hebt die Hand, hält sie vor die Namen, fährt langsam daran entlang, von oben nach unten, ohne einen zu berühren. Dann legt er den Schwamm in die Rinne.
+
+**DIJWAR:** „Acelem yok.“ *(Ich habe es nicht eilig.)*
+
+Die Tür fällt zu. Emre sitzt noch lange da. Dann steht er auf, nimmt die Kreide und zieht jeden der zehn Namen nach, einen nach dem anderen, bis sie dick und weiß dastehen.
+
+**Letztes Bild:** zehn Namen an einer Tafel. Morgen. Keiner hat sie weggewischt.
+
+**Wer überspringt, liest:** „Dijwar hat in der Schule auf Emre gewartet. Er wollte, dass Emre einen unserer Namen auslöscht. Emre hat sie alle nachgezogen.“
+
+**Das bringt die Straße:** Die Schule öffnet ihre Übungsstrecke. Dort kann man jede Fahrprüfung und jede Zeitfahrt zum Spaß wiederholen.
+
+**Abhängigkeiten in dieser Straße**
+
+| Was | Braucht man | Hilft, ist aber nicht nötig |
+|---|---|---|
+| Jedes der sechs Häuser | „Die Rechnung“ ist gespielt | Kazım vor 4.8: Sein Gang ist ein leiser Zugang zur Schule |
+| Setz dich | alle sechs Häuser und 4.8 „Die Schule“ | Ist 4.8 noch nicht gespielt, wartet der Abschluss. Die Karte sagt das im Klartext |
+| Später | niemand ist Bedingung | Ramazan warnt bei Kämpfen |
+
+## Die neunte Straße: Die Gasse der zwei Brunnen
+
+Sieben Häuser, freie Reihenfolge. Hier herrscht Vartan. Jeder Rückkehrer findet am ersten Morgen einen Umschlag aus schwerem Papier vor der Tür. Darin liegt eine höfliche Einladung, wieder auszuziehen, mit Vartans Unterschrift. Hamdi, der von gegenüber zum Helfen kommt, kann mit so viel Papier nichts anfangen. Er faltet daraus Boote.
+
+**VARTAN:** „Kâğıt sabırlıdır. Ben de.“ *(Papier ist geduldig. Ich auch.)*
+
+In dieser Gasse siegt man nicht mit Kraft. Man siegt, indem man auf etwas besteht.
+
+## Haus 52: Şaban, der Totengräber
+
+**Aufgabe:** nachts leise auf den Hügel und das verschlossene Friedhofstor öffnen, ohne dass die Kette klirrt. **Gefühl:** Stille mit trockenem Humor. **Musik:** keine, nur Wind.
+
+**Davor. Der Weg zum Hügel.** Vartan hat eine Kette vor den Friedhof gelegt. Auf dem Schild steht: „Besuchszeiten werden geprüft.“
+
+**ŞABAN:** „Zwei Jahre lang hat denen da oben keiner Guten Morgen gesagt.“
+
+**KERIM:** „Merken die das?“
+
+**ŞABAN:** „Ich merke es.“
+
+**Mittendrin. Der Hügel.** Wachen mit Lampen. Der Spieler bewegt sich von Stein zu Stein. Şaban flüstert jedem im Vorbeigehen etwas zu. Einen Namen. Einen Gruß. „Dein Zaun steht noch.“ „Dein Enkel ist groß geworden.“ Man wird ruhiger, je länger man ihm zuhört.
+
+An der Kette braucht es Geduld. Glied für Glied, jedes in ein Taschentuch gewickelt.
+
+**Danach. Hinter dem Tor.** Şaban geht einmal alle Reihen ab. Er liest kein einziges Schild. Er weiß alle.
+
+**ŞABAN:** „Ich habe alle Namen im Kopf. Alle bis auf einen.“
+
+**METEHAN:** „Welchen?“
+
+Şaban antwortet nicht. Er sieht den Hügel hinauf, dorthin, wo der Weg aufhört. Dann zieht er seine Mütze zurecht.
+
+**ŞABAN:** „Kommt. Es wird kalt. Für euch.“
+
+**Letztes Bild:** sein Blick auf den Hügel.
+
+**Wer überspringt, liest:** „Der Friedhof ist wieder offen. Şaban kennt jeden Namen im Dorf, bis auf einen.“
+
+## Haus 53: Ömer, der Hirte
+
+**Aufgabe:** **Schießerei** an der Brücke. Ömers Hund läuft voraus und bleibt stehen, wo sich jemand versteckt. **Gefühl:** Sorge um den Hund, dann Erleichterung. **Musik:** 7.
+
+**Davor. Diesseits des Bachs.** Neben Ömer sitzt ein großer heller Hund. Er heißt Duman.
+
+**EMRE:** „Der bellt ja gar nicht.“
+
+**ÖMER:** „Nicht mehr. Seit sie damals kamen. Da hat er die ganze Nacht gebellt, und es hat nichts geholfen.“ Er krault ihm das Ohr. „Seitdem denkt er, es bringt nichts.“
+
+**Mittendrin. Die Brücke.** Duman geht voran, tief am Boden. Bleibt er stehen und hebt die Pfote, steht hinter dieser Mauer jemand. Der Spieler gibt ihm Deckung. Kein Schuss geht je in Richtung des Hundes. Die Männer der Köksüzler haben selbst welche zu Hause, und einer ruft es sogar:
+
+**WÄCHTER:** „Köpeğe dikkat edin lan!“ *(Passt auf den Hund auf, Mann!)*
+
+**Danach. Auf der anderen Seite.** Der Weg gabelt sich in vier Gassen. Ömer bleibt stehen. Er war so lange weg, und es ist dunkel. Duman geht einfach weiter, setzt sich vor die dritte Tür und wartet.
+
+**ÖMER:** „Das ist sie.“ Seine Stimme gehorcht ihm nicht ganz. „Er hat es sich gemerkt. Und ich musste überlegen.“
+
+**Letztes Bild:** der Hund vor dem Haus. Er sieht in die Nacht und macht das Maul auf. Kein Laut. Noch nicht.
+
+**Wer überspringt, liest:** „Ömers Hund Duman hat nach Hause gefunden. Er hat aufgehört zu bellen, als das Dorf besetzt wurde.“
+
+*Für das Team: In 7.4 „Drei Anrufe“ bellt irgendwo ein Hund. Das ist Duman. Niemand sagt es dazu.*
+
+## Haus 54: Tayfun, der Anstreicher
+
+**Aufgabe:** mit neun offenen Farbeimern auf der Ladefläche um den Dorfplatz driften. Nur ein ganz gleichmäßiger Drift hält sie aufrecht. **Gefühl:** Leichtsinn, dann Freiheit. **Musik:** 4.
+
+**Davor. Ein Lager mit grauen Eimern.** Tayfun musste für Vartan zwei Jahre lang alles weiß und grau streichen.
+
+**TAYFUN:** „Weißt du, wie viele Arten Grau es gibt? Ich schon. Ich will nie wieder darüber reden.“
+
+Er hat heimlich neun Farben gemischt. Die Deckel haben sie ihm weggenommen.
+
+**Mittendrin. Der Platz.** Die einzige freie Ausfahrt führt einmal ganz um den Brunnen. Zu langsam, und die Wachen holen uns ein. Zu ruckartig, und alles schwappt.
+
+**TAYFUN:** „Nicht lenken. Streichen! Ein Strich, ohne abzusetzen!“
+
+Acht Eimer bleiben stehen. Der neunte kippt. Hinter uns bleibt ein vollkommener, leuchtend grüner Kreis auf dem Pflaster.
+
+**Danach. Am Platz.** Vartan betrachtet ihn. Ein Tropfen Grün ist auf seinen Mantel gespritzt. Er sieht ihn. Alle sehen, dass er ihn sieht.
+
+**VARTAN:** „Yarın gri olacak burası.“ *(Morgen ist das hier wieder grau.)*
+
+Tayfun hält ihm den leeren Pinsel hin.
+
+**TAYFUN:** „Boyacınız istifa etti.“ *(Ihr Anstreicher hat gekündigt.)*
+
+**Letztes Bild:** ein grüner Kreis auf dem Dorfplatz, von oben. Er sieht aus wie der erste Punkt auf unserer Karte.
+
+**Wer überspringt, liest:** „Tayfun streicht wieder in Farbe. Ein Eimer ist umgekippt. Der Kreis bleibt.“
+
+## Haus 55: Ulvi, der Notar
+
+**Aufgabe:** drei Durchschläge finden, die Ulvi vor zwei Jahren selbst gestempelt hat. Er weiß genau, was darauf steht. Er muss es trotzdem sehen. **Gefühl:** Schuld, dann Haltung. **Musik:** 3, ganz leise.
+
+**Davor. Ulvis Küche in Çayıralan.** Er liest eines von Vartans Papieren laut vor. Seine Stimme ist fest. Dreimal stockt er.
+
+**METEHAN:** „Was ist an diesen Stellen?“
+
+**ULVI:** „An diesen Stellen hätte ich fragen müssen.“ Er dreht das Blatt um. Unten steht sein eigener Stempel. „Es war Freitag, kurz vor Feierabend. Alles sah richtig aus. Er war sehr höflich. Und ich war müde.“
+
+Er sieht uns an.
+
+**ULVI:** „Zwölf Familien. Weil ich nach Hause wollte.“
+
+**Mittendrin. Die Suche.** Ein Archivkeller, ein Aktenschrank, der Koffer eines Wächters. Jedes Blatt allein beweist nichts. Zusammen zeigen sie nur, wo ein einziger Satz gefehlt hat: „Haben Sie die Familie gefragt?“
+
+Im Keller sitzt Vartan an einem Tisch und wartet. Er hat das dritte Blatt schon herausgesucht. Er schiebt es Ulvi hin.
+
+**VARTAN:** „İmza sizin. Ben sadece rica ettim.“ *(Die Unterschrift ist Ihre. Ich habe nur darum gebeten.)*
+
+**ULVI:** „Doğru.“ *(Das stimmt.)*
+
+Damit hat Vartan nicht gerechnet. Er hatte sich auf eine Ausrede gefreut.
+
+**Danach. Ulvis Tisch.** Er macht drei Kreuze an den Rand, mit ruhiger Hand. Rechtlich ändert das nichts. Dann geht er hinaus und klopft an zwölf Türen. Nicht alle machen auf. Er klopft trotzdem an jede.
+
+**Letztes Bild:** drei Kreuze am Rand eines Papiers.
+
+**Wer überspringt, liest:** „Ulvi war Notar und hat Vartans erste Papiere gestempelt, ohne nachzufragen. Er hat es zwölf Familien selbst gesagt. Metehan hat von ihm gelernt, wo man fragen muss.“
+
+## Haus 56: Vahit, der nach Gehör fährt
+
+**Aufgabe:** Vahit nach Hause bringen. Karte und Wegweiser sind aus. Nur seine Worte zeigen den Weg. **Gefühl:** Vertrauen. **Musik:** keine, damit man alles hört.
+
+**Davor. Ein Torbogen.** Vahit sieht seit vielen Jahren nichts mehr. Er hält das Gesicht in den Wind.
+
+**VAHIT:** „Vartan hat alle Straßenschilder ausgetauscht. Damit sich keiner mehr zurechtfindet.“ Er lacht leise. „Das hat mich nicht besonders getroffen.“
+
+**Mittendrin. Die Gassen.** Nebel. Wir sehen kaum die eigene Motorhaube. Vahit sitzt neben uns und hat das Fenster offen.
+
+**VAHIT:** „Hier riecht es nach Brot. Jetzt links. Gleich kommt Wasser auf Stein. Da. Hinter dem zweiten Echo rechts.“
+
+Der Spieler hört genau dasselbe: links ein Tropfen, rechts ein offener Hof. Wer hinhört, findet den Weg. Die Wachen fahren im Nebel dreimal aneinander vorbei.
+
+Kurz vor dem Haus hebt Vahit die Hand.
+
+**VAHIT:** „Da steht einer. Er hält die Luft an.“
+
+Ein Streichholz flammt auf. Vartan, an der Hauswand.
+
+**VARTAN:** „Nasıl bildiniz?“ *(Woher wussten Sie das?)*
+
+**VAHIT:** „Pahalı sabun.“ *(Teure Seife.)*
+
+Vartan bläst das Streichholz aus. Es macht für ihn einen Unterschied. Für Vahit nicht.
+
+**Danach. Die Hauswand.** Vahit legt beide Hände an die Steine. Seine Finger finden eine Kerbe, dann noch eine. Dort hat man früher gemessen, wie groß er geworden war.
+
+**VAHIT:** „Ich habe sie mir immer höher vorgestellt.“
+
+**Letztes Bild:** zwei Hände an einer Wand. Er lässt sie lange dort.
+
+**Wer überspringt, liest:** „Vahit ist blind und hat uns durch den Nebel geführt. Er kennt das Dorf am Klang und am Geruch.“
+
+## Haus 57: Yavuz, der Sprinter
+
+**Aufgabe:** eine rollende Straßensperre bilden, damit Yavuz zu Fuß an den Wachen vorbeikommt. Er ist in den Gassen schneller als jedes Auto. **Gefühl:** reiner Schwung. **Musik:** 7.
+
+**Davor. Ein Feldweg.** Yavuz ist dreiundsechzig und bindet sich die Schuhe.
+
+**TARIK:** „Wir fahren dich doch.“
+
+**YAVUZ:** „Ihr haltet mich auf.“
+
+**Mittendrin. Die Verfolgung.** Er läuft los. Zwei schwarze Wagen hinter ihm, wir dazwischen. Er springt über Mauern, durch ein Wohnzimmer („Guten Appetit!“), über Hamdis Traktor. Der Spieler drängt die Verfolger ab, sperrt Gassen und öffnet Lücken.
+
+Unterwegs klebt Vartans Einladung an einer Laterne. Yavuz reißt sie im Laufen ab, liest sie im Laufen und gibt sie dem Mann zurück, der sie gerade aufgehängt hat.
+
+**YAVUZ:** „Zamanım yok!“ *(Keine Zeit!)*
+
+**Danach. Sein Haus.** Wir kommen mit quietschenden Reifen um die Ecke. Er sitzt schon auf der Stufe und isst einen Apfel.
+
+**SAMED (außer Atem, obwohl er gefahren ist):** „Warum läufst du eigentlich immer?“
+
+Yavuz kaut eine Weile.
+
+**YAVUZ:** „An dem Tag damals bin ich auch gelaufen. Ins Nachbardorf, Hilfe holen. Ich war der Schnellste.“ Er betrachtet den Apfel. „Es ist keiner gekommen. Seitdem laufe ich die Strecke jeden Tag. Falls ich damals zu langsam war.“
+
+Samed setzt sich neben ihn. Zum ersten Mal hat er keinen Spruch.
+
+**SAMED:** „Heute ist einer gekommen.“
+
+**Letztes Bild:** ein Apfelbutzen auf der Stufe. Daneben zwei Paar Schuhe, ausgezogen.
+
+**Wer überspringt, liest:** „Yavuz ist zu Fuß schneller als wir im Auto. Er läuft, seit er damals vergeblich Hilfe holen wollte.“
+
+## Haus 58: Zafer, der Veteran
+
+**Aufgabe:** eine Belagerung ohne Waffen beenden. Der Spieler serviert Tee, hört zu und findet für jeden Wächter den richtigen Satz. **Gefühl:** Langeweile, Wärme, Würde. **Musik:** 1, spät.
+
+**Davor. Zafers Tor.** Acht Wächter mit Gewehren. Zehn Cousengs mit Gewehren. Dazwischen Zafer, mit einem Tablett.
+
+**ZAFER:** „Für mein Haus schießt keiner. Ich habe genug Häuser gesehen, für die geschossen wurde. Es blieb nie eines übrig.“
+
+Er zeigt auf die Hauswand.
+
+**ZAFER:** „Dort anlehnen. Alle.“
+
+Wir lehnen unsere Gewehre an die Wand. Die Wächter sehen sich an und lassen ihre, wo sie sind.
+
+**ZAFER (auf Türkisch, freundlich):** „Çay iki elle içilir.“ *(Tee trinkt man mit beiden Händen.)*
+
+**Mittendrin. Ein langer Tag.** Erstes Glas: Keiner sagt etwas. Viertes Glas: Einer fragt, ob es Zucker gibt, und lehnt sein Gewehr an die Wand, weil er zwei Hände braucht. Siebtes Glas: Jetzt lehnen alle dort, und der Jüngste erzählt von seinem Dorf. Der Spieler wählt, was er fragt. Falsche Sätze gibt es nicht, nur solche, nach denen es länger dauert.
+
+Am Nachmittag fährt Vartan vor. Er bleibt am Tor stehen und sieht acht seiner Männer mit Teegläsern im Gras sitzen.
+
+**VARTAN:** „Mesai bitti mi?“ *(Ist schon Feierabend?)*
+
+Ein Wächter steht auf. Man denkt, er holt sein Gewehr. Er stellt sein Glas auf das Tablett und spült es am Brunnen aus. Dann gehen sie, einer nach dem anderen, zu Fuß. Vartan hält sie nicht auf. Er merkt sich nur, wer es war.
+
+**Danach. Am Abend.** Zafer sammelt die Gläser ein. Achtzehn. Er zählt sie zweimal und atmet aus.
+
+**MERT KAAN:** „Hattest du keine Angst?“
+
+**ZAFER:** „Doch. Darum ja der Tee.“
+
+**Letztes Bild:** achtzehn Gewehre lehnen nebeneinander an der Wand. Man sieht nicht mehr, welche wem gehören.
+
+**Wer überspringt, liest:** „Zafer hat sein Haus mit Tee befreit. Es hat einen ganzen Tag gedauert. Kein Schuss ist gefallen.“
+
+## Der Straßenabschluss: Papierboote
+
+Ein kleiner spielbarer Moment ohne Zeitdruck, danach ein kurzer Film. **Gefühl:** Verspieltheit, dann Kälte. **Musik:** 1, ein Instrument.
+
+**Die zwei Brunnen, Abend.** Zwischen dem oberen und dem unteren Brunnen läuft eine alte Steinrinne. Hamdi hat eine ganze Kiste voller Boote. Jeder Nachbar setzt eines hinein. Der Spieler faltet sein eigenes, mit vier einfachen Wischgesten. Es wird etwas schief.
+
+**HAMDI:** „Das sinkt.“
+
+**DU:** „Abwarten.“
+
+Dutzende weiße Boote treiben durch die Gasse. Auf jedem steht „Hochachtungsvoll“ und darunter eine schöne Unterschrift. Im Wasser wird die Tinte weich. Sie zieht blaue Fäden. Am unteren Brunnen ist nichts mehr zu lesen.
+
+Dort unten steht Vartan. Die Boote sammeln sich vor seinen Schuhen. Er bückt sich, nimmt das schiefste heraus und faltet es auf. Ein leeres, nasses Blatt.
+
+**SELÇUK:** „Bir imza yetmiyormuş.“ *(Eine Unterschrift reicht wohl doch nicht.)*
+
+Vartan streicht das Papier an der Brunnenkante glatt. Ganz sorgfältig.
+
+**VARTAN:** „Mürekkep hatası. Bir dahaki sefere kâğıt kullanmam.“ *(Ein Fehler in der Tinte. Beim nächsten Mal nehme ich kein Papier.)*
+
+Er lässt das Blatt liegen und geht. Erst nach ein paar Sekunden begreift man, was er damit gemeint hat. Hamdi hört auf zu falten.
+
+**Letztes Bild:** ein schiefes Boot, das als einziges noch schwimmt.
+
+**Wer überspringt, liest:** „Aus Vartans Briefen sind Papierboote geworden. Er hat gesagt, beim nächsten Mal nimmt er kein Papier.“
+
+**Das bringt die Straße:** Metehan kann Angebote und Verträge der Köksüzler ab jetzt vorab lesen. Die Karte zeigt, an welcher Stelle sie eine Falle enthalten.
+
+**Abhängigkeiten in dieser Straße**
+
+| Was | Braucht man | Hilft, ist aber nicht nötig |
+|---|---|---|
+| Jedes der sieben Häuser | „Die Rechnung“ ist gespielt | Yavuz und Ömer helfen bei Kämpfen und Verfolgungen |
+| Papierboote | alle sieben Häuser. Hamdi ist seit Straße 1 zu Hause | |
+| Später | Şaban für 6.3 und 7.2 | |
+
 ## 4.9 Die Jagd
 
 Beginnt bei 40 % des Dorfes. **Aufgabe:** Dijwar durch die Gassen abhängen. **Gefühl:** erst Lachen, dann Gänsehaut. **Musik:** 7.
@@ -1462,6 +2460,292 @@ Die Tür schließt sich. Vartan tippt weiter. Nach einer Weile merkt er, dass er
 
 **Wer überspringt, liest:** „Dijwar plant etwas. Vartan hat es gehört und tut so, als wäre nichts.“
 
+## Die zehnte Straße: Die Gasse am Westhang
+
+Sieben Häuser, freie Reihenfolge. Von hier oben sieht man das ganze Dorf, und abends liegt die Sonne am längsten auf den Mauern. Hier sind Vartan und Dijwar zusammen. Vartan redet. Dijwar steht daneben und schweigt. Nach allem, was wir von ihm kennen, ist das unheimlicher als jedes Brüllen.
+
+Es ist die hellste Straße im ganzen Dorf. Es wird gefeiert, gesungen und zu viel gegessen. Wir merken fast nicht, wie still es auf der anderen Seite geworden ist.
+
+## Haus 59: Adem, der Obstbauer
+
+**Aufgabe:** eine Ladung reifer Aprikosen nach Hause fahren. Je schneller man fährt, desto mehr Saft läuft aus der Ladefläche, und dem Saft folgen die Wespen. **Gefühl:** Übermut. **Musik:** 4.
+
+**Davor. Ein Obstgarten.** Adem drückt vorsichtig mit dem Daumen auf eine Frucht.
+
+**ADEM:** „Gestern waren sie perfekt. Morgen sind sie Marmelade. Heute müssen wir uns beeilen.“
+
+**Mittendrin. Der Westhang.** Hinter uns hängt ein schwarzer Wagen mit offenem Verdeck. Vartan sitzt hinten und liest. Ein dünner goldener Faden läuft von unserer Ladefläche auf die Straße. Erst kommt eine Wespe. Dann kommt der Rest der Familie.
+
+**KERIM (sieht in den Spiegel):** „Die mögen ihn.“
+
+Der Fahrer schlägt um sich. Der Wagen schlingert und bleibt stehen. Dijwar sitzt vorn. Er bewegt sich nicht. Eine Wespe läuft über seine Narbe. Er sieht nur uns hinterher.
+
+**Danach. Adems Hof.** Ein Drittel der Aprikosen ist Brei. Adem steckt den Finger hinein und überlegt.
+
+**ADEM:** „Marmelade.“
+
+Die ganze Nacht ist Adem unterwegs. Am Morgen steht vor jeder Tür im Dorf ein Glas. Auch vor denen, hinter denen noch niemand wohnt.
+
+**EMRE:** „Da wohnt doch keiner.“
+
+**ADEM:** „Die hält sich.“
+
+**Letztes Bild:** ein Glas Marmelade vor einer dunklen Tür.
+
+**Wer überspringt, liest:** „Adems Aprikosen sind angekommen, zumindest als Marmelade. Er hat auch denen ein Glas hingestellt, die noch nicht zurück sind.“
+
+## Haus 60: Bayram, der Geburtstag hat
+
+**Aufgabe:** Bayram pünktlich nach Hause bringen. Unterwegs merken wir, warum er es so eilig hat, und müssen nebenbei heimlich ein Fest organisieren. **Gefühl:** Herzlichkeit. **Musik:** 4.
+
+**Davor. Eine Konditorei.** Bayram trägt eine Schachtel, als wäre sie aus Glas.
+
+**SERDAR:** „Für wen ist die?“
+
+**BAYRAM:** „Für … niemanden.“
+
+Auf dem Deckel steht „Alles Gute, Bayram“. In seiner eigenen Handschrift.
+
+**Mittendrin. Die Fahrt.** Er soll nichts merken. Der Spieler fährt Umwege, während die anderen über Funk flüstern.
+
+**SAMED (über Funk):** „Wir brauchen eine Kerze!“
+
+**KERIM (über Funk):** „Ich habe eine Zündkerze!“
+
+**BAYRAM:** „Was sagen die?“
+
+**DU:** „Verkehrsfunk.“
+
+**Danach. Bayrams Haus.** Alles ist dunkel. Er stellt die Schachtel auf den Tisch, macht sie auf und setzt sich davor. Er holt Luft, um sich selbst etwas zu sagen.
+
+Das Licht geht an. Zehn Cousengs und alle Nachbarn fangen gleichzeitig an zu singen, jeder in einer anderen Tonart. Auf der Torte steckt eine Zündkerze.
+
+**BAYRAM:** „Woher wusstet ihr …“
+
+**GÖKHAN:** „Du heißt Bayram.“ *(Das bedeutet Festtag.)*
+
+Er schneidet an. Er hat eine Torte für einen gekauft. Jeder bekommt ein Stück, so groß wie ein Daumen. Alle sagen, sie seien satt.
+
+Draußen auf der Gasse gehen Vartan und Dijwar vorbei. Dijwar bleibt vor dem hellen Fenster stehen und sieht hinein. Er sieht einen nach dem anderen von uns an. Vartan muss ihn zweimal beim Namen rufen.
+
+**Letztes Bild:** zehn Cousengs, die furchtbar falsch singen, von draußen durch die Scheibe gesehen.
+
+**Wer überspringt, liest:** „Bayram hatte Geburtstag und wollte es keinem sagen. Jetzt weiß es das ganze Dorf.“
+
+## Haus 61: Cevdet, der Filmvorführer
+
+**Aufgabe:** fünf Filmrollen in fünf Häusern finden und in die richtige Reihenfolge bringen. Ein Standbild auf jeder Dose hilft. **Gefühl:** Staunen, dann Wehmut. **Musik:** das Rattern eines Projektors.
+
+**Davor. Ein leerer Saal.** Cevdet hat jeden Sommer eine weiße Wand am Westhang angestrahlt. Das ganze Dorf saß davor, auf Kissen, auf Dächern, im Baum.
+
+**CEVDET:** „Immer derselbe Film. Wir hatten nur einen. Jeder konnte ihn auswendig, und trotzdem haben alle an derselben Stelle geweint.“
+
+**Mittendrin. Die Suche.** Die Rollen liegen unter einem Bett, in einem Backofen, als Türstopper in einer Wachstube. Der Spieler sortiert sie: erst der Aufbruch, dann der Streit, dann die lange Reise.
+
+**Danach. Die Wand, Nacht.** Das halbe Dorf sitzt auf Kissen. Der Projektor rattert. Ein Mann kehrt nach langer Zeit in sein Dorf zurück. Er geht auf eine Tür zu. Er hebt die Hand.
+
+Weißes Licht. Der Film ist gerissen. Das Ende fehlt.
+
+Alle stöhnen. Dann wird es still, und alle sehen Cevdet an. Er stellt sich in den Lichtkegel, sodass sein Schatten auf die Wand fällt, und hebt die Hand, genau wie der Mann im Film.
+
+**CEVDET:** „Er klopft. Und von innen sagt eine Stimme …“
+
+Er findet das Wort nicht. Er weiß es noch. Aber er bringt es nicht heraus.
+
+**DAS DORF (leise, alle zusammen):** „Nerede kaldın?“ *(Wo bleibst du denn?)*
+
+**Letztes Bild:** ein Lichtkegel voller Staub.
+
+**Wer überspringt, liest:** „Cevdets Film lief wieder am Westhang. Das Ende fehlt. Das Dorf kennt es auswendig.“
+
+## Haus 62: Doğan, der Falkner
+
+**Aufgabe:** einen flüchtenden Wagen verfolgen, den man nicht sehen kann. Man sieht nur den Falken darüber. **Gefühl:** Weite. **Musik:** 7, sehr luftig.
+
+**Davor. Ein Felsen über dem Dorf.** Auf Doğans Handschuh sitzt ein Falke. Gökhan steht sehr weit daneben.
+
+**DOĞAN:** „Er tut nichts.“
+
+**GÖKHAN:** „Das sagen alle.“
+
+Dijwars Männer haben Doğans Hausrat auf einen Wagen geladen und sind damit in die Hohlwege gefahren. Von unten ist dort nichts zu erkennen.
+
+**Mittendrin. Die Hohlwege.** Der Falke kreist. Zieht er einen engen Kreis, biegt der Wagen ab. Steht er in der Luft, hat er angehalten. Der Spieler schaut mehr nach oben als auf die Straße.
+
+**DOĞAN:** „Ihr fahrt, als müsstet ihr ihn fangen. Ihr müsst nur dort sein, wo er hinsieht.“
+
+**Danach. Der Felsen, Abendsonne.** Doğan pfeift. Der Falke kommt aus der Sonne, fliegt an Doğans Arm vorbei und landet auf Gökhans.
+
+Gökhan, zwei Meter groß, atmet nicht.
+
+**GÖKHAN (ohne die Lippen zu bewegen):** „Was mache ich jetzt?“
+
+**DOĞAN:** „Nichts. Er sucht sich immer den höchsten Ast.“
+
+Weit unten auf der Straße steht ein schwarzer Wagen. Zwei Männer daneben. Man erkennt sie an der Größe. Der Falke sieht hin. Er lässt sie nicht aus den Augen, bis sie wegfahren.
+
+**Letztes Bild:** der Falke auf Gökhans Arm. Nach einer sehr langen Weile lächelt Gökhan.
+
+**Wer überspringt, liest:** „Doğans Falke hat uns den Weg gezeigt. Danach ist er auf Gökhan gelandet. Gökhan hat sich eine Viertelstunde lang nicht bewegt.“
+
+## Haus 63: Ekrem, der dreißig Jahre in Stuttgart war
+
+**Aufgabe:** Ekrem die lange Strecke nach Hause fahren und mit ihm reden. Der Spieler wählt, wonach er fragt. **Gefühl:** zwei Heimaten in einer Brust. **Musik:** 1, dann 5.
+
+**Davor. Ein Busbahnhof.** Ekrem sitzt auf seinem Koffer und hört uns reden.
+
+**EKREM (auf Schwäbisch gefärbtem Deutsch):** „Ihr seid aus Stuttgart.“
+
+**SELIM:** „Hört man das?“
+
+**EKREM:** „Dreißig Jahre am Band. Ich höre das im Schlaf.“
+
+**Mittendrin. Die Fahrt.** Er kennt die Königstraße, den Nebel über dem Neckar und die Bäckerei, die es nicht mehr gibt. Alle reden durcheinander. Dann fragt Emre etwas, und es wird ruhig.
+
+**EMRE:** „Und wo ist jetzt zu Hause?“
+
+**EKREM:** „In Stuttgart war ich der Türke. Hier war ich der Deutsche.“ Er schaut hinaus. „Ich habe dreißig Jahre lang gedacht: nächstes Jahr. Nächstes Jahr gehe ich zurück. Dann bin ich gegangen. Und wisst ihr, was ich hier am ersten Abend gemacht habe? Ich habe nach Stuttgart telefoniert.“
+
+Keiner sagt etwas. Jeder der zehn kennt dieses Gefühl, und keiner hat je einen Satz dafür gehabt.
+
+**DU** wählst:
+
+- **„Kann man zwei haben?“** Er nickt langsam. „Man muss. Mit nur einer wäre ich ein halber Mensch.“
+- **„Bereust du es?“** „Welches von beiden?“ Er lacht. „Nein. Aber ich hätte öfter hinfahren sollen. In beide Richtungen.“
+- **Nichts.** Nach einer Weile sagt er: „Ja. Genau so.“
+
+An der Sperre beugt sich Vartan zum Fenster. Dijwar steht hinter ihm und sieht in den Wagen.
+
+**VARTAN:** „Almanya'dan gelen hep döner. Köy böyle boşaldı.“ *(Wer aus Deutschland kommt, geht auch wieder. So ist das Dorf leer geworden.)*
+
+**EKREM:** „Boşalmadı. Bekledi.“ *(Es ist nicht leer geworden. Es hat gewartet.)*
+
+**Danach. Ekrems Tür.** Er zieht einen alten Fahrschein aus der Brieftasche. Stuttgart Hauptbahnhof, einfache Fahrt. Er hat ihn nie weggeworfen.
+
+**EKREM:** „Ich wollte immer wissen, in welche Richtung die einfache Fahrt war.“
+
+**Letztes Bild:** ein alter Fahrschein zwischen zwei Fingern.
+
+**Wer überspringt, liest:** „Ekrem hat dreißig Jahre in Stuttgart gearbeitet und jeden Sommer an dieses Haus gedacht. Er sagt, man kann zwei Heimaten haben. Man muss sogar.“ Die Frage an ihn stellt der Spieler auch beim Überspringen selbst.
+
+## Haus 64: Fahri, der Posaunist
+
+**Aufgabe:** acht Wagen als Konvoi den Westhang hinauf führen, während Fahri hinten spielt. Er kann nur ein einziges Lied. **Gefühl:** Lachen, bis man mitsingt. **Musik:** Fahris Posaune, vierzehnmal dasselbe.
+
+**Davor. Ein Anhänger.** Fahri hebt die Posaune an die Lippen. Es klingt wie ein Schiff, das sich verfahren hat.
+
+**METEHAN:** „Welches Lied war das?“
+
+**FAHRI:** „Das Lied.“
+
+**Mittendrin. Der Hang.** Beim dritten Mal bitten ihn alle aufzuhören. Beim siebten hält sich ein Wächter die Ohren zu und öffnet uns mit dem Ellbogen die Schranke. Beim zehnten fährt ein schwarzer Wagen freiwillig rückwärts. Beim zwölften merkt der Spieler, dass er mit dem Finger den Takt klopft.
+
+Beim vierzehnten singt Samed mit. Dann alle.
+
+An der letzten Kehre steht Dijwar allein. Er hält sich nicht die Ohren zu. Er hört bis zum Ende zu. Als das Lied vorbei ist, klatscht er. Dreimal. Langsam. Keiner singt mehr.
+
+**Danach. Fahris Terrasse.** Er putzt das Mundstück.
+
+**TARIK:** „Warum immer nur das eine?“
+
+**FAHRI:** „Mein Vater hat es mir beigebracht. Das zweite wollte er mir am nächsten Tag zeigen.“ Er setzt die Posaune wieder an. „Da war er schon nicht mehr da.“
+
+Tarık setzt sich auf die Mauer.
+
+**TARIK:** „Spiel es noch mal.“
+
+**Letztes Bild:** Fahri gegen den Abendhimmel. Zum fünfzehnten Mal. Diesmal hören alle zu.
+
+**Wer überspringt, liest:** „Fahri kann nur ein Lied. Sein Vater hat es ihm beigebracht. Wir können es jetzt auch.“
+
+## Haus 65: Gürsel, der Bergmann
+
+**Aufgabe:** einen Lieferwagen aus einem eingebrochenen Stollen ziehen. Gürsel klopft an den Fels und lauscht. Erst wenn er nickt, darf der Spieler ziehen. **Gefühl:** Anspannung, dann tiefes Vertrauen. **Musik:** keine, nur Klopfen.
+
+**Davor. Ein schwarzes Loch im Hang.** Die Köksüzler wollten hier etwas lagern. Der Boden gab nach. Der Wagen steckt tief drin, und mit ihm ein Mann in Schwarz. Die anderen sind weggelaufen.
+
+**GÖKHAN:** „Das ist einer von denen.“
+
+Gürsel setzt schon den Helm auf.
+
+**GÜRSEL:** „Unter Tage gibt es kein ‚die‘.“
+
+**Mittendrin. Der Stollen.** Er klopft. *Tock.* Er hört. *Tock.* Der Spieler zieht eine Handbreit und hält an. Staub rieselt.
+
+**GÜRSEL:** „Der Berg redet. Man muss ihn nur ausreden lassen.“
+
+Der Mann im Wagen atmet viel zu schnell.
+
+**MANN:** „Çıkaramazsanız söyleyin.“ *(Wenn ihr mich nicht herausbekommt, sagt es mir.)*
+
+**GÜRSEL:** „Elini ver. Otuz yılda kimseyi bırakmadım.“ *(Gib mir die Hand. In dreißig Jahren habe ich keinen zurückgelassen.)*
+
+Ein letzter Ruck. Licht.
+
+**Danach. Vor dem Stollen.** Der Mann sitzt im Gras und ringt nach Luft. Oben am Weg stehen Vartan und Dijwar. Sie sind nicht gekommen, um zu helfen. Sie sind gekommen, um zu sehen, was der Wagen wert ist.
+
+**VARTAN:** „Araba sağlam mı?“ *(Ist der Wagen in Ordnung?)*
+
+Der Mann im Gras hebt langsam den Kopf. Er sieht erst Vartan an, dann Gürsel. Er steht auf, zieht die schwarze Jacke aus und legt sie auf die Motorhaube.
+
+**MANN:** „Araba sağlam.“ *(Der Wagen ist in Ordnung.)*
+
+Er geht den Hang hinunter, ohne sich umzudrehen. Dijwar sieht ihm nach. Dann sieht er uns an. Er sagt noch immer nichts.
+
+**Letztes Bild:** Gürsels Grubenlampe im Fenster seines Hauses. Er macht sie nachts nie aus.
+
+**Wer überspringt, liest:** „Gürsel hat einen Mann der Köksüzler aus dem Berg geholt. Vartan hat nur nach dem Wagen gefragt. Der Mann ist gegangen.“
+
+## Der Straßenabschluss: Die Linie
+
+Ein Gespräch mit einer einzigen Antwort, die der Spieler selbst gibt. Knapp eine Minute. Beginnt als letzter Abschluss vor der Hälfte, wenn alle Straßen von 1 bis 10 frei sind. **Gefühl:** eine echte Versuchung. **Musik:** 3, bricht ab.
+
+**Der Westhang, letztes Licht.** Vartan und Dijwar warten am Aussichtspunkt. Unter uns liegt das ganze Dorf. Die eine Hälfte leuchtet. Die andere ist dunkel. Vartan zieht mit der Schuhspitze einen Strich in den Staub.
+
+**VARTAN:** „Yarısı sizin. Sonsuza kadar. Vergi yok, adam yok, biz yokuz.“ *(Die eine Hälfte gehört euch. Für immer. Keine Abgabe, keine Wachen, und uns seht ihr nie wieder.)*
+
+Er zeigt auf die dunkle Seite.
+
+**VARTAN:** „Öbür yarısını unutun.“ *(Die andere Hälfte vergesst ihr.)*
+
+Zum ersten Mal klingt etwas, das er sagt, vernünftig. Selim rechnet im Kopf. Man sieht es ihm an. Serdar schaut hinunter auf unser Haus. Es wäre vorbei. Heute noch.
+
+Unten in der dunklen Hälfte blinkt etwas. Nur die letzte Sonne in einem leeren Fenster. Davor steht ein Glas Marmelade.
+
+Der Spieler gibt die Antwort. Es gibt drei Wege, sie zu sagen:
+
+- **Ruhig:** „O yarıda da kapılar var.“ *(In dieser Hälfte gibt es auch Türen.)*
+- **Hart:** „Çizgini al da git.“ *(Nimm deinen Strich und geh.)*
+- **Ohne Worte:** Du trittst auf die Linie und wischst sie mit dem Schuh weg.
+
+Vartan nickt, als hätte er nichts anderes erwartet. Er wirkt beinahe erleichtert, dass er wieder rechnen kann.
+
+**VARTAN:** „Yazık. Bu, kibar teklifti.“ *(Schade. Das war das höfliche Angebot.)*
+
+Dijwar hat die ganze Zeit kein Wort gesagt. Jetzt geht er an uns vorbei, sehr langsam, und sieht jedem ins Gesicht. Bei jedem klickt das Tesbih einmal. Zehnmal. Dann ist es still.
+
+Als sie weg sind, versucht Kerim zu lachen.
+
+**KERIM:** „Was war das denn?“
+
+Keiner antwortet ihm.
+
+**Letztes Bild:** der verwischte Strich im Staub. Dahinter das Dorf, halb hell, halb dunkel.
+
+**Wer überspringt, liest:** „Vartan hat uns die Hälfte des Dorfes für immer angeboten, wenn wir die andere vergessen. Wir haben Nein gesagt. Dijwar hat uns nur angesehen, einen nach dem anderen.“ Die Antwort gibt der Spieler auch beim Überspringen selbst.
+
+**Das bringt die Straße:** Der Aussichtspunkt wird zum Startplatz für Nachtfahrten. Von dort sieht man jedes helle und jedes dunkle Haus.
+
+**Abhängigkeiten in dieser Straße**
+
+| Was | Braucht man | Hilft, ist aber nicht nötig |
+|---|---|---|
+| Jedes der sieben Häuser | „Die Rechnung“ ist gespielt | |
+| Die Linie | die Straßen 1 bis 10 sind frei | Vorher wartet der Abschluss, und die Karte sagt es im Klartext |
+| Später | niemand ist Bedingung | Bayram feiert in 4.10 sichtbar mit |
+
+Sind nach dem letzten Haus mehrere Abschlüsse und 4.10 gleichzeitig bereit, kommt 4.10 immer zuletzt.
+
 ## 4.10 Die Hälfte
 
 Beginnt, sobald uns zum ersten Mal das halbe Dorf gehört. Die Szene startet erst bei der nächsten Rückkehr nach Hause. **Gefühl:** reines Glück. **Musik:** 4.
@@ -1512,21 +2796,16 @@ Bis zu „Zehn Sekunden“ bleiben alle diese Auftritte feindlich. Erst danach w
 
 ## Die anderen Häuser
 
-Das Dorf hat 129 Häuser. Die Straßen 1 bis 5 sind ausgeschrieben. Viele andere Häuser brauchen nur eine kurze Szene. Hier sind Vorlagen, jede mit eigener Aufgabe und eigenem letzten Bild. Die Bewohner sind erfunden. Der Plan für alle 129 Häuser und 20 Straßen steht in [10-gebietsplan.md](10-gebietsplan.md).
+Das Dorf hat 129 Häuser. Die Straßen 1 bis 10 sind ausgeschrieben. Viele andere Häuser brauchen nur eine kurze Szene. Hier sind Vorlagen, jede mit eigener Aufgabe und eigenem letzten Bild. Die Bewohner sind erfunden. Der Plan für alle 129 Häuser und 20 Straßen steht in [10-gebietsplan.md](10-gebietsplan.md).
 
 | Bewohner | Aufgabe | Die Szene in einem Satz | Letztes Bild |
 |---|---|---|---|
-| Rıza, Musiker | Seine Saz aus einem bewachten Haus holen | Er stimmt sie lange. Dann spielt er nur einen Ton und legt sie weg: „Morgen mehr.“ | Seine Hand auf den Saiten |
-| İsmail, Schäfer | Die Herde durch das Dorf führen | 84 Schafe laufen an 20 Männern in Schwarz vorbei. Keiner weiß, was er tun soll | Ein Schaf frisst am Banner |
-| Sadık, Uhrmacher | Eine Verfolgung, genau vier Minuten | Alle Uhren im Haus stehen auf dem Tag, an dem er gehen musste | Der erste Zeiger bewegt sich |
 | Bekir, Einzelgänger | Gespräch, kein Kampf | Er will gar nicht zurück. Ihn hat nie jemand besucht. Am Abend klopfen zehn Cousengs | Elf Gläser Tee |
 | Fikret, Fotograf | Negative aus einem Keller holen | Auf einem alten Bild steht das ganze Dorf. Ein Gesicht ist herausgekratzt | Das Loch im Bild |
 | Celal, Gärtner | Junge Bäume liefern | „Die tragen in sieben Jahren.“ „So lange willst du warten?“ „Ich habe schon länger gewartet.“ | Ein Setzling, kaum zu sehen |
 | Turan, Koch | Zutaten in der richtigen Reihenfolge holen | Er kocht für fünfzig Leute. Es kommen neun. Er deckt trotzdem für fünfzig | Fünfzig Teller |
-| Ömer, Hirte | **Schießerei** an der Brücke | Sein Hund läuft voraus und setzt sich vor die richtige Tür | Der Hund vor dem Haus |
 | İlyas, Briefträger | Alle liegen gebliebenen Briefe austragen | Ein Brief ist vierzig Jahre alt. Der Empfänger liest ihn und lächelt | Eine leere Posttasche |
 | Hikmet und Salih, Rivalen | Ein Rennen, dann ein gemeinsamer Auftrag | Jeder will vor dem anderen zu Hause sein. Sie kommen gleichzeitig an und müssen die letzte Sperre zusammen knacken | Zwei Autos, Stoßstange an Stoßstange |
-| Şaban, Totengräber | Ein Tor öffnen | „Ich habe alle Namen im Kopf. Alle bis auf einen.“ | Sein Blick auf den Hügel |
 
 **Routineaufträge** enden mit einem ganz kurzen Bild: Mehmet hupt im Vorbeifahren. Hamdi überholt niemanden. Cemal meldet etwas an Osman, der neben ihm sitzt.
 

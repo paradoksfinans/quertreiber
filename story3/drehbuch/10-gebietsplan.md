@@ -68,7 +68,12 @@ Sind alle Häuser einer Straße frei, passiert dort etwas, das es nur dort gibt.
 | 3 | Nummer null | Kurzer Film |
 | 4 | Die Tür | Kleiner spielbarer Moment ohne Zeitdruck, dann Film |
 | 5 | Regen | Kurzer Film fast ohne Worte |
-| 6 bis 20 | folgt beim Ausschreiben | abwechselnd Film, Gespräch, sichtbare Veränderung, kleiner Moment, selten ein großer Höhepunkt |
+| 6 | Auf Sendung | Kleiner spielbarer Moment, dann Film |
+| 7 | Der Nussbaum | Film mit einem einzigen Gespräch |
+| 8 | Setz dich | Film, erst nach 4.8 „Die Schule“ |
+| 9 | Papierboote | Kleiner spielbarer Moment, dann kurzer Film |
+| 10 | Die Linie | Gespräch mit eigener Antwort, als letzter Abschluss vor 4.10 |
+| 11 bis 20 | folgt beim Ausschreiben | abwechselnd Film, Gespräch, sichtbare Veränderung, kleiner Moment, selten ein großer Höhepunkt |
 
 Dafür gelten feste Regeln:
 
@@ -76,7 +81,10 @@ Dafür gelten feste Regeln:
 - Alle sind überspringbar und stehen danach in der Filmbibliothek. Die Belohnung der Straße gibt es in jedem Fall, und zwar genau einmal.
 - Ein Abschluss beginnt erst, wenn der Spieler nach Hause kommt, nie während einer Fahrt.
 - Sind mehrere bereit, zeigt die Karte sie nebeneinander, und der Spieler wählt. Es läuft nie mehr als einer hintereinander von selbst.
-- Kein Abschluss ist Bedingung für eine Hauptmission.
+- Kein Abschluss ist Bedingung für eine Hauptmission. Ist 4.10 gleichzeitig bereit, kommt sie immer zuletzt.
+- Enthält ein Abschluss eine Entscheidung, hält das Überspringen dort an.
+
+**Nichts geht für immer verloren.** Wer eine Mission verliert, kann sie beliebig oft wiederholen. Gegenstände, mit denen die Bosse drohen, bleiben dabei heil, zum Beispiel Haydars Halfter.
 
 ## Was jedes Haus bringt
 
@@ -189,77 +197,77 @@ Vor „Zehn Sekunden“, also in den Straßen 1 bis 10, ist jeder dieser Auftrit
 | 29 | **Vedat**, Funker | Suche | 2 | Eine versteckte Antenne. Je näher wir kommen, desto deutlicher hören wir den Wetterbericht. Am Ende hören wir noch jemand anderen (ausgeschrieben in Kapitel 4) | Karte: hört Funksprüche der Wachen mit | Eine Nadel fällt auf null |
 | 30 | **Sami**, Glasbläser | Uhr | 2 | Sieben glühende Gläser müssen in fünf Minuten in seinem eigenen Ofen stehen. Danach lernt man, nichts zu tun (ausgeschrieben in Kapitel 4) | Ort: neue Teegläser im Teehaus | Ein Glas, in dem sich die Sonne dreht |
 | 31 | **Faruk**, Ringer | Kampf | 4 | Er will keine Waffe. Er geht voraus, wir decken ihn, und vor der Tür hebt er den Anführer einfach hoch (ausgeschrieben in Kapitel 4) | Hilfe: hält in Kämpfen eine Tür frei | Ein Wächter, sanft auf eine Bank gesetzt |
-| 32 | **Erol**, Pförtner | Leise | 3 | Er hat 214 Schlüssel, aber Vartan hat die Schildchen (ausgeschrieben in Kapitel 4) | Weg: öffnet Hintereingänge | Ein schwarzer Schlüssel, der nirgends passt |
+| 32 | **Erol**, Pförtner | Leise | 3 | Er hat 214 Schlüssel, aber Vartan hat die Schildchen (ausgeschrieben in Kapitel 4) | Weg: öffnet Hintereingänge | Ein voller Schlüsselkasten |
 | 33 | **Ergün**, Langschläfer | Fracht | 3 | Er schläft auf dem Sofa, das wir durch einen Hinterhalt fahren. In Çayıralan konnte er seit zwei Jahren nicht schlafen (ausgeschrieben in Kapitel 4) | Vertrag: Möbelfahrten | Gökhan sitzt neben dem Sofa und passt auf |
 
 ## Abschnitt 3: Bis zur Hälfte
 
 ### Straße 6: Die Gasse hinter dem Teehaus
 
-**Hier herrscht:** Dijwar. Er stellt einen Lautsprecher auf, um uns Befehle zuzurufen. Kerim findet das Kabel. Am nächsten Morgen steht Dijwar selbst da und braucht keinen Lautsprecher.
+**Hier herrscht:** Dijwar. Seine Stimme kommt den ganzen Tag aus einem Lautsprecher. Der Abschluss heißt „Auf Sendung“.
 
 | Nr. | Wer | Art | Stärke | Das Besondere | Das bringt es | Letztes Bild |
 |---|---|---|---|---|---|---|
-| 34 | **Rıza**, Musiker | Leise | 4 | Die Saz aus dem bewachten Haus holen (Vorlage in Kapitel 4) | Geschichte: abends spielt er im Teehaus | Seine Hand auf den Saiten |
-| 35 | **Bilal**, Trommler | Konvoi | 4 | Er trommelt den Takt, nach dem die Kolonne fährt. Die Wachen nicken unbewusst mit | Hilfe: Konvois bleiben enger zusammen | Ein Wächter klopft auf sein Lenkrad |
-| 36 | **Yakup**, Koffermacher | Suche | 4 | Zehn gleiche Koffer. In einem ist sein Hausschlüssel. Im siebten sitzt eine Katze | Vertrag: Gepäckfahrten für Rückkehrer | Eine Katze in einem Koffer |
-| 37 | **Davut**, Lokführer | Uhr | 4 | Er war in vierzig Jahren nie zu spät. Er sagt jede Kreuzung auf die Sekunde an | Karte: genaue Zeitangaben für Aufträge | Er schließt seine Taschenuhr: „Pünktlich.“ |
-| 38 | **Recep**, Fahrlehrer | Drift | 5 | Er sitzt neben uns und korrigiert bei hundert Stundenkilometern die Handhaltung | Fahrzeug: Übungsstrecke am Dorfrand | Er malt uns ein Plus auf einen Zettel |
-| 39 | **Durmuş**, Stotterer | Gespräch | 4 | Ein Wächter äfft ihn nach. Durmuş sagt seinen ganzen Satz zu Ende. Es dauert. Keiner unterbricht ihn | Geschichte: er wird der Erzähler im Teehaus | Der Wächter nimmt die Mütze ab |
+| 34 | **Rıza**, Musiker | Leise | 4 | Die Saz aus dem bewachten Haus holen (ausgeschrieben in Kapitel 4) | Geschichte: abends spielt er im Teehaus | Seine Hand auf den Saiten |
+| 35 | **Bilal**, Trommler | Konvoi | 4 | Er trommelt den Takt, in dem Dijwars Kolonnen fahren. So fallen wir nicht auf, bis Dijwar selbst zuhört (ausgeschrieben in Kapitel 4) | Hilfe: Konvois bleiben enger zusammen | Ein Wächter klopft auf sein Lenkrad |
+| 36 | **Yakup**, Koffermacher | Suche | 4 | Zehn gleiche Koffer. In einem ist sein Hausschlüssel, im siebten sitzt eine Katze. Allen anderen hat er die Koffer für die Flucht verkauft (ausgeschrieben in Kapitel 4) | Vertrag: Gepäckfahrten für Rückkehrer | Eine Katze in einem Koffer |
+| 37 | **Davut**, Lokführer | Uhr | 4 | Er war in vierzig Jahren nie zu spät. Er sagt jede Kreuzung auf die Sekunde an (ausgeschrieben in Kapitel 4) | Karte: genaue Zeitangaben für Aufträge | Seine Taschenuhr an einem Nagel, darunter steht „Angekommen.“ |
+| 38 | **Recep**, Fahrlehrer | Drift | 5 | Er sitzt neben uns und korrigiert bei hundert Stundenkilometern die Handhaltung (ausgeschrieben in Kapitel 4) | Fahrzeug: Übungsstrecke am Dorfrand | Er malt uns ein Plus auf einen Zettel |
+| 39 | **Durmuş**, Stotterer | Gespräch | 4 | Ein Wächter äfft ihn nach. Durmuş sagt seinen Satz zu Ende. Wir müssen es aushalten, ihm nicht zu helfen (ausgeschrieben in Kapitel 4) | Geschichte: er wird der Erzähler im Teehaus | Die Mütze des Wächters auf der Mauer |
 
 ### Straße 7: Die Gasse der alten Bäume
 
-**Hier herrscht:** Vartan. Er lässt Bäume fällen, damit man besser sieht, wem die Häuser gehören. Am nächsten Tag stehen überall Töpfe mit Setzlingen.
+**Hier herrscht:** Vartan. Er lässt die alten Bäume fällen, damit man besser sieht, wem die Häuser gehören. Der Abschluss heißt „Der Nussbaum“.
 
 | Nr. | Wer | Art | Stärke | Das Besondere | Das bringt es | Letztes Bild |
 |---|---|---|---|---|---|---|
-| 40 | **İsmail**, Schäfer | Konvoi | 4 | Die Herde läuft an zwanzig Männern in Schwarz vorbei (Vorlage in Kapitel 4) | Hilfe: die Herde sperrt Straßen | Ein Schaf frisst am Banner |
-| 41 | **Niyazi**, Förster | Verfolgung | 4 | Zwei Wagen mit gefällten Stämmen wollen weg. Er kennt jeden Baum darauf mit Alter | Weg: Waldweg als Abkürzung | Er zählt die Jahresringe |
-| 42 | **Şevket**, Brunnenbauer | Suche | 4 | Wir fahren mit ihm über die Felder. Wo der Motor anders klingt, ist unten Wasser | Karte: zeigt verborgene Plätze im Gelände | Ein Stein fällt, und es dauert lange bis zum Platschen |
-| 43 | **Ferit**, Drachenbauer | Uhr | 4 | Der Wind hält nur noch eine Stunde. Sein größter Drachen soll über seinem Haus steigen, damit sein Bruder in Çayıralan ihn sieht | Karte: Drachen markieren freie Häuser weithin | Ein roter Drachen über dem Dorf |
-| 44 | **Galip**, Spieler | Rennen | 5 | Er hat sein Haus beim Kartenspiel an die Köksüzler verloren. Er fährt mit und gibt zu, dass er sich schämt | Vertrag: Aufträge mit hohem Einsatz | Ein Kartenspiel in der Mülltonne |
-| 45 | **Hulusi**, Bibliothekar | Sanft | 5 | Vierhundert Bücher. Zwischen zwei Seiten steckt ein Grundbuchblatt, das nie hätte existieren dürfen | Geschichte: hilft Metehan in 6.1 beim Dorfbuch | Ein Buch, das endlich wieder im Regal steht |
+| 40 | **İsmail**, Schäfer | Konvoi | 4 | Die Herde läuft an zwanzig Männern in Schwarz vorbei (ausgeschrieben in Kapitel 4) | Hilfe: die Herde sperrt Straßen | Ein Schaf frisst am Banner |
+| 41 | **Niyazi**, Förster | Verfolgung | 4 | Zwei Wagen mit gefällten Stämmen wollen weg. Er kennt jeden Baum darauf mit Alter (ausgeschrieben in Kapitel 4) | Weg: Waldweg als Abkürzung | Er zählt die Jahresringe |
+| 42 | **Şevket**, Brunnenbauer | Suche | 4 | Wir fahren mit ihm über die Felder. Wo der Motor anders klingt, ist unten Wasser (ausgeschrieben in Kapitel 4) | Karte: zeigt verborgene Plätze im Gelände | Zehn Gesichter über einem Brunnenrand, von unten gesehen |
+| 43 | **Ferit**, Drachenbauer | Uhr | 4 | Der Wind hält nur noch eine Stunde. Sein größter Drachen soll über seinem Haus steigen, damit sein Bruder in Çayıralan ihn sieht (ausgeschrieben in Kapitel 4) | Karte: Drachen markieren freie Häuser weithin | Ein roter Drachen über dem Dorf |
+| 44 | **Galip**, Spieler | Rennen | 5 | Er hat sein Haus beim Kartenspiel an die Köksüzler verloren. Er fährt mit und gibt zu, dass er sich schämt (ausgeschrieben in Kapitel 4) | Vertrag: Aufträge mit hohem Einsatz | Ein Kartenspiel in der Mülltonne |
+| 45 | **Hulusi**, Bibliothekar | Sanft | 5 | Vartans Männer haben aus seinen vierhundert Büchern eine Straßensperre gebaut. Ein Wächter hat angefangen zu lesen (ausgeschrieben in Kapitel 4) | Geschichte: hilft Metehan in 6.1 beim Dorfbuch | Das vierhundertste Buch im Regal |
 
 ### Straße 8: Die Straße zur Schule
 
-**Hier herrscht:** Dijwar. Er sitzt allein im dunklen Klassenzimmer und wartet. Als Emre zur Tür hereinkommt, sagt er nur: „Otur.“ (Setz dich.).
+**Hier herrscht:** Dijwar. Doppelt so viele Männer wie anderswo. Der Abschluss heißt „Setz dich“: Er wartet nachts im dunklen Klassenzimmer auf Emre.
 
 | Nr. | Wer | Art | Stärke | Das Besondere | Das bringt es | Letztes Bild |
 |---|---|---|---|---|---|---|
-| 46 | **Kazım**, Hausmeister der Schule | Leise | 4 | Er hat unter der Schule jahrelang Kohle geschippt und kennt den Gang | Weg: leiser Zugang für 4.8 | Zwei schwarze Fußabdrücke auf sauberem Boden |
-| 47 | **Latif**, Fußballtrainer | Rennen | 4 | Elf Spieler, ein Kleinbus, ein Gegner, der den Platz zugeparkt hat | Ort: der Fußballplatz ist wieder frei | Ein Ball rollt über die Linie |
-| 48 | **Sadık**, Uhrmacher | Verfolgung | 4 | Vier Minuten, und alle Uhren stehen still (Vorlage in Kapitel 4) | Karte: mehr Zeit bei Eilaufträgen | Der erste Zeiger bewegt sich |
-| 49 | **Nevzat**, Schulfreund von Opa | Gespräch | 3 | Er erzählt, wie Opa einmal aus dem Fenster gesprungen ist. Warum, hat Opa ihm nie gesagt | Geschichte: eine Erinnerung an Opa | Zwei Initialen an einem Fensterrahmen |
-| 50 | **Ramazan**, Trommler in der Fastenzeit | Kampf | 6 | Er weckt das Dorf, als die Wachen kommen. Aus jedem freien Haus bekommt man Deckung | Hilfe: freie Nachbarn warnen bei Kämpfen | Eine Trommel mit einem Loch, er spielt trotzdem |
-| 51 | **Selami**, Eisverkäufer | Uhr | 5 | Vanille, Pistazie, August, keine Kühlung. Tarıks neue Kühltaschen retten den Tag | Vertrag: gekühlte Fracht | Tarık zeigt stolz auf die Kühltaschen |
+| 46 | **Kazım**, Hausmeister der Schule | Leise | 4 | Er hat unter der Schule jahrelang Kohle geschippt und kennt den Gang (ausgeschrieben in Kapitel 4) | Weg: leiser Zugang für 4.8 | Zwei schwarze Fußabdrücke auf sauberem Boden |
+| 47 | **Latif**, Fußballtrainer | Rennen | 4 | Elf Spieler, ein Kleinbus, ein Gegner, der den Platz zugeparkt hat (ausgeschrieben in Kapitel 4) | Ort: der Fußballplatz ist wieder frei | Ein Ball rollt über die Linie |
+| 48 | **Sadık**, Uhrmacher | Verfolgung | 4 | Vier Minuten, und alle Uhren stehen still (ausgeschrieben in Kapitel 4) | Karte: mehr Zeit bei Eilaufträgen | Der erste Zeiger bewegt sich |
+| 49 | **Nevzat**, Schulfreund von Opa | Gespräch | 3 | Er erzählt, wie Opa einmal aus dem Fenster gesprungen ist. Warum, hat Opa ihm nie gesagt (ausgeschrieben in Kapitel 4) | Geschichte: eine Erinnerung an Opa | Zwei Initialen an einem Fensterrahmen |
+| 50 | **Ramazan**, Trommler in der Fastenzeit | Kampf | 6 | Er weckt das Dorf, als die Wachen kommen. Aus jedem freien Haus bekommt man Deckung (ausgeschrieben in Kapitel 4) | Hilfe: freie Nachbarn warnen bei Kämpfen | Eine Trommel mit einem Loch, durch das die Sonne scheint |
+| 51 | **Selami**, Eisverkäufer | Uhr | 5 | Vanille, Pistazie, August, keine Kühlung. Tarıks neue Kühltaschen retten den Tag (ausgeschrieben in Kapitel 4) | Vertrag: gekühlte Fracht | Tarık zeigt stolz auf die Kühltaschen |
 
 ### Straße 9: Die Gasse der zwei Brunnen
 
-**Hier herrscht:** Vartan. Er schickt jedem Rückkehrer eine höfliche Einladung, wieder auszuziehen. Hamdi faltet daraus Papierboote.
+**Hier herrscht:** Vartan. Er schickt jedem Rückkehrer eine höfliche Einladung, wieder auszuziehen. Der Abschluss heißt „Papierboote“.
 
 | Nr. | Wer | Art | Stärke | Das Besondere | Das bringt es | Letztes Bild |
 |---|---|---|---|---|---|---|
-| 52 | **Şaban**, Totengräber | Leise | 4 | Ein Tor auf dem Hügel öffnen (Vorlage in Kapitel 4) | Geschichte: nötig für 6.3 | Sein Blick auf den Hügel |
-| 53 | **Ömer**, Hirte | Kampf | 5 | Die Brücke, und der Hund läuft voraus (Vorlage in Kapitel 4) | Hilfe: der Hund findet versteckte Gegner | Der Hund vor dem Haus |
-| 54 | **Tayfun**, Anstreicher | Drift | 4 | Farbeimer auf der Ladefläche. Nur ein sauberer Drift um den Platz, dann bleiben sie zu. Einer bleibt nicht zu | Aussehen: Farben für die Lieferwagen | Ein grüner Kreis auf dem Dorfplatz |
-| 55 | **Ulvi**, Notar im Ruhestand | Suche | 4 | Er liest Vartans Papiere laut vor und stockt dreimal. An diesen Stellen passt etwas nicht. Wir suchen zu jeder das Gegenstück | Geschichte: Metehan kann Vartans Papiere ab jetzt selbst prüfen | Drei Kreuze am Rand, mit ruhiger Hand |
-| 56 | **Vahit**, sieht seit Langem nichts mehr | Gespräch | 4 | Er sagt uns den Weg an, ohne Karte: „Hier riecht es nach Brot, jetzt links.“ | Weg: eine Strecke nur nach Gehör | Er berührt seine Hauswand und bleibt lange so |
-| 57 | **Yavuz**, Sprinter | Verfolgung | 5 | Er ist zu Fuß schneller als wir im Auto. Wir sollen nur die Straße frei halten | Hilfe: überbringt Nachrichten ohne Funk | Er steht schon da und isst einen Apfel |
-| 58 | **Zafer**, Veteran | Gespräch | 4 | Er weigert sich, für sein Haus schießen zu lassen. Wir müssen die Wachen anders loswerden. Es wird ein langer Tag mit sehr viel Tee | Ort: ein Treffpunkt ohne Waffen | Alle Gewehre lehnen draußen an der Wand |
+| 52 | **Şaban**, Totengräber | Leise | 4 | Ein Tor auf dem Hügel öffnen (ausgeschrieben in Kapitel 4) | Geschichte: nötig für 6.3 | Sein Blick auf den Hügel |
+| 53 | **Ömer**, Hirte | Kampf | 5 | Sein Hund Duman zeigt versteckte Gegner an. Er bellt nicht mehr, seit das Dorf besetzt wurde (ausgeschrieben in Kapitel 4) | Hilfe: der Hund findet versteckte Gegner | Der Hund vor dem Haus |
+| 54 | **Tayfun**, Anstreicher | Drift | 4 | Farbeimer auf der Ladefläche. Nur ein sauberer Drift um den Platz, dann bleiben sie zu. Einer bleibt nicht zu (ausgeschrieben in Kapitel 4) | Aussehen: Farben für die Lieferwagen | Ein grüner Kreis auf dem Dorfplatz |
+| 55 | **Ulvi**, Notar im Ruhestand | Suche | 4 | Er hat Vartans erste Papiere selbst gestempelt, ohne zu fragen. Wir suchen drei Durchschläge. Dann klopft er an zwölf Türen (ausgeschrieben in Kapitel 4) | Geschichte: Metehan kann Vartans Papiere ab jetzt selbst prüfen | Drei Kreuze am Rand, mit ruhiger Hand |
+| 56 | **Vahit**, sieht seit Langem nichts mehr | Gespräch | 4 | Er sagt uns den Weg an, ohne Karte: „Hier riecht es nach Brot, jetzt links.“ (ausgeschrieben in Kapitel 4) | Weg: eine Strecke nur nach Gehör | Er berührt seine Hauswand und bleibt lange so |
+| 57 | **Yavuz**, Sprinter | Verfolgung | 5 | Er ist zu Fuß schneller als wir im Auto. Wir sollen nur die Straße frei halten (ausgeschrieben in Kapitel 4) | Hilfe: überbringt Nachrichten ohne Funk | Zwei Paar Schuhe auf einer Stufe |
+| 58 | **Zafer**, Veteran | Gespräch | 4 | Er weigert sich, für sein Haus schießen zu lassen. Wir müssen die Wachen anders loswerden. Es wird ein langer Tag mit sehr viel Tee (ausgeschrieben in Kapitel 4) | Ort: ein Treffpunkt ohne Waffen | Alle Gewehre lehnen draußen an der Wand |
 
 ### Straße 10: Die Gasse am Westhang
 
-**Hier herrscht:** Vartan und Dijwar. Zum ersten Mal kommen beide zusammen. Vartan redet, Dijwar steht daneben und schweigt. Das ist unheimlicher als jedes Brüllen.
+**Hier herrscht:** Vartan und Dijwar. Vartan redet, Dijwar steht daneben und schweigt. Das ist unheimlicher als jedes Brüllen. Der Abschluss heißt „Die Linie“.
 
 | Nr. | Wer | Art | Stärke | Das Besondere | Das bringt es | Letztes Bild |
 |---|---|---|---|---|---|---|
-| 59 | **Adem**, Obstbauer | Fracht | 4 | Aprikosen, reif seit gestern. Je schneller wir fahren, desto mehr Saft läuft aus der Ladefläche | Vertrag: Obst im Sommer | Wespen verfolgen einen schwarzen Wagen |
-| 60 | **Bayram**, geboren am Festtag | Uhr | 4 | Er hat heute Geburtstag und hat es keinem gesagt. Wir merken es an der Torte, die er selbst gekauft hat | Ort: Feste auf dem Platz | Zehn Cousengs singen falsch |
-| 61 | **Cevdet**, Kinovorführer | Suche | 4 | Fünf Filmrollen in fünf Häusern. In der letzten fehlt das Ende. Er erzählt es uns | Ort: die Filmbibliothek bekommt eine Leinwand im Dorf | Ein Lichtkegel voller Staub |
-| 62 | **Doğan**, Falkner | Verfolgung | 4 | Der Falke sieht den flüchtenden Wagen, wir sehen nur den Falken | Karte: Blick von oben bei Verfolgungen | Der Falke sitzt auf Gökhans Arm. Gökhan atmet nicht |
-| 63 | **Ekrem**, Gastarbeiter im Ruhestand | Gespräch | 4 | Er war dreißig Jahre in Stuttgart und hat jeden Sommer an dieses Haus gedacht. Die Cousengs erkennen die Straßennamen | Geschichte: ein Gespräch über zwei Heimaten | Ein alter Fahrschein zwischen zwei Fingern |
-| 64 | **Fahri**, Posaunist | Konvoi | 5 | Er hat nur ein Lied geübt. Die ganze Kolonne hört es vierzehnmal | Hilfe: kündigt Konvois an, Nachbarn öffnen die Tore | Die Wachen halten sich die Ohren zu |
-| 65 | **Gürsel**, Bergwerker | Bergung | 5 | Ein Wagen sitzt in einem eingebrochenen Stollen. Er klopft an den Fels und lauscht, ehe wir ziehen dürfen | Ausrüstung: Lampen für Nachtaufträge | Eine Grubenlampe im Fenster |
+| 59 | **Adem**, Obstbauer | Fracht | 4 | Aprikosen, reif seit gestern. Je schneller wir fahren, desto mehr Saft läuft aus der Ladefläche (ausgeschrieben in Kapitel 4) | Vertrag: Obst im Sommer | Ein Glas Marmelade vor einer dunklen Tür |
+| 60 | **Bayram**, geboren am Festtag | Uhr | 4 | Er hat heute Geburtstag und hat es keinem gesagt. Wir merken es an der Torte, die er selbst gekauft hat (ausgeschrieben in Kapitel 4) | Ort: Feste auf dem Platz | Zehn Cousengs singen falsch |
+| 61 | **Cevdet**, Kinovorführer | Suche | 4 | Fünf Filmrollen in fünf Häusern. Das Ende fehlt, aber das ganze Dorf kennt es auswendig (ausgeschrieben in Kapitel 4) | Ort: die Filmbibliothek bekommt eine Leinwand im Dorf | Ein Lichtkegel voller Staub |
+| 62 | **Doğan**, Falkner | Verfolgung | 4 | Der Falke sieht den flüchtenden Wagen, wir sehen nur den Falken (ausgeschrieben in Kapitel 4) | Karte: Blick von oben bei Verfolgungen | Der Falke sitzt auf Gökhans Arm. Gökhan atmet nicht |
+| 63 | **Ekrem**, Gastarbeiter im Ruhestand | Gespräch | 4 | Er war dreißig Jahre in Stuttgart und hat jeden Sommer an dieses Haus gedacht. Die Cousengs erkennen die Straßennamen (ausgeschrieben in Kapitel 4) | Geschichte: ein Gespräch über zwei Heimaten | Ein alter Fahrschein zwischen zwei Fingern |
+| 64 | **Fahri**, Posaunist | Konvoi | 5 | Er kann nur ein Lied, das seines Vaters. Die ganze Kolonne hört es vierzehnmal (ausgeschrieben in Kapitel 4) | Hilfe: kündigt Konvois an, Nachbarn öffnen die Tore | Er spielt es zum fünfzehnten Mal, und alle hören zu |
+| 65 | **Gürsel**, Bergwerker | Bergung | 5 | Ein Wagen sitzt in einem eingebrochenen Stollen, mit einem Mann der Köksüzler darin. Gürsel holt ihn heraus (ausgeschrieben in Kapitel 4) | Ausrüstung: Lampen für Nachtaufträge | Eine Grubenlampe im Fenster |
 
 ## Abschnitt 4: Nach „Zehn Sekunden“
 
@@ -405,7 +413,7 @@ Vor „Zehn Sekunden“, also in den Straßen 1 bis 10, ist jeder dieser Auftrit
 
 ## Was noch offen ist
 
-- **Straße 1 bis 5** sind ausgeschrieben, zusammen mit unserem eigenen Haus also 33 Häuser. 12 weitere haben eine kurze Vorlage in Kapitel 4, die übrigen 84 bisher nur ihre Idee hier. Straße 2 gefällt Selcuk und ist das Vorbild für die weiteren.
+- **Straße 1 bis 10** sind ausgeschrieben, zusammen mit unserem eigenen Haus also 65 Häuser. 7 weitere haben eine kurze Vorlage in Kapitel 4, die übrigen 57 bisher nur ihre Idee hier. Straße 2 gefällt Selcuk und ist das Vorbild für die weiteren.
 - Stärke, Zeiten und Belohnungen müssen am iPhone erprobt werden.
 - Die Verteilung auf die Gebäude im 3D-Dorf ist nur gerechnet, noch nicht gebaut.
 - Der Fund bei Hasip in Straße 20 ist ein neuer Vorschlag für die Hauptgeschichte: Vartan hat jahrelang nur geraten, wie die Frau hieß. Der Name bleibt unbekannt.
