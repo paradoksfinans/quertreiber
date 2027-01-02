@@ -2184,7 +2184,7 @@ An der Kette braucht es Geduld. Glied für Glied, jedes in ein Taschentuch gewic
 
 ## Haus 53: Ömer, der Hirte
 
-**Aufgabe:** **Schießerei** an der Brücke. Ömers Hund läuft voraus und bleibt stehen, wo sich jemand versteckt. **Gefühl:** Sorge um den Hund, dann Erleichterung. **Musik:** 7.
+**Aufgabe:** **Schießerei** an der Brücke, aber ohne den Hund. Danach führt Ömers Hund den Weg nach Hause. **Gefühl:** Sorge um den Hund, dann Erleichterung. **Musik:** 7.
 
 **Davor. Diesseits des Bachs.** Neben Ömer sitzt ein großer heller Hund. Er heißt Duman.
 
@@ -2192,7 +2192,7 @@ An der Kette braucht es Geduld. Glied für Glied, jedes in ein Taschentuch gewic
 
 **ÖMER:** „Nicht mehr. Seit sie damals kamen. Da hat er die ganze Nacht gebellt, und es hat nichts geholfen.“ Er krault ihm das Ohr. „Seitdem denkt er, es bringt nichts.“
 
-**Mittendrin. Die Brücke.** Duman geht voran, tief am Boden. Bleibt er stehen und hebt die Pfote, steht hinter dieser Mauer jemand. Der Spieler gibt ihm Deckung. Kein Schuss geht je in Richtung des Hundes. Die Männer der Köksüzler haben selbst welche zu Hause, und einer ruft es sogar:
+**Mittendrin. Die Brücke.** Ömer bleibt mit Duman weit hinten, hinter einer dicken Mauer, den Arm um seinen Hals. Der Hund hat in diesem Kampf nichts zu suchen, darin sind sich alle einig. Auch auf der anderen Seite. Bevor der erste Schuss fällt, ruft einer herüber:
 
 **WÄCHTER:** „Köpeğe dikkat edin lan!“ *(Passt auf den Hund auf, Mann!)*
 
@@ -2260,11 +2260,13 @@ Damit hat Vartan nicht gerechnet. Er hatte sich auf eine Ausrede gefreut.
 
 **Danach. Ulvis Tisch.** Er macht drei Kreuze an den Rand, mit ruhiger Hand. Rechtlich ändert das nichts. Dann geht er hinaus und klopft an zwölf Türen. Nicht alle machen auf. Er klopft trotzdem an jede.
 
+*Für das Team: Im Missionslog steht: „Ulvis Haus ist frei.“ Nicht mehr. Die drei Durchschläge zeigen Versäumnisse in dieser erfundenen Geschichte und geben kein einziges Grundstück zurück. Die förmliche Rückgabe aller Häuser kommt erst in 7.2. Keine Aussage über echtes Recht.*
+
 **Letztes Bild:** drei Kreuze am Rand eines Papiers.
 
 **Wer überspringt, liest:** „Ulvi war Notar und hat Vartans erste Papiere gestempelt, ohne nachzufragen. Er hat es zwölf Familien selbst gesagt. Metehan hat von ihm gelernt, wo man fragen muss.“
 
-## Haus 56: Vahit, der nach Gehör fährt
+## Haus 56: Vahit, der den Weg nach Gehör kennt
 
 **Aufgabe:** Vahit nach Hause bringen. Karte und Wegweiser sind aus. Nur seine Worte zeigen den Weg. **Gefühl:** Vertrauen. **Musik:** keine, damit man alles hört.
 
@@ -2276,11 +2278,11 @@ Damit hat Vartan nicht gerechnet. Er hatte sich auf eine Ausrede gefreut.
 
 **VAHIT:** „Hier riecht es nach Brot. Jetzt links. Gleich kommt Wasser auf Stein. Da. Hinter dem zweiten Echo rechts.“
 
-Der Spieler hört genau dasselbe: links ein Tropfen, rechts ein offener Hof. Wer hinhört, findet den Weg. Die Wachen fahren im Nebel dreimal aneinander vorbei.
+Der Spieler hört genau dasselbe: links ein Tropfen, rechts ein offener Hof. Wer hinhört, findet den Weg. Vahit ist diese Gassen sechzig Jahre lang gegangen, erst mit offenen Augen, dann ohne. Die Wachen fahren im Nebel dreimal aneinander vorbei.
 
-Kurz vor dem Haus hebt Vahit die Hand.
+Kurz vor dem Haus zieht der Wind durchs Fenster. Vahit hebt die Hand.
 
-**VAHIT:** „Da steht einer. Er hält die Luft an.“
+**VAHIT:** „Da steht jemand. Und der ist nicht von hier.“
 
 Ein Streichholz flammt auf. Vartan, an der Hauswand.
 
@@ -2297,6 +2299,8 @@ Vartan bläst das Streichholz aus. Es macht für ihn einen Unterschied. Für Vah
 **Letztes Bild:** zwei Hände an einer Wand. Er lässt sie lange dort.
 
 **Wer überspringt, liest:** „Vahit ist blind und hat uns durch den Nebel geführt. Er kennt das Dorf am Klang und am Geruch.“
+
+*Für das Team: Vahit hat keine besonderen Kräfte. Alles, was er erkennt, kennt er aus seinem Leben hier. Für Spieler ohne Ton gibt es jeden Hinweis auch als Bild: ein Tropfen am linken Rand, ein warmer Schimmer vor der Bäckerei, Wellen in der Luft beim Echo, dazu Vahits Worte als Untertitel.*
 
 ## Haus 57: Yavuz, der Sprinter
 
@@ -2712,7 +2716,7 @@ Zum ersten Mal klingt etwas, das er sagt, vernünftig. Selim rechnet im Kopf. Ma
 
 Unten in der dunklen Hälfte blinkt etwas. Nur die letzte Sonne in einem leeren Fenster. Davor steht ein Glas Marmelade.
 
-Der Spieler gibt die Antwort. Es gibt drei Wege, sie zu sagen:
+**Die Frage auf dem Bildschirm: „Wie antwortest du Vartan?“** Das Nein steht fest. Der Spieler wählt nur, wie er es sagt:
 
 - **Ruhig:** „O yarıda da kapılar var.“ *(In dieser Hälfte gibt es auch Türen.)*
 - **Hart:** „Çizgini al da git.“ *(Nimm deinen Strich und geh.)*
@@ -2722,7 +2726,7 @@ Vartan nickt, als hätte er nichts anderes erwartet. Er wirkt beinahe erleichter
 
 **VARTAN:** „Yazık. Bu, kibar teklifti.“ *(Schade. Das war das höfliche Angebot.)*
 
-Dijwar hat die ganze Zeit kein Wort gesagt. Jetzt geht er an uns vorbei, sehr langsam, und sieht jedem ins Gesicht. Bei jedem klickt das Tesbih einmal. Zehnmal. Dann ist es still.
+Dijwar hat die ganze Zeit kein Wort gesagt. Das Tesbih in seiner Hand klickt, ein einziges Mal, sehr leise. Dann sieht er uns an. Er sagt nichts, und er sieht auch nicht weg.
 
 Als sie weg sind, versucht Kerim zu lachen.
 
@@ -2732,7 +2736,9 @@ Keiner antwortet ihm.
 
 **Letztes Bild:** der verwischte Strich im Staub. Dahinter das Dorf, halb hell, halb dunkel.
 
-**Wer überspringt, liest:** „Vartan hat uns die Hälfte des Dorfes für immer angeboten, wenn wir die andere vergessen. Wir haben Nein gesagt. Dijwar hat uns nur angesehen, einen nach dem anderen.“ Die Antwort gibt der Spieler auch beim Überspringen selbst.
+**Wer überspringt, liest:** „Vartan hat uns die Hälfte des Dorfes für immer angeboten, wenn wir die andere vergessen. Wir haben Nein gesagt. Dijwar hat uns nur angesehen und geschwiegen.“ Die Antwort gibt der Spieler auch beim Überspringen selbst.
+
+*Für das Team: Annehmen ist keine Möglichkeit, und die Karte deutet auch keine an. Keine der drei Antworten bringt Geld, Häuser oder einen Nachteil. Der Ton wird gespeichert. Vartan kommt in „Vorfahrt“ (Straße 15) mit einem einzigen Satz darauf zurück. Die Filmbibliothek zeigt die gewählte Antwort und ändert sie nicht.*
 
 **Das bringt die Straße:** Der Aussichtspunkt wird zum Startplatz für Nachtfahrten. Von dort sieht man jedes helle und jedes dunkle Haus.
 
@@ -2744,13 +2750,13 @@ Keiner antwortet ihm.
 | Die Linie | die Straßen 1 bis 10 sind frei | Vorher wartet der Abschluss, und die Karte sagt es im Klartext |
 | Später | niemand ist Bedingung | Bayram feiert in 4.10 sichtbar mit |
 
-Sind nach dem letzten Haus mehrere Abschlüsse und 4.10 gleichzeitig bereit, kommt 4.10 immer zuletzt.
+Sind nach dem letzten Haus mehrere Abschlüsse und 4.10 gleichzeitig bereit, kommt 4.10 immer zuletzt. Wer die Abschlüsse lieber liegen lässt, kann 4.10 trotzdem jederzeit starten. Die Karte fragt vorher einmal nach, und „Die Linie“ steht danach in der Filmbibliothek bereit.
 
 ## 4.10 Die Hälfte
 
 Beginnt, sobald uns zum ersten Mal das halbe Dorf gehört. Die Szene startet erst bei der nächsten Rückkehr nach Hause. **Gefühl:** reines Glück. **Musik:** 4.
 
-**Unser Hof, Abend.** Auf der Karte kippt die Farbe. Grün ist jetzt größer als Rot. Die Abgabe springt auf null. Einen Moment lang sagt keiner etwas. Dann brüllen alle gleichzeitig.
+**Unser Hof, Abend.** Auf der Karte ist Grün jetzt größer als Rot. Die Abgabe steht seit dem letzten Haus auf null. Erst jetzt, als alle davorstehen, begreifen wir es. Einen Moment lang sagt keiner etwas. Dann brüllen alle gleichzeitig.
 
 Tische stehen in der Gasse. Hamdi tanzt, ohne dass Musik läuft. Osman und Cemal streiten sich, wer das Brot schneidet, und schneiden es am Ende zusammen. Mehmet hat in jedes Fenster eine Lampe gestellt.
 
@@ -2758,7 +2764,7 @@ Tische stehen in der Gasse. Hamdi tanzt, ohne dass Musik läuft. Osman und Cemal
 
 **KERIM:** „Tarık kauft Kühltaschen.“
 
-Zwei Cousengs stehen etwas abseits. Es ist ein warmer Abend, trotzdem tragen beide dicke Jacken. Einer schaut auf die Uhr.
+Zwei Cousengs stehen etwas abseits. Einer schaut auf die Uhr.
 
 **EINER DER BEIDEN:** „Wir holen noch Tee.“
 
@@ -2796,16 +2802,7 @@ Bis zu „Zehn Sekunden“ bleiben alle diese Auftritte feindlich. Erst danach w
 
 ## Die anderen Häuser
 
-Das Dorf hat 129 Häuser. Die Straßen 1 bis 10 sind ausgeschrieben. Viele andere Häuser brauchen nur eine kurze Szene. Hier sind Vorlagen, jede mit eigener Aufgabe und eigenem letzten Bild. Die Bewohner sind erfunden. Der Plan für alle 129 Häuser und 20 Straßen steht in [10-gebietsplan.md](10-gebietsplan.md).
-
-| Bewohner | Aufgabe | Die Szene in einem Satz | Letztes Bild |
-|---|---|---|---|
-| Bekir, Einzelgänger | Gespräch, kein Kampf | Er will gar nicht zurück. Ihn hat nie jemand besucht. Am Abend klopfen zehn Cousengs | Elf Gläser Tee |
-| Fikret, Fotograf | Negative aus einem Keller holen | Auf einem alten Bild steht das ganze Dorf. Ein Gesicht ist herausgekratzt | Das Loch im Bild |
-| Celal, Gärtner | Junge Bäume liefern | „Die tragen in sieben Jahren.“ „So lange willst du warten?“ „Ich habe schon länger gewartet.“ | Ein Setzling, kaum zu sehen |
-| Turan, Koch | Zutaten in der richtigen Reihenfolge holen | Er kocht für fünfzig Leute. Es kommen neun. Er deckt trotzdem für fünfzig | Fünfzig Teller |
-| İlyas, Briefträger | Alle liegen gebliebenen Briefe austragen | Ein Brief ist vierzig Jahre alt. Der Empfänger liest ihn und lächelt | Eine leere Posttasche |
-| Hikmet und Salih, Rivalen | Ein Rennen, dann ein gemeinsamer Auftrag | Jeder will vor dem anderen zu Hause sein. Sie kommen gleichzeitig an und müssen die letzte Sperre zusammen knacken | Zwei Autos, Stoßstange an Stoßstange |
+Das Dorf hat 129 Häuser. Die Straßen 1 bis 10 stehen in diesem Kapitel, die Straßen 11 bis 16 in Kapitel 6. Für die letzten vier Straßen gibt es bisher nur die Ideen im Plan für alle Häuser: [10-gebietsplan.md](10-gebietsplan.md). Die Bewohner sind erfunden.
 
 **Routineaufträge** enden mit einem ganz kurzen Bild: Mehmet hupt im Vorbeifahren. Hamdi überholt niemanden. Cemal meldet etwas an Osman, der neben ihm sitzt.
 

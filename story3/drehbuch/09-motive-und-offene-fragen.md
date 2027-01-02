@@ -23,9 +23,14 @@
 | Rasims Endstation | Haus 26, er sagt sie noch nicht | 7.1, sein Bus hilft | 7.3, „Wir sind zu Hause“ |
 | Samed, Selim und das Brot | „Die schlechteste Nacht“ | Haus 14, der Bäcker kommt heim | |
 | Der Baum ohne Wurzeln | 2.1, ihr Zeichen an jeder Wand | „Der Nussbaum“, aus den Stümpfen wächst etwas | 7.2, ein Wort auf dem Stein |
-| Einer von uns | „Setz dich“, zehn Namen an der Tafel | „Die Linie“, das Tesbih klickt zehnmal | 5.2, „Zehn Sekunden“ |
+| Einer von uns | „Setz dich“, zehn Namen an der Tafel | „Die Linie“, Dijwar sieht uns an und schweigt | 5.2, „Zehn Sekunden“ |
 | Duman bellt nicht | „Die erste Nacht“, kein Hund | Haus 53, er macht das Maul auf und bleibt still | 7.4, irgendwo bellt ein Hund |
 | Die Stille | „Die erste Nacht“, kein Hund, kein Nachbar | „Drei Uhr“, die Gasse klingt wieder | 7.4, das Dorf hat wieder Geräusche |
+| Serdar zählt | „Seit dem Steinbruch“, bis zehn, vor jeder Fahrt | Haus 88, drei Sekunden Stille | 7.4, ein Nagel ist übrig |
+| Das Hinsehen, zweiter Teil | „Nachgezählt“, die beiden verlangen es | „Besenstiele“, Baran vor Dijwar | Der Abschied |
+| Vartans nasse Schuhe | Straße 11, jede Nacht am Bach | „Das Rad“, er weicht nicht aus | 6.1, er sucht dieselbe Seite |
+| Die fremden Buchstaben | Haus 102, da steht nur „Mehl“ | 6.3, wer hier einmal gelebt haben soll | 7.2, ein Wort auf dem Stein |
+| Der leere Platz | Haus 75, fünfzig Teller | Haus 77, eine zweite Angel | 7.4, das leere Glas |
 | Ihr Lied | 6.3, am Brunnen | | 7.2, ein einziger Ton |
 
 # Was bewusst offen bleibt

@@ -73,7 +73,13 @@ Sind alle Häuser einer Straße frei, passiert dort etwas, das es nur dort gibt.
 | 8 | Setz dich | Film, erst nach 4.8 „Die Schule“ |
 | 9 | Papierboote | Kleiner spielbarer Moment, dann kurzer Film |
 | 10 | Die Linie | Gespräch mit eigener Antwort, als letzter Abschluss vor 4.10 |
-| 11 bis 20 | folgt beim Ausschreiben | abwechselnd Film, Gespräch, sichtbare Veränderung, kleiner Moment, selten ein großer Höhepunkt |
+| 11 | Das Rad | Sichtbare Veränderung, fast ohne Worte |
+| 12 | Der letzte Kunde | Gespräch |
+| 13 | Nachgezählt | Film mit einem einzigen Gespräch |
+| 14 | Eine Minute dunkel | Kleiner spielbarer Moment, dann kurzer Film |
+| 15 | Vorfahrt | Kleiner Moment mit eigener Antwort |
+| 16 | Besenstiele | Kleiner spielbarer Moment, dann Gespräch |
+| 17 bis 20 | folgt beim Ausschreiben | selten ein großer Höhepunkt |
 
 Dafür gelten feste Regeln:
 
@@ -81,7 +87,7 @@ Dafür gelten feste Regeln:
 - Alle sind überspringbar und stehen danach in der Filmbibliothek. Die Belohnung der Straße gibt es in jedem Fall, und zwar genau einmal.
 - Ein Abschluss beginnt erst, wenn der Spieler nach Hause kommt, nie während einer Fahrt.
 - Sind mehrere bereit, zeigt die Karte sie nebeneinander, und der Spieler wählt. Es läuft nie mehr als einer hintereinander von selbst.
-- Kein Abschluss ist Bedingung für eine Hauptmission. Ist 4.10 gleichzeitig bereit, kommt sie immer zuletzt.
+- Kein Abschluss ist Bedingung für eine Hauptmission. Ist 4.10 gleichzeitig bereit, steht sie in der Liste zuletzt, lässt sich aber jederzeit starten.
 - Enthält ein Abschluss eine Entscheidung, hält das Überspringen dort an.
 
 **Nichts geht für immer verloren.** Wer eine Mission verliert, kann sie beliebig oft wiederholen. Gegenstände, mit denen die Bosse drohen, bleiben dabei heil, zum Beispiel Haydars Halfter.
@@ -277,12 +283,12 @@ Vor „Zehn Sekunden“, also in den Straßen 1 bis 10, ist jeder dieser Auftrit
 
 | Nr. | Wer | Art | Stärke | Das Besondere | Das bringt es | Letztes Bild |
 |---|---|---|---|---|---|---|
-| 66 | **Fikret**, Fotograf | Suche | 6 | Negative aus einem Keller holen (Vorlage in Kapitel 4) | Geschichte: ein herausgekratztes Gesicht | Das Loch im Bild |
-| 67 | **Hayri**, Müller | Fracht | 6 | Mehlsäcke. Einer hat ein Loch. Man kann unsere Spur durch das ganze Dorf verfolgen, und genau das tut jemand | Vertrag: Mehl für Veli | Eine weiße Linie endet vor seiner Tür |
-| 68 | **İhsan**, Kalligraf | Sanft | 6 | Eine nasse Schriftrolle muss trocken werden, bevor sie knickt. Keiner darf niesen. Samed muss niesen | Aussehen: Schriftzüge für unsere Wagen | Ein Strich, der nicht dazugehört, und er lässt ihn stehen |
-| 69 | **Kenan**, Dieb im Ruhestand | Leise | 6 | Er hat vor vierzig Jahren im Haus von Lütfi eingebrochen. Er will den Löffel zurückbringen, ohne dass es jemand merkt | Weg: Dächer als Schleichweg | Ein silberner Löffel auf einem Kissen |
-| 70 | **Lütfi**, Kenans Nachbar | Gespräch | 6 | Er sucht seit vierzig Jahren einen Löffel. Er hat immer gewusst, wer ihn hat | Geschichte: nur, wenn Kenan schon zu Hause ist | Zwei Männer, eine Suppe, ein Löffel |
-| 71 | **Naci**, Wetterprophet | Rennen | 7 | Er sagt für die zweite Runde Regen voraus. Der Gegner lacht. Es regnet | Karte: zeigt das Wetter vor einem Auftrag | Er spannt einen Schirm auf, eine Sekunde vor dem ersten Tropfen |
+| 66 | **Fikret**, Fotograf | Suche | 6 | Zweihundert Negative aus einem überfluteten Keller. Auf dem alten Dorfbild fehlt ein Gesicht, und Fikret weiß genau, wessen (ausgeschrieben in Kapitel 6) | Geschichte: ein altes und ein neues Dorfbild | Ein Loch und ein verwischter Fleck, an derselben Stelle |
+| 67 | **Hayri**, Müller | Fracht | 6 | Ein Mehlsack hat ein Loch, und ein Wagen folgt unserer Spur. Also malen wir ihm einen Kreis (ausgeschrieben in Kapitel 6) | Vertrag: Mehl für Veli | Eine weiße Linie endet vor seiner Tür, daneben das kleinste Brot der Welt |
+| 68 | **İhsan**, Kalligraf | Sanft | 6 | Eine nasse Schriftrolle muss trocken werden, bevor sie knickt. Keiner darf niesen. Samed muss niesen (ausgeschrieben in Kapitel 6) | Aussehen: Schriftzüge für unsere Wagen | Ein Strich, der nicht dazugehört, und er lässt ihn stehen |
+| 69 | **Kenan**, Dieb im Ruhestand | Leise | 6 | Er hat Lütfi vor vierzig Jahren einen Löffel gestohlen und will ihn heimlich zurücklegen. In der Küche steht Vartan und sucht altes Papier (ausgeschrieben in Kapitel 6) | Weg: Dächer als Schleichweg | Ein silberner Löffel auf einem Kissen |
+| 70 | **Lütfi**, Kenans Nachbar | Gespräch | 6 | Er sucht seit vierzig Jahren einen Löffel. Er hat immer gewusst, wer ihn hat (ausgeschrieben in Kapitel 6) | Geschichte: nur, wenn Kenan schon zu Hause ist | Zwei Männer, eine Suppe, ein Löffel |
+| 71 | **Naci**, Wetterprophet | Rennen | 7 | Er sagt für die zweite Runde Regen voraus. Der Gegner lacht. Es regnet (ausgeschrieben in Kapitel 6) | Karte: zeigt das Wetter vor einem Auftrag | Er spannt einen Schirm auf, eine Sekunde vor dem ersten Tropfen |
 
 ### Straße 12: Die Gasse der Händler
 
@@ -290,12 +296,12 @@ Vor „Zehn Sekunden“, also in den Straßen 1 bis 10, ist jeder dieser Auftrit
 
 | Nr. | Wer | Art | Stärke | Das Besondere | Das bringt es | Letztes Bild |
 |---|---|---|---|---|---|---|
-| 72 | **Rüstem**, Teppichhändler | Kampf | 7 | Zwischen gestapelten Teppichen findet der Kampf fast lautlos statt | Ausrüstung: bessere Deckung in Kämpfen | Ein Wächter, in einen Teppich gerollt |
-| 73 | **Seyfi**, Waagenbauer | Sanft | 6 | Seine Waage muss waagerecht bleiben. Er legt auf eine Seite eine Feder | Vertrag: Waren, die genau gewogen werden | Zwei Schalen auf gleicher Höhe |
-| 74 | **Şükrü**, Gemüsehändler | Fracht | 6 | Vartan hat alle Zwiebeln, Şükrü hat alle Kunden. Wir bringen beide zusammen, ohne dass Vartan es merkt | Vertrag: der große Wochenmarkt | Kerim weint. Wegen der Zwiebeln, sagt er |
-| 75 | **Turan**, Koch | Uhr | 6 | Zutaten in der richtigen Reihenfolge holen (Vorlage in Kapitel 4) | Ort: die große Tafel, sie füllt sich mit jedem Haus | Fünfzig Teller |
-| 76 | **Uğur**, Glücksbringer | Rennen | 7 | Alle sagen, in seinem Beisein habe noch nie jemand verloren. Er selbst glaubt es nicht und fährt mit geschlossenen Augen mit | Fahrzeug: Zugang zu einem Rennen auf der Landstraße | Ein blauer Stein am Rückspiegel |
-| 77 | **Yunus**, Fischer ohne See | Gespräch | 6 | Er sitzt mit einer Angel am Bach, in dem kein Fisch ist. „Ich warte nicht auf den Fisch.“ | Ort: ein Platz zum Ausruhen am Bach | Neben ihm lehnt eine zweite Angel. Wem sie gehört, sagt er nicht |
+| 72 | **Rüstem**, Teppichhändler | Kampf | 7 | Zwischen gestapelten Teppichen findet der Kampf fast lautlos statt (ausgeschrieben in Kapitel 6) | Ausrüstung: bessere Deckung in Kämpfen | Ein Paar schwarze Schuhe am Rand eines Teppichs |
+| 73 | **Seyfi**, Waagenbauer | Sanft | 6 | Seine Waage muss waagerecht bleiben. Sie verrät, dass Vartans Finger vierzehn Gramm wiegt (ausgeschrieben in Kapitel 6) | Vertrag: Waren, die genau gewogen werden | Zwei Schalen auf gleicher Höhe |
+| 74 | **Şükrü**, Gemüsehändler | Fracht | 6 | Vartan hat alle Zwiebeln, aber der Keller darunter gehört Şükrü (ausgeschrieben in Kapitel 6) | Vertrag: der große Wochenmarkt | Eine ungeschälte Zwiebel in Kerims Hand |
+| 75 | **Turan**, Koch | Uhr | 6 | Fünf Zutaten in der richtigen Reihenfolge. Er deckt für fünfzig, es kommen neunzehn (ausgeschrieben in Kapitel 6) | Ort: die große Tafel, sie füllt sich mit jedem Haus | Fünfzig Teller, aus jedem steigt Dampf |
+| 76 | **Uğur**, Glücksbringer | Rennen | 7 | Alle sagen, in seinem Beisein habe noch nie jemand verloren. Er selbst glaubt es nicht und fährt mit geschlossenen Augen mit (ausgeschrieben in Kapitel 6) | Fahrzeug: Zugang zu einem Rennen auf der Landstraße | Ein blauer Stein am Rückspiegel |
+| 77 | **Yunus**, Fischer ohne See | Gespräch | 6 | Er sitzt mit einer Angel am Bach, in dem kein Fisch ist. Er hält den Platz für seinen Bruder frei (ausgeschrieben in Kapitel 6) | Ort: ein Platz zum Ausruhen am Bach | Zwei Angeln lehnen nebeneinander an einer Wand |
 
 ### Straße 13: Die Nordgasse
 
@@ -303,12 +309,12 @@ Vor „Zehn Sekunden“, also in den Straßen 1 bis 10, ist jeder dieser Auftrit
 
 | Nr. | Wer | Art | Stärke | Das Besondere | Das bringt es | Letztes Bild |
 |---|---|---|---|---|---|---|
-| 78 | **Celal**, Gärtner | Sanft | 6 | Junge Bäume liefern (Vorlage in Kapitel 4) | Aussehen: Bäume in den freien Gassen | Ein Setzling, kaum zu sehen |
-| 79 | **Arif**, Sprengmeister im Ruhestand | Bergung | 6 | Ein Fels liegt auf der Zufahrt. Er legt sein Ohr daran und sagt: „Der will gar nicht weg.“ Also ziehen wir um ihn herum | Weg: eine neue Zufahrt | Der Fels, jetzt mit einer Bank davor |
-| 80 | **Bedri**, Puppenspieler | Leise | 6 | Er spielt für die Wachen ein Schattentheater, hinter der Leinwand räumen wir sein Haus leer | Hilfe: lenkt eine ganze Wache ab | Zwei Schatten verbeugen sich: einer mit Brille, einer mit Schultertuch |
-| 81 | **Feridun**, Vermesser | Suche | 6 | Er findet heraus, dass eine Sperre der Köksüzler drei Schritte auf freiem Boden steht | Karte: genaue Grenzen jeder Straße | Drei Schritte, mit Kreide gezeichnet |
-| 82 | **Güven**, Wirt ohne Gäste | Kampf | 8 | Die Wachen sitzen in seiner Stube und zahlen nicht. Nach dem Kampf legt er jedem die Rechnung hin | Ort: ein zweites Wirtshaus mit eigenen Aufträgen | Ein Geldschein unter einem umgekippten Glas |
-| 83 | **Haluk**, Langstreckenfahrer | Drift | 7 | Er hat eine Serpentine selbst gebaut und nie jemanden gefunden, der sie schön fährt | Fahrzeug: die Serpentine als Driftstrecke | Er nickt. Nur einmal |
+| 78 | **Celal**, Gärtner | Sanft | 6 | Dreißig junge Bäume, die in sieben Jahren tragen. Dijwar nimmt einen zwischen zwei Finger (ausgeschrieben in Kapitel 6) | Aussehen: Bäume in den freien Gassen | Ein Setzling, kaum zu sehen |
+| 79 | **Arif**, Sprengmeister im Ruhestand | Bergung | 6 | Ein Fels liegt auf der Zufahrt. Er legt sein Ohr daran und sagt: „Der will gar nicht weg.“ Also ziehen wir um ihn herum (ausgeschrieben in Kapitel 6) | Weg: eine neue Zufahrt | Der Fels, jetzt mit einer Bank davor |
+| 80 | **Bedri**, Puppenspieler | Leise | 6 | Er spielt für die Wachen ein Schattentheater, hinter der Leinwand räumen wir sein Haus leer (ausgeschrieben in Kapitel 6) | Hilfe: lenkt eine ganze Wache ab | Zwei Schatten verbeugen sich: einer mit Brille, einer mit Schultertuch |
+| 81 | **Feridun**, Vermesser | Suche | 6 | Er misst nach: Dijwars Sperre steht drei Schritte zu weit vorn. Er bittet ihn zurückzugehen (ausgeschrieben in Kapitel 6) | Karte: genaue Grenzen jeder Straße | Drei Schritte, mit Kreide gezeichnet |
+| 82 | **Güven**, Wirt ohne Gäste | Kampf | 8 | Die Wachen sitzen in seiner Stube und zahlen nicht. Nach dem Kampf legt er jedem die Rechnung hin (ausgeschrieben in Kapitel 6) | Ort: ein zweites Wirtshaus mit eigenen Aufträgen | Ein Geldschein unter einem umgekippten Glas |
+| 83 | **Haluk**, Langstreckenfahrer | Drift | 7 | Er hat eine Serpentine selbst gebaut und nie jemanden gefunden, der sie schön fährt (ausgeschrieben in Kapitel 6) | Fahrzeug: die Serpentine als Driftstrecke | Er nickt. Nur einmal |
 
 ### Straße 14: Die hohe Gasse
 
@@ -316,13 +322,13 @@ Vor „Zehn Sekunden“, also in den Straßen 1 bis 10, ist jeder dieser Auftrit
 
 | Nr. | Wer | Art | Stärke | Das Besondere | Das bringt es | Letztes Bild |
 |---|---|---|---|---|---|---|
-| 84 | **İrfan**, Sternengucker | Leise | 6 | Wir müssen alle Lampen der Straße löschen, damit er sehen kann, und damit uns keiner sieht | Karte: Sicht bei Nacht | Der ganze Himmel über einem dunklen Dorf |
-| 85 | **İlyas**, Briefträger | Uhr | 6 | Liegen gebliebene Briefe austragen (Vorlage in Kapitel 4) | Vertrag: Post für das ganze Tal | Eine leere Posttasche |
-| 86 | **Mazhar**, Blechbläser | Konvoi | 6 | Er und Fahri hassen das Lied des anderen. Zwei Kolonnen treffen sich auf dem Platz | Hilfe: zwei Konvois gleichzeitig | Beide spielen zum ersten Mal dasselbe Lied |
-| 87 | **Nizam**, sehr ordentlich | Fracht | 6 | Jeder Karton hat eine Nummer und muss in dieser Reihenfolge ankommen. Karton 14 ist leer. „Der ist für das, was man vergisst.“ | Vertrag: Lagerplatz für mehr Aufträge | Karton 14, jetzt mit einem Foto darin |
-| 88 | **Okan**, Motorradfahrer | Verfolgung | 7 | Er fährt voraus durch Gassen, in die kein Auto passt. Wir müssen trotzdem dranbleiben | Hilfe: erkundet Sperren vor der Fahrt | Ein einzelner Scheinwerfer vor der Haustür |
-| 89 | **Refik**, Chronist | Suche | 7 | Er hat jeden Tag der Besatzung aufgeschrieben. Die Hefte sind in der ganzen Straße eingemauert | Geschichte: das Tagebuch der Besatzung | Er schreibt ein Datum und dann: „Zu Hause.“ |
-| 90 | **Sinan**, Brückenbauer | Kampf | 8 | Die Sperre steht auf seiner Brücke. Er verbietet uns, das Geländer zu treffen | Weg: die Brücke verkürzt Fahrten | Seine flache Hand auf dem Geländer |
+| 84 | **İrfan**, Sternengucker | Leise | 6 | Wir müssen alle Lampen der Straße löschen, damit er sehen kann, und damit uns keiner sieht (ausgeschrieben in Kapitel 6) | Karte: Sicht bei Nacht | Der ganze Himmel über einem dunklen Dorf |
+| 85 | **İlyas**, Briefträger | Uhr | 6 | Siebenundvierzig liegen gebliebene Briefe. Einer ist vierzig Jahre alt, von Kenan an Lütfi (ausgeschrieben in Kapitel 6) | Vertrag: Post für das ganze Tal | Eine leere Posttasche |
+| 86 | **Mazhar**, Blechbläser | Konvoi | 6 | Er und Fahri hassen das Lied des anderen. Zwei Kolonnen treffen sich auf dem Platz (ausgeschrieben in Kapitel 6) | Hilfe: zwei Konvois gleichzeitig | Zwei zerbeulte Instrumente nebeneinander auf einer Bank |
+| 87 | **Nizam**, sehr ordentlich | Fracht | 6 | Jeder Karton hat eine Nummer und muss in dieser Reihenfolge ankommen. Karton 14 ist leer. „Der ist für das, was man vergisst.“ (ausgeschrieben in Kapitel 6) | Vertrag: Lagerplatz für mehr Aufträge | Karton 14, jetzt mit einem Foto darin |
+| 88 | **Okan**, Motorradfahrer | Verfolgung | 7 | Er fährt durch Gassen, in die kein Auto passt, und muss dabei ununterbrochen reden. Dann ist es drei Sekunden still (ausgeschrieben in Kapitel 6) | Hilfe: erkundet Sperren vor der Fahrt | Ein einzelner Scheinwerfer vor der Haustür |
+| 89 | **Refik**, Chronist | Suche | 7 | Er musste den Köksüzler Mauern bauen und hat in jede ein Heft gesteckt. Acht davon suchen wir (ausgeschrieben in Kapitel 6) | Geschichte: das Tagebuch der Besatzung | Er schreibt ein Datum und dann: „Zu Hause.“ |
+| 90 | **Sinan**, Brückenbauer | Kampf | 8 | Die Sperre steht auf seiner Brücke. Er verbietet beiden Seiten, das Geländer zu treffen (ausgeschrieben in Kapitel 6) | Weg: die Brücke verkürzt Fahrten | Seine flache Hand auf dem Geländer |
 
 ### Straße 15: Die breite Straße
 
@@ -330,13 +336,13 @@ Vor „Zehn Sekunden“, also in den Straßen 1 bis 10, ist jeder dieser Auftrit
 
 | Nr. | Wer | Art | Stärke | Das Besondere | Das bringt es | Letztes Bild |
 |---|---|---|---|---|---|---|
-| 91 | **Bekir**, Einzelgänger | Gespräch | 5 | Er will gar nicht zurück (Vorlage in Kapitel 4) | Geschichte: ein Gast mehr im Teehaus | Elf Gläser Tee |
-| 92 | **Hikmet**, Rivale von Salih | Rennen | 6 | Er will vor Salih zu Hause sein (Vorlage in Kapitel 4) | Fahrzeug: ein Gegner zum Üben | Zwei Autos, Stoßstange an Stoßstange |
-| 93 | **Salih**, Rivale von Hikmet | Verfolgung | 6 | Beide sind gleichzeitig da, aber eine Sperre steht vor ihren Türen. Zum ersten Mal fahren sie zusammen: Einer lockt die Wachen weg, der andere schlüpft durch | Hilfe: beide fahren nur gemeinsam Aufträge | Zwei Haustüren gehen gleichzeitig zu |
-| 94 | **Şakir**, immer dankbar | Fracht | 6 | Er bedankt sich bei jedem: bei uns, beim Auto, bei der Kurve. Am Ende auch beim Wächter. Der weiß nicht, wohin mit sich | Vertrag: Stammkunden buchen länger | Ein Wächter, der leise „Bitte“ sagt |
-| 95 | **Turgut**, Kranführer | Bergung | 7 | Ein umgestürzter Sattelzug der Köksüzler sperrt die ganze Straße. Er führt den Haken, wir halten mit zwei Seilen dagegen | Weg: die breite Straße ist in beide Richtungen frei, dazu der Kran für schwere Bergungen | Rasims Bus fährt als Erster durch |
-| 96 | **Ümit**, Student aus dem Dorf | Uhr | 7 | In zwei Stunden ist seine Prüfung in Kayseri. Metehan fragt ihn auf der Fahrt ab | Hilfe: Ümit und Metehan lesen Papiere doppelt so schnell | Ein Daumen hinter einer Glasscheibe |
-| 97 | **Veysel**, Sänger | Leise | 7 | Er soll still sein, bis wir an den Wachen vorbei sind. Er hält es genau bis zur letzten aus | Geschichte: ein Lied für den letzten Abend | Der Wächter singt die zweite Strophe |
+| 91 | **Bekir**, Einzelgänger | Gespräch | 5 | Er will gar nicht zurück, weil ihn nie jemand besucht hat. Am Abend klopfen zehn Cousengs (ausgeschrieben in Kapitel 6) | Geschichte: ein Gast mehr im Teehaus | Elf Gläser Tee |
+| 92 | **Hikmet**, Rivale von Salih | Rennen | 6 | Er will vor Salih zu Hause sein. Beide kommen gleichzeitig an, vor ihnen eine Sperre (ausgeschrieben in Kapitel 6) | Fahrzeug: ein Gegner zum Üben | Zwei Autos, Stoßstange an Stoßstange |
+| 93 | **Salih**, Rivale von Hikmet | Verfolgung | 6 | Beide sind gleichzeitig da, aber eine Sperre steht vor ihren Türen. Zum ersten Mal fahren sie zusammen: Einer lockt die Wachen weg, der andere schlüpft durch (ausgeschrieben in Kapitel 6) | Hilfe: beide fahren nur gemeinsam Aufträge | Zwei Haustüren gehen gleichzeitig zu |
+| 94 | **Şakir**, immer dankbar | Fracht | 6 | Er bedankt sich bei jedem: bei uns, beim Auto, bei der Kurve. Am Ende auch beim Wächter. Der weiß nicht, wohin mit sich (ausgeschrieben in Kapitel 6) | Vertrag: Stammkunden buchen länger | Ein junger Wächter übt leise das Wort „Bitte“ |
+| 95 | **Turgut**, Kranführer | Bergung | 7 | Ein umgestürzter Sattelzug der Köksüzler sperrt die ganze Straße. Er führt den Haken, wir halten mit zwei Seilen dagegen (ausgeschrieben in Kapitel 6) | Weg: die breite Straße ist in beide Richtungen frei, dazu der Kran für schwere Bergungen | Rasims Bus fährt als Erster durch |
+| 96 | **Ümit**, Student aus dem Dorf | Uhr | 7 | In zwei Stunden ist seine Prüfung in Kayseri. Metehan fragt ihn auf der Fahrt ab (ausgeschrieben in Kapitel 6) | Hilfe: Ümit und Metehan lesen Papiere doppelt so schnell | Ein Daumen hinter einer Glasscheibe |
+| 97 | **Veysel**, Sänger | Leise | 7 | Er soll still sein, bis wir an vier Wachen vorbei sind. Der letzte Wächter hat ein Lied vergessen (ausgeschrieben in Kapitel 6) | Geschichte: ein Lied für den letzten Abend | Ein Wächter allein in der Nacht singt zu Ende |
 
 ### Straße 16: Die Ostgasse
 
@@ -344,13 +350,13 @@ Vor „Zehn Sekunden“, also in den Straßen 1 bis 10, ist jeder dieser Auftrit
 
 | Nr. | Wer | Art | Stärke | Das Besondere | Das bringt es | Letztes Bild |
 |---|---|---|---|---|---|---|
-| 98 | **Yılmaz**, gibt nie auf | Drift | 6 | Er hat eine Kurve vierzigmal nicht geschafft. Er will, dass wir ihm zeigen, dass es geht, und dann will er selbst | Fahrzeug: neue Driftaufträge | Reifenspuren, vierzig schlechte, eine gute |
-| 99 | **Ziya**, Lampenmacher | Konvoi | 6 | Jeder Wagen trägt eine Laterne. Wir fahren ohne Scheinwerfer, nur mit ihrem Licht | Aussehen: Laternen in den freien Gassen | Eine Kette aus Lichtern am Hang |
-| 100 | **Behçet**, Apotheker | Uhr | 6 | Echte Medizin für drei alte Männer. Mert Kaan liest jedes Etikett zweimal, seit der Schule macht er das immer | Vertrag: Medizin, immer mit offenen Papieren | Mert Kaan atmet aus |
-| 101 | **Coşkun**, zu laut | Verfolgung | 6 | Er soll uns leise den Weg sagen. Das ganze Dorf hört mit, auch der Gegner. Also sagt er absichtlich das Falsche | Hilfe: führt Verfolger in die Irre | Drei schwarze Wagen in einer Sackgasse |
-| 102 | **Ethem**, Steinmetz | Bergung | 7 | Ein Mühlstein rollt beinahe davon. Auf der Rückseite sind Zeichen, die er nicht lesen kann | Geschichte: hilft Şaban in 7.2 beim Meißeln | Eine Hand auf fremden Buchstaben |
-| 103 | **Fuat**, Parkwächter | Gespräch | 6 | Er hat zwei Jahre lang jeden schwarzen Wagen aufgeschrieben, der falsch stand. Er legt Dijwar den Stapel hin | Karte: zeigt alle Wagen der Köksüzler | Dijwar hält einen Strafzettel in der Hand |
-| 104 | **Gani**, der Großzügige | Fracht | 7 | Er verschenkt auf der Fahrt seine halbe Ladung. Wir kommen mit einem Stuhl an. Am Abend bringen alle etwas zurück | Ort: eine Tauschkiste für alle | Ein Haus, voller als vorher |
+| 98 | **Yılmaz**, gibt nie auf | Drift | 6 | Er hat eine Kurve vierzigmal nicht geschafft. Er will, dass wir ihm zeigen, dass es geht, und dann will er selbst (ausgeschrieben in Kapitel 6) | Fahrzeug: neue Driftaufträge | Reifenspuren, vierzig schlechte, eine gute |
+| 99 | **Ziya**, Lampenmacher | Konvoi | 6 | Jeder Wagen trägt eine Laterne. Wir fahren ohne Scheinwerfer, nur mit ihrem Licht (ausgeschrieben in Kapitel 6) | Aussehen: Laternen in den freien Gassen | Eine Kette aus Lichtern am Hang |
+| 100 | **Behçet**, Apotheker | Uhr | 6 | Echte Medizin für drei alte Männer. Mert Kaan liest jedes Etikett dreimal (ausgeschrieben in Kapitel 6) | Vertrag: Medizin, immer mit offenen Papieren | Mert Kaan atmet aus |
+| 101 | **Coşkun**, zu laut | Verfolgung | 6 | Er soll uns leise den Weg sagen. Das ganze Dorf hört mit, auch der Gegner. Also sagt er absichtlich das Falsche (ausgeschrieben in Kapitel 6) | Hilfe: führt Verfolger in die Irre | Drei schwarze Wagen in einer Sackgasse |
+| 102 | **Ethem**, Steinmetz | Bergung | 7 | Ein Mühlstein rollt beinahe davon. Auf der Rückseite stehen Zeichen, die hier keiner lesen kann. Vartan kann es: Da steht „Mehl“ (ausgeschrieben in Kapitel 6) | Geschichte: hilft Şaban in 7.2 beim Meißeln | Eine Hand auf fremden Buchstaben |
+| 103 | **Fuat**, Parkwächter | Gespräch | 6 | Er hat zwei Jahre lang jeden schwarzen Wagen aufgeschrieben, der falsch stand. Er liest Dijwar den ganzen Stapel vor (ausgeschrieben in Kapitel 6) | Karte: zeigt alle Wagen der Köksüzler | Dijwar faltet einen Strafzettel sehr klein zusammen |
+| 104 | **Gani**, der Großzügige | Fracht | 7 | Er verschenkt auf der Fahrt seine ganze Ladung bis auf einen Stuhl. Am Abend bringen alle etwas zurück (ausgeschrieben in Kapitel 6) | Ort: eine Tauschkiste für alle | Ein Haus, voller als vorher |
 
 ## Abschnitt 5: Vor dem Sturm
 
@@ -413,7 +419,7 @@ Vor „Zehn Sekunden“, also in den Straßen 1 bis 10, ist jeder dieser Auftrit
 
 ## Was noch offen ist
 
-- **Straße 1 bis 10** sind ausgeschrieben, zusammen mit unserem eigenen Haus also 65 Häuser. 7 weitere haben eine kurze Vorlage in Kapitel 4, die übrigen 57 bisher nur ihre Idee hier. Straße 2 gefällt Selcuk und ist das Vorbild für die weiteren.
+- **Straße 1 bis 16** sind ausgeschrieben, zusammen mit unserem eigenen Haus also 104 Häuser. Die übrigen 25 haben bisher nur ihre Idee hier. Straße 2 gefällt Selcuk und ist das Vorbild für die weiteren.
 - Stärke, Zeiten und Belohnungen müssen am iPhone erprobt werden.
 - Die Verteilung auf die Gebäude im 3D-Dorf ist nur gerechnet, noch nicht gebaut.
 - Der Fund bei Hasip in Straße 20 ist ein neuer Vorschlag für die Hauptgeschichte: Vartan hat jahrelang nur geraten, wie die Frau hieß. Der Name bleibt unbekannt.
