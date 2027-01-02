@@ -36,7 +36,7 @@ Du machst einen Schritt. Zwanzig Männer machen auch einen.
 
 Er hebt einen Finger.
 
-**DIJWAR:** „Size bir can borcum var. Bu gece ödüyorum. Biri gidebilir. Hangisi?“ *(Ich schulde euch ein Leben. Heute Nacht bezahle ich. Einer darf gehen. Welcher?)*
+**DIJWAR:** „Size hayatımı borçluyum. Bu gece borcumu ödüyorum. Biri gidebilir. Hangisi?“ *(Ich verdanke euch mein Leben. Heute Nacht begleiche ich meine Schuld. Einer darf gehen. Welcher?)*
 
 **LINKS:** „Hör nicht auf ihn.“
 
@@ -127,11 +127,17 @@ Die beiden sehen sich an. Er hat sie ausgesucht. Nicht irgendwen.
 
 Baran legt zwei Westen auf den Tisch.
 
-**BARAN:** „Ama ateş edecek olan benim. Mermileri değiştirmem lazım, silahı da son anda veriyor.“ *(Aber der, der schießen muss, bin ich. Ich muss die Patronen austauschen, und die Waffe gibt er mir erst im letzten Moment.)*
+**BARAN:** „Ama ateş edecek olan benim. Bana biraz zaman lazım. O sırada herkes ona bakmalı.“ *(Aber der, der schießen muss, bin ich. Ich brauche ein wenig Zeit. Und in dieser Zeit müssen alle auf ihn schauen.)*
 
 **LINKS:** „Und wenn er danach nachsieht?“
 
 **BARAN:** „Bakmaz. Bağırır, çağırır, ama hiç bakmaz.“ *(Er sieht nicht hin. Er brüllt und tobt, aber hinsehen kann er nie.)*
+
+**LINKS:** „Und wenn es schiefgeht?“
+
+Baran legt eine dritte Weste dazu. Sie ist für ihn.
+
+**BARAN:** „O zaman üçümüz de geri dönmeyiz.“ *(Dann kommen wir alle drei nicht zurück.)*
 
 Sie könnten weglaufen. Dann holt Dijwar zwei andere, und die hätten keine Weste.
 
@@ -139,7 +145,7 @@ Sie könnten weglaufen. Dann holt Dijwar zwei andere, und die hätten keine West
 
 **BARAN:** „On saniye.“ *(Zehn Sekunden.)*
 
-Noch einmal der Steinbruch, diesmal von hinten. Dijwar zählt. Alle Augen liegen auf dir. In Barans zitternder Hand verschwindet etwas im Ärmel. „Bir.“ *(Eins.)*
+Noch einmal der Steinbruch, diesmal von hinten. Dijwar zählt. Alle Augen liegen auf dir. Barans Hand zittert. Links schließt die Augen. Rechts sucht im Dunkeln nach seiner Hand und hält sie fest. Keiner von ihnen weiß, ob es klappt.
 
 Noch ein Bild: Ein Mann wird weit draußen aus einem Wagen gestoßen, ohne Telefon. Kurz darauf hält neben ihm ein Abschleppwagen. Am Steuer sitzt Baran. *(Diesen Teil sieht nur, wer jemanden gewählt hat. Sonst sieht man, wie Baran beide aus dem leeren Steinbruch holt.)*
 

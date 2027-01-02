@@ -512,7 +512,7 @@ Er legt auf. Dijwar hat die ganze Zeit am Fenster gestanden.
 
 **VARTAN:** „Yolu sakin dedim.“ *(Ich habe gesagt, die Straße ist ruhig.)*
 
-Dijwar lacht so laut, dass draußen ein Hund anschlägt. Dann hört er auf, von einer Sekunde auf die andere.
+Dijwar lacht so laut, dass unten auf der Straße die Wachen aufsehen. Dann hört er auf, von einer Sekunde auf die andere.
 
 **DIJWAR:** „Öğrenirse?“ *(Und wenn er es erfährt?)*
 
@@ -1056,7 +1056,7 @@ Die Kamera steigt über die Dächer: eine Straße mit Licht, dahinter ein ganzes
 
 ## Zwischenspiel: Ein Fenster
 
-Nur Vartan und Dijwar. **Gefühl:** Spott, der nicht ganz echt ist. **Musik:** 2.
+Nur Vartan und Dijwar. **Gefühl:** Kälte. **Musik:** 2.
 
 Derselbe Abend, ihr Haus oben am Hang. Unten leuchtet eine einzige Straße. Dijwar geht auf und ab. Vartan sitzt und putzt seine Brille.
 
@@ -1072,13 +1072,278 @@ Dijwar bleibt stehen. Das ist das einzige Wort, bei dem er stehen bleibt.
 
 **VARTAN:** „Bırak çalışsınlar. Kazandıklarının yarısı zaten bizim.“ *(Lass sie arbeiten. Die Hälfte von dem, was sie verdienen, gehört sowieso uns.)*
 
+**DIJWAR:** „Ya büyürlerse?“ *(Und wenn sie größer werden?)*
+
+**VARTAN:** „Büyüsünler. İnek ne kadar büyükse, süt o kadar çok olur.“ *(Sollen sie. Je größer die Kuh, desto mehr Milch.)*
+
 **DIJWAR:** „Sen saymayı seversin. Ben kazanmayı.“ *(Du zählst gern. Ich gewinne gern.)*
 
-**VARTAN:** „Fark etmez. İkimiz de aynı pencereye bakıyoruz.“ *(Kein Unterschied. Wir schauen beide auf dasselbe Fenster.)*
+**VARTAN:** „Işığı yaksınlar. Faturayı biz kesiyoruz.“ *(Sollen sie Licht machen. Die Rechnung schreiben wir.)*
 
 **Letztes Bild:** ihre Spiegelbilder in der Scheibe, dahinter die helle Straße.
 
-**Wer überspringt, liest:** „Dijwar will die Straße sofort angreifen. Vartan hält ihn zurück, weil Istanbul nichts hören soll. Was einmal frei ist, lassen sie in Ruhe.“
+**Wer überspringt, liest:** „Dijwar will die Straße sofort angreifen. Vartan hält ihn zurück, weil Istanbul nichts hören soll und weil an uns verdient wird.“
+
+## Die zweite Straße: Die Hühnergasse
+
+Sechs Häuser, freie Reihenfolge. Hier herrscht Dijwar, und er hat nur eine Regel: **Es muss still sein.** Kein Radio, kein Rufen, kein Lachen. Jede Nacht um drei geht er durch die Gasse und schlägt jedes Hoftor einmal auf und wieder zu. Nur damit alle wissen, dass er der Einzige ist, der hier Lärm machen darf.
+
+Mit jedem freien Haus kommt ein Geräusch zurück. Beim Abschluss hört man sie alle.
+
+## Haus 8: Halil, der Imker
+
+**Aufgabe:** Bienenkästen bergauf fahren, ohne einmal anzuhalten. **Gefühl:** Lachen, das im Hals stecken bleibt. **Musik:** 4, an der Sperre nichts.
+
+**Davor. Ein Feld über Çayıralan.** Halil trägt keine Schutzkleidung. Die Cousengs tragen alles, was sie finden konnten. Gökhan hat ein Nudelsieb auf dem Kopf.
+
+**HALIL:** „Nicht anhalten. Wenn ihr anhaltet, steigen sie aus.“
+
+**EMRE:** „Und wenn eine Ampel kommt?“
+
+**HALIL:** „Dann habt ihr es sehr eilig.“
+
+**Mittendrin. Die Sperre vor der Gasse.** Ein Wächter hebt die Hand. Der Spieler rollt im Schritttempo auf ihn zu. Aus den Kästen kommt ein tiefes Summen. Der Wächter hört es, geht einen Schritt zurück, dann noch einen, und reißt die Schranke hoch.
+
+Hinter der Schranke steht Dijwar. Er geht nicht zur Seite. Wir müssen um ihn herumfahren, so langsam, dass er durchs offene Fenster greifen könnte. Eine Biene setzt sich auf seinen Handrücken. Er sieht sie an. Er zuckt nicht.
+
+**DIJWAR:** „Ses yapıyorlar.“ *(Sie machen Lärm.)*
+
+Er schließt langsam die andere Hand darüber. Dann schaut er uns an, bis wir vorbei sind.
+
+**Danach. Halils Garten.** Die Kästen stehen wieder in einer Reihe. Halil legt das Ohr an den ersten und schließt die Augen.
+
+**COUSENG:** „Was sagen sie?“
+
+**HALIL:** „Dass sie den Weg noch kennen.“
+
+**Letztes Bild:** eine Biene auf dem Lenkrad. Niemand traut sich, loszufahren.
+
+**Wer überspringt, liest:** „Halils Bienen sind zu Hause. Dijwar duldet in dieser Gasse kein Geräusch. Jetzt summt es.“
+
+**Es kommt zurück:** ein Summen.
+
+## Haus 9: Cafer und die Hühner
+
+**Aufgabe:** den Wagen verfolgen, in dem Cafers Hühner sitzen, und danach alle wieder einsammeln. **Gefühl:** völliges Durcheinander. **Musik:** 7.
+
+**Davor. Der leere Stall.** Cafer steht vor einer offenen Stalltür und hält ein einzelnes Ei.
+
+**CAFER:** „Der Hahn hat gekräht. Einmal. Um fünf. Dijwar hat gesagt, bis Mittag ist es hier still.“
+
+Unten fährt ein schwarzer Lieferwagen an. Aus dem Fenster fliegt eine Feder.
+
+**Mittendrin. Die Verfolgung.** Der Fahrer ist gut. In der dritten Kurve springt hinten die Kiste auf, weil er sie nur mit einer Schnur zugebunden hat. Elf Hühner wollen nach vorn. Man sieht durch die Heckscheibe Flügel, dann den Arm des Fahrers, dann gar nichts mehr. Der Scheibenwischer geht an. Der Wagen schlingert in den flachen Bach und bleibt stecken.
+
+Die Tür geht auf. Zuerst steigen die Hühner aus.
+
+Jetzt läuft der Spieler zu Fuß. Elf Hühner, ein Bachufer, zehn Cousengs.
+
+**SAMED:** „Ich hab eins!“
+
+**KERIM:** „Das ist meine Mütze!“
+
+**Danach. Der Stall.** Cafer zählt. Seine Lippen bewegen sich. Zehn. Elf. Er schaut noch einmal hinter uns.
+
+**CAFER:** „Und der Hahn?“
+
+Keiner hat ihn gesehen. Cafer nickt und macht die Stalltür nicht ganz zu. Nur einen Spalt.
+
+**Letztes Bild:** ein Huhn sitzt auf dem Beifahrersitz und will nicht aussteigen.
+
+**Wer überspringt, liest:** „Elf Hühner sind zurück. Der Hahn fehlt noch.“
+
+**Es kommt zurück:** ein Gackern.
+
+## Haus 10: Necati, der Schneider
+
+**Aufgabe:** Necati, seine Nähmaschine und zehn Anzüge vor sechs Uhr nach Hause bringen. Er näht während der Fahrt weiter. Jeder harte Stoß macht eine Naht schief. **Gefühl:** Würde. **Musik:** 6, dann 4.
+
+**Davor. Eine Nähstube in Çayıralan.** An einer langen Stange hängen vierzig schwarze Jacken. Alle gleich. Necati sitzt an der einundvierzigsten.
+
+**MERT KAAN:** „Die Jacken, die die Männer tragen. Die sind von dir?“
+
+**NECATI:** „Jede.“ Er beißt den Faden ab. „Ich habe mein Leben lang Hochzeitsanzüge genäht. Dann kam Dijwar und hat gesagt, ab heute gibt es nur noch eine Farbe.“
+
+Er sieht uns an, einen nach dem anderen, von den Schultern bis zu den Schuhen. Er nimmt kein Maßband.
+
+**NECATI:** „Um sechs holen sie die Maschine ab. Bis dahin bin ich entweder weg oder ich nähe schwarz, bis ich sterbe.“
+
+**Mittendrin. Die Fahrt.** Die Maschine rattert auf der Ladefläche. Hinter uns tauchen zwei Lichter auf. Ein Schlagloch.
+
+**NECATI (ruft nach vorn):** „Wer war das?“
+
+**DU:** „Die Straße!“
+
+**NECATI:** „Dann bekommt die Straße den schiefen Ärmel!“
+
+**Danach. Unser Hof.** Zehn Cousengs in zehn neuen Anzügen. Neun sitzen wie angegossen. Gökhans Ärmel endet am Ellbogen. Keiner sagt etwas. Gökhan schaut in den Spiegel, dreht sich, richtet sich auf.
+
+**GÖKHAN:** „Perfekt.“
+
+Necati wischt sich über die Augen. Er tut so, als wäre es der Staub.
+
+Samed hält ihm eine der schwarzen Jacken hin, die versehentlich mitgekommen ist.
+
+**SAMED:** „Und was machen wir mit der?“
+
+**NECATI:** „Aufheben.“ Er streicht über die Naht. „Ich habe sie nur mit einem Faden genäht. Die halten nicht ewig.“
+
+**Letztes Bild:** Gökhan im zu kleinen Anzug, sehr stolz.
+
+**Wer überspringt, liest:** „Necati musste die schwarzen Jacken der Köksüzler nähen. Jetzt näht er wieder, was er will.“
+
+**Es kommt zurück:** das Rattern der Nähmaschine.
+
+## Haus 11: Dursun, der Nachtwächter
+
+**Aufgabe:** leise durch die bewachte Gasse, während Dursun über Funk ansagt, wann wir gehen und wann wir stehen. **Gefühl:** Spannung, dann Zärtlichkeit. **Musik:** 6, sehr leise.
+
+**Davor. Çayıralan, Nacht.** Dursun sitzt angezogen auf seinem Bett. Die Lampe steht griffbereit, die Schuhe sind gebunden.
+
+**SERDAR:** „Kannst du nicht schlafen?“
+
+**DURSUN:** „Dreißig Jahre war ich wach, damit die anderen schlafen. Ich habe es nie gelernt.“
+
+**Mittendrin. Die Gasse.** Dursun hat die Augen geschlossen. Er geht die Runde im Kopf.
+
+**DURSUN (über Funk):** „Jetzt kommt er an den Brunnen. Er bleibt stehen. Da bleibt jeder stehen. Geht.“
+
+Wir gehen. Der Wächter steht tatsächlich am Brunnen.
+
+**DURSUN:** „Jetzt die lose Platte. Er tritt darauf.“
+
+*Klack.*
+
+**DURSUN:** „Sie gehen meine Runde. Sie wissen es nicht einmal.“
+
+Kurz vor der Tür sagt er nichts mehr. Nur Atem im Funkgerät. Um die Ecke kommen Schritte, die nicht zur Runde gehören. Schwer und langsam. Dijwar.
+
+Er bleibt genau vor unserem Versteck stehen. Das Tesbih klickt. Einmal. Zweimal. Dann hört es auf.
+
+**DIJWAR (leise, in die Dunkelheit):** „Nefesini duyuyorum.“ *(Ich höre dich atmen.)*
+
+Keiner rührt sich. Zehn Sekunden. Zwanzig. Dann geht er weiter. Ob er uns wirklich gehört hat, erfahren wir nicht.
+
+**Danach. Dursuns Tür.** Er schließt ab und drückt die Klinke. Dann noch einmal. Dann ein drittes Mal.
+
+**EMRE:** „Warum dreimal?“
+
+**DURSUN:** „Einmal für mich. Einmal für die Gasse. Und einmal für den, der nicht schlafen kann.“
+
+**Letztes Bild:** Dursun im Sessel, die Schuhe noch an. Er schläft.
+
+**Wer überspringt, liest:** „Die Wachen gehen genau die Runde, die Dursun dreißig Jahre lang gegangen ist. Er hat uns hindurchgeführt. Dann ist er eingeschlafen.“
+
+**Es kommt zurück:** ein Schlüssel im Schloss, dreimal eine Klinke.
+
+## Haus 12: Zeki, der Schachspieler
+
+**Aufgabe:** Zeki zu Ende spielen lassen. Der Spieler steht am Fenster und hält mit kurzen Antworten jeden auf, der das Spiel stören will. **Gefühl:** ein stilles Duell. **Musik:** keine, nur das Setzen der Figuren.
+
+**Davor. Ein Fenster.** Drinnen sitzt ein Wächter, draußen auf einem Hocker Zeki. Zwischen ihnen auf dem Fensterbrett ein Schachbrett. So geht das seit Wochen, jede Nacht ein Spiel.
+
+**ZEKI:** „Er hat gesagt: Wenn ich gewinne, geht er. Wenn er gewinnt, höre ich auf zu fragen.“
+
+**METEHAN:** „Und wie steht es?“
+
+**ZEKI:** „Ich habe ihn einundzwanzigmal gewinnen lassen. Er sollte erst lernen, wie man ordentlich verliert.“
+
+**Mittendrin. Drei Störungen.** Ein Wächter will seinen Kameraden ablösen. Ein Funkspruch verlangt eine Meldung. Beides kann der Spieler mit dem richtigen Satz aufhalten. Die falsche Antwort kostet Zeit, beendet das Spiel aber nicht.
+
+Die dritte Störung ist Dijwar. Ihn hält keiner auf. Er stellt sich hinter den Wächter und schaut auf das Brett. Dem jungen Mann läuft der Schweiß über die Schläfe. Zeki hebt nicht einmal den Kopf.
+
+**ZEKI:** „Şah.“ *(Schach.)*
+
+Der Wächter sieht das Brett an. Er sieht seinen Chef an. Dann legt er den König hin, steht auf und geht an Dijwar vorbei. Nicht schnell. Nicht langsam.
+
+**Danach. Dijwar setzt sich auf den leeren Stuhl.** Wir erwarten, dass er das Brett vom Fenster fegt. Er tut es nicht. Er nimmt den schwarzen König, dreht ihn im Licht und steckt ihn in die Westentasche.
+
+**DIJWAR:** „Oyun bitmedi.“ *(Das Spiel ist nicht vorbei.)*
+
+Er geht. Zeki betrachtet das Brett. Dann holt er einen Flaschenkorken und stellt ihn auf das leere Feld.
+
+**ZEKI:** „Doch. Er weiß es nur noch nicht.“
+
+**Letztes Bild:** ein Schachbrett mit einem Korken als König.
+
+**Wer überspringt, liest:** „Zeki hat sein Haus beim Schach zurückgewonnen. Dijwar hat den schwarzen König mitgenommen.“
+
+**Es kommt zurück:** das leise Klacken der Figuren.
+
+## Haus 13: Sabri, der Lehrer
+
+**Aufgabe:** 31 alte Schulhefte finden. Auf jedem steht ein Rätsel: ein Satz aus einem Aufsatz, der den Ort verrät. Sechs davon sucht man selbst, den Rest bringen die Nachbarn. **Gefühl:** Reue, dann Tränen. **Musik:** 1, ein Klavier.
+
+**Davor. Ein Zimmer in Çayıralan.** An der Wand hängt ein Klassenfoto. Sabri kennt jeden Namen, von links nach rechts.
+
+**SABRI:** „Ich war streng. Ich dachte, so macht man das.“ Er rückt das Foto gerade. „Ich habe ihre Hefte aufgehoben, um sie zurückzugeben. Die Köksüzler haben sie aus dem Fenster geworfen.“
+
+**Mittendrin. Die Suche.** Die Hefte liegen in Hecken, unter Treppen, im trockenen Brunnen. Jedes Mal hört man eine junge Stimme ein, zwei Sätze lesen.
+
+> „Wenn ich groß bin, baue ich eine Brücke, und mein Lehrer darf als Erster drüber.“
+
+**SERDAR:** „Und? Hat er sie gebaut?“
+
+**SABRI (über Funk):** „Ja. Ich habe ihm damals eine Zwei gegeben. Von zehn. Weil er geschrieben hat, statt zu rechnen.“
+
+**Danach. Sabris Tisch, Abend.** Einunddreißig Hefte, glatt gestrichen. Er schlägt jedes auf, streicht die alte Note durch und schreibt eine neue daneben. Beim letzten zögert er.
+
+**SABRI:** „Feyzi. Der hat immer aus dem Fenster geschaut. Ich weiß nicht, was aus ihm geworden ist.“
+
+Draußen, auf der anderen Seite der Gasse, steht ein Mann in Schwarz auf seinem Posten. Er hat durch das offene Fenster jedes Wort gehört. Er dreht sich weg, damit man sein Gesicht nicht sieht. Wir bemerken ihn nicht. Nur die Kamera.
+
+**Letztes Bild:** eine durchgestrichene Zwei. Daneben eine Zehn.
+
+**Wer überspringt, liest:** „Sabri hat 31 alten Schülern eine neue Note gegeben. Einer davon heißt Feyzi. Keiner weiß, wo er ist.“
+
+**Es kommt zurück:** eine Stimme, die laut Namen vorliest.
+
+*Für das Team: Feyzi ist der Wächter aus Haus 127 in der letzten Straße. Erst dort löst es sich auf. Hier gibt es keinen Hinweis auf dem Bildschirm.*
+
+## Der Straßenabschluss: Drei Uhr
+
+Beginnt in der ersten Nacht, nachdem alle sechs Häuser frei sind, und erst, wenn der Spieler nach Hause kommt. **Aufgabe:** mit Dursun leise von Tür zu Tür gehen und an sechs Häuser klopfen, ehe Dijwar die Gasse erreicht. **Gefühl:** Mut, dann Gänsehaut. **Musik:** keine. Nur die Gasse.
+
+**Davor. Zehn vor drei.** Alle liegen wach. Jeder weiß, was gleich kommt.
+
+**HALIL (flüstert am Fenster):** „Er hat unsere Häuser nicht mehr. Aber die Nacht gehört ihm noch.“
+
+Dursun steht im Hof, die Lampe in der Hand, die Schuhe gebunden.
+
+**DURSUN:** „Dann gehen wir heute eine Runde früher.“
+
+**Mittendrin. Sechs Türen.** Der Spieler klopft. An jeder Tür ein Nicken, mehr nicht. Hinter uns hört man schon das erste Tor am Anfang der Gasse: auf, zu. Näher. Auf, zu.
+
+**Danach. Drei Uhr.** Dijwar kommt in die Mitte der Gasse und greift nach Cafers Hoftor. Bevor er es zuschlagen kann, rattert irgendwo eine Nähmaschine los.
+
+Er hält inne. Ein Fenster geht an. Zeki stellt seine Figuren auf, eine nach der anderen, klack, klack. Sabri liest einunddreißig Namen in die Nacht. Elf Hühner. Ein Summen aus dem Garten. Dursun dreht dreimal seinen Schlüssel. Es wird lauter und lauter, bis die ganze Gasse lebt. Alle stehen in ihren Türen und sehen ihn an. Keiner ruft ein Wort gegen ihn. Sie machen nur die Geräusche, die zu ihrem Leben gehören.
+
+Samed fängt an zu grinsen. Dann sieht er Dijwars Gesicht und hört auf.
+
+Dijwar lässt das Tor los. Er dreht sich ganz langsam im Kreis und sieht in jedes Fenster. Er prägt sich jedes ein.
+
+**DIJWAR (leise):** „Güzel. Artık hepinizin sesini tanıyorum.“ *(Schön. Jetzt kenne ich die Stimme von jedem von euch.)*
+
+Die Nähmaschine verstummt. Die Figuren auch. Man hört seine Schritte, bis er um die Ecke ist. Keiner weiß, ob wir gerade gewonnen haben.
+
+Dann kräht es. Um sechs Minuten nach drei, viel zu früh und viel zu laut. Auf Cafers Dach sitzt der Hahn.
+
+**CAFER:** „Da bist du ja.“
+
+**Letztes Bild:** Dijwar am Ende der Straße. Er ist beim Krähen stehen geblieben. Er dreht sich nicht um.
+
+**Wer überspringt, liest:** „Die Hühnergasse ist frei und hat ihre Geräusche zurück. Dijwar kommt nachts nicht mehr. Aber er hat gesagt, dass er jetzt jede Stimme kennt.“
+
+**Das bringt die Straße:** An der holografischen Karte hört man die Gasse leise, wenn man sie berührt. Jede freie Straße bekommt später so ihren eigenen Klang.
+
+**Abhängigkeiten in dieser Straße**
+
+| Was | Braucht man | Hilft, ist aber nicht nötig |
+|---|---|---|
+| Jedes der sechs Häuser | nur, dass Straße 1 frei ist | Dursun zuerst: Seine Runden stehen dann auf der Karte und machen Zeki und Sabri leichter |
+| Der Hahn kommt zurück | alle sechs Häuser | |
+| Drei Uhr | alle sechs Häuser, kein anderer Film wartet | Wer das Klopfen nicht rechtzeitig schafft, beginnt bei der nächsten Tür neu. Die Straße geht nicht verloren |
+| Später | Halil für 6.3, Sabri und Necati für 7.1 | |
 
 ## 4.7 Die Rechnung
 
@@ -1182,9 +1447,15 @@ Dijwar packt den leeren Stuhl und schleudert ihn gegen die Wand.
 
 **VARTAN:** „O da.“ *(Der auch.)*
 
+Dijwar steht still. Als er wieder spricht, ist seine Stimme ganz ruhig.
+
+**DIJWAR:** „Bundan sonra kimseyi uyarmam.“ *(Ab jetzt warne ich keinen mehr.)*
+
+Vartan schlägt das Heft auf und streicht ein Wort durch. Man kann es gerade noch lesen: „Mühlet“ *(Aufschub)*.
+
 **Letztes Bild:** das Telefon fängt wieder an zu klingeln.
 
-**Wer überspringt, liest:** „Istanbul hat vom Feuer erfahren. Zum ersten Mal haben Vartan und Dijwar Angst vor einem Anruf.“
+**Wer überspringt, liest:** „Istanbul hat vom Feuer erfahren. Vartan und Dijwar stehen unter Druck. Das macht sie gefährlicher.“
 
 ## 4.9 Die Jagd
 
@@ -1296,12 +1567,10 @@ Bis zu „Zehn Sekunden“ bleiben alle diese Auftritte feindlich. Erst danach w
 
 ## Die anderen Häuser
 
-Das Dorf hat 129 Häuser. Viele brauchen nur eine kurze Szene. Hier sind Vorlagen, jede mit eigener Aufgabe und eigenem letzten Bild. Die Bewohner sind erfunden. Der Plan für alle 129 Häuser und 20 Straßen steht in [10-gebietsplan.md](10-gebietsplan.md).
+Das Dorf hat 129 Häuser. Straße 1 und 2 sind ausgeschrieben. Viele andere Häuser brauchen nur eine kurze Szene. Hier sind Vorlagen, jede mit eigener Aufgabe und eigenem letzten Bild. Die Bewohner sind erfunden. Der Plan für alle 129 Häuser und 20 Straßen steht in [10-gebietsplan.md](10-gebietsplan.md).
 
 | Bewohner | Aufgabe | Die Szene in einem Satz | Letztes Bild |
 |---|---|---|---|
-| Halil, Imker | Bienenkästen bergauf fahren, ohne zu bremsen | „Nicht anhalten. Wenn ihr anhaltet, steigen sie aus.“ | Eine Biene auf dem Lenkrad |
-| Necati, Schneider | Rennen gegen die Uhr | Er hat zehn Anzüge genäht, nach Augenmaß. Gökhans endet am Ellbogen | Gökhan im zu kleinen Anzug, sehr stolz |
 | Rıza, Musiker | Seine Saz aus einem bewachten Haus holen | Er stimmt sie lange. Dann spielt er nur einen Ton und legt sie weg: „Morgen mehr.“ | Seine Hand auf den Saiten |
 | İsmail, Schäfer | Die Herde durch das Dorf führen | 84 Schafe laufen an 20 Männern in Schwarz vorbei. Keiner weiß, was er tun soll | Ein Schaf frisst am Banner |
 | Veli, Bäcker | **Schießerei**, den Ofen verteidigen | Mitten im Kampf schaut er auf die Uhr: „Das Brot muss raus.“ | Mehl auf allen Gesichtern |
@@ -1314,7 +1583,7 @@ Das Dorf hat 129 Häuser. Viele brauchen nur eine kurze Szene. Hier sind Vorlage
 | Turan, Koch | Zutaten in der richtigen Reihenfolge holen | Er kocht für fünfzig Leute. Es kommen neun. Er deckt trotzdem für fünfzig | Fünfzig Teller |
 | Ömer, Hirte | **Schießerei** an der Brücke | Sein Hund läuft voraus und setzt sich vor die richtige Tür | Der Hund vor dem Haus |
 | İlyas, Briefträger | Alle liegen gebliebenen Briefe austragen | Ein Brief ist vierzig Jahre alt. Der Empfänger liest ihn und lächelt | Eine leere Posttasche |
-| Hikmet und Salih, Rivalen | Zwei Rennen am selben Tag | Jeder will vor dem anderen zu Hause sein. Sie kommen gleichzeitig an | Zwei Autos, Stoßstange an Stoßstange |
+| Hikmet und Salih, Rivalen | Ein Rennen, dann ein gemeinsamer Auftrag | Jeder will vor dem anderen zu Hause sein. Sie kommen gleichzeitig an und müssen die letzte Sperre zusammen knacken | Zwei Autos, Stoßstange an Stoßstange |
 | Şaban, Totengräber | Ein Tor öffnen | „Ich habe alle Namen im Kopf. Alle bis auf einen.“ | Sein Blick auf den Hügel |
 
 **Routineaufträge** enden mit einem ganz kurzen Bild: Mehmet hupt im Vorbeifahren. Hamdi überholt niemanden. Cemal meldet etwas an Osman, der neben ihm sitzt.
@@ -1357,7 +1626,7 @@ Du machst einen Schritt. Zwanzig Männer machen auch einen.
 
 Er hebt einen Finger.
 
-**DIJWAR:** „Size bir can borcum var. Bu gece ödüyorum. Biri gidebilir. Hangisi?“ *(Ich schulde euch ein Leben. Heute Nacht bezahle ich. Einer darf gehen. Welcher?)*
+**DIJWAR:** „Size hayatımı borçluyum. Bu gece borcumu ödüyorum. Biri gidebilir. Hangisi?“ *(Ich verdanke euch mein Leben. Heute Nacht begleiche ich meine Schuld. Einer darf gehen. Welcher?)*
 
 **LINKS:** „Hör nicht auf ihn.“
 
@@ -1448,11 +1717,17 @@ Die beiden sehen sich an. Er hat sie ausgesucht. Nicht irgendwen.
 
 Baran legt zwei Westen auf den Tisch.
 
-**BARAN:** „Ama ateş edecek olan benim. Mermileri değiştirmem lazım, silahı da son anda veriyor.“ *(Aber der, der schießen muss, bin ich. Ich muss die Patronen austauschen, und die Waffe gibt er mir erst im letzten Moment.)*
+**BARAN:** „Ama ateş edecek olan benim. Bana biraz zaman lazım. O sırada herkes ona bakmalı.“ *(Aber der, der schießen muss, bin ich. Ich brauche ein wenig Zeit. Und in dieser Zeit müssen alle auf ihn schauen.)*
 
 **LINKS:** „Und wenn er danach nachsieht?“
 
 **BARAN:** „Bakmaz. Bağırır, çağırır, ama hiç bakmaz.“ *(Er sieht nicht hin. Er brüllt und tobt, aber hinsehen kann er nie.)*
+
+**LINKS:** „Und wenn es schiefgeht?“
+
+Baran legt eine dritte Weste dazu. Sie ist für ihn.
+
+**BARAN:** „O zaman üçümüz de geri dönmeyiz.“ *(Dann kommen wir alle drei nicht zurück.)*
 
 Sie könnten weglaufen. Dann holt Dijwar zwei andere, und die hätten keine Weste.
 
@@ -1460,7 +1735,7 @@ Sie könnten weglaufen. Dann holt Dijwar zwei andere, und die hätten keine West
 
 **BARAN:** „On saniye.“ *(Zehn Sekunden.)*
 
-Noch einmal der Steinbruch, diesmal von hinten. Dijwar zählt. Alle Augen liegen auf dir. In Barans zitternder Hand verschwindet etwas im Ärmel. „Bir.“ *(Eins.)*
+Noch einmal der Steinbruch, diesmal von hinten. Dijwar zählt. Alle Augen liegen auf dir. Barans Hand zittert. Links schließt die Augen. Rechts sucht im Dunkeln nach seiner Hand und hält sie fest. Keiner von ihnen weiß, ob es klappt.
 
 Noch ein Bild: Ein Mann wird weit draußen aus einem Wagen gestoßen, ohne Telefon. Kurz darauf hält neben ihm ein Abschleppwagen. Am Steuer sitzt Baran. *(Diesen Teil sieht nur, wer jemanden gewählt hat. Sonst sieht man, wie Baran beide aus dem leeren Steinbruch holt.)*
 
@@ -1649,7 +1924,7 @@ Eine Szene ohne Aufgabe, ein paar Tage nach der Rückkehr der beiden. Nur du und
 
 Spätabends, das Auto steht auf der Kuppe über dem Dorf. Der Motor ist aus. Die Witze sind alle gemacht.
 
-- **Du hast den anderen gewählt:** „Ich wusste, dass ich die Weste anhabe. Ich wusste, dass ich überlebe.“ Er sieht geradeaus. „Und trotzdem habe ich gehofft, dass du meinen Namen sagst.“
+- **Du hast den anderen gewählt:** „Ich wusste, dass es einen Plan gab. Ob er hält, wusste keiner.“ Er sieht geradeaus. „Und trotzdem habe ich gehofft, dass du meinen Namen sagst.“
 - **Du hast keinen gewählt:** „Ich war froh, dass du es nicht konntest.“ Der andere schüttelt den Kopf. „Ich nicht. Ich wollte, dass wenigstens er geht.“
 - **Die Zeit ist abgelaufen:** „Hast du dich nicht getraut oder nicht gekonnt?“
 
@@ -1817,7 +2092,7 @@ Dijwar steht auf und legt ihm im Vorbeigehen kurz die Hand auf die Schulter, so 
 
 **Letztes Bild:** zwei leere Stühle, sehr nah beieinander.
 
-**Wer überspringt, liest:** „Vartan und Dijwar haben das Dorf genommen, um einen Namen zu finden. Sie haben ihn nicht gefunden.“
+**Wer überspringt, liest:** „Vartan und Dijwar suchten in diesem Dorf nach einer Geschichte, die sie für die ihrer eigenen Familie halten. Einen Namen haben sie nicht gefunden. Ob die Frau wirklich mit ihnen verwandt ist, weiß niemand.“
 
 # Kapitel 7: Wurzeln
 
@@ -1837,7 +2112,13 @@ Zehn Hände gehen hoch. Hinter ihnen noch eine. Hamdi.
 - **Schleichen:** Der Spieler nimmt das letzte große Banner vom Dach, ehe es hell wird. Als er es löst, sieht er, wie der Knoten gebunden ist: genauso lose wie am ersten Tag. Baran war schon hier.
 - **Zu Fuß:** Die Männer in Schwarz stehen Schulter an Schulter vor dem letzten Haus. Wir gehen auf sie zu, nebeneinander, so wie am Tag mit Kerims Jacke. Hinter uns gehen die Nachbarn. Alle.
 
-Einer der Männer knöpft seine schwarze Jacke auf, legt sie auf die Mauer und geht nach Hause. Dann der nächste. Es fällt kein Schuss.
+Sabri bleibt vor einem der Männer stehen. Er schaut ihn lange an.
+
+**SABRI:** „Feyzi. Du hast jetzt eine Zehn.“
+
+Der Mann knöpft seine schwarze Jacke auf, legt sie auf die Mauer und geht nach Hause. Es sind nur ein paar Schritte. Er hat die ganze Zeit vor seinem eigenen Haus gestanden. Dann folgt der nächste. Es fällt kein Schuss.
+
+**NECATI (leise):** „Ein Faden. Ich habe es ja gesagt.“
 
 **Danach. Die letzte Tür.** Sie steht offen.
 
@@ -2065,6 +2346,8 @@ Vier Missionen vom ersten Auftrag bis zum eigenen Hallentor.
 | „Köklerimizi çaldınız“ | 2.1, klingt wie eine Drohung | 6.3, wir lassen es stehen | 7.2, ein Wort auf dem Stein |
 | Istanbul | 1.4, ein Mann über der Brücke | Zwischenspiele: Anrufe, die keiner annehmen will | 6.4, die grauen Tücher |
 | Das Hinsehen | 5.2, Dijwar dreht den Kopf weg | 5.4, „Zwei Arten zu schweigen“ | Der Abschied, er sieht dich an |
+| Die schwarzen Jacken | 2.1, an jeder Ecke | Haus 10, Necati muss sie nähen | 7.1, auf der Mauer |
+| Die Stille | „Die erste Nacht“, kein Hund, kein Nachbar | „Drei Uhr“, die Gasse klingt wieder | 7.4, das Dorf hat wieder Geräusche |
 | Ihr Lied | 6.3, am Brunnen | | 7.2, ein einziger Ton |
 
 # Was bewusst offen bleibt

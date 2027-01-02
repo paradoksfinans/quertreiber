@@ -18,6 +18,8 @@
 | „Köklerimizi çaldınız“ | 2.1, klingt wie eine Drohung | 6.3, wir lassen es stehen | 7.2, ein Wort auf dem Stein |
 | Istanbul | 1.4, ein Mann über der Brücke | Zwischenspiele: Anrufe, die keiner annehmen will | 6.4, die grauen Tücher |
 | Das Hinsehen | 5.2, Dijwar dreht den Kopf weg | 5.4, „Zwei Arten zu schweigen“ | Der Abschied, er sieht dich an |
+| Die schwarzen Jacken | 2.1, an jeder Ecke | Haus 10, Necati muss sie nähen | 7.1, auf der Mauer |
+| Die Stille | „Die erste Nacht“, kein Hund, kein Nachbar | „Drei Uhr“, die Gasse klingt wieder | 7.4, das Dorf hat wieder Geräusche |
 | Ihr Lied | 6.3, am Brunnen | | 7.2, ein einziger Ton |
 
 # Was bewusst offen bleibt

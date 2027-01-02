@@ -81,7 +81,7 @@ Er legt auf. Dijwar hat die ganze Zeit am Fenster gestanden.
 
 **VARTAN:** „Yolu sakin dedim.“ *(Ich habe gesagt, die Straße ist ruhig.)*
 
-Dijwar lacht so laut, dass draußen ein Hund anschlägt. Dann hört er auf, von einer Sekunde auf die andere.
+Dijwar lacht so laut, dass unten auf der Straße die Wachen aufsehen. Dann hört er auf, von einer Sekunde auf die andere.
 
 **DIJWAR:** „Öğrenirse?“ *(Und wenn er es erfährt?)*
 

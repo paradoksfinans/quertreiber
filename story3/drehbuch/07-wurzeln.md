@@ -16,7 +16,13 @@ Zehn Hände gehen hoch. Hinter ihnen noch eine. Hamdi.
 - **Schleichen:** Der Spieler nimmt das letzte große Banner vom Dach, ehe es hell wird. Als er es löst, sieht er, wie der Knoten gebunden ist: genauso lose wie am ersten Tag. Baran war schon hier.
 - **Zu Fuß:** Die Männer in Schwarz stehen Schulter an Schulter vor dem letzten Haus. Wir gehen auf sie zu, nebeneinander, so wie am Tag mit Kerims Jacke. Hinter uns gehen die Nachbarn. Alle.
 
-Einer der Männer knöpft seine schwarze Jacke auf, legt sie auf die Mauer und geht nach Hause. Dann der nächste. Es fällt kein Schuss.
+Sabri bleibt vor einem der Männer stehen. Er schaut ihn lange an.
+
+**SABRI:** „Feyzi. Du hast jetzt eine Zehn.“
+
+Der Mann knöpft seine schwarze Jacke auf, legt sie auf die Mauer und geht nach Hause. Es sind nur ein paar Schritte. Er hat die ganze Zeit vor seinem eigenen Haus gestanden. Dann folgt der nächste. Es fällt kein Schuss.
+
+**NECATI (leise):** „Ein Faden. Ich habe es ja gesagt.“
 
 **Danach. Die letzte Tür.** Sie steht offen.
 

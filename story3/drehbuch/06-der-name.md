@@ -88,7 +88,7 @@ Eine Szene ohne Aufgabe, ein paar Tage nach der Rückkehr der beiden. Nur du und
 
 Spätabends, das Auto steht auf der Kuppe über dem Dorf. Der Motor ist aus. Die Witze sind alle gemacht.
 
-- **Du hast den anderen gewählt:** „Ich wusste, dass ich die Weste anhabe. Ich wusste, dass ich überlebe.“ Er sieht geradeaus. „Und trotzdem habe ich gehofft, dass du meinen Namen sagst.“
+- **Du hast den anderen gewählt:** „Ich wusste, dass es einen Plan gab. Ob er hält, wusste keiner.“ Er sieht geradeaus. „Und trotzdem habe ich gehofft, dass du meinen Namen sagst.“
 - **Du hast keinen gewählt:** „Ich war froh, dass du es nicht konntest.“ Der andere schüttelt den Kopf. „Ich nicht. Ich wollte, dass wenigstens er geht.“
 - **Die Zeit ist abgelaufen:** „Hast du dich nicht getraut oder nicht gekonnt?“
 
@@ -256,5 +256,5 @@ Dijwar steht auf und legt ihm im Vorbeigehen kurz die Hand auf die Schulter, so 
 
 **Letztes Bild:** zwei leere Stühle, sehr nah beieinander.
 
-**Wer überspringt, liest:** „Vartan und Dijwar haben das Dorf genommen, um einen Namen zu finden. Sie haben ihn nicht gefunden.“
+**Wer überspringt, liest:** „Vartan und Dijwar suchten in diesem Dorf nach einer Geschichte, die sie für die ihrer eigenen Familie halten. Einen Namen haben sie nicht gefunden. Ob die Frau wirklich mit ihnen verwandt ist, weiß niemand.“
 
