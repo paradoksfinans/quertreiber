@@ -1,0 +1,191 @@
+{
+  "purpose": "Türkischer Fahrzeugpool – nur Vorbereitung, nicht spielbar",
+  "enabled": false,
+  "part_size_bytes": 8388608,
+  "vehicles": [
+    {
+      "name": "2014 Toyota Corolla E180 EU (with interior)",
+      "original_file": "2014_toyota_corolla_e180_eu_with_interior.glb",
+      "playable": false,
+      "registered_in_game": false,
+      "market": "TR",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "author": "Armored Wave (https://sketchfab.com/armoredwave)",
+      "source": "https://sketchfab.com/3d-models/2014-toyota-corolla-e180-eu-with-interior-36f95efb0585464cae43a25a3b3392e8",
+      "original_size_bytes": 18501296,
+      "glb_declared_size_bytes": 18501296,
+      "sha256": "a589c3210f64b8ee9805e6657bfff7199272544dd5d4cbf54dbdfc95d5d138ac",
+      "status": "archived_unverified_render",
+      "parts": [
+        {
+          "path": "teile/2014_toyota_corolla_e180_eu_with_interior.glb.part01",
+          "git_blob_sha": "fbc8700df01c96d75eb797f9477edd8a0e0b5d2c"
+        },
+        {
+          "path": "teile/2014_toyota_corolla_e180_eu_with_interior.glb.part02",
+          "git_blob_sha": "759e308f715c7c2e0d6da29f74cef880f5e902ef"
+        },
+        {
+          "path": "teile/2014_toyota_corolla_e180_eu_with_interior.glb.part03",
+          "git_blob_sha": "61640981de83de5e7a60f6b62c01e79153e9969f"
+        }
+      ],
+      "notes": "Unveränderte Originaldatei; Darstellung/Optimierung noch nicht geprüft."
+    },
+    {
+      "name": "2020 Chevrolet Silverado 1500 RST",
+      "original_file": "2020_chevrolet_silverado_1500_rst.glb",
+      "playable": false,
+      "registered_in_game": false,
+      "market": "TR",
+      "license": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+      "author": "Outlaw Games™ (https://sketchfab.com/Outlaw_Games)",
+      "source": "https://sketchfab.com/3d-models/2020-chevrolet-silverado-1500-rst-d4acf44cf9ea43f086038c9cd0e3bd0d",
+      "original_size_bytes": 32105992,
+      "glb_declared_size_bytes": 32105992,
+      "sha256": "01d8a4e540ab72eae9028ba2caa4620e44ed7566f94ee94a4814ee621e2e311b",
+      "status": "archived_unverified_render",
+      "parts": [
+        {
+          "path": "teile/2020_chevrolet_silverado_1500_rst.glb.part01",
+          "git_blob_sha": "4c84bb9064aedce0972c92ad8567a0ad1bbb76ae"
+        },
+        {
+          "path": "teile/2020_chevrolet_silverado_1500_rst.glb.part02",
+          "git_blob_sha": "7a7bd86b577b62df6eecf2a889c666b08544b1a7"
+        },
+        {
+          "path": "teile/2020_chevrolet_silverado_1500_rst.glb.part03",
+          "git_blob_sha": "aa7863e477b3f07fe7e3653c40b50704bbb6e8bd"
+        },
+        {
+          "path": "teile/2020_chevrolet_silverado_1500_rst.glb.part04",
+          "git_blob_sha": "39330dbb71064ec66476e8dac6fd59e291187fc3"
+        }
+      ],
+      "notes": "Nur nichtkommerziell; vor kommerzieller Verwendung gesonderte Freigabe prüfen."
+    },
+    {
+      "name": "Fiat Tipo / Egea",
+      "original_file": "fiat_tipo__egea.glb",
+      "playable": false,
+      "registered_in_game": false,
+      "market": "TR",
+      "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+      "author": "KOElkastasbers (https://sketchfab.com/koelkastasbers)",
+      "source": "https://sketchfab.com/3d-models/fiat-tipo-egea-d08a2c634d814a3194265a7a733b76e7",
+      "original_size_bytes": 32081732,
+      "glb_declared_size_bytes": 32081732,
+      "sha256": "6da472adde6d50d33bf90777895585cc14464fc9b65d73a325d7b06c713cd5a9",
+      "status": "pending_public_redistribution_permission",
+      "parts": [],
+      "notes": "Original in Selcuks privater Dateibibliothek; nicht ins öffentliche Repository kopiert."
+    },
+    {
+      "name": "Ford F150 Raptor",
+      "original_file": "ford_f150_raptor.glb",
+      "playable": false,
+      "registered_in_game": false,
+      "market": "TR",
+      "license": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+      "author": "Outlaw Games™ (https://sketchfab.com/Outlaw_Games)",
+      "source": "https://sketchfab.com/3d-models/ford-f150-raptor-5bde9684bf6d40e0902ee8e482ad1063",
+      "original_size_bytes": 44743528,
+      "glb_declared_size_bytes": 44762952,
+      "sha256": "febd05a1e2ceb9e8cb8bdd34c8c77037662032a9af1d1c718cb3d34468a11867",
+      "status": "pending_complete_file",
+      "parts": [],
+      "notes": "Original in Selcuks privater Dateibibliothek; nicht ins öffentliche Repository kopiert."
+    },
+    {
+      "name": "Iveco Daily Van 2014",
+      "original_file": "iveco_daily_van_2014.glb",
+      "playable": false,
+      "registered_in_game": false,
+      "market": "TR",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "author": "Max (https://sketchfab.com/Max-5532)",
+      "source": "https://sketchfab.com/3d-models/iveco-daily-van-2014-30003fba5b074d6eb7bc74fd5e1e7d19",
+      "original_size_bytes": 18586308,
+      "glb_declared_size_bytes": 18586308,
+      "sha256": "280b90686e7f416aa3f90d63b26167a5664c80b4a1353a424f078357788ec08c",
+      "status": "archived_unverified_render",
+      "parts": [
+        {
+          "path": "teile/iveco_daily_van_2014.glb.part01",
+          "git_blob_sha": "c945091c0d3f341aa30bdc9d6c2612aec73feb7e"
+        },
+        {
+          "path": "teile/iveco_daily_van_2014.glb.part02",
+          "git_blob_sha": "aa1691e62ff82c216a559bf85106bfcf11756f14"
+        },
+        {
+          "path": "teile/iveco_daily_van_2014.glb.part03",
+          "git_blob_sha": "49476d2cf01a2e012f0441801d332a3db7787ef9"
+        }
+      ],
+      "notes": "Unveränderte Originaldatei; Darstellung/Optimierung noch nicht geprüft."
+    },
+    {
+      "name": "Renault Broadway",
+      "original_file": "renault_broadway.glb",
+      "playable": false,
+      "registered_in_game": false,
+      "market": "TR",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "author": "ARDmation (https://sketchfab.com/ardmation)",
+      "source": "https://sketchfab.com/3d-models/renault-broadway-6cb18fbc481742328e71a59ed5303e62",
+      "original_size_bytes": 19625932,
+      "glb_declared_size_bytes": 19625932,
+      "sha256": "d5fa78e036c81edd0dbf992c14dc14ba4b8544060ae9f6ee0df89be678dfd29f",
+      "status": "archived_unverified_render",
+      "parts": [
+        {
+          "path": "teile/renault_broadway.glb.part01",
+          "git_blob_sha": "c6bdd58e10a0fe39d912977cbfd81b9031e3df47"
+        },
+        {
+          "path": "teile/renault_broadway.glb.part02",
+          "git_blob_sha": "542466fe9376030975285cb08c001a7bbc78e2d5"
+        },
+        {
+          "path": "teile/renault_broadway.glb.part03",
+          "git_blob_sha": "93665b7d216969f705b1138fb9ed250f9473ce99"
+        }
+      ],
+      "notes": "Unveränderte Originaldatei; Darstellung/Optimierung noch nicht geprüft."
+    },
+    {
+      "name": "Renault Talisman",
+      "original_file": "renault_talisman.glb",
+      "playable": false,
+      "registered_in_game": false,
+      "market": "TR",
+      "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+      "author": "koelkastasbers (https://sketchfab.com/koelkastasbers)",
+      "source": "https://sketchfab.com/3d-models/renault-talisman-ff980ffdbad1418989748fea0ea90ec2",
+      "original_size_bytes": 14318804,
+      "glb_declared_size_bytes": 14381864,
+      "sha256": "43a719c0ae839db94f09a3c91c0835c2317def69b85fc0f3fd96bc03b901644f",
+      "status": "pending_public_redistribution_permission_and_complete_file",
+      "parts": [],
+      "notes": "Original in Selcuks privater Dateibibliothek; nicht ins öffentliche Repository kopiert."
+    },
+    {
+      "name": "Shvan '92 - Low poly model",
+      "original_file": "shvan_92_-_low_poly_model.glb",
+      "playable": false,
+      "registered_in_game": false,
+      "market": "TR",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "author": "Daniel Zhabotinsky (https://sketchfab.com/DanielZhabotinsky)",
+      "source": "https://sketchfab.com/3d-models/shvan-92-low-poly-model-09d718c9cf72401b8534d265a06a803f",
+      "original_size_bytes": 12516536,
+      "glb_declared_size_bytes": 12569044,
+      "sha256": "e73513c220a8e4fce740dfb1de252d4f67fff3de85427c7c3a1200bc56bc4436",
+      "status": "pending_complete_file",
+      "parts": [],
+      "notes": "Original in Selcuks privater Dateibibliothek; nicht ins öffentliche Repository kopiert."
+    }
+  ]
+}
