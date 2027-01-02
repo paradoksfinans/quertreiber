@@ -8,7 +8,7 @@ Eine Szene ohne Aufgabe. **Gefühl:** Vertrauen. **Musik:** 6, dann 8.
 
 Nacht. Es klopft, dreimal, ganz leise. Alle springen auf. Gökhan öffnet. Vor der Tür steht Şero, durchnässt, neben ihm eine lange Kiste.
 
-**ŞERO:** „Bunlar geri verilmeyecek.“ *(Die hier müsst ihr nicht zurückgeben.)*
+**ŞERO:** „Bunları geri vermek yok.“ *(Die hier müsst ihr nicht zurückgeben.)*
 
 Er klappt den Deckel auf. Diesmal hängt an keinem Gewehr ein Papierschild.
 
@@ -138,7 +138,7 @@ Er dreht sich um und geht. Das Radio spielt weiter.
 
 **Mittendrin. Kurz vor dem Ende wird es plötzlich still.** Dijwar über Funk, ganz nah am Mikrofon.
 
-**DIJWAR:** „Bir ev. Bir ev için mi?“ *(Ein Haus. Für ein einziges Haus?)*
+**DIJWAR:** „Bir ev. Tek bir ev için mi?“ *(Ein Haus. Für ein einziges Haus?)*
 
 **Danach. Abend, nur Wind.** Yusuf steht vor seinem Haus. Der Couseng öffnet die Hand.
 
@@ -180,6 +180,32 @@ Die Kamera steigt über die Dächer: eine Straße mit Licht, dahinter ein ganzes
 
 **Letztes Bild:** das leere Glas.
 
+## Zwischenspiel: Ein Fenster
+
+Nur Vartan und Dijwar. **Gefühl:** Spott, der nicht ganz echt ist. **Musik:** 2.
+
+Derselbe Abend, ihr Haus oben am Hang. Unten leuchtet eine einzige Straße. Dijwar geht auf und ab. Vartan sitzt und putzt seine Brille.
+
+**DIJWAR:** „Altı ev! Altı ev gitti, sen gözlük siliyorsun!“ *(Sechs Häuser! Sechs Häuser sind weg, und du putzt deine Brille!)*
+
+**VARTAN:** „Yedi. Kendi evlerini unuttun.“ *(Sieben. Du hast ihr eigenes vergessen.)*
+
+**DIJWAR:** „Bu gece girerim, sabaha hepsi bizim olur!“ *(Ich gehe heute Nacht rein, und morgen früh gehört alles wieder uns!)*
+
+**VARTAN:** „Girersin. Sonra İstanbul arar. ‚Gürültü neydi?‘ der. Ne diyeceksin?“ *(Tu das. Dann ruft Istanbul an und fragt: Was war das für ein Lärm? Was sagst du dann?)*
+
+Dijwar bleibt stehen. Das ist das einzige Wort, bei dem er stehen bleibt.
+
+**VARTAN:** „Bırak çalışsınlar. Kazandıklarının yarısı zaten bizim.“ *(Lass sie arbeiten. Die Hälfte von dem, was sie verdienen, gehört sowieso uns.)*
+
+**DIJWAR:** „Sen saymayı seversin. Ben kazanmayı.“ *(Du zählst gern. Ich gewinne gern.)*
+
+**VARTAN:** „Fark etmez. İkimiz de aynı pencereye bakıyoruz.“ *(Kein Unterschied. Wir schauen beide auf dasselbe Fenster.)*
+
+**Letztes Bild:** ihre Spiegelbilder in der Scheibe, dahinter die helle Straße.
+
+**Wer überspringt, liest:** „Dijwar will die Straße sofort angreifen. Vartan hält ihn zurück, weil Istanbul nichts hören soll. Was einmal frei ist, lassen sie in Ruhe.“
+
 ## 4.7 Die Rechnung
 
 Beginnt bei 25 % des Dorfes. **Aufgabe:** zehn Lieferungen vor Sonnenuntergang, mit allen Rückkehrern als Konvoi. **Gefühl:** Trotz, dann Jubel. **Musik:** 3, dann 8.
@@ -190,7 +216,7 @@ Beginnt bei 25 % des Dorfes. **Aufgabe:** zehn Lieferungen vor Sonnenuntergang, 
 
 Er dreht das Blatt zu uns.
 
-**VARTAN:** „Bu hızla köyünüzü geri alırsınız. Torunlarınız görür.“ *(In diesem Tempo bekommt ihr euer Dorf zurück. Eure Enkel werden es erleben.)*
+**VARTAN:** „Bu hızla köyünüzü geri alırsınız tabii. Torunlarınız görür.“ *(In diesem Tempo bekommt ihr euer Dorf zurück. Eure Enkel werden es erleben.)*
 
 **METEHAN:** „Hesapta bir şey eksik.“ *(In der Rechnung fehlt etwas.)*
 
@@ -212,7 +238,7 @@ Hinter Vartan hupt es. Mehmets Lkw. Dann Kemals Lieferwagen. Dann der Traktor.
 
 Es klingt nicht wie Spott. Er merkt es selbst und fügt hinzu:
 
-**VARTAN:** „Gürültü de öyle.“ *(Und laut noch dazu.)*
+**VARTAN:** „Gürültücüsünüz de.“ *(Und laut noch dazu.)*
 
 **Letztes Bild:** das durchgestrichene Blatt. Hasan stellt ein Teeglas darauf.
 
@@ -256,6 +282,36 @@ Draußen kommen Motoren näher. Dijwars Männer. Jetzt kämpft der Spieler, und 
 
 **Wer überspringt, liest:** „In der Schule lagen Drogen. Wir haben alles verbrannt. Die Schule gehört wieder dem Dorf.“
 
+## Zwischenspiel: Der leere Stuhl
+
+Nur Vartan und Dijwar. **Gefühl:** Druck von oben. **Musik:** 3.
+
+Dijwars Kleidung riecht nach Rauch. Zwischen ihnen liegt ein Telefon auf dem Tisch. Es klingelt. Keiner nimmt ab.
+
+**DIJWAR:** „Aç.“ *(Geh ran.)*
+
+**VARTAN:** „Yanan senin depondu. Sen aç.“ *(Verbrannt ist dein Lager. Geh du ran.)*
+
+Es klingelt weiter. Dann hört es auf. Die Stille ist schlimmer.
+
+**DIJWAR:** „Kaç gün verirler?“ *(Wie viele Tage geben sie uns?)*
+
+**VARTAN:** „Bizden önceki adama kaç gün verdiler?“ *(Wie viele Tage haben sie dem Mann vor uns gegeben?)*
+
+Dijwar sieht auf den dritten Stuhl am Tisch. Er ist leer, und Staub liegt darauf. Keiner von beiden sagt, wer dort früher saß.
+
+**DIJWAR:** „Malımı yaktılar. Benim malımı!“ *(Sie haben meine Ware verbrannt. Meine!)*
+
+**VARTAN:** „Senin değildi. Ödünçtü.“ *(Deine war es nicht. Sie war geliehen.)*
+
+Dijwar packt den leeren Stuhl und schleudert ihn gegen die Wand.
+
+**VARTAN:** „O da.“ *(Der auch.)*
+
+**Letztes Bild:** das Telefon fängt wieder an zu klingeln.
+
+**Wer überspringt, liest:** „Istanbul hat vom Feuer erfahren. Zum ersten Mal haben Vartan und Dijwar Angst vor einem Anruf.“
+
 ## 4.9 Die Jagd
 
 Beginnt bei 40 % des Dorfes. **Aufgabe:** Dijwar durch die Gassen abhängen. **Gefühl:** erst Lachen, dann Gänsehaut. **Musik:** 7.
@@ -278,7 +334,7 @@ Emre läutet. Drei Sekunden lang passiert nichts. Dann fliegt unten die Haustür
 
 Hinter der letzten Ecke zieht Hamdi mit dem Traktor auf die Straße. Langsam. Sehr langsam. Wir kommen gerade noch vorbei. Dijwar nicht.
 
-**HAMDI:** „Sabah sabah bu acele ne?“ *(So früh am Morgen schon so eilig?)*
+**HAMDI:** „Sabah sabah ne bu acele?“ *(So früh am Morgen schon so eilig?)*
 
 **Danach. Die Gasse ist still.** Aus jedem Fenster schaut jemand. Einer fängt an zu lachen, dann lachen alle. Dijwar steigt aus. Er brüllt nicht. Er richtet sein Schultertuch und geht ganz ruhig auf uns zu. Das Lachen hört auf.
 
@@ -289,6 +345,32 @@ Hinter ihm steht Baran. Er sieht zu Boden.
 **Letztes Bild:** das Handy zwischen den Sitzen. Der Bildschirm wird dunkel.
 
 **Wer überspringt, liest:** „Dijwar hat uns durch das ganze Dorf gejagt und sich blamiert. Er hat uns gedroht, und diesmal war er dabei ganz leise.“
+
+## Zwischenspiel: Ich habe nichts gehört
+
+Nur Vartan und Dijwar. **Gefühl:** Kälte. **Musik:** keine.
+
+Vartan tippt Zahlen in eine kleine Rechenmaschine. Dijwar sitzt ihm gegenüber und klopft sich Erde aus dem Schultertuch. Er ist ganz ruhig.
+
+**DIJWAR:** „Bana güldüler. Bütün köy güldü.“ *(Sie haben über mich gelacht. Das ganze Dorf hat gelacht.)*
+
+**VARTAN:** „Duydum. Buradan bile duyuluyordu.“ *(Ich weiß. Man hat es bis hierher gehört.)*
+
+**DIJWAR:** „Yarıyı geçerlerse iş biter. Geçmeden ben bitiririm. Kendi usulümle.“ *(Wenn sie die Hälfte schaffen, ist es aus. Ich beende es vorher. Auf meine Art.)*
+
+Vartans Finger bleiben über den Tasten stehen. Er könnte jetzt fragen. Man sieht, dass er es weiß.
+
+**VARTAN:** „Bir şey mi dedin? Hesap yapıyordum.“ *(Hast du etwas gesagt? Ich habe gerade gerechnet.)*
+
+Dijwar nickt langsam. Er hat verstanden. Er steht auf und geht hinaus. Im Flur wartet Baran mit gesenktem Kopf.
+
+**DIJWAR:** „Baran. Sana bir iş vereceğim. Zamanı gelince.“ *(Baran. Ich werde dir einen Auftrag geben. Wenn es so weit ist.)*
+
+Die Tür schließt sich. Vartan tippt weiter. Nach einer Weile merkt er, dass er immer dieselbe Zahl eingibt.
+
+**Letztes Bild:** die Rechenmaschine. Darauf steht: 2.
+
+**Wer überspringt, liest:** „Dijwar plant etwas. Vartan hat es gehört und tut so, als wäre nichts.“
 
 ## 4.10 Die Hälfte
 
@@ -320,9 +402,27 @@ Sie gehen durch das Tor. Die Musik spielt weiter. Irgendwann steht ihr Tee auf d
 
 **Wer überspringt, liest:** „Das halbe Dorf gehört wieder uns, die Abgabe ist weg. Zwei Cousengs wollten nur Tee holen. Sie sind nicht zurückgekommen.“
 
+## Die Bosse hören mit
+
+Zwischen den großen Szenen melden sich Vartan und Dijwar immer wieder selbst. Diese kurzen Auftritte dauern wenige Sekunden und unterbrechen nie eine Fahrt.
+
+| Anlass | Dijwar | Vartan |
+|---|---|---|
+| Der erste Nachbar fährt für uns | „Bir tane! Bir tane adamınız var!“ *(Einer! Ganze einen Mann habt ihr!)* | Er schickt ihm eine Glückwunschkarte ohne Unterschrift |
+| Zehn Häuser sind frei | Er lässt an jeder Ecke die Wachen verdoppeln und zählt sie laut nach | „On. Yuvarlak rakam severim.“ *(Zehn. Ich mag runde Zahlen.)* |
+| Wir verdienen, während wir schlafen | „Uyurken para mı kazanıyorlar?!“ *(Die verdienen Geld im Schlaf?!)* | „Evet. Bunu onlardan öğrenmeliyiz.“ *(Ja. Das sollten wir von ihnen lernen.)* |
+| Die Abgabe sinkt unter 25 Prozent | Er stempelt die Quittung so fest, dass der Tisch wackelt | Er überreicht sie mit zwei Fingern, als wäre sie schmutzig |
+| Ein Rennsieg in Çayıralan | „Düz yolda herkes gider!“ *(Geradeaus kann jeder!)* | „Güzel araba. Kaça satarsınız?“ *(Schönes Auto. Für wie viel verkaufen Sie es?)* |
+| Wir verlieren eine Mission | Er lacht über Funk, viel zu lange | „Üzülmeyin. Yarın yine kaybedersiniz.“ *(Nicht traurig sein. Morgen verliert ihr wieder.)* |
+| Die Abgabe fällt auf null | Er sagt nichts. Man hört nur das Tesbih | „Hayırlı olsun.“ *(Glückwunsch.)* Dann ein Klicken, aufgelegt |
+| Nach „Zehn Sekunden“, erste Begegnung | Er sieht weg, bevor wir es tun | Zum ersten Mal kein Spruch |
+| Drei Viertel des Dorfes sind frei | „Hâlâ buradayız!“ *(Wir sind immer noch da!)* Es klingt mehr wie eine Frage | „Ev ev. Bunu size biz öğrettik.“ *(Haus für Haus. Das habt ihr von uns.)* |
+
+Bis zu „Zehn Sekunden“ bleiben alle diese Auftritte feindlich. Erst danach werden sie leiser. Freundschaft wird es nie.
+
 ## Die anderen Häuser
 
-Das Dorf hat 129 Häuser. Viele brauchen nur eine kurze Szene. Hier sind Vorlagen, jede mit eigener Aufgabe und eigenem letzten Bild. Die Bewohner sind erfunden.
+Das Dorf hat 129 Häuser. Viele brauchen nur eine kurze Szene. Hier sind Vorlagen, jede mit eigener Aufgabe und eigenem letzten Bild. Die Bewohner sind erfunden. Der Plan für alle 129 Häuser und 20 Straßen steht in [10-gebietsplan.md](10-gebietsplan.md).
 
 | Bewohner | Aufgabe | Die Szene in einem Satz | Letztes Bild |
 |---|---|---|---|

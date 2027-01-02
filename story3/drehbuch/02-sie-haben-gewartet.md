@@ -70,7 +70,7 @@ Die erste Tür geht auf. Dijwar. In seiner Hand klickt ein Tesbih. Er geht langs
 
 Keiner antwortet. Baran schaut auf den Boden.
 
-**DIJWAR (brüllt):** „Kim düşürdü lan bunu!“ *(Wer das fallen lassen hat!)*
+**DIJWAR (brüllt):** „Kim düşürdü lan bunu?!“ *(Wer das fallen lassen hat?!)*
 
 **GÖKHAN:** „Rüzgâr.“ *(Der Wind.)*
 

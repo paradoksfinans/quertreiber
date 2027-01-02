@@ -42,9 +42,13 @@ Vartan greift in seine Brusttasche, über dem Herzen. Der Stift. Er betrachtet i
 
 Er unterschreibt. Dann hält er den Stift Dijwar hin.
 
-**VARTAN:** „Bizde de yetmez.“ *(Bei uns genügt eine auch nicht.)*
+**VARTAN:** „Bizde de tek imza yetmez.“ *(Bei uns genügt eine auch nicht.)*
 
 Dijwar unterschreibt so fest, dass das Papier fast reißt.
+
+**METEHAN:** „Bu imza köyü geri verir. Yaptıklarınızı silmez.“ *(Diese Unterschrift gibt das Dorf zurück. Was ihr getan habt, löscht sie nicht.)*
+
+**VARTAN:** „Silmesini istemedim.“ *(Darum habe ich auch nicht gebeten.)*
 
 **DIJWAR:** „Kazandınız mı şimdi?“ *(Habt ihr jetzt gewonnen?)*
 
@@ -62,11 +66,13 @@ Keiner weiß, was man darauf sagen soll. Vartan nimmt noch einmal den Stift. Er 
 
 Darauf steht: **„Anne.“** *(Mutter.)*
 
-**Danach. Der Hügel, derselbe Abend.** Şaban meißelt das Wort in den Stein. Alle stehen dabei, das ganze Dorf, die zehn Cousengs, die beiden Bosse ein Stück abseits. Man hört nur den Hammer. Dijwar nimmt sein Tesbih, an dem ein Korn fehlt, und legt es auf den Stein. Aus unserer Reihe tritt jemand vor und legt das fehlende Korn daneben. Du hattest es seit dem Steinbruch in der Tasche.
+**Danach. Der Hügel, derselbe Abend.** Şaban meißelt das Wort in den Stein. Alle stehen dabei, das ganze Dorf, die zehn Cousengs, die beiden Bosse ein Stück abseits. Man hört nur den Hammer. Als er fertig ist, spielt Rıza auf der Saz einen einzigen Ton und lässt ihn ausklingen. Ihr Lied kennt keiner mehr.
 
-**Letztes Bild:** ein Wort auf einem Stein, der hundert Jahre lang leer war.
+Dijwar nimmt sein Tesbih, an dem ein Korn fehlt, und legt es auf den Stein. Aus unserer Reihe tritt jemand vor und legt das fehlende Korn daneben. Du hattest es seit dem Steinbruch in der Tasche.
 
-**Wer überspringt, liest:** „Vartan und Dijwar haben das Dorf zurückgegeben. Auf dem Stein ihrer Vorfahrin steht jetzt ein Wort: Mutter.“
+**Letztes Bild:** ein Wort auf einem Stein, auf dem nie etwas stand.
+
+**Wer überspringt, liest:** „Vartan und Dijwar haben das Dorf zurückgegeben. Auf dem Stein ohne Namen steht jetzt ein Wort: Mutter.“
 
 ## Der Abschied
 
@@ -79,6 +85,13 @@ Zwei schwarze Wagen am Ortsausgang, die Motoren laufen. Dijwar steigt ein, ohne 
 Emre hebt vorsichtig die Hand. Dijwar sieht ihn lange an.
 
 **DIJWAR:** „Devam et.“ *(Mach weiter.)*
+
+Dann sieht er dich an, nur dich.
+
+- **Hast du jemanden gewählt:** „On saniyede bir isim söyledin. Hâlâ duyuyorum.“ *(Du hast in zehn Sekunden einen Namen gesagt. Ich höre ihn immer noch.)*
+- **Hast du keinen gewählt:** „On saniyede hiç isim söylemedin. Hâlâ bekliyorum.“ *(Du hast in zehn Sekunden keinen Namen gesagt. Ich warte immer noch.)*
+
+Es ist keine Entschuldigung. Er weiß, dass es keine gibt.
 
 Die Scheibe geht hoch. Vartan steht noch draußen und richtet seinen Mantel. Er sieht am Dorf hinauf, diesmal von unten.
 

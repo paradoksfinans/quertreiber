@@ -8,7 +8,7 @@ Stand: 2. Januar 2027. Entwurf zum Lesen und Besprechen, noch keine Freigabe zum
 
 ## Worum es geht
 
-Zehn Cousengs bekommen zehn Briefe ohne Absender. In ihrem Haus im Dorf brennt kein Licht mehr. Als sie ankommen, gehört das ganze Dorf den Köksüzler, auch ihr eigenes Haus. Sie kaufen es zurück, arbeiten die Schuld ab und holen danach Haus für Haus das Dorf heim. Am Ende haben sie alles zurück, nur eine Antwort fehlt. Die hätte Opa gehabt. Er hat dreimal angerufen.
+Zehn Cousengs bekommen zehn Briefe ohne Absender. In ihrem Haus im Dorf brennt kein Licht mehr. Als sie ankommen, gehört das ganze Dorf den Köksüzler, auch ihr eigenes Haus. Sie kaufen es zurück, arbeiten die Schuld ab und holen danach Haus für Haus das Dorf heim. Am Ende haben sie alles zurück, nur eine Frage ist noch offen. Vielleicht weiß Opa etwas darüber, vielleicht auch nicht. Er hat dreimal angerufen.
 
 | Kapitel | Was passiert | Gefühl |
 |---|---|---|
@@ -53,5 +53,7 @@ Zehn Cousengs bekommen zehn Briefe ohne Absender. In ihrem Haus im Dorf brennt k
 - **Sprache:** Mit den Köksüzler wird Türkisch gesprochen, mit deutschen Untertiteln. Unter sich reden die Cousengs meist Deutsch.
 - **Vor, mitten in und nach einer Mission** gibt es Filmszenen, alle direkt in der 3D-Welt. Jede lässt sich überspringen und später in der Filmbibliothek ansehen. Das Überspringen hält vor jeder Entscheidung an.
 - **Kampf:** aus der Deckung zielen, Stellung wechseln, sich gegenseitig schützen. Getroffene Gegner geben auf oder fliehen. Blut sieht man nicht.
+- **Vartan und Dijwar sind immer da.** Jede Straße gehört einem der beiden. Sie melden sich über Funk, stehen an der nächsten Ecke und haben eigene Szenen, in denen kein Couseng dabei ist.
+- **Hörensagen bleibt Hörensagen:** Was alte Männer erzählen, ist nie ein Beweis. Auch die kurzen Texte nach einer übersprungenen Szene sagen immer dazu, wer etwas behauptet.
 - **Musik:** Die Nummern gehören zu Selcuks Musikliste. 1 Heimat, 2 Köksüzler, 3 Das besetzte Dorf, 4 Familie, 5 Abschied, 6 Auftrag in der Nacht, 7 Verfolgung, 8 Jetzt holen wir es zurück.
 

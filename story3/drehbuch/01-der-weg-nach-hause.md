@@ -114,7 +114,7 @@ Selçuk hebt seine Tasche auf und geht los. Zu Fuß. Die anderen folgen ihm.
 
 **Mittendrin. Istanbul bei Nacht.** Die vier alten Wagen rollen über die Brücke, unter ihnen das Meer voller Lichter. Emre hält die Hand aus dem Fenster. Hoch über der Stadt steht ein Mann mit dem Rücken zu uns an einer Glasscheibe. Man sieht nur seine Hand mit dem Telefon.
 
-**STIMME:** „Köprüden geçtiler.“ *(Sie sind über die Brücke.)*
+**STIMME:** „Köprüyü geçtiler.“ *(Sie sind über die Brücke.)*
 
 Er legt auf. Wer er ist, erfahren wir in dieser Geschichte nicht.
 

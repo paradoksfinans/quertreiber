@@ -59,6 +59,38 @@ In unserem Hof sitzt Vartan und streicht im Vertrag eine einzige Zeile durch.
 
 **Wer überspringt, liest:** „Die erste Lieferung ist erledigt. Auf dem Lieferschein ist derselbe Stempel wie auf den Papieren von der Grenze.“
 
+## Zwischenspiel: Warum hier
+
+Nur Vartan und Dijwar. Die Cousengs wissen von diesem Gespräch nichts. **Gefühl:** Unruhe. **Musik:** 2, sehr leise.
+
+Nacht. Ein großes, fast leeres Zimmer, an der Wand ein Plan des Dorfes. Vartan telefoniert im Stehen. Man hört die andere Stimme nicht.
+
+**VARTAN:** „Uygun bir köy bulun demiştiniz. Bulduk.“ *(Sie sagten, wir sollen ein geeignetes Dorf finden. Wir haben eines gefunden.)*
+
+Er hört zu. Sein Daumen reibt über den Stift in der Brusttasche.
+
+**VARTAN:** „Yolu sakin. Kimse uğramıyor. Hepsi bu.“ *(Die Straße ist ruhig. Hier kommt keiner vorbei. Das ist alles.)*
+
+Er legt auf. Dijwar hat die ganze Zeit am Fenster gestanden.
+
+**DIJWAR:** „Neden burası diye sordu mu?“ *(Hat er gefragt, warum gerade hier?)*
+
+**VARTAN:** „Sordu.“ *(Ja.)*
+
+**DIJWAR:** „Söyledin mi?“ *(Hast du es ihm gesagt?)*
+
+**VARTAN:** „Yolu sakin dedim.“ *(Ich habe gesagt, die Straße ist ruhig.)*
+
+Dijwar lacht so laut, dass draußen ein Hund anschlägt. Dann hört er auf, von einer Sekunde auf die andere.
+
+**DIJWAR:** „Öğrenirse?“ *(Und wenn er es erfährt?)*
+
+Vartan antwortet nicht. Er rückt den Plan an der Wand gerade. Er hing schon gerade.
+
+**Letztes Bild:** der Plan des Dorfes. Auf dem Hügel, wo kein Haus steht, steckt eine einzelne Nadel.
+
+**Wer überspringt, liest:** „Istanbul wollte ein geeignetes Dorf. Die Köksüzler haben dieses hier ausgesucht und verschweigen, warum.“
+
 ## 3.2 Der Umzug
 
 **Aufgabe:** Kartons nach Çayıralan fahren, ohne dass etwas zerbricht. **Gefühl:** Scham und Trauer. **Musik:** 5.
@@ -297,7 +329,7 @@ Jetzt kämpft der Spieler. Die einen halten die Felsen unter Feuer, die anderen 
 
 **Danach. Stille.** Rauch zieht über die Straße. Dijwar klopft sich den Staub von der Weste. Er wartet darauf, dass jemand etwas sagt. Keiner sagt etwas.
 
-**DIJWAR:** „Ben size kurtarın demedim.“ *(Ich habe euch nicht um Hilfe gebeten.)*
+**DIJWAR:** „Ben size beni kurtarın demedim.“ *(Ich habe euch nicht um Hilfe gebeten.)*
 
 **SAMED:** „Biliyorum.“ *(Ich weiß.)*
 
@@ -369,7 +401,7 @@ Tarık macht einen Schritt nach vorn. Kerim hält ihn fest. Selçuk hebt die Han
 
 **VARTAN:** „Efendim?“ *(Wie bitte?)*
 
-**SELÇUK:** „Mal teslim edildi. Son satırı çiz.“ *(Die Ware ist geliefert. Streich die letzte Zeile durch.)*
+**SELÇUK:** „Mal teslim edildi. Son satırın üstünü çiz.“ *(Die Ware ist geliefert. Streich die letzte Zeile durch.)*
 
 Vartan zuckt mit den Schultern und zieht den Strich. Die letzte Zeile ist weg. Da tritt Metehan vor und legt den Finger auf die erste Seite, auf den Satz, den er damals zweimal gelesen hat.
 

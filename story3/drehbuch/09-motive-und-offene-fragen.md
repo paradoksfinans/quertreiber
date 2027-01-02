@@ -12,19 +12,24 @@
 | Die Nägel | 3.8, ein Schlüssel | Für jedes freie Haus einer mehr | 7.4, einer bleibt leer |
 | Das leere Glas | 4.6, „Für den, der noch fehlt“ | 6.2, am Stein | 7.4, für Opa, ohne dass es jemand sagt |
 | Die Schulglocke | 3.5, rettet die Nacht | 4.9, ärgert Dijwar | „Devam et“ |
-| „Ben size kurtarın demedim“ | 3.6, Dijwar zu Samed | 5.2, seine Art, es zurückzuzahlen | 6.4, Samed zu Dijwar |
+| „Ben size beni kurtarın demedim“ | 3.6, Dijwar zu Samed | 5.2, seine Art, es zurückzuzahlen | 6.4, Samed zu Dijwar |
 | Das Tesbih | 2.2, es klickt | 5.2, ein Korn bleibt liegen | 7.2, auf dem Stein |
 | Das Feuer | 3.8, es brennt leer | 4.8, das Gift brennt | |
 | „Köklerimizi çaldınız“ | 2.1, klingt wie eine Drohung | 6.3, wir lassen es stehen | 7.2, ein Wort auf dem Stein |
+| Istanbul | 1.4, ein Mann über der Brücke | Zwischenspiele: Anrufe, die keiner annehmen will | 6.4, die grauen Tücher |
+| Das Hinsehen | 5.2, Dijwar dreht den Kopf weg | 5.4, „Zwei Arten zu schweigen“ | Der Abschied, er sieht dich an |
+| Ihr Lied | 6.3, am Brunnen | | 7.2, ein einziger Ton |
 
 # Was bewusst offen bleibt
 
 - Ob die Tür damals aufging oder zublieb.
 - Wer die Frau getötet hat und wie sie hieß.
+- Ob Vartan und Dijwar wirklich von ihr abstammen.
 - Ob wir mit Vartan und Dijwar verwandt sind.
 - Warum unser Stammbaum in derselben Zeit endet.
 - Was es mit Haus 130 auf sich hat.
+- Wer hinter Istanbul steht, wie groß die Organisation ist und wer vor Vartan und Dijwar auf dem leeren Stuhl saß.
 - Wer der Mann über der Brücke in Istanbul ist.
-- Was Opa sagen wollte.
+- Was Opa sagen wollte, und ob er überhaupt etwas weiß.
 
 Niemand im Team legt heimlich eine Lösung fest. Diese Fragen gehören Story 4.
