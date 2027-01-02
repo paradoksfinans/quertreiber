@@ -16,9 +16,12 @@
 | Das Tesbih | 2.2, es klickt | 5.2, ein Korn bleibt liegen | 7.2, auf dem Stein |
 | Das Feuer | 3.8, es brennt leer | 4.8, das Gift brennt | |
 | „Köklerimizi çaldınız“ | 2.1, klingt wie eine Drohung | 6.3, wir lassen es stehen | 7.2, ein Wort auf dem Stein |
-| Istanbul | 1.4, ein Mann über der Brücke | Zwischenspiele: Anrufe, die keiner annehmen will | 6.4, die grauen Tücher |
+| Istanbul | 1.4, ein Mann über der Brücke | Haus 29, eine fremde Stimme im Funk. Zwischenspiele: Anrufe, die keiner annehmen will | 6.4, die grauen Tücher |
 | Das Hinsehen | 5.2, Dijwar dreht den Kopf weg | 5.4, „Zwei Arten zu schweigen“ | Der Abschied, er sieht dich an |
 | Die schwarzen Jacken | 2.1, an jeder Ecke | Haus 10, Necati muss sie nähen | 7.1, auf der Mauer |
+| Namen statt Nummern | 2.3, „Sahipsiz“, ein Wort im Register | „Nummer null“ und „Regen“ | 7.2, ein Wort auf dem Stein |
+| Rasims Endstation | Haus 26, er sagt sie noch nicht | 7.1, sein Bus hilft | 7.3, „Wir sind zu Hause“ |
+| Samed, Selim und das Brot | „Die schlechteste Nacht“ | Haus 14, der Bäcker kommt heim | |
 | Die Stille | „Die erste Nacht“, kein Hund, kein Nachbar | „Drei Uhr“, die Gasse klingt wieder | 7.4, das Dorf hat wieder Geräusche |
 | Ihr Lied | 6.3, am Brunnen | | 7.2, ein einziger Ton |
 
@@ -30,6 +33,9 @@
 - Ob wir mit Vartan und Dijwar verwandt sind.
 - Warum unser Stammbaum in derselben Zeit endet.
 - Was es mit Haus 130 auf sich hat.
+- Woher die achte Tür kommt und wer sie weggebracht hat (Haus 21).
+- Wohin Erols schwarzer Schlüssel gehört (Haus 32).
+- Ob in der Lücke auf der langen Mauer je ein Name stand.
 - Wer hinter Istanbul steht, wie groß die Organisation ist und wer vor Vartan und Dijwar auf dem leeren Stuhl saß.
 - Wer der Mann über der Brücke in Istanbul ist.
 - Was Opa sagen wollte, und ob er überhaupt etwas weiß.
